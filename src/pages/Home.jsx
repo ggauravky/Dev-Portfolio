@@ -100,7 +100,7 @@ function Home() {
                     <div className="home-hero__main">
                         <HeroName id="home-title" name={NAME} />
                         <p className="home-hero__lede">
-                            Gaurav Kumar Yadav is an AI/ML and web developer. I build machine learning projects and web products with Python, React and Node.js.
+                            Gaurav Kumar Yadav is an AI/ML and full stack developer. I build machine learning projects and web products with Python, React and Node.js.
                         </p>
                         <HeroLive />
                         <div className="home-hero__actions">
@@ -202,7 +202,7 @@ function Home() {
                     id="notebook"
                     index={4}
                     title="Notebook"
-                    footer={<TextLink to="/blog">All articles →</TextLink>}
+                    footer={<TextLink to="/blog">All engineering notes →</TextLink>}
                 >
                     <ul className="note-list">
                         {NOTEBOOK.map((post) => (

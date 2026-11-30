@@ -30,7 +30,13 @@ const UNAVAILABLE_REPOS = new Set([
 const isPublicRepo = (url) => hasUrl(url) && /^https:\/\/github\.com\//.test(url) && !UNAVAILABLE_REPOS.has(url)
 
 export const SITE_URL = 'https://ggauravky.vercel.app'
+// Site name for Google (developers.google.com/search/docs/appearance/site-names):
+// the WebSite node below on the home page, plus og:site_name, the home <title>,
+// the home h1, application-name and the manifest all say the same thing, so
+// Google has no reason to fall back to the host's parent brand ("Vercel").
 export const SITE_NAME = 'Gaurav Kumar Yadav'
+// In order of preference: the handle, then the hostname as a last resort.
+export const SITE_ALTERNATE_NAMES = ['ggauravky', 'ggauravky.vercel.app']
 export const NAME = 'Gaurav Kumar Yadav'
 export const PERSON_ID = `${SITE_URL}/#person`
 export const WEBSITE_ID = `${SITE_URL}/#website`
@@ -73,8 +79,8 @@ export const PERSON = {
     alternateName: ['Gaurav BBDU', 'ggauravky'],
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/images/profile.jpg`,
-    jobTitle: 'AI/ML Developer & Web Developer',
-    description: 'Gaurav Kumar Yadav is a BCA student at BBD University (BBDU), Lucknow, India, focused on AI/ML and web development projects.',
+    jobTitle: 'AI/ML and Full Stack Developer',
+    description: 'Gaurav Kumar Yadav is an AI/ML and Full Stack Developer from Lucknow, India, and a BCA student at BBD University (BBDU).',
     alumniOf: BBDU,
     affiliation: BBDU,
     hasCredential: {
@@ -94,8 +100,8 @@ export const WEBSITE = {
     '@id': WEBSITE_ID,
     url: `${SITE_URL}/`,
     name: SITE_NAME,
-    alternateName: 'ggauravky',
-    description: 'Portfolio of Gaurav Kumar Yadav, AI/ML developer and web developer from Lucknow, India.',
+    alternateName: SITE_ALTERNATE_NAMES,
+    description: 'Portfolio of Gaurav Kumar Yadav, an AI/ML and Full Stack Developer from Lucknow, India.',
     inLanguage: 'en',
     publisher: { '@id': PERSON_ID },
     // /projects reads ?q= on load (Projects.jsx), so this search is URL-addressable.
@@ -164,8 +170,10 @@ export const STATIC = {
     '/': {
         name: 'Home',
         page: 'ProfilePage',
-        title: 'Gaurav Kumar Yadav — AI/ML and Web Developer, BBDU Lucknow',
-        description: 'Gaurav Kumar Yadav is a BCA student at BBD University, Lucknow, building AI/ML and full-stack web projects with Python, React, Node.js and the MERN stack.',
+        // The owner's chosen home title and description (2026-11-30). Home only:
+        // every other route keeps its own. Education stays on /about and in PERSON.
+        title: 'Gaurav Kumar Yadav | AI/ML & Full Stack Developer',
+        description: 'Gaurav Kumar Yadav is an AI/ML and Full Stack Developer from Lucknow, building intelligent applications and modern web products. Explore his projects and experience.',
     },
     '/about': {
         name: 'About',

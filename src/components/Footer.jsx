@@ -19,16 +19,18 @@ import { timeFormat, formatGitHubStat, useLucknowTime, useGitHubActivity } from 
 import { prefersReducedMotion } from '../lib/motion'
 import './Footer.css'
 
+// Main sections first, labelled with each page's own name (keep in step with
+// NAV in scripts/route-heads.js).
 const PAGE_LINKS = [
     { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Journey', path: '/journey' },
     { name: 'Projects', path: '/projects' },
-    { name: 'Services', path: '/services' },
-    { name: 'Blog', path: '/blog' },
-    { name: 'Updates', path: '/updates' },
+    { name: 'About', path: '/about' },
     { name: 'Skills', path: '/skills' },
+    { name: 'Journey', path: '/journey' },
+    { name: 'Engineering Notes', path: '/blog' },
     { name: 'Contact', path: '/contact' },
+    { name: 'Services', path: '/services' },
+    { name: 'Updates', path: '/updates' },
 ]
 
 const LEGAL_LINKS = [
