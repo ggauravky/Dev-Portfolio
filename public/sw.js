@@ -5,12 +5,16 @@
 
 'use strict';
 
-const CACHE_NAME = 'portfolio-offline-v7';
+// v8: favicons and app icons became the portrait; a new name drops the old
+// cache-first copies of /favicon.ico, /icon-*.png and /apple-touch-icon.png.
+const CACHE_NAME = 'portfolio-offline-v8';
 
 // Minimal critical assets required to show the offline page
+// (favicon.svg is still the connectivity probe in offline.html).
 const PRECACHE_URLS = [
   '/offline.html',
   '/favicon.svg',
+  '/favicon-32.png',
 ];
 
 // Patterns that MUST NOT be cached and must always go directly to network

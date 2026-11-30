@@ -98,9 +98,11 @@ export function renderHead(seo) {
         + `    ${END}`
 }
 
+// The main sections, most important first (same order as the footer's Pages
+// list and the home <noscript> in index.html). Labels are each page's name.
 const NAV = [
-    ['/', 'Home'], ['/about', 'About'], ['/projects', 'Projects'], ['/skills', 'Skills'],
-    ['/journey', 'Journey'], ['/services', 'Services'], ['/blog', 'Engineering Notes'], ['/contact', 'Contact'],
+    ['/', 'Home'], ['/projects', 'Projects'], ['/about', 'About'], ['/skills', 'Skills'],
+    ['/journey', 'Journey'], ['/blog', 'Engineering Notes'], ['/contact', 'Contact'], ['/services', 'Services'],
 ]
 
 /** Fallback for clients without JS: the route's heading, summary and the main links. */

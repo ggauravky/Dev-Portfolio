@@ -6,6 +6,7 @@
     "scripts": {
         "dev": "vite",
         "generate:image-variants": "node scripts/generate-image-variants.js",
+    "generate:favicons": "node scripts/generate-favicons.mjs",
         "build": "node scripts/generate-image-variants.js && node scripts/generate-sitemap.js && node scripts/build-chat-index.mjs --check && vite build && node scripts/csp-hashes.mjs",
     "build:csp": "vite build && node scripts/csp-hashes.mjs --write",
         "preview": "vite preview",
