@@ -27,7 +27,7 @@ const UNAVAILABLE_REPOS = new Set([
     'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/food-delivery',
     'https://github.com/ggauravky/python-grocery-store',
 ])
-const isPublicRepo = (url) => hasUrl(url) && /^https:\/\/github\.com\//.test(url) && !UNAVAILABLE_REPOS.has(url)
+export const isPublicRepo = (url) => hasUrl(url) && /^https:\/\/github\.com\//.test(url) && !UNAVAILABLE_REPOS.has(url)
 
 export const SITE_URL = 'https://ggauravky.vercel.app'
 // Site name for Google (developers.google.com/search/docs/appearance/site-names):

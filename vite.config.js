@@ -75,7 +75,8 @@ export default defineConfig({
       open: false,
       gzipSize: true,
       brotliSize: true,
-      filename: "dist/stats.html",
+      // Outside dist/ so the report is never deployed (it was public at /stats.html).
+      filename: "build-stats/stats.html",
     }),
     // ── JavaScript obfuscation (production builds only) ──────────────────────
     // Transforms compiled JS chunks so variable names, strings, and control

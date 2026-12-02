@@ -74,3 +74,21 @@ Lighthouse 13.4.1, `vite preview`, median of 3, `main` and this branch alternate
 4. Fix or remove these `github` links in `projectsData.js` (404 today; then drop them from `UNAVAILABLE_REPOS` in `src/lib/seo.js`): PDF to Audio Book, TaskMaster Pro (Todo List - Advanced), Glass Morphism Calculator, Custom Captcha Generator, ShopEase (ecommerce-website-master), Flappy Bird, DishDash (food-delivery), Python Grocery Store. Dead demo: `gauravky.pythonanywhere.com/static/index.html` (404).
 5. Re-run Lighthouse on the live site after deploy.
 6. Decide whether archived posts should stay indexable (they are, but are not in the sitemap).
+
+## Follow-up, 2026-12-02 (branch `fix/seo-advanced`)
+- **Bundle report not deployed:** `rollup-plugin-visualizer` now writes `build-stats/stats.html` (gitignored) instead of `dist/stats.html`, which production served publicly at `/stats.html`.
+- **Pre-JS content:** `renderNoscript()` in `scripts/route-heads.js` now adds each indexable route's own content from the same data the pages use:
+  - `/projects` and `/blog` link every project and published post.
+  - Project pages list the tech stack plus public repo and demo links.
+  - Posts list the byline and section headings.
+  - Services list the price, summary and deliverables.
+  - `/skills` and `/journey` list their entries.
+  - It stays inside `<noscript>`, so the CSP hashes and the UI are unchanged.
+- **Share images:** project and post `og:image`/`twitter:image` use the existing `-1200` variant (the originals were up to 8.7 MB, over X's 5 MB limit) and now state `og:image:width`/`height`. JSON-LD keeps the original image. The client `useSEO` still sets the original URL after JS runs, which share scrapers never see.
+- **CI check:** `scripts/seo-check.mjs` runs at the end of `npm run build`, which is the CI gate (`npm run check:seo` alone). For every sitemap URL it fails the build unless:
+  - the prerendered file exists and the canonical equals `<loc>`
+  - the page is not noindex, has one h1, and its title and description are unique
+  - the JSON-LD parses, with one Person and one WebSite
+  - the share image exists with a stated size and is at most 5 MB (it warns above 1 MB)
+
+  It also fails if `dist/stats.html` exists.

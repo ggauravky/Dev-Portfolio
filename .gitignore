@@ -35,7 +35,7 @@ dist-ssr
 .vercel
 
 # Build stats
-dist/stats.html
+build-stats/
 
 # Build-generated Journey image variants
 public/images/journey/*-480.png
