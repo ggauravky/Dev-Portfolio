@@ -7,7 +7,8 @@
 //   node scripts/csp-hashes.mjs          → fail if vercel.json is out of date
 //   node scripts/csp-hashes.mjs --write  → rewrite the hash list in vercel.json
 // JSON-LD blocks are data, not script, so CSP does not apply to them.
-// dist/stats.html (bundle visualizer) is a dev report and is skipped.
+// The bundle visualizer writes build-stats/stats.html, outside dist/; the skip
+// below only guards against an old dist/stats.html left from a previous build.
 
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
