@@ -6,6 +6,7 @@
 // adds a fact; it orders, groups and splits the existing strings.
 
 import { projectsData, projectCategories } from '../data/projectsData'
+import { isLiveLink } from './seo.js'
 
 /** The owner's case-study ranking (confirmed 2026-11-12, D-049). */
 export const CASE_STUDY_SLUGS = [
@@ -83,6 +84,14 @@ export const FRONTIS_FOCUS = {
     truecert: '90%',
 }
 
+/**
+ * The case frontispiece image (the mobile LCP on /projects/:slug). One
+ * definition for ProjectDetail's LazyImage, the pre-JS route shell
+ * (scripts/route-shells.js) and its preload (scripts/route-heads.js).
+ */
+export const FRONTIS_WIDTHS = [480, 768]
+export const FRONTIS_SIZES = '(min-width: 1024px) 280px, 240px'
+
 export const frontisFocus = (project) => FRONTIS_FOCUS[project.slug] || '50%'
 
 /** "No. 03 of 26 · Case study" — shared with the static route shell. */
@@ -93,8 +102,8 @@ export const CATEGORIES = projectCategories
 
 export const pad2 = (n) => String(n).padStart(2, '0')
 
-/** `demo: '#'` means "no live demo" in the data. */
-export const hasUrl = (url) => Boolean(url) && url !== '#'
+/** `demo: '#'` means "no live demo" in the data; known-dead links (seo.js) count as none. */
+export const hasUrl = isLiveLink
 
 /** The data's placeholder image is not a screenshot: never show it. */
 export const hasRealImage = (src) => Boolean(src) && !/comming-soon/.test(src)

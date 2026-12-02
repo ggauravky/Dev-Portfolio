@@ -7,7 +7,7 @@
         "dev": "vite",
         "generate:image-variants": "node scripts/generate-image-variants.js",
         "generate:favicons": "node scripts/generate-favicons.mjs",
-        "build": "node scripts/generate-image-variants.js && node scripts/generate-sitemap.js && node scripts/build-chat-index.mjs --check && vite build && node scripts/csp-hashes.mjs && node scripts/seo-check.mjs",
+        "build": "node scripts/generate-image-variants.js && node scripts/share-images.mjs && node scripts/generate-sitemap.js && node scripts/build-chat-index.mjs --check && vite build && node scripts/csp-hashes.mjs && node scripts/seo-check.mjs",
         "build:csp": "vite build && node scripts/csp-hashes.mjs --write",
         "preview": "vite preview",
         "sitemap": "node scripts/generate-sitemap.js",
@@ -17,7 +17,8 @@
         "chat:index": "node scripts/build-chat-index.mjs",
         "chat:dev": "node scripts/chat-dev-server.mjs",
         "test:chat": "node --test scripts/chat.test.mjs scripts/chat-eval.test.mjs scripts/chat-reliability.test.mjs scripts/chat-overhaul.test.mjs scripts/chat-stabilization.test.mjs",
-        "check:seo": "node scripts/seo-check.mjs"
+        "check:seo": "node scripts/seo-check.mjs",
+        "test:seo:rendered": "node scripts/seo-rendered.mjs"
     },
     "dependencies": {
         "cmdk": "^1.1.1",

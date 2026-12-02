@@ -1,0 +1,172 @@
+{
+  "/images/blogs/blog1.png": {
+    "url": "/images/blogs/blog1-1200.png",
+    "width": 1200,
+    "height": 670
+  },
+  "/images/blogs/blog2.png": {
+    "url": "/images/blogs/blog2-1200.png",
+    "width": 1200,
+    "height": 670
+  },
+  "/images/blogs/blog3.png": {
+    "url": "/images/blogs/blog3-1200.png",
+    "width": 1200,
+    "height": 670
+  },
+  "/images/blogs/blog4.png": {
+    "url": "/images/blogs/blog4-1200.png",
+    "width": 1200,
+    "height": 670
+  },
+  "/images/blogs/blog5.png": {
+    "url": "/images/blogs/blog5-1200.png",
+    "width": 1200,
+    "height": 670
+  },
+  "/images/blogs/blog6.png": {
+    "url": "/images/blogs/blog6-1200.png",
+    "width": 1200,
+    "height": 634
+  },
+  "/images/blogs/blog7.png": {
+    "url": "/images/blogs/blog7-1200.png",
+    "width": 1200,
+    "height": 655
+  },
+  "/images/blogs/cover.webp": {
+    "url": "/images/blogs/cover.webp",
+    "width": 721,
+    "height": 511
+  },
+  "/images/blogs/mcp/cover.png": {
+    "url": "/images/blogs/mcp/cover.png",
+    "width": 1600,
+    "height": 900
+  },
+  "/images/projects/admin.png": {
+    "url": "/images/projects/admin-1200.png",
+    "width": 1200,
+    "height": 673
+  },
+  "/images/projects/aireelstp.png": {
+    "url": "/images/projects/aireelstp.png",
+    "width": 935,
+    "height": 494
+  },
+  "/images/projects/buildteam.png": {
+    "url": "/images/projects/buildteam-1200.png",
+    "width": 1200,
+    "height": 708
+  },
+  "/images/projects/calculator.png": {
+    "url": "/images/projects/calculator-1200.png",
+    "width": 1200,
+    "height": 675
+  },
+  "/images/projects/captcha.png": {
+    "url": "/images/projects/captcha-1200.png",
+    "width": 1200,
+    "height": 639
+  },
+  "/images/projects/chatapp.png": {
+    "url": "/images/projects/chatapp-1200.png",
+    "width": 1200,
+    "height": 675
+  },
+  "/images/projects/dishdash.png": {
+    "url": "/images/projects/dishdash-1200.png",
+    "width": 1200,
+    "height": 675
+  },
+  "/images/projects/fire.png": {
+    "url": "/images/projects/fire-1200.png",
+    "width": 1200,
+    "height": 713
+  },
+  "/images/projects/flappy-bird.png": {
+    "url": "/images/projects/flappy-bird-1200.png",
+    "width": 1200,
+    "height": 634
+  },
+  "/images/projects/focus.png": {
+    "url": "/images/projects/focus-1200.png",
+    "width": 1200,
+    "height": 710
+  },
+  "/images/projects/grocery-store.png": {
+    "url": "/images/projects/grocery-store-1200.png",
+    "width": 1200,
+    "height": 675
+  },
+  "/images/projects/insight1.png": {
+    "url": "/images/projects/insight1-1200.png",
+    "width": 1200,
+    "height": 750
+  },
+  "/images/projects/instax.png": {
+    "url": "/images/projects/instax-1200.png",
+    "width": 1200,
+    "height": 749
+  },
+  "/images/projects/kanoon1.png": {
+    "url": "/images/projects/kanoon1-1200.png",
+    "width": 1200,
+    "height": 714
+  },
+  "/images/projects/linkedin1.png": {
+    "url": "/images/projects/linkedin1-1200.png",
+    "width": 1200,
+    "height": 749
+  },
+  "/images/projects/pdf-audio.png": {
+    "url": "/images/projects/pdf-audio-1200.png",
+    "width": 1200,
+    "height": 639
+  },
+  "/images/projects/prod.png": {
+    "url": "/images/projects/prod-1200.png",
+    "width": 1200,
+    "height": 675
+  },
+  "/images/projects/rag2.png": {
+    "url": "/images/projects/rag2-1200.png",
+    "width": 1200,
+    "height": 714
+  },
+  "/images/projects/shopease.png": {
+    "url": "/images/projects/shopease-1200.png",
+    "width": 1200,
+    "height": 638
+  },
+  "/images/projects/smart-lms.png": {
+    "url": "/images/projects/smart-lms-1200.png",
+    "width": 1200,
+    "height": 670
+  },
+  "/images/projects/smartmess.png": {
+    "url": "/images/projects/smartmess-1200.png",
+    "width": 1200,
+    "height": 682
+  },
+  "/images/projects/spotify3.png": {
+    "url": "/images/projects/spotify3-1200.png",
+    "width": 1200,
+    "height": 749
+  },
+  "/images/projects/todo-advanced.png": {
+    "url": "/images/projects/todo-advanced-1200.png",
+    "width": 1200,
+    "height": 637
+  },
+  "/images/projects/truecert.png": {
+    "url": "/images/projects/truecert-1200.png",
+    "width": 1200,
+    "height": 712
+  },
+  "/images/projects/ziplink.png": {
+    "url": "/images/projects/ziplink-1200.png",
+    "width": 1200,
+    "height": 749
+  }
+}

@@ -23,6 +23,8 @@ import {
     RANKED_PROJECTS,
     RANK_BY_SLUG,
     caseKicker,
+    FRONTIS_SIZES,
+    FRONTIS_WIDTHS,
     frontisFocus,
     hasRealImage,
     hasUrl,
@@ -42,7 +44,6 @@ import ReadingProgress from '../components/blog/ReadingProgress'
 import { Button, TextLink } from '../components/ui'
 import './ProjectDetail.css'
 
-const FRONTIS_WIDTHS = [480, 768]
 const TOTAL = RANKED_PROJECTS.length
 
 function Chapter({ id, index, title, children }) {
@@ -240,7 +241,7 @@ function ProjectDetail() {
                                 height={600}
                                 priority
                                 responsiveWidths={FRONTIS_WIDTHS}
-                                sizes="(min-width: 1024px) 280px, 240px"
+                                sizes={FRONTIS_SIZES}
                                 className="case-frontis__img"
                                 style={{ '--focus-x': frontisFocus(project) }}
                             />

@@ -85,57 +85,48 @@
 
 ### 7. Glass-Morphism Calculator
 - URL: https://ggauravky.vercel.app/projects/glass-morphism-calculator
-- GitHub: https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/calculator
 - Demo: https://gkycalculator.netlify.app/
 - Description: A beautiful, responsive calculator with glass-morphism design and full functionality. Features backdrop blur effects, smooth animations, keyboard support, and complete mathematical operations. Built with vanilla HTML, CSS, and JavaScript, showcasing advanced CSS techniques.
 - Tech Stack: HTML5, CSS3, JavaScript, Responsive Design
 
 ### 8. Custom CAPTCHA Generator
 - URL: https://ggauravky.vercel.app/projects/custom-captcha-generator
-- GitHub: https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/captcha-generator
 - Demo: https://gcapcha.netlify.app/
 - Description: A secure and interactive CAPTCHA generator with random character generation and real-time verification. Creates secure 6-character verification codes with textured background overlay, reload functionality, and instant verification feedback.
 - Tech Stack: HTML5, CSS3, JavaScript, FontAwesome
 
 ### 9. TaskMaster Pro - Advanced Todo App
 - URL: https://ggauravky.vercel.app/projects/taskmaster-pro
-- GitHub: https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/Todo%20List%20-%20Advanced
 - Demo: https://gtodolista.netlify.app/
 - Description: A comprehensive, modern todo list application with dark mode, focus timer, and AI-inspired features. Features natural language input processing, drag-and-drop task management, focus timer (Pomodoro technique), advanced filtering, search, and comprehensive statistics tracking.
 - Tech Stack: HTML5, CSS3, JavaScript, Local Storage, Responsive Design
 
 ### 10. Flappy Bird Game
 - URL: https://ggauravky.vercel.app/projects/flappy-bird-game
-- GitHub: https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/flappy-bird
 - Demo: https://flappy-bird-game-gaurav.netlify.app/
 - Description: A fun browser-based Flappy Bird clone built using HTML, CSS, and JavaScript. Features smooth gameplay, gravity mechanics, collision detection, score tracking, and a restart option.
 - Tech Stack: HTML5, CSS3, JavaScript, Canvas API
 
 ### 11. PDF to Audio Book
 - URL: https://ggauravky.vercel.app/projects/pdf-to-audio-book
-- GitHub: https://github.com/ggauravky/My-all-Python-Projects-/tree/main/PDF_to_Audio_Book_using_Python
 - Demo: #
 - Description: A Python tool that converts PDF documents into audiobooks using text-to-speech. Extracts text from PDF files and converts it into natural-sounding speech, making reading more accessible and convenient.
 - Tech Stack: Python, PyPDF2, pyttsx3, gTTS
 
 ### 12. ShopEase
 - URL: https://ggauravky.vercel.app/projects/shopease
-- GitHub: https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/ecommerce-website-master
 - Demo: https://gshoppingweb.netlify.app/
 - Description: A responsive e-commerce shopping website with product browsing, cart management, and modern UI/UX design. Features a clean homepage with product categories, promotional banner, newsletter subscription popup, and intuitive cart management.
 - Tech Stack: HTML5, CSS3, JavaScript, Responsive Design
 
 ### 13. DishDash
 - URL: https://ggauravky.vercel.app/projects/dishdash
-- GitHub: https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/food-delivery
 - Demo: https://gfooddelievery.netlify.app/
 - Description: A responsive and animated food delivery website with seamless UI/UX and interactivity. Features an interactive meal catalog, add-to-cart functionality, animated navigation, and a secure login/registration system.
 - Tech Stack: HTML5, CSS3, JavaScript, Responsive Design
 
 ### 14. Python Grocery Store Application
 - URL: https://ggauravky.vercel.app/projects/python-grocery-store
-- GitHub: https://github.com/ggauravky/python-grocery-store
-- Demo: https://gauravky.pythonanywhere.com/static/index.html
 - Description: A full-stack grocery store management system built using Python, Flask, and MySQL with frontend integration. Follows a three-tier architecture with database, business logic, and presentation layers.
 - Tech Stack: Python, Flask, MySQL, HTML5, CSS3, JavaScript
 

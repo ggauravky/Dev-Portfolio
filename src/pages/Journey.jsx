@@ -32,6 +32,7 @@ import LineMask from '../components/LineMask'
 import HoverPreview, { preloadPreviewImages } from '../components/ui/HoverPreview'
 import { TextLink } from '../components/ui'
 import { journeyData } from '../data/journeyData'
+import { getBlogBySlug } from '../data/blogsData'
 import './Journey.css'
 // Page-only CSS ships with this chunk, not the global stylesheet (D-128).
 import journeyPageCss from './Journey.page.css?inline'
@@ -87,6 +88,9 @@ function links(item) {
 
 function Entry({ item, open, onToggle, preview }) {
     const extra = links(item)
+    // Link a related post only if it exists; two entries name posts that are
+    // not written yet, and their links were 404s.
+    const relatedPost = item.relatedBlogSlug ? getBlogBySlug(item.relatedBlogSlug) : null
     const images = photosOf(item)
     const panelId = `journey-panel-${item.id}`
     const panelRef = useRef(null)
@@ -183,13 +187,13 @@ function Entry({ item, open, onToggle, preview }) {
                                 ))}
                             </ul>
                         ) : null}
-                        {extra.length || item.relatedBlogSlug ? (
+                        {extra.length || relatedPost ? (
                             <p className="jr-links">
                                 {extra.map((l) => (
                                     <TextLink key={l.label} href={l.href} external>{l.label}<span className="sr-only">: {item.title}</span></TextLink>
                                 ))}
-                                {item.relatedBlogSlug ? (
-                                    <TextLink to={`/blog/${item.relatedBlogSlug}`}>Read the post<span className="sr-only">: {item.title}</span></TextLink>
+                                {relatedPost ? (
+                                    <TextLink to={`/blog/${relatedPost.slug}`}>Read the post<span className="sr-only">: {item.title}</span></TextLink>
                                 ) : null}
                             </p>
                         ) : null}

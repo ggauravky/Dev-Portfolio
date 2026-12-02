@@ -92,3 +92,24 @@ Lighthouse 13.4.1, `vite preview`, median of 3, `main` and this branch alternate
   - the share image exists with a stated size and is at most 5 MB (it warns above 1 MB)
 
   It also fails if `dist/stats.html` exists.
+
+## Follow-up 2, 2026-12-02 (branch `fix/seo-followups`)
+- **Dead project links (rechecked live):** all 8 repo links and the PythonAnywhere demo still return 404.
+  - They stay in `projectsData.js`, but `UNAVAILABLE_LINKS` and `isLiveLink()` in `src/lib/seo.js` now hide them everywhere: the UI buttons (through `hasUrl` in `src/lib/projects.js`), the route shells, the noscript content and JSON-LD.
+  - They are also removed from `llms-full.txt`.
+  - `insightaudio.streamlit.app` redirects to a Streamlit sign-in page. It is left as is, for the owner to check.
+- **SmartMess mobile LCP:** the LCP element is the case frontispiece (`smartmess-480.avif`).
+  - Every project page now preloads its AVIF candidates (`route-heads.js`).
+  - The route shell paints the same `<picture>` before JS (`route-shells.js`).
+  - The widths and sizes have one definition: `FRONTIS_WIDTHS` and `FRONTIS_SIZES` in `src/lib/projects.js`.
+- **Share images:** `scripts/share-images.mjs` writes `src/lib/shareImages.json` (source image → share variant and size). `seo.js` uses it through `shareImage()`, so the prerendered head and `useSEO` emit the same `og:image` and `og:image:width`/`height`.
+  - `generate-image-variants.js` re-encodes PNG variants over 1 MB with a palette; `smart-lms-1200.png` went from 2.0 MB to 329 KB at the same 1200×670.
+- **No-JS articles:** each post's `<noscript>` carries the full article: the structured blocks, or the stored HTML for archived posts.
+- **Journey:** "Read the post" now links only to posts that exist. Two entries named unwritten posts, and their links returned 404.
+- **Rendered test:** `npm run test:seo:rendered` (`scripts/seo-rendered.mjs`) serves `dist/` with `vite preview` and drives headless Chrome over the DevTools protocol, with no new dependency. After React mounts, every sitemap URL must:
+  - keep the prerendered head
+  - have a canonical equal to its URL
+  - show one visible h1
+  - link only to pages that exist
+
+  It is not in CI yet.

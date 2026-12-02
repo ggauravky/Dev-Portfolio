@@ -77,8 +77,9 @@ const useSEO = ({
 
     useEffect(() => {
         const url = absoluteUrl(canonicalPath)
+        // ogImage comes from seo.js (shareImage), the same object the build
+        // prerenders, so the share variant and its size survive navigation.
         const image = typeof ogImage === 'string' ? { url: ogImage } : (ogImage || DEFAULT_OG)
-        const isDefaultImage = image.url === DEFAULT_OG.url
 
         if (title) document.title = title
         setMeta('name', 'description', description)
@@ -92,8 +93,8 @@ const useSEO = ({
         setMeta('property', 'og:site_name', SITE_NAME)
         setMeta('property', 'og:image', image.url)
         setMeta('property', 'og:image:alt', image.alt || title)
-        setMeta('property', 'og:image:width', isDefaultImage ? DEFAULT_OG.width : null)
-        setMeta('property', 'og:image:height', isDefaultImage ? DEFAULT_OG.height : null)
+        setMeta('property', 'og:image:width', image.width)
+        setMeta('property', 'og:image:height', image.height)
 
         setMeta('name', 'twitter:card', 'summary_large_image')
         setMeta('name', 'twitter:site', TWITTER_HANDLE)

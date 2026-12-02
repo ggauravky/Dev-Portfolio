@@ -16,9 +16,12 @@
 import { ARCH_ID, ARCH_PATH } from '../src/lib/arch.js'
 import {
     CASE_STUDY_COUNT,
+    FRONTIS_SIZES,
+    FRONTIS_WIDTHS,
     PROJECTS_LEDE,
     RANKED_PROJECTS,
     caseKicker,
+    frontisFocus,
     hasRealImage,
     hasUrl,
     projectSummary,
@@ -44,15 +47,37 @@ const button = (href, label, variant) => (
     + '</span><span class="btn__arrow btn__arrow--external" aria-hidden="true">↗</span></span></a>'
 )
 
-// src/components/Arch.jsx with an empty mask: the image arrives with React.
-const arch = () => (
+// src/components/Arch.jsx; `inner` goes in the mask.
+const arch = (inner = '') => (
     '<div class="arch">'
     + '<svg class="arch__defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'
     + `<clipPath id="${ARCH_ID}" clipPathUnits="objectBoundingBox"><path d="${ARCH_PATH}"></path></clipPath></defs></svg>`
     + '<svg class="arch__outline" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
     + `<path d="${ARCH_PATH}" vector-effect="non-scaling-stroke"></path></svg>`
-    + '<div class="arch__mask"></div></div>'
+    + `<div class="arch__mask">${inner}</div></div>`
 )
+
+// The frontispiece image exactly as LazyImage renders it eagerly in
+// ProjectDetail.jsx (same sources, sizes and classes), so it paints before any
+// JS (it is the mobile LCP) and React's first commit swaps in identical,
+// already-cached markup.
+const variantSet = (src, format) => {
+    const base = src.match(/^(.*)\.(png|jpe?g)$/i)?.[1]
+    return base ? FRONTIS_WIDTHS.map((w) => `${base}-${w}.${format} ${w}w`).join(', ') : ''
+}
+function frontisPicture(project) {
+    const src = project.image
+    const ext = src.match(/\.(png|jpe?g)$/i)?.[1]?.toLowerCase()
+    if (!ext || !src.startsWith('/')) return ''
+    const original = ext === 'jpeg' ? 'jpg' : ext
+    return '<picture class="lazy-image-picture-wrapper">'
+        + `<source type="image/avif" srcset="${esc(variantSet(src, 'avif'))}" sizes="${FRONTIS_SIZES}">`
+        + `<source type="image/webp" srcset="${esc(variantSet(src, 'webp'))}" sizes="${FRONTIS_SIZES}">`
+        + `<img src="${esc(src)}" srcset="${esc(variantSet(src, original))}" sizes="${FRONTIS_SIZES}" alt=""`
+        + ' class="case-frontis__img lazy-image-loaded" loading="eager" fetchpriority="high" decoding="async"'
+        + ` width="480" height="600" style="--focus-x: ${esc(frontisFocus(project))}">`
+        + '</picture>'
+}
 
 function projectsHeader() {
     return '<main class="pj"><header class="pj-head page-wrap page-grid">'
@@ -72,7 +97,7 @@ function caseHeader(project) {
             + '</div>'
         : ''
     const frontis = hasRealImage(project.image)
-        ? `<figure class="case-frontis" aria-hidden="true">${arch()}</figure>`
+        ? `<figure class="case-frontis" aria-hidden="true">${arch(frontisPicture(project))}</figure>`
         : ''
     return '<main class="case"><header class="case-head page-wrap page-grid">'
         + '<p class="page-rail case-head__rail">'
