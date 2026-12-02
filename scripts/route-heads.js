@@ -30,7 +30,7 @@ import {
     staticSeo,
 } from '../src/lib/seo.js'
 import { allRouteSeo } from '../src/lib/seoRoutes.js'
-import { RANKED_PROJECTS, hasUrl, projectSummary } from '../src/lib/projects.js'
+import { FRONTIS_SIZES, FRONTIS_WIDTHS, RANKED_PROJECTS, hasRealImage, hasUrl, projectSummary } from '../src/lib/projects.js'
 import { projectsData } from '../src/data/projectsData.js'
 import { getBlogBySlug, getPublishedBlogs } from '../src/data/blogsData.js'
 import { servicesData } from '../src/data/servicesData.js'
@@ -56,43 +56,30 @@ const meta = (attr, key, content) => (content == null || content === ''
 const API_ORIGIN = 'https://dev-portfolio-ojfs.onrender.com'
 const BACKEND_ROUTE = /^\/(contact|booknow|support|payment-success|my-activity|my-supports|blog(\/[^/]+)?)\/?$/ // blog posts load support-status
 
-// Share images (og:image / twitter:image). Project and post images are full
-// screenshots (up to 8.7 MB, over X's 5 MB and Facebook's 8 MB limits), so the
-// head points at the 1200px variant that generate-image-variants.js already
-// writes, and states its size. Filled by loadShareImages() before the route
-// documents are written; JSON-LD keeps the original image.
-const SHARE_IMAGES = new Map()
 let PUBLIC_DIR = path.resolve('public') // set from Vite's publicDir in configResolved
 
-function localImagePath(url) {
-    const prefix = `${absoluteUrl('/').replace(/\/$/, '')}/images/`
-    return url.startsWith(prefix) ? path.join(PUBLIC_DIR, 'images', decodeURIComponent(url.slice(prefix.length))) : null
-}
+// LCP: a project page's frontispiece (ProjectDetail's arch image, the mobile
+// LCP element) is rendered by React, so the browser only finds it after the JS
+// runs. Preload the exact AVIF candidates LazyImage will pick (FRONTIS_WIDTHS
+// and FRONTIS_SIZES from src/lib/projects.js); the route shell paints it.
 
-async function loadShareImages(images) {
-    const { default: sharp } = await import('sharp')
-    for (const image of images) {
-        if (!image || SHARE_IMAGES.has(image.url) || image.url === DEFAULT_OG.url) continue
-        const file = localImagePath(image.url)
-        if (!file || !fs.existsSync(file)) continue
-        const variant = file.replace(/\.(png|jpe?g)$/i, '-1200.$1')
-        const chosen = variant !== file && fs.existsSync(variant) ? variant : file
-        const { width, height } = await sharp(chosen).metadata()
-        const rel = path.relative(PUBLIC_DIR, chosen).split(path.sep).join('/')
-        SHARE_IMAGES.set(image.url, { url: absoluteUrl(`/${rel}`), width, height })
-    }
-}
-
-const shareImage = (image) => {
-    const found = SHARE_IMAGES.get(image.url)
-    return found ? { ...image, ...found } : image
+function frontisPreload(routePath) {
+    const slug = routePath.match(/^\/projects\/([^/]+)$/)?.[1]
+    const project = slug && projectsData.find((p) => p.slug === slug)
+    if (!project || !hasRealImage(project.image)) return ''
+    const base = project.image.match(/^(\/.*)\.(png|jpe?g)$/i)?.[1]
+    if (!base) return ''
+    const files = FRONTIS_WIDTHS.map((w) => `${base}-${w}.avif`)
+    if (!files.every((f) => fs.existsSync(path.join(PUBLIC_DIR, f)))) return ''
+    const srcset = files.map((f, i) => `${f} ${FRONTIS_WIDTHS[i]}w`).join(', ')
+    return `    <link rel="preload" as="image" type="image/avif" imagesrcset="${esc(srcset)}" imagesizes="${FRONTIS_SIZES}" fetchpriority="high" />
+`
 }
 
 /** The head block for one route, wrapped in markers so the build can swap it. */
 export function renderHead(seo) {
     const url = absoluteUrl(seo.path)
-    const image = shareImage(seo.ogImage || DEFAULT_OG)
-    const isDefault = image.url === DEFAULT_OG.url
+    const image = seo.ogImage || DEFAULT_OG
     const isArticle = seo.type === 'article'
     // `<` escaped so no string can close the script element.
     const jsonLd = JSON.stringify(buildJsonLd(seo)).replace(/</g, '\\u003c')
@@ -102,6 +89,7 @@ export function renderHead(seo) {
         + meta('name', 'description', seo.description)
         + meta('name', 'robots', robotsContent(seo.noindex))
         + `    <link rel="canonical" href="${esc(url)}" />\n`
+        + frontisPreload(seo.path)
         // Only routes that call the Render API on load get a preconnect (D-126);
         // elsewhere it would be an unused connection. Two pools: credentialed
         // (/api/auth/me) and anonymous CORS (/health, forms).
@@ -119,9 +107,8 @@ export function renderHead(seo) {
         + meta('property', 'og:locale', 'en_US')
         + meta('property', 'og:image', image.url)
         + meta('property', 'og:image:alt', image.alt || seo.title)
-        + (isDefault
-            ? meta('property', 'og:image:width', DEFAULT_OG.width) + meta('property', 'og:image:height', DEFAULT_OG.height)
-            : meta('property', 'og:image:width', image.width) + meta('property', 'og:image:height', image.height))
+        + meta('property', 'og:image:width', image.width)
+        + meta('property', 'og:image:height', image.height)
         + (isArticle
             ? meta('property', 'article:author', NAME)
                 + meta('property', 'article:published_time', seo.publishedTime)
@@ -149,6 +136,50 @@ const NAV = [
 const link = (href, label) => `<a href="${esc(href.startsWith('/') ? absoluteUrl(href) : href)}">${esc(label)}</a>`
 const list = (items) => (items.length ? `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>` : '')
 const section = (title, items) => (items.length ? `<h2>${esc(title)}</h2>${list(items)}` : '')
+
+/** One structured article block (src/data/blogs/*.json) as plain HTML. */
+function blockHtml(block, images) {
+    switch (block.type) {
+        case 'paragraph': return `<p>${esc(block.text)}</p>`
+        case 'subheading': return `<h3>${esc(block.text)}</h3>`
+        case 'note': return `<aside>${block.title ? `<strong>${esc(block.title)}</strong> ` : ''}${esc(block.text)}</aside>`
+        case 'list': {
+            const tag = block.ordered ? 'ol' : 'ul'
+            return `<${tag}>${(block.items || []).map((item) => `<li>${esc(item)}</li>`).join('')}</${tag}>`
+        }
+        case 'metric': return `<p>${esc(block.label)}: ${esc(block.value)}${block.context ? ` (${esc(block.context)})` : ''}</p>`
+        case 'image': {
+            const image = images.find((i) => i.id === block.imageId)
+            return image
+                ? `<figure><img src="${esc(image.src)}" alt="${esc(image.alt)}" loading="lazy" decoding="async">`
+                    + (image.caption ? `<figcaption>${esc(image.caption)}</figcaption>` : '') + '</figure>'
+                : ''
+        }
+        default: {
+            // Unknown block type: keep whatever text it carries.
+            const text = [block.title, block.text, ...(block.items || [])].filter(Boolean).join(' ')
+            return text ? `<p>${esc(text)}</p>` : ''
+        }
+    }
+}
+
+/**
+ * The full article text for clients without JS: structured posts from their
+ * sections and blocks; archived posts from their stored HTML `content` (repo
+ * content, checked to hold no script, style, iframe or noscript tags).
+ */
+function articleText(blog) {
+    if (blog.sections?.length) {
+        const images = blog.images || []
+        return blog.sections.map((s) => (s.title ? `<h2>${esc(s.title)}</h2>` : '')
+            + s.blocks.map((b) => blockHtml(b, images)).join('')).join('')
+    }
+    const html = String(blog.content || '')
+    if (/<\/?(script|style|iframe|noscript)\b/i.test(html)) {
+        throw new Error(`route-heads: archived post ${blog.slug} has markup that cannot go in <noscript>`)
+    }
+    return html
+}
 
 /**
  * The route's own content for clients without JS (most AI crawlers, link
@@ -183,7 +214,7 @@ function routeContent(seo) {
         if (!blog) return ''
         const byline = `<p>By ${esc(NAME)}${blog.publishedDate ? `, ${esc(blog.publishedDate)}` : ''}.</p>`
         return byline
-            + section('Contents', (blog.sections || []).map((s) => esc(s.title)).filter(Boolean))
+            + `<article>${articleText(blog)}</article>`
             + list([link('/blog', 'All Engineering Notes')])
     }
     if (p === '/services') {
@@ -253,13 +284,12 @@ export default function routeHeads() {
                 return html.replace(MARKER, renderHead(staticSeo('/')))
             },
         },
-        async closeBundle() {
+        closeBundle() {
             const indexPath = path.join(outDir, 'index.html')
             if (!fs.existsSync(indexPath)) return
             const base = fs.readFileSync(indexPath, 'utf8')
             if (!base.includes(START)) throw new Error('route-heads: dist/index.html lost its seo markers')
             const routes = allRouteSeo()
-            await loadShareImages(routes.map(([, seo]) => seo.ogImage))
             let count = 0
             for (const [route, seo] of routes) {
                 if (route === '/') continue

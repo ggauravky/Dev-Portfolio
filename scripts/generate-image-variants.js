@@ -59,6 +59,21 @@ const buildVariantPath = (sourcePath, width, format) => {
   return path.join(dir, `${base}-${width}.${format}`);
 };
 
+// The -1200 original-format variant is also the page's og:image
+// (scripts/route-heads.js), so keep PNG variants within the 1 MB share-image
+// budget checked by scripts/seo-check.mjs: a PNG that encodes larger is
+// re-encoded with a palette. Same dimensions; screenshots stay visually intact.
+const PNG_BUDGET_BYTES = 1024 * 1024;
+
+const writeOriginalFormat = async (pipeline, outPath) => {
+  if (!/\.png$/i.test(outPath)) return pipeline.clone().toFile(outPath);
+  let buffer = await pipeline.clone().png({ compressionLevel: 9 }).toBuffer();
+  if (buffer.length > PNG_BUDGET_BYTES) {
+    buffer = await pipeline.clone().png({ compressionLevel: 9, palette: true, quality: 90, effort: 10 }).toBuffer();
+  }
+  fs.writeFileSync(outPath, buffer);
+};
+
 const generateForSource = async (sourcePath) => {
   const metadata = await sharp(sourcePath).metadata();
   const originalWidth = metadata.width || 0;
@@ -90,7 +105,7 @@ const generateForSource = async (sourcePath) => {
       fit: "inside",
     });
 
-    if (staleOutputs.includes(originalOut)) await pipeline.clone().toFile(originalOut);
+    if (staleOutputs.includes(originalOut)) await writeOriginalFormat(pipeline, originalOut);
     if (staleOutputs.includes(webpOut)) {
       await pipeline.clone().webp({ quality: 80 }).toFile(webpOut);
     }

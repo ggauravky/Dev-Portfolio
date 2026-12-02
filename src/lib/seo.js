@@ -9,15 +9,20 @@
 //
 // Facts come from the repo data. Keep `SAME_AS` in step with the Contact page.
 
-// No data imports here: this module ships in the client's useSEO chunk.
-// The full route list lives in seoRoutes.js (build only).
+// No page-data imports here: this module ships in the client's useSEO chunk.
+// The full route list lives in seoRoutes.js (build only). shareImages.json is
+// small and generated (scripts/share-images.mjs): source image → share variant
+// and its size, so the prerendered head and useSEO emit the same og:image.
+import SHARE_IMAGES from './shareImages.json' with { type: 'json' }
 const hasUrl = (url) => Boolean(url) && url !== '#'
 const hasRealImage = (src) => Boolean(src) && !/comming-soon/.test(src)
 
-// `github` links in projectsData.js that returned 404 when audited (2026-11-13,
-// docs/SEO_AUDIT.md): private, renamed or moved. They are not public source, so
-// they are left out of `codeRepository`. Remove an entry once its link is fixed.
-const UNAVAILABLE_REPOS = new Set([
+// Project links in projectsData.js that return 404 (audited 2026-11-13,
+// rechecked live 2026-12-02, docs/SEO_AUDIT.md): private, renamed or moved
+// repos and one dead demo. They stay in the data (owner to fix or confirm), but
+// are hidden from the UI, the prerendered shells and JSON-LD. Remove an entry
+// once its link works again.
+const UNAVAILABLE_LINKS = new Set([
     'https://github.com/ggauravky/My-all-Python-Projects-/tree/main/PDF_to_Audio_Book_using_Python',
     'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/Todo%20List%20-%20Advanced',
     'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/calculator',
@@ -26,8 +31,11 @@ const UNAVAILABLE_REPOS = new Set([
     'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/flappy-bird',
     'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/food-delivery',
     'https://github.com/ggauravky/python-grocery-store',
+    'https://gauravky.pythonanywhere.com/static/index.html',
 ])
-export const isPublicRepo = (url) => hasUrl(url) && /^https:\/\/github\.com\//.test(url) && !UNAVAILABLE_REPOS.has(url)
+/** A project link worth showing: set, not the `#` placeholder, not known dead. */
+export const isLiveLink = (url) => hasUrl(url) && !UNAVAILABLE_LINKS.has(url)
+export const isPublicRepo = (url) => isLiveLink(url) && /^https:\/\/github\.com\//.test(url)
 
 export const SITE_URL = 'https://ggauravky.vercel.app'
 // Site name for Google (developers.google.com/search/docs/appearance/site-names):
@@ -47,6 +55,20 @@ export const DEFAULT_OG = {
     width: 1200,
     height: 630,
     alt: 'Gaurav Kumar Yadav: AI/ML and web developer, BCA student at BBDU, Lucknow, beside his portrait in an arch',
+}
+
+/**
+ * og:image / twitter:image for a page image (absolute URL). Uses the share
+ * variant from shareImages.json (the 1200px file, within X's 5 MB limit) with
+ * its width and height; `source` keeps the original for JSON-LD and the
+ * generator. Unknown images pass through without a size.
+ */
+export function shareImage(source, alt) {
+    if (!source) return null
+    const entry = source.startsWith(`${SITE_URL}/`) ? SHARE_IMAGES[source.slice(SITE_URL.length)] : null
+    return entry
+        ? { url: absoluteUrl(entry.url), width: entry.width, height: entry.height, alt, source }
+        : { url: source, alt, source }
 }
 
 /** The Contact page's profile links (WhatsApp excluded: not a profile). */
@@ -301,7 +323,7 @@ export function projectSeo(project) {
                 ? []
                 : [4, 3, 2].map((n) => `Built with ${project.techStack.slice(0, n).join(', ')}.`),
         ]),
-        ogImage: image ? { url: image, alt: `${project.title}, a project by Gaurav Kumar Yadav` } : null,
+        ogImage: shareImage(image, `${project.title}, a project by Gaurav Kumar Yadav`),
         crumbs: [crumb('Projects', '/projects'), crumb(project.title, path)],
         nodes: [work],
     }
@@ -337,7 +359,7 @@ export function blogSeo(blog) {
         publishedTime: published || undefined,
         modifiedTime: blog.updatedDate || undefined,
         tags: blog.tags || [],
-        ogImage: image ? { url: image, alt: blog.title } : null,
+        ogImage: shareImage(image, blog.title),
         crumbs: [crumb('Engineering Notes', '/blog'), crumb(blog.title, path)],
         nodes: [post],
     }
