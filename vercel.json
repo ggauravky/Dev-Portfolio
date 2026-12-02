@@ -324,6 +324,24 @@
             ]
         },
         {
+            "source": "/(favicon-16|favicon-32|favicon-48|favicon-96|apple-touch-icon|icon-192|icon-512).png",
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=86400"
+                }
+            ]
+        },
+        {
+            "source": "/sw.js",
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "no-store, no-cache, must-revalidate, max-age=0"
+                }
+            ]
+        },
+        {
             "source": "/:path*.html",
             "headers": [
                 {
