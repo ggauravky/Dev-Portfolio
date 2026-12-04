@@ -140,16 +140,20 @@ function useWeightAxis(rootRef) {
     }, [rootRef])
 }
 
-/** The hero name: real text for assistive tech, per-letter slots for S6. */
+/**
+ * The hero name: one copy of the text, split into per-letter slots for S6.
+ * The h1's aria-label gives assistive tech the whole name (letters in spans can
+ * be read one by one), while its text stays the name once for crawlers: no
+ * hidden duplicate, so the heading is not "Gaurav Kumar YadavGaurav Kumar Yadav".
+ */
 function HeroName({ id, name }) {
     const ref = useRef(null)
     useWeightAxis(ref)
     const words = name.split(' ')
 
     return (
-        <h1 id={id} className="hero-name">
-            <span className="sr-only">{name}</span>
-            <span ref={ref} className="hero-name__visual" aria-hidden="true" translate="no">
+        <h1 id={id} className="hero-name" aria-label={name}>
+            <span ref={ref} className="hero-name__visual" translate="no">
                 {words.map((word, w) => (
                     <Fragment key={word}>
                         <span className="hero-name__word">

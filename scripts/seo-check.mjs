@@ -7,11 +7,17 @@
 // indexable, self-canonical, has one h1, a unique title and description,
 // parseable JSON-LD with exactly one Person and one WebSite, and a share image
 // that exists locally, states its size and stays under SHARE_IMAGE_MAX_BYTES (warning above 1 MB).
+// It also checks: the h1's text is not doubled (e.g. a hidden twin), og:url /
+// og:site_name / og:title agree with the head, same-site links in the markup
+// resolve to a page or file, and the JSON-LD graph is consistent (unique @ids,
+// resolving references, ordered on-site breadcrumbs, complete BlogPosting, no
+// alumniOf for a degree journeyData still lists as in progress).
 // It also fails if a dev-only report (stats.html) would be deployed.
 
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { journeyData } from '../src/data/journeyData.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -26,6 +32,79 @@ const warnings = []
 const fail = (route, message) => errors.push(`${route}: ${message}`)
 const pick = (html, re) => html.match(re)?.[1] ?? null
 const decode = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+
+const SITE_NAME = 'Gaurav Kumar Yadav'
+const textOf = (html) => decode(html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()
+/** "AbcAbc" or "Abc Abc": a heading whose text is a copy of itself (e.g. an sr-only twin). */
+const isRepeated = (text) => {
+    const t = text.replace(/\s+/g, '')
+    return t.length >= 4 && t.length % 2 === 0 && t.slice(0, t.length / 2) === t.slice(t.length / 2)
+}
+const routeFile = (route) => (route === '/' ? path.join(dist, 'index.html') : path.join(dist, route, 'index.html'))
+const pageOrFileExists = (pathname) => {
+    const clean = decodeURIComponent(pathname).replace(/\/+$/, '') || '/'
+    if (fs.existsSync(routeFile(clean))) return true
+    const file = path.join(dist, clean)
+    return fs.existsSync(file) && fs.statSync(file).isFile()
+}
+const DEGREES_IN_PROGRESS = journeyData.filter((e) => e.status !== 'Completed' && /\b(bachelor|master|degree|diploma)\b/i.test(e.title))
+const ISO_DATE =/^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:\d{2})?)?$/
+
+/**
+ * Structural checks on one page's @graph: unique @ids, every {"@id"} reference
+ * resolves, breadcrumbs are ordered on-site pages that exist, articles carry
+ * what Google needs, and the Person never claims an unfinished degree.
+ */
+function graphProblems(nodes, loc) {
+    const out = []
+    const ids = nodes.map((n) => n['@id']).filter(Boolean)
+    if (new Set(ids).size !== ids.length) out.push('duplicate @id')
+    const known = new Set(ids)
+    const refs = []
+    const walk = (v) => {
+        if (Array.isArray(v)) v.forEach(walk)
+        else if (v && typeof v === 'object') {
+            if (Object.keys(v).length === 1 && v['@id']) refs.push(v['@id'])
+            else Object.values(v).forEach(walk)
+        }
+    }
+    nodes.forEach((n) => Object.entries(n).forEach(([k, v]) => k !== '@id' && walk(v)))
+    for (const ref of refs) if (!known.has(ref)) out.push(`reference ${ref} has no node`)
+    for (const n of nodes) {
+        const types = [].concat(n['@type'])
+        if (!n['@type']) out.push('node without @type')
+        if (types.includes('BreadcrumbList')) {
+            n.itemListElement.forEach((item, i) => {
+                if (item.position !== i + 1) out.push(`breadcrumb position ${item.position} at index ${i}`)
+                if (!item.name) out.push('breadcrumb item without name')
+                const u = new URL(item.item)
+                if (u.origin !== SITE || !pageOrFileExists(u.pathname)) out.push(`breadcrumb item ${item.item} is not a page`)
+            })
+            if (n.itemListElement.at(-1)?.item !== loc) out.push('last breadcrumb is not this page')
+        }
+        if (types.includes('BlogPosting')) {
+            for (const key of ['headline', 'datePublished', 'author']) if (!n[key]) out.push(`BlogPosting without ${key}`)
+            for (const key of ['datePublished', 'dateModified']) if (n[key] && !ISO_DATE.test(n[key])) out.push(`BlogPosting ${key} "${n[key]}" is not ISO 8601`)
+        }
+        if (types.includes('Person')) {
+            // A degree still "In Progress" in journeyData is an affiliation, never alumniOf.
+            // Names of one organisation, widened by any of the Person's organisations
+            // sharing a name (so "BBD University" also matches "Babu Banarasi Das University").
+            const orgs = [...[].concat(n.alumniOf || []), ...[].concat(n.affiliation || [])]
+            const namesOf = (org) => [org.name, ...[].concat(org.alternateName || [])].filter(Boolean).map((s) => s.toLowerCase())
+            const aliases = (org) => {
+                const own = namesOf(org)
+                return new Set(orgs.filter((o) => namesOf(o).some((x) => own.includes(x))).flatMap(namesOf))
+            }
+            for (const org of [].concat(n.alumniOf || [])) {
+                const names = [...aliases(org)]
+                const open = DEGREES_IN_PROGRESS.find((e) => names.some((name) => e.organization.toLowerCase().includes(name) || name.includes(e.organization.toLowerCase())))
+                if (open) out.push(`Person.alumniOf ${org.name}, but "${open.title}" is ${open.status} (use affiliation)`)
+            }
+        }
+    }
+    return out
+}
 
 const sitemap = fs.readFileSync(path.join(root, 'public', 'sitemap.xml'), 'utf8')
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim())
@@ -59,6 +138,22 @@ for (const loc of locs) {
     const markup = html.replace(/<script\b[\s\S]*?<\/script>/g, '')
     const h1 = (markup.match(/<h1[\s>]/g) || []).length
     if (h1 !== 1) fail(route, `expected one <h1>, found ${h1}`)
+    // Its text as a crawler reads it (hidden copies included): once, not repeated.
+    const h1Text = textOf(pick(markup, /<h1\b[^>]*>([\s\S]*?)<\/h1>/) || '')
+    if (!h1Text) fail(route, 'empty <h1>')
+    else if (isRepeated(h1Text)) fail(route, `<h1> text repeats itself: "${h1Text}"`)
+
+    // Open Graph agrees with the head.
+    if (pick(html, /<meta property="og:url" content="([^"]*)"/) !== canonical) fail(route, 'og:url is not the canonical URL')
+    if (decode(pick(html, /<meta property="og:site_name" content="([^"]*)"/) || '') !== SITE_NAME) fail(route, `og:site_name is not "${SITE_NAME}"`)
+    if (!pick(html, /<meta property="og:title" content="([^"]*)"/)) fail(route, 'missing og:title')
+
+    // Same-site links in the prerendered markup (noscript included) resolve.
+    for (const [, href] of markup.matchAll(/<a\b[^>]*\bhref="([^"#]+)/g)) {
+        const target = new URL(decode(href), loc)
+        if (target.origin !== SITE || target.pathname.startsWith('/api/')) continue
+        if (!pageOrFileExists(target.pathname)) fail(route, `internal link to ${target.pathname} has no page`)
+    }
 
     const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     if (!blocks.length) fail(route, 'no JSON-LD')
@@ -74,6 +169,7 @@ for (const loc of locs) {
     const count = (type) => nodes.filter((n) => [].concat(n['@type']).includes(type)).length
     if (nodes.length && count('Person') !== 1) fail(route, `expected one Person node, found ${count('Person')}`)
     if (nodes.length && count('WebSite') !== 1) fail(route, `expected one WebSite node, found ${count('WebSite')}`)
+    for (const problem of graphProblems(nodes, loc)) fail(route, `JSON-LD: ${problem}`)
 
     const image = pick(html, /<meta property="og:image" content="([^"]*)"/)
     if (!image) { fail(route, 'missing og:image'); continue }
@@ -100,4 +196,4 @@ if (errors.length) {
     console.error(`seo-check: ${errors.length} problem(s)\n  ${errors.join('\n  ')}`)
     process.exit(1)
 }
-console.log(`seo-check: ${locs.length} sitemap URLs OK (canonical, indexable, one h1, unique title/description, JSON-LD, share image)`)
+console.log(`seo-check: ${locs.length} sitemap URLs OK (canonical, indexable, one h1 not doubled, unique title/description, Open Graph, internal links, JSON-LD graph, share image)`)

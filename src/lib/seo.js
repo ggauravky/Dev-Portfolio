@@ -14,27 +14,17 @@
 // small and generated (scripts/share-images.mjs): source image → share variant
 // and its size, so the prerendered head and useSEO emit the same og:image.
 import SHARE_IMAGES from './shareImages.json' with { type: 'json' }
-const hasUrl = (url) => Boolean(url) && url !== '#'
-const hasRealImage = (src) => Boolean(src) && !/comming-soon/.test(src)
+import { isLiveLink } from './linkStatus.js'
+// Stock "coming soon" art standing in for a missing screenshot: shown on the
+// site until the owner supplies a real one, but never offered to search or
+// social previews as the project's image (they fall back to DEFAULT_OG).
+const PLACEHOLDER_IMAGES = new Set(['/images/projects/smart-lms.png'])
+const hasRealImage = (src) => Boolean(src) && !/comming-soon/.test(src) && !PLACEHOLDER_IMAGES.has(src)
 
-// Project links in projectsData.js that return 404 (audited 2026-11-13,
-// rechecked live 2026-12-02, docs/SEO_AUDIT.md): private, renamed or moved
-// repos and one dead demo. They stay in the data (owner to fix or confirm), but
-// are hidden from the UI, the prerendered shells and JSON-LD. Remove an entry
-// once its link works again.
-const UNAVAILABLE_LINKS = new Set([
-    'https://github.com/ggauravky/My-all-Python-Projects-/tree/main/PDF_to_Audio_Book_using_Python',
-    'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/Todo%20List%20-%20Advanced',
-    'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/calculator',
-    'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/captcha-generator',
-    'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/ecommerce-website-master',
-    'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/flappy-bird',
-    'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/food-delivery',
-    'https://github.com/ggauravky/python-grocery-store',
-    'https://gauravky.pythonanywhere.com/static/index.html',
-])
-/** A project link worth showing: set, not the `#` placeholder, not known dead. */
-export const isLiveLink = (url) => hasUrl(url) && !UNAVAILABLE_LINKS.has(url)
+// Project links known not to work (404s, a private app) are listed once in
+// linkStatus.js, shared with the chat assistant. They stay in the data, but
+// are hidden from the UI, the prerendered shells and JSON-LD.
+export { isLiveLink }
 export const isPublicRepo = (url) => isLiveLink(url) && /^https:\/\/github\.com\//.test(url)
 
 export const SITE_URL = 'https://ggauravky.vercel.app'
@@ -103,19 +93,28 @@ export const PERSON = {
     image: `${SITE_URL}/images/profile.jpg`,
     jobTitle: 'AI/ML and Full Stack Developer',
     description: 'Gaurav Kumar Yadav is an AI/ML and Full Stack Developer from Lucknow, India, and a BCA student at BBD University (BBDU).',
-    alumniOf: BBDU,
+    // The BCA at BBDU is in progress (journeyData: Sep 2024 – Mar 2027), so the
+    // university is an affiliation, not alumniOf, and the degree is no credential.
+    // Add alumniOf and a degree credential only once the degree is awarded.
     affiliation: BBDU,
+    // Completed programme (journeyData 'iitmandi-ai-minor-2025', March 2025).
     hasCredential: {
         '@type': 'EducationalOccupationalCredential',
-        name: 'AI and Machine Learning Program',
+        name: 'Minor in Artificial Intelligence',
         credentialCategory: 'certificate',
-        recognizedBy: { '@type': 'Organization', name: 'IIT Mandi x Masai School' },
+        recognizedBy: { '@type': 'Organization', name: 'IIT Mandi × NSDC × Masai School' },
     },
     address: BBDU.address,
     knowsAbout: ['Machine Learning', 'Artificial Intelligence', 'Web Development', 'Full Stack Development', 'React', 'Python', 'MERN Stack', 'Data Science'],
     knowsLanguage: 'en',
     sameAs: SAME_AS,
 }
+
+/**
+ * The author bio under every article (BlogPost.jsx) and in its no-JS copy
+ * (route-heads.js): the same facts as PERSON, in one place.
+ */
+export const AUTHOR_BIO = 'AI/ML and Full Stack Developer from Lucknow, India, and a BCA student at BBD University, writing about software architecture, AI and practical engineering.'
 
 export const WEBSITE = {
     '@type': 'WebSite',

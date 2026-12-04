@@ -36,8 +36,12 @@ const sse = (lines) => new Response(new ReadableStream({
 const groq = (text) => sse([{ choices: [{ delta: { content: text } }] }, { choices: [{ delta: {} }], x_groq: { usage: { total_tokens: 500 } } }, '[DONE]'])
 
 // One clock for every handler and store: each question is 61 s after the last,
-// so the visitor's per-minute cap is never what a test runs into.
-let T = Date.now()
+// so the visitor's per-minute cap is never what a test runs into. A fixed start
+// (09:30 in Asia/Kolkata, the tests' time zone), not Date.now(): a run started
+// shortly before midnight IST used to carry a conversation across the date
+// line, and "summarise today" then (correctly) left out the earlier turns, so
+// bug 11 failed only at that time of day. The midnight case is tested on purpose below.
+let T = Date.UTC(2026, 10, 27, 4, 0, 0)
 const clock = () => T
 
 /** A browser: one visitor cookie, any number of conversations. Records every model request. */
@@ -219,6 +223,25 @@ test('bug 11: recall and summaries read this conversation\'s own stored turns', 
     assert.doesNotMatch(b.last(), /<context>\n<source/, 'no knowledge-base search for a summary')
     const projects = await b.ask('Which projects have we discussed?')
     assert.match(projects.text, /\*\*TaskNexus\*\*.*\*\*InstaX\*\*/)
+})
+
+test('memory: "summarise today" across midnight in the visitor\'s time zone covers only today\'s turns', async () => {
+    // Move the shared clock forward (never back) to just before the next IST midnight.
+    const IST = 5.5 * 3600 * 1000
+    const DAY = 24 * 3600 * 1000
+    const midnight = Math.floor((T + IST) / DAY) * DAY + DAY - IST
+    T = midnight - 90 * 1000
+    const b = browser({ reply: () => 'TaskNexus is a work-execution platform.' })
+    await b.ask('Tell me about TaskNexus.') // 23:59 IST, yesterday
+    T = midnight + 60 * 1000
+    await b.ask('What is InstaX built with?') // just after midnight, today
+    await b.ask('Tell me about Kanoon-Mate.')
+    const today = await b.ask('Summarize everything we chatted about today.')
+    assert.match(today.text, /Covered: all 2 questions from today/)
+    assert.match(b.last(), /Visitor: What is InstaX built with\?[\s\S]*Visitor: Tell me about Kanoon-Mate\./)
+    assert.doesNotMatch(b.last(), /Visitor: Tell me about TaskNexus\./, 'yesterday\'s turn is not "today"')
+    await b.ask('Summarize everything we chatted about.')
+    assert.match(b.last(), /Visitor: Tell me about TaskNexus\.[\s\S]*Visitor: What is InstaX built with\?/, 'the whole conversation still covers both days')
 })
 
 test('bug 12: "MongoDB but not React" is filtered in code: none, with why and what can\'t be checked', async () => {

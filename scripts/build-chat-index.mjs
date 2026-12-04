@@ -26,6 +26,7 @@ import { validateKnowledgeBase } from '../lib/chat/knowledge.js'
 import { embedDocuments } from '../lib/chat/providers.js'
 import { EMBED_DIM, EMBED_MODEL } from '../lib/chat/config.js'
 import { encodeVector } from '../lib/chat/retrieve.js'
+import { unavailableLinksIn } from '../src/lib/linkStatus.js'
 
 const INDEX = new URL('../lib/chat/corpus-index.json', import.meta.url)
 const ENV_LOCAL = new URL('../.env.local', import.meta.url)
@@ -55,6 +56,13 @@ const faqKeys = faqKeysOf(chunks)
 // counts and filters silently wrong, so it fails instead.
 if (!records?.projects?.length || records.projects.some((p) => !p.group || !p.name || !Array.isArray(p.tags))) {
     console.error('[chat:index] structured project records are missing or malformed.')
+    process.exit(1)
+}
+
+// Known-dead links (src/lib/linkStatus.js) must never reach the assistant.
+const leaked = unavailableLinksIn(JSON.stringify({ chunks, records, profiles }))
+if (leaked.length) {
+    console.error(`[chat:index] the chat index would offer ${leaked.length} known-dead link(s):\n  ${leaked.join('\n  ')}`)
     process.exit(1)
 }
 
