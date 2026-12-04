@@ -4195,7 +4195,7 @@
       "priority": "high",
       "confidence": "grounded",
       "sources": [
-        "https://github.com/ggauravky/Dev-Portfolio/blob/main/src/data/portfolioData.json",
+        "https://github.com/ggauravky/Dev-Portfolio/blob/main/data/portfolioData.json",
         "https://github.com/ggauravky/flipkart-churn-prediction-capstone"
       ],
       "last_reviewed": "2026-11-20"
@@ -7979,7 +7979,7 @@
       "text": "Question: What is Gaurav's AI education? Alternate questions: IIT Mandi program AI minor completed? Answer: He has studied AI, ML, deep learning and data science through IIT Mandi × Masai learning programs. Earlier portfolio material calls one AI/ML program completed, while a longer AI & Data Science minor was described as ongoing in 2026. These should be treated as separate program/status claims unless he confirms equivalence.",
       "status": "grounded",
       "source_urls": [
-        "https://github.com/ggauravky/Dev-Portfolio/blob/main/src/data/portfolioData.json",
+        "https://github.com/ggauravky/Dev-Portfolio/blob/main/data/portfolioData.json",
         "https://github.com/ggauravky/flipkart-churn-prediction-capstone"
       ],
       "updated_as_of": "2026-11-20"

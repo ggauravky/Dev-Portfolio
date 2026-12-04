@@ -15,7 +15,7 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import useSEO from '../hooks/useSEO'
-import { NOT_FOUND_SEO, blogSeo } from '../lib/seo'
+import { AUTHOR_BIO, NOT_FOUND_SEO, NAME, blogSeo } from '../lib/seo'
 import { getBlogBySlug, getRelatedBlogs } from '../data/blogsData'
 import SupportButton from '../components/support/SupportButton'
 import LazyImage from '../components/LazyImage'
@@ -146,8 +146,8 @@ function BlogPost() {
                         ) : null}
 
                         <footer className="ar-author">
-                            <h2 className="ar-end__h">Gaurav Kumar Yadav</h2>
-                            <p>Full-stack developer exploring software architecture, AI, and practical engineering.</p>
+                            <h2 className="ar-end__h">{NAME}</h2>
+                            <p>{AUTHOR_BIO}</p>
                             <p className="ar-author__links">
                                 <TextLink href={siteStatus.links.github} external>GitHub</TextLink>
                                 <TextLink to="/about">About</TextLink>

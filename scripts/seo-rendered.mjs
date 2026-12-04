@@ -11,7 +11,8 @@
 // - keep the prerendered title, description, canonical, robots and og:image
 //   (+ width/height): useSEO must not undo the build's head;
 // - have a canonical equal to the page URL;
-// - show exactly one visible <h1>;
+// - show exactly one visible <h1>, whose text is not doubled;
+// - stay indexable, with JSON-LD that parses and holds one Person and one WebSite;
 // - link only to same-site paths that have a prerendered page or static file.
 //
 // Chrome: CHROME_PATH, else the usual install paths. SEO_RENDERED_ROUTES=a,b
@@ -120,10 +121,16 @@ const INSPECT = `(() => {
         ogHeight: meta('property', 'og:image:height'),
         h1: [...document.querySelectorAll('h1')].filter(visible).map((h) => h.textContent.trim()),
         links: [...new Set([...document.querySelectorAll('a[href]')].map((a) => a.href))],
+        jsonLd: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent),
     }
 })()`
 
 const pick = (html, re) => html.match(re)?.[1] ?? null
+/** "AbcAbc" or "Abc Abc": text that is a copy of itself (e.g. an sr-only twin). */
+const isRepeated = (text) => {
+    const t = String(text).replace(/s+/g, '')
+    return t.length >= 4 && t.length % 2 === 0 && t.slice(0, t.length / 2) === t.slice(t.length / 2)
+}
 const decode = (s) => (s == null ? s : s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&amp;/g, '&'))
 const prerendered = (html) => ({
     title: decode(pick(html, /<title>([^<]*)<\/title>/)),
@@ -183,6 +190,16 @@ async function main() {
             }
             if (got.canonical !== `${SITE}${route}`) fail(`canonical ${got.canonical} is not the page URL`)
             if (got.h1.length !== 1) fail(`expected one visible <h1>, found ${got.h1.length} (${got.h1.join(' | ')})`)
+            else if (isRepeated(got.h1[0])) fail(`<h1> text repeats itself: "${got.h1[0]}"`)
+            if (/noindex/i.test(got.robots || '')) fail('noindex after JS')
+            const nodes = []
+            for (const json of got.jsonLd) {
+                try { const data = JSON.parse(json); nodes.push(...(data['@graph'] || [data])) } catch (e) { fail(`JSON-LD after JS does not parse: ${e.message}`) }
+            }
+            for (const type of ['Person', 'WebSite']) {
+                const n = nodes.filter((x) => [].concat(x['@type']).includes(type)).length
+                if (n !== 1) fail(`after JS expected one ${type} JSON-LD node, found ${n}`)
+            }
             for (const href of got.links) {
                 const u = new URL(href)
                 if (!/^https?:$/.test(u.protocol) || (u.origin !== ORIGIN && u.origin !== SITE)) continue
@@ -205,7 +222,7 @@ async function main() {
         console.error(`seo-rendered: ${errors.length} problem(s)\n  ${errors.join('\n  ')}`)
         process.exit(1)
     }
-    console.log(`seo-rendered: ${routes.length} routes OK after JS (head kept, canonical = URL, one visible h1, internal links resolve)`)
+    console.log(`seo-rendered: ${routes.length} routes OK after JS (head kept, canonical = URL, one visible h1 not doubled, indexable, JSON-LD, internal links resolve)`)
 }
 
 main().catch((error) => { console.error(error.message); process.exit(1) })

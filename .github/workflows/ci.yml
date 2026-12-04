@@ -27,5 +27,24 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Image variants, sitemap, chat-index freshness (and no known-dead links),
+      # vite build, CSP hash check, static SEO check of every sitemap URL.
       - name: Verify production build & image variants
         run: npm run build
+
+      - name: Blog data tests
+        run: npm run test:blog
+
+      - name: Chat assistant tests (offline, mocked providers)
+        run: npm run test:chat
+
+      # Every sitemap URL in headless Chrome after React mounts: head kept,
+      # canonical = URL, one h1 (not doubled), indexable, JSON-LD, internal links.
+      # Uses the runner's preinstalled Google Chrome (no extra action or download).
+      - name: Rendered SEO check (headless Chrome)
+        timeout-minutes: 10
+        run: |
+          CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          if [ -z "$CHROME_PATH" ]; then echo "::error::No Chrome on the runner"; exit 1; fi
+          "$CHROME_PATH" --version
+          CHROME_PATH="$CHROME_PATH" npm run test:seo:rendered

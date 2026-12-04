@@ -17,6 +17,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import {
+    AUTHOR_BIO,
     DEFAULT_OG,
     MARKDOWN_ALTERNATE_HREF,
     MARKDOWN_ALTERNATE_PATHS,
@@ -215,6 +216,7 @@ function routeContent(seo) {
         const byline = `<p>By ${esc(NAME)}${blog.publishedDate ? `, ${esc(blog.publishedDate)}` : ''}.</p>`
         return byline
             + `<article>${articleText(blog)}</article>`
+            + `<h2>About the author</h2><p>${link('/about', NAME)}, ${esc(AUTHOR_BIO)}</p>`
             + list([link('/blog', 'All Engineering Notes')])
     }
     if (p === '/services') {

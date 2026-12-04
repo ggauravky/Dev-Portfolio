@@ -640,7 +640,7 @@ export const journeyData = [
     outcomes: 'Successfully developed and deployed Kanoon-Mate live on Vercel with Google Gemini intelligence and OCR document analysis.',
     technologies: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'Google Gemini API'],
     projectUrl: 'https://realkanoonmate.vercel.app',
-    githubUrl: 'https://github.com/ggauravky/Kanoon-Mate',
+    githubUrl: 'https://github.com/ggauravky/Kanoon-Mate-HackethonProject',
     certificateUrl: 'https://realkanoonmate.vercel.app',
     relatedBlogSlug: ''
   },

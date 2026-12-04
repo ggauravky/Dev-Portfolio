@@ -72,14 +72,12 @@
 ### 5. Notes App
 - URL: https://ggauravky.vercel.app/projects/notes-app
 - GitHub: https://github.com/ggauravky/notes-app-mern-stack
-- Demo: #
 - Description: Full-featured notes application with add, edit, delete functionality. Shows updated timestamps with complete backend integration and MongoDB database for secure storage.
 - Tech Stack: React, Node.js, Express, MongoDB, REST API
 
 ### 6. AIReel Studio
 - URL: https://ggauravky.vercel.app/projects/aireel-studio
 - GitHub: https://github.com/ggauravky/My-all-Python-Projects-
-- Demo: #
 - Description: AI-powered video editing platform for content creators. Features automatic caption generation, smart video edits, and optimization for social media using advanced AI algorithms.
 - Tech Stack: Python, Flask, ffmpeg, ElevenLabs API, AI/ML
 
@@ -109,7 +107,6 @@
 
 ### 11. PDF to Audio Book
 - URL: https://ggauravky.vercel.app/projects/pdf-to-audio-book
-- Demo: #
 - Description: A Python tool that converts PDF documents into audiobooks using text-to-speech. Extracts text from PDF files and converts it into natural-sounding speech, making reading more accessible and convenient.
 - Tech Stack: Python, PyPDF2, pyttsx3, gTTS
 
@@ -140,28 +137,24 @@
 ### 16. FocusGuard
 - URL: https://ggauravky.vercel.app/projects/focusguard
 - GitHub: https://github.com/ggauravky/FocusGuard
-- Demo: #
 - Description: AI-powered real-time attention monitor that detects sustained phone-looking behavior from webcam input and triggers alerts to reduce distraction and mindless scrolling.
 - Tech Stack: Python, OpenCV, YOLOv4-tiny, NumPy, Computer Vision
 
 ### 17. TrueCert
 - URL: https://ggauravky.vercel.app/projects/truecert
 - GitHub: https://github.com/ggauravky/TrueCert
-- Demo: #
 - Description: Secure digital certificate issuance and verification platform with QR-based public validation, tamper detection, analytics, and issuer dashboard workflows.
 - Tech Stack: React, Node.js, Express, MongoDB, JWT, Cloudinary, QR Code
 
 ### 18. Fire Detection Alert System
 - URL: https://ggauravky.vercel.app/projects/fire-detection-alert-system
 - GitHub: https://github.com/ggauravky/fire-detection-alert-system
-- Demo: #
 - Description: Real-time computer-vision fire detection pipeline that analyzes webcam streams and triggers instant audio alerts using multi-stage confirmation logic.
 - Tech Stack: Python, OpenCV, NumPy, Pygame, pyttsx3
 
 ### 19. ZipLink
 - URL: https://ggauravky.vercel.app/projects/ziplink
 - GitHub: https://github.com/ggauravky/ZipLink
-- Demo: #
 - Description: A full-stack URL shortener project built with Flask, SQLite, Tailwind CSS, and Jinja2. Automatically generates collision-resistant short codes, redirects users to target destinations, and tracks click counts via a unified dashboard.
 - Tech Stack: Python, Flask, SQLite, Tailwind CSS, Jinja2
 
@@ -175,7 +168,6 @@
 ### 21. RAG-Based AI Teaching Assistant
 - URL: https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant
 - GitHub: https://github.com/ggauravky/RAG-based-Al-Teaching
-- Demo: #
 - Description: A high-performance Retrieval-Augmented Generation (RAG) system built specifically for video course lecture processing. Turns long video lectures into an intelligent, queryable AI knowledge base delivering grounded explanations with exact video numbers, titles, and precise timestamps (MM:SS).
 - Tech Stack: Python, OpenAI Whisper, Google Gemini API, Ollama, Scikit-Learn, Pandas, Joblib, FFmpeg
 
@@ -203,14 +195,12 @@
 ### 25. Smart LMS (SaaS Platform)
 - URL: https://ggauravky.vercel.app/projects/smart-lms
 - GitHub: https://github.com/ggauravky/smart-lms-mern
-- Demo: #
 - Description: Full-stack SaaS Learning Management System built with React, Redux Toolkit, Tailwind CSS, Node.js, Express, MongoDB, Google OAuth 2.0, Razorpay payment gateway, and Gemini AI-powered smart search.
 - Tech Stack: React, Tailwind CSS, Redux Toolkit, Node.js, Express, MongoDB, Mongoose, Google OAuth 2.0, Razorpay, Google Gemini API
 
 ### 26. InsightAudio
 - URL: https://ggauravky.vercel.app/projects/insightaudio
 - GitHub: https://github.com/ggauravky/InsightAudio
-- Demo: https://insightaudio.streamlit.app/
 - Description: Autonomous AI Meeting Assistant & Video Intelligence Platform. Converts YouTube links and local media recordings into structured executive summaries, actionable task trackers, and conversational RAG memory — 100% self-hosted, private, and cost-free.
 - Tech Stack: Python, Streamlit, OpenAI Whisper, Sarvam AI API, LangChain, Mistral AI, ChromaDB, Sentence-Transformers, yt-dlp, FFmpeg, PyTorch, ReportLab
 
