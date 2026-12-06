@@ -421,8 +421,8 @@
       ],
       "techStack": ["Python", "Flask", "MySQL", "HTML5", "CSS3", "JavaScript"],
       "links": {
-        "github": "https://github.com/ggauravky/python-grocery-store",
-        "demo": "https://gauravky.pythonanywhere.com/static/index.html"
+        "github": "",
+        "demo": ""
       }
     },
     {
@@ -481,7 +481,7 @@
       "techStack": ["Python", "Streamlit", "OpenAI Whisper", "Sarvam AI API", "LangChain", "Mistral AI", "ChromaDB", "Sentence-Transformers", "yt-dlp", "FFmpeg", "PyTorch", "ReportLab"],
       "links": {
         "github": "https://github.com/ggauravky/InsightAudio",
-        "demo": "https://insightaudio.streamlit.app/"
+        "demo": ""
       }
     }
   ],

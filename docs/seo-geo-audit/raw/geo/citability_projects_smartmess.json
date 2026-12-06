@@ -1,0 +1,64 @@
+{
+  "url": "https://ggauravky.vercel.app/projects/smartmess",
+  "total_blocks_analyzed": 1,
+  "average_citability_score": 31.0,
+  "optimal_length_passages": 0,
+  "grade_distribution": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 1
+  },
+  "top_5_citable": [
+    {
+      "heading": "SmartMess",
+      "word_count": 46,
+      "total_score": 31,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 5,
+        "self_containment": 17,
+        "structural_readability": 2,
+        "statistical_density": 2,
+        "uniqueness_signals": 5
+      },
+      "preview": "Comprehensive hostel mess management platform with real-time menu visibility, digital attendance. A case study by Gaurav Kumar Yadav. Built with React, Node.js. Comprehensive hostel mess management platform with real-time menu..."
+    }
+  ],
+  "bottom_5_citable": [
+    {
+      "heading": "SmartMess",
+      "word_count": 46,
+      "total_score": 31,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 5,
+        "self_containment": 17,
+        "structural_readability": 2,
+        "statistical_density": 2,
+        "uniqueness_signals": 5
+      },
+      "preview": "Comprehensive hostel mess management platform with real-time menu visibility, digital attendance. A case study by Gaurav Kumar Yadav. Built with React, Node.js. Comprehensive hostel mess management platform with real-time menu..."
+    }
+  ],
+  "all_blocks": [
+    {
+      "heading": "SmartMess",
+      "word_count": 46,
+      "total_score": 31,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 5,
+        "self_containment": 17,
+        "structural_readability": 2,
+        "statistical_density": 2,
+        "uniqueness_signals": 5
+      },
+      "preview": "Comprehensive hostel mess management platform with real-time menu visibility, digital attendance. A case study by Gaurav Kumar Yadav. Built with React, Node.js. Comprehensive hostel mess management platform with real-time menu..."
+    }
+  ]
+}

@@ -1,0 +1,1373 @@
+{
+  "meta": {
+    "start_url": "https://ggauravky.vercel.app/",
+    "canonical_host": "ggauravky.vercel.app",
+    "pages_crawled": 42,
+    "max_pages": 120,
+    "robots_skipped": 0,
+    "robots_status": "ok",
+    "robots_http_status": 200,
+    "robots_error": null,
+    "crawl_blocked_reason": null,
+    "errors_count": 0,
+    "sitemap_urls_count": 46,
+    "depth_limited": false,
+    "rate_limited": false,
+    "truncated": false,
+    "crawl_complete": true
+  },
+  "summary": {
+    "status_counts": {
+      "200": 42
+    },
+    "duplicate_titles": [],
+    "duplicate_descriptions": [],
+    "duplicate_h1s": [],
+    "missing_titles": [],
+    "missing_descriptions": [],
+    "thin_pages_under_300w": [
+      "https://ggauravky.vercel.app/",
+      "https://ggauravky.vercel.app/about",
+      "https://ggauravky.vercel.app/ai-data-science-guidance",
+      "https://ggauravky.vercel.app/backend-development",
+      "https://ggauravky.vercel.app/blog",
+      "https://ggauravky.vercel.app/booknow",
+      "https://ggauravky.vercel.app/contact",
+      "https://ggauravky.vercel.app/frontend-development",
+      "https://ggauravky.vercel.app/full-stack-development",
+      "https://ggauravky.vercel.app/projects/aireel-studio",
+      "https://ggauravky.vercel.app/projects/buildmyteam",
+      "https://ggauravky.vercel.app/projects/custom-captcha-generator",
+      "https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel",
+      "https://ggauravky.vercel.app/projects/dishdash",
+      "https://ggauravky.vercel.app/projects/fire-detection-alert-system",
+      "https://ggauravky.vercel.app/projects/flappy-bird-game",
+      "https://ggauravky.vercel.app/projects/focusguard",
+      "https://ggauravky.vercel.app/projects/glass-morphism-calculator",
+      "https://ggauravky.vercel.app/projects/insightaudio",
+      "https://ggauravky.vercel.app/projects/instax",
+      "https://ggauravky.vercel.app/projects/kanoon-mate",
+      "https://ggauravky.vercel.app/projects/mern-linkedin-clone",
+      "https://ggauravky.vercel.app/projects/mern-product-store",
+      "https://ggauravky.vercel.app/projects/notes-app",
+      "https://ggauravky.vercel.app/projects/pdf-to-audio-book",
+      "https://ggauravky.vercel.app/projects/python-grocery-store",
+      "https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant",
+      "https://ggauravky.vercel.app/projects/real-time-chat-app",
+      "https://ggauravky.vercel.app/projects/shopease",
+      "https://ggauravky.vercel.app/projects/smart-lms",
+      "https://ggauravky.vercel.app/projects/smartmess",
+      "https://ggauravky.vercel.app/projects/spotify-clone",
+      "https://ggauravky.vercel.app/projects/taskmaster-pro",
+      "https://ggauravky.vercel.app/projects/truecert",
+      "https://ggauravky.vercel.app/projects/ziplink",
+      "https://ggauravky.vercel.app/services",
+      "https://ggauravky.vercel.app/skills"
+    ],
+    "redirect_chains": [],
+    "broken_internal_links": [],
+    "orphan_urls": [
+      "https://ggauravky.vercel.app/privacy",
+      "https://ggauravky.vercel.app/refund",
+      "https://ggauravky.vercel.app/support",
+      "https://ggauravky.vercel.app/terms",
+      "https://ggauravky.vercel.app/updates"
+    ],
+    "orphans_verified": true,
+    "unverified_orphan_candidates": [],
+    "uncrawled_sitemap_urls": [
+      "https://ggauravky.vercel.app/privacy",
+      "https://ggauravky.vercel.app/refund",
+      "https://ggauravky.vercel.app/support",
+      "https://ggauravky.vercel.app/terms",
+      "https://ggauravky.vercel.app/updates"
+    ],
+    "ai_directive_pages": [],
+    "top_linked_pages": [
+      {
+        "url": "https://ggauravky.vercel.app/",
+        "inlinks": 40
+      },
+      {
+        "url": "https://ggauravky.vercel.app/about",
+        "inlinks": 40
+      },
+      {
+        "url": "https://ggauravky.vercel.app/blog",
+        "inlinks": 40
+      },
+      {
+        "url": "https://ggauravky.vercel.app/contact",
+        "inlinks": 40
+      },
+      {
+        "url": "https://ggauravky.vercel.app/journey",
+        "inlinks": 40
+      },
+      {
+        "url": "https://ggauravky.vercel.app/projects",
+        "inlinks": 40
+      },
+      {
+        "url": "https://ggauravky.vercel.app/services",
+        "inlinks": 40
+      },
+      {
+        "url": "https://ggauravky.vercel.app/skills",
+        "inlinks": 40
+      },
+      {
+        "url": "https://ggauravky.vercel.app/booknow",
+        "inlinks": 4
+      },
+      {
+        "url": "https://ggauravky.vercel.app/ai-data-science-guidance",
+        "inlinks": 1
+      }
+    ],
+    "least_linked_pages": [
+      {
+        "url": "https://ggauravky.vercel.app/ai-data-science-guidance",
+        "inlinks": 1
+      },
+      {
+        "url": "https://ggauravky.vercel.app/backend-development",
+        "inlinks": 1
+      },
+      {
+        "url": "https://ggauravky.vercel.app/blog/uber-system-design",
+        "inlinks": 1
+      },
+      {
+        "url": "https://ggauravky.vercel.app/blog/what-is-mcp",
+        "inlinks": 1
+      },
+      {
+        "url": "https://ggauravky.vercel.app/frontend-development",
+        "inlinks": 1
+      },
+      {
+        "url": "https://ggauravky.vercel.app/full-stack-development",
+        "inlinks": 1
+      },
+      {
+        "url": "https://ggauravky.vercel.app/llms.txt",
+        "inlinks": 1
+      },
+      {
+        "url": "https://ggauravky.vercel.app/projects/aireel-studio",
+        "inlinks": 1
+      },
+      {
+        "url": "https://ggauravky.vercel.app/projects/buildmyteam",
+        "inlinks": 1
+      },
+      {
+        "url": "https://ggauravky.vercel.app/projects/custom-captcha-generator",
+        "inlinks": 1
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://ggauravky.vercel.app/",
+      "final_url": "https://ggauravky.vercel.app/",
+      "status": 200,
+      "depth": 0,
+      "redirect_hops": 0,
+      "title": "Gaurav Kumar Yadav | AI/ML & Full Stack Developer",
+      "title_len": 49,
+      "meta_description": "Gaurav Kumar Yadav is an AI/ML and Full Stack Developer from Lucknow, building intelligent applications and modern web products. Explore his projects and experience.",
+      "desc_len": 165,
+      "h1": [
+        "Gaurav Kumar Yadav"
+      ],
+      "h1_count": 1,
+      "word_count": 227,
+      "canonical": "https://ggauravky.vercel.app/",
+      "inlinks": 40,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Person",
+        "ProfilePage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/about",
+      "final_url": "https://ggauravky.vercel.app/about",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "About \u2014 Gaurav Kumar Yadav",
+      "title_len": 26,
+      "meta_description": "Gaurav Kumar Yadav is a BCA student at BBD University, Lucknow, specialising in AI and Data Science and working as a FullStack Intern at Ashoksoft Technologies.",
+      "desc_len": 160,
+      "h1": [
+        "About"
+      ],
+      "h1_count": 1,
+      "word_count": 40,
+      "canonical": "https://ggauravky.vercel.app/about",
+      "inlinks": 40,
+      "outlinks": 7,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "ProfilePage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/ai-data-science-guidance",
+      "final_url": "https://ggauravky.vercel.app/ai-data-science-guidance",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "AI / Data Science Guidance services \u2014 Gaurav Kumar Yadav",
+      "title_len": 56,
+      "meta_description": "Applied guidance for ML and data science projects including roadmap, experimentation, and practical implementation strategy. Priced INR 499 to INR 999.",
+      "desc_len": 151,
+      "h1": [
+        "AI / Data Science Guidance"
+      ],
+      "h1_count": 1,
+      "word_count": 78,
+      "canonical": "https://ggauravky.vercel.app/ai-data-science-guidance",
+      "inlinks": 1,
+      "outlinks": 9,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "Service",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/backend-development",
+      "final_url": "https://ggauravky.vercel.app/backend-development",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Backend Development services \u2014 Gaurav Kumar Yadav",
+      "title_len": 49,
+      "meta_description": "Reliable backend systems with API design, authentication, validation, and production-focused architecture. By Gaurav Kumar Yadav. Priced INR 1499 to INR 1999.",
+      "desc_len": 158,
+      "h1": [
+        "Backend Development"
+      ],
+      "h1_count": 1,
+      "word_count": 76,
+      "canonical": "https://ggauravky.vercel.app/backend-development",
+      "inlinks": 1,
+      "outlinks": 9,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "Service",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/blog",
+      "final_url": "https://ggauravky.vercel.app/blog",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Engineering Notes \u2014 Gaurav Kumar Yadav",
+      "title_len": 38,
+      "meta_description": "Engineering notes by Gaurav Kumar Yadav on system design, software engineering and practical lessons from building web applications and AI-powered products.",
+      "desc_len": 156,
+      "h1": [
+        "Engineering Notes"
+      ],
+      "h1_count": 1,
+      "word_count": 110,
+      "canonical": "https://ggauravky.vercel.app/blog",
+      "inlinks": 40,
+      "outlinks": 9,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "Person",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/blog/uber-system-design",
+      "final_url": "https://ggauravky.vercel.app/blog/uber-system-design",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Uber System Design: How Ride Sharing Apps like Uber, Lyft Works at Scale \u2014 Gaurav Kumar Yadav",
+      "title_len": 93,
+      "meta_description": "What happens after you tap \u201cBook Ride\u201d? Learn how a scalable ride-sharing platform can find nearby drivers, match requests, and handle millions of moving parts.",
+      "desc_len": 160,
+      "h1": [
+        "Uber System Design: How Ride Sharing Apps like Uber, Lyft Works at Scale"
+      ],
+      "h1_count": 1,
+      "word_count": 2167,
+      "canonical": "https://ggauravky.vercel.app/blog/uber-system-design",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 6,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/blog/what-is-mcp",
+      "final_url": "https://ggauravky.vercel.app/blog/what-is-mcp",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "What is MCP? A Simple Guide to the Model Context Protocol \u2014 Gaurav Kumar Yadav",
+      "title_len": 78,
+      "meta_description": "A beginner-friendly guide to MCP, the open protocol that helps AI assistants connect to tools, data, and useful developer workflows. By Gaurav Kumar Yadav.",
+      "desc_len": 155,
+      "h1": [
+        "What is MCP? A Simple Guide to the Model Context Protocol"
+      ],
+      "h1_count": 1,
+      "word_count": 962,
+      "canonical": "https://ggauravky.vercel.app/blog/what-is-mcp",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 4,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/booknow",
+      "final_url": "https://ggauravky.vercel.app/booknow",
+      "status": 200,
+      "depth": 3,
+      "redirect_hops": 0,
+      "title": "Book a service \u2014 Gaurav Kumar Yadav",
+      "title_len": 35,
+      "meta_description": "Book a frontend, backend, full-stack or AI and data science service with Gaurav Kumar Yadav, using secure Razorpay checkout with server-verified pricing.",
+      "desc_len": 153,
+      "h1": [
+        "Book a service"
+      ],
+      "h1_count": 1,
+      "word_count": 42,
+      "canonical": "https://ggauravky.vercel.app/booknow",
+      "inlinks": 4,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/contact",
+      "final_url": "https://ggauravky.vercel.app/contact",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Contact \u2014 Gaurav Kumar Yadav",
+      "title_len": 28,
+      "meta_description": "Contact Gaurav Kumar Yadav about internships, entry-level roles, freelance projects or collaborations. Python, AI/ML and web developer based in Lucknow, India.",
+      "desc_len": 159,
+      "h1": [
+        "Contact"
+      ],
+      "h1_count": 1,
+      "word_count": 37,
+      "canonical": "https://ggauravky.vercel.app/contact",
+      "inlinks": 40,
+      "outlinks": 7,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "ContactPage",
+        "Person",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/frontend-development",
+      "final_url": "https://ggauravky.vercel.app/frontend-development",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Frontend Development services \u2014 Gaurav Kumar Yadav",
+      "title_len": 50,
+      "meta_description": "Modern, responsive frontend experiences with clean component architecture and performance-focused implementation. Offered by Gaurav Kumar Yadav, Lucknow.",
+      "desc_len": 153,
+      "h1": [
+        "Frontend Development"
+      ],
+      "h1_count": 1,
+      "word_count": 71,
+      "canonical": "https://ggauravky.vercel.app/frontend-development",
+      "inlinks": 1,
+      "outlinks": 9,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "Service",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/full-stack-development",
+      "final_url": "https://ggauravky.vercel.app/full-stack-development",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Full Stack Development services \u2014 Gaurav Kumar Yadav",
+      "title_len": 52,
+      "meta_description": "End-to-end development from UI to APIs with practical product thinking, deployment support, and production readiness. Offered by Gaurav Kumar Yadav, Lucknow.",
+      "desc_len": 157,
+      "h1": [
+        "Full Stack Development"
+      ],
+      "h1_count": 1,
+      "word_count": 83,
+      "canonical": "https://ggauravky.vercel.app/full-stack-development",
+      "inlinks": 1,
+      "outlinks": 9,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "Service",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/journey",
+      "final_url": "https://ggauravky.vercel.app/journey",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Journey \u2014 Gaurav Kumar Yadav",
+      "title_len": 28,
+      "meta_description": "Internships, workshops, hackathons, conferences, certifications and industrial visits from the path of Gaurav Kumar Yadav, an AI/ML and web developer.",
+      "desc_len": 150,
+      "h1": [
+        "Journey"
+      ],
+      "h1_count": 1,
+      "word_count": 306,
+      "canonical": "https://ggauravky.vercel.app/journey",
+      "inlinks": 40,
+      "outlinks": 7,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/llms.txt",
+      "final_url": "https://ggauravky.vercel.app/llms.txt",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": null,
+      "title_len": 0,
+      "meta_description": null,
+      "desc_len": 0,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 0,
+      "canonical": null,
+      "inlinks": 1,
+      "outlinks": 0,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects",
+      "final_url": "https://ggauravky.vercel.app/projects",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Projects and case studies \u2014 Gaurav Kumar Yadav",
+      "title_len": 46,
+      "meta_description": "Case studies by Gaurav Kumar Yadav, a BCA student at BBDU Lucknow: AI/ML and web development projects built with Python, React, Node.js and the MERN stack.",
+      "desc_len": 155,
+      "h1": [
+        "Projects"
+      ],
+      "h1_count": 1,
+      "word_count": 813,
+      "canonical": "https://ggauravky.vercel.app/projects",
+      "inlinks": 40,
+      "outlinks": 33,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "Person",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/aireel-studio",
+      "final_url": "https://ggauravky.vercel.app/projects/aireel-studio",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "AIReel Studio case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 45,
+      "meta_description": "AI-powered video editing platform for content creators. A case study by Gaurav Kumar Yadav. Built with Python, Flask, ffmpeg, ElevenLabs API.",
+      "desc_len": 141,
+      "h1": [
+        "AIReel Studio"
+      ],
+      "h1_count": 1,
+      "word_count": 80,
+      "canonical": "https://ggauravky.vercel.app/projects/aireel-studio",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/buildmyteam",
+      "final_url": "https://ggauravky.vercel.app/projects/buildmyteam",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "BuildMyTeam case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 43,
+      "meta_description": "Production-oriented collaboration platform for colleges to manage hackathons, team formation, join requests, and team workspaces with secure role-based access.",
+      "desc_len": 159,
+      "h1": [
+        "BuildMyTeam"
+      ],
+      "h1_count": 1,
+      "word_count": 59,
+      "canonical": "https://ggauravky.vercel.app/projects/buildmyteam",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/custom-captcha-generator",
+      "final_url": "https://ggauravky.vercel.app/projects/custom-captcha-generator",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Custom CAPTCHA Generator case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 56,
+      "meta_description": "A secure and interactive CAPTCHA generator with random character generation and real-time verification. Built with HTML5, CSS3, JavaScript, FontAwesome.",
+      "desc_len": 152,
+      "h1": [
+        "Custom CAPTCHA Generator"
+      ],
+      "h1_count": 1,
+      "word_count": 81,
+      "canonical": "https://ggauravky.vercel.app/projects/custom-captcha-generator",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel",
+      "final_url": "https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Dev Portfolio Admin Panel case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 57,
+      "meta_description": "Blazing-fast admin panel for managing portfolio backend data \u2014 contact messages, newsletter subscriptions \u2014 with JWT auth. Built with React, Node.js, Express.",
+      "desc_len": 158,
+      "h1": [
+        "Dev Portfolio Admin Panel"
+      ],
+      "h1_count": 1,
+      "word_count": 90,
+      "canonical": "https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/dishdash",
+      "final_url": "https://ggauravky.vercel.app/projects/dishdash",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "DishDash case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 40,
+      "meta_description": "A responsive and animated food delivery website with seamless UI/UX and interactivity. A case study by Gaurav Kumar Yadav. Built with HTML5, CSS3, JavaScript.",
+      "desc_len": 158,
+      "h1": [
+        "DishDash"
+      ],
+      "h1_count": 1,
+      "word_count": 83,
+      "canonical": "https://ggauravky.vercel.app/projects/dishdash",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/fire-detection-alert-system",
+      "final_url": "https://ggauravky.vercel.app/projects/fire-detection-alert-system",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Fire Detection Alert System case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 59,
+      "meta_description": "Real-time computer-vision fire detection pipeline that analyzes webcam streams and triggers instant audio alerts using multi-stage confirmation logic.",
+      "desc_len": 150,
+      "h1": [
+        "Fire Detection Alert System"
+      ],
+      "h1_count": 1,
+      "word_count": 57,
+      "canonical": "https://ggauravky.vercel.app/projects/fire-detection-alert-system",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/flappy-bird-game",
+      "final_url": "https://ggauravky.vercel.app/projects/flappy-bird-game",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Flappy Bird Game case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 48,
+      "meta_description": "A fun browser-based Flappy Bird clone built using HTML, CSS, and JavaScript. Features smooth gameplay, gravity mechanics, collision detection, score tracking.",
+      "desc_len": 158,
+      "h1": [
+        "Flappy Bird Game"
+      ],
+      "h1_count": 1,
+      "word_count": 80,
+      "canonical": "https://ggauravky.vercel.app/projects/flappy-bird-game",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/focusguard",
+      "final_url": "https://ggauravky.vercel.app/projects/focusguard",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "FocusGuard case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 42,
+      "meta_description": "AI-powered real-time attention monitor that detects sustained phone-looking behavior from webcam input. By Gaurav Kumar Yadav. Built with Python, OpenCV.",
+      "desc_len": 153,
+      "h1": [
+        "FocusGuard"
+      ],
+      "h1_count": 1,
+      "word_count": 79,
+      "canonical": "https://ggauravky.vercel.app/projects/focusguard",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/glass-morphism-calculator",
+      "final_url": "https://ggauravky.vercel.app/projects/glass-morphism-calculator",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Glass-Morphism Calculator case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 57,
+      "meta_description": "A beautiful, responsive calculator with glass-morphism design and full functionality. Features backdrop blur effects, smooth animations. By Gaurav Kumar Yadav.",
+      "desc_len": 159,
+      "h1": [
+        "Glass-Morphism Calculator"
+      ],
+      "h1_count": 1,
+      "word_count": 87,
+      "canonical": "https://ggauravky.vercel.app/projects/glass-morphism-calculator",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/insightaudio",
+      "final_url": "https://ggauravky.vercel.app/projects/insightaudio",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "InsightAudio case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 44,
+      "meta_description": "Autonomous AI Meeting Assistant & Video Intelligence Platform. A case study by Gaurav Kumar Yadav. Built with Python, Streamlit, OpenAI Whisper, Sarvam AI API.",
+      "desc_len": 159,
+      "h1": [
+        "InsightAudio"
+      ],
+      "h1_count": 1,
+      "word_count": 98,
+      "canonical": "https://ggauravky.vercel.app/projects/insightaudio",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/instax",
+      "final_url": "https://ggauravky.vercel.app/projects/instax",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "InstaX case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 38,
+      "meta_description": "High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM, Neon PostgreSQL. A case study by Gaurav Kumar Yadav.",
+      "desc_len": 160,
+      "h1": [
+        "InstaX"
+      ],
+      "h1_count": 1,
+      "word_count": 101,
+      "canonical": "https://ggauravky.vercel.app/projects/instax",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/kanoon-mate",
+      "final_url": "https://ggauravky.vercel.app/projects/kanoon-mate",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Kanoon-Mate AI Legal Assistance Platform case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 72,
+      "meta_description": "An end-to-end, production-ready legal AI platform designed to break down legal barriers for Indian citizens. By Gaurav Kumar Yadav. Built with React, Vite.",
+      "desc_len": 155,
+      "h1": [
+        "Kanoon-Mate AI Legal Assistance Platform"
+      ],
+      "h1_count": 1,
+      "word_count": 130,
+      "canonical": "https://ggauravky.vercel.app/projects/kanoon-mate",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/mern-linkedin-clone",
+      "final_url": "https://ggauravky.vercel.app/projects/mern-linkedin-clone",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "LinkedIn Clone (MERN Stack) case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 59,
+      "meta_description": "Comprehensive professional networking platform built with the MERN stack. Features secure JWT authentication, user profile setup. By Gaurav Kumar Yadav.",
+      "desc_len": 152,
+      "h1": [
+        "LinkedIn Clone (MERN Stack)"
+      ],
+      "h1_count": 1,
+      "word_count": 111,
+      "canonical": "https://ggauravky.vercel.app/projects/mern-linkedin-clone",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/mern-product-store",
+      "final_url": "https://ggauravky.vercel.app/projects/mern-product-store",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "MERN Product Store case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 50,
+      "meta_description": "Modern e-commerce product management system with CRUD operations, dark/light mode toggle, smooth Framer Motion animations. Built with React, Node.js, MongoDB.",
+      "desc_len": 158,
+      "h1": [
+        "MERN Product Store"
+      ],
+      "h1_count": 1,
+      "word_count": 86,
+      "canonical": "https://ggauravky.vercel.app/projects/mern-product-store",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/notes-app",
+      "final_url": "https://ggauravky.vercel.app/projects/notes-app",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Notes App case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 41,
+      "meta_description": "Full-featured notes application with add, edit, delete functionality. A case study by Gaurav Kumar Yadav. Built with React, Node.js, Express, MongoDB.",
+      "desc_len": 150,
+      "h1": [
+        "Notes App"
+      ],
+      "h1_count": 1,
+      "word_count": 79,
+      "canonical": "https://ggauravky.vercel.app/projects/notes-app",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/pdf-to-audio-book",
+      "final_url": "https://ggauravky.vercel.app/projects/pdf-to-audio-book",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "PDF to Audio Book case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 49,
+      "meta_description": "A Python tool that converts PDF documents into audiobooks using text-to-speech. A case study by Gaurav Kumar Yadav. Built with Python, PyPDF2, pyttsx3, gTTS.",
+      "desc_len": 157,
+      "h1": [
+        "PDF to Audio Book"
+      ],
+      "h1_count": 1,
+      "word_count": 88,
+      "canonical": "https://ggauravky.vercel.app/projects/pdf-to-audio-book",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/python-grocery-store",
+      "final_url": "https://ggauravky.vercel.app/projects/python-grocery-store",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Python Grocery Store Application case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 64,
+      "meta_description": "A full-stack grocery store management system built using Python, Flask, and MySQL with frontend integration. A case study by Gaurav Kumar Yadav.",
+      "desc_len": 144,
+      "h1": [
+        "Python Grocery Store Application"
+      ],
+      "h1_count": 1,
+      "word_count": 84,
+      "canonical": "https://ggauravky.vercel.app/projects/python-grocery-store",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant",
+      "final_url": "https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "RAG-Based AI Teaching Assistant case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 63,
+      "meta_description": "A high-performance Retrieval-Augmented Generation (RAG) system built specifically for video course lecture processing. A case study by Gaurav Kumar Yadav.",
+      "desc_len": 154,
+      "h1": [
+        "RAG-Based AI Teaching Assistant"
+      ],
+      "h1_count": 1,
+      "word_count": 106,
+      "canonical": "https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/real-time-chat-app",
+      "final_url": "https://ggauravky.vercel.app/projects/real-time-chat-app",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Real-Time Chat App case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 50,
+      "meta_description": "Full-stack chat application with JWT authentication, Socket.IO for real-time messaging, online/offline status, and Cloudinary image uploads.",
+      "desc_len": 140,
+      "h1": [
+        "Real-Time Chat App"
+      ],
+      "h1_count": 1,
+      "word_count": 87,
+      "canonical": "https://ggauravky.vercel.app/projects/real-time-chat-app",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/shopease",
+      "final_url": "https://ggauravky.vercel.app/projects/shopease",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "ShopEase case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 40,
+      "meta_description": "A responsive e-commerce shopping website with product browsing, cart management, and modern UI/UX design. Built with HTML5, CSS3, JavaScript, Responsive Design.",
+      "desc_len": 160,
+      "h1": [
+        "ShopEase"
+      ],
+      "h1_count": 1,
+      "word_count": 83,
+      "canonical": "https://ggauravky.vercel.app/projects/shopease",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/smart-lms",
+      "final_url": "https://ggauravky.vercel.app/projects/smart-lms",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Smart LMS (SaaS Platform) case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 57,
+      "meta_description": "Full-stack SaaS Learning Management System built with React, Redux Toolkit, Tailwind CSS, Node.js, Express, MongoDB, Google OAuth 2.0, Razorpay payment gateway.",
+      "desc_len": 160,
+      "h1": [
+        "Smart LMS (SaaS Platform)"
+      ],
+      "h1_count": 1,
+      "word_count": 103,
+      "canonical": "https://ggauravky.vercel.app/projects/smart-lms",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/smartmess",
+      "final_url": "https://ggauravky.vercel.app/projects/smartmess",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "SmartMess case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 41,
+      "meta_description": "Comprehensive hostel mess management platform with real-time menu visibility, digital attendance. A case study by Gaurav Kumar Yadav. Built with React, Node.js.",
+      "desc_len": 160,
+      "h1": [
+        "SmartMess"
+      ],
+      "h1_count": 1,
+      "word_count": 82,
+      "canonical": "https://ggauravky.vercel.app/projects/smartmess",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/spotify-clone",
+      "final_url": "https://ggauravky.vercel.app/projects/spotify-clone",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Spotify Clone case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 45,
+      "meta_description": "Full-featured audio streaming and social music platform built with React, Node.js, Express, MongoDB, Socket.io, Cloudinary CDN, and Redux.",
+      "desc_len": 138,
+      "h1": [
+        "Spotify Clone"
+      ],
+      "h1_count": 1,
+      "word_count": 107,
+      "canonical": "https://ggauravky.vercel.app/projects/spotify-clone",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/taskmaster-pro",
+      "final_url": "https://ggauravky.vercel.app/projects/taskmaster-pro",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "TaskMaster Pro - Advanced Todo App case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 66,
+      "meta_description": "A comprehensive, modern todo list application with dark mode, focus timer, and AI-inspired features. A case study by Gaurav Kumar Yadav. Built with HTML5, CSS3.",
+      "desc_len": 160,
+      "h1": [
+        "TaskMaster Pro - Advanced Todo App"
+      ],
+      "h1_count": 1,
+      "word_count": 100,
+      "canonical": "https://ggauravky.vercel.app/projects/taskmaster-pro",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/truecert",
+      "final_url": "https://ggauravky.vercel.app/projects/truecert",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "TrueCert case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 40,
+      "meta_description": "Secure digital certificate issuance and verification platform with QR-based public validation, tamper detection, analytics, and issuer dashboard workflows.",
+      "desc_len": 155,
+      "h1": [
+        "TrueCert"
+      ],
+      "h1_count": 1,
+      "word_count": 53,
+      "canonical": "https://ggauravky.vercel.app/projects/truecert",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/projects/ziplink",
+      "final_url": "https://ggauravky.vercel.app/projects/ziplink",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "ZipLink case study \u2014 Gaurav Kumar Yadav",
+      "title_len": 39,
+      "meta_description": "A full-stack URL shortener project built with Flask, SQLite, Tailwind CSS, and Jinja2. A case study by Gaurav Kumar Yadav.",
+      "desc_len": 122,
+      "h1": [
+        "ZipLink"
+      ],
+      "h1_count": 1,
+      "word_count": 85,
+      "canonical": "https://ggauravky.vercel.app/projects/ziplink",
+      "inlinks": 1,
+      "outlinks": 8,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "SoftwareSourceCode",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/services",
+      "final_url": "https://ggauravky.vercel.app/services",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Services \u2014 Gaurav Kumar Yadav",
+      "title_len": 29,
+      "meta_description": "Work with Gaurav Kumar Yadav on frontend, backend, full-stack and AI or data science projects. Practical remote development services from Lucknow, India.",
+      "desc_len": 153,
+      "h1": [
+        "Services"
+      ],
+      "h1_count": 1,
+      "word_count": 121,
+      "canonical": "https://ggauravky.vercel.app/services",
+      "inlinks": 40,
+      "outlinks": 11,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "Person",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://ggauravky.vercel.app/skills",
+      "final_url": "https://ggauravky.vercel.app/skills",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Skills \u2014 Gaurav Kumar Yadav",
+      "title_len": 27,
+      "meta_description": "Technical skills of Gaurav Kumar Yadav: Python, AI/ML and data science with Pandas and NumPy, plus React, Node.js, MongoDB and modern full-stack web tools.",
+      "desc_len": 155,
+      "h1": [
+        "Skills"
+      ],
+      "h1_count": 1,
+      "word_count": 148,
+      "canonical": "https://ggauravky.vercel.app/skills",
+      "inlinks": 40,
+      "outlinks": 7,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    }
+  ]
+}

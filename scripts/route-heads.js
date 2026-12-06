@@ -37,6 +37,7 @@ import { getBlogBySlug, getPublishedBlogs } from '../src/data/blogsData.js'
 import { servicesData } from '../src/data/servicesData.js'
 import { skillGroups } from '../src/data/skillsData.js'
 import { journeyData } from '../src/data/journeyData.js'
+import { FOCUS, NOW, STEPS } from '../src/data/aboutData.js'
 
 const MARKER = '<!-- seo-head -->'
 const START = '<!--seo:start-->'
@@ -134,6 +135,21 @@ const NAV = [
     ['/journey', 'Journey'], ['/blog', 'Engineering Notes'], ['/contact', 'Contact'], ['/services', 'Services'],
 ]
 
+// The footer's secondary links (src/components/Footer.jsx) plus /support. All
+// are in the sitemap; without them the no-JS document left these URLs orphaned.
+const SECONDARY_NAV = [
+    ['/updates', 'Updates'], ['/support', 'Support'], ['/privacy', 'Privacy Policy'],
+    ['/terms', 'Terms of Service'], ['/refund', 'Refund Policy'],
+]
+
+// Up to three other case studies that share a category with this one, by rank.
+function relatedProjects(project) {
+    const cats = new Set(project.categories || [])
+    return RANKED_PROJECTS
+        .filter((p) => p.slug !== project.slug && (p.categories || []).some((c) => cats.has(c)))
+        .slice(0, 3)
+}
+
 const link = (href, label) => `<a href="${esc(href.startsWith('/') ? absoluteUrl(href) : href)}">${esc(label)}</a>`
 const list = (items) => (items.length ? `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>` : '')
 const section = (title, items) => (items.length ? `<h2>${esc(title)}</h2>${list(items)}` : '')
@@ -202,9 +218,21 @@ function routeContent(seo) {
             hasUrl(project.demo) ? link(project.demo, 'Live demo') : null,
             link('/projects', 'All projects'),
         ].filter(Boolean)
+        // The same case-study sections ProjectDetail.jsx renders, in its order.
+        const prose = (title, text) => (text ? `<h2>${esc(title)}</h2><p>${esc(text)}</p>` : '')
+        const team = project.isCollaborative && project.team?.length
+            ? section('Team', project.team.map((m) => `${esc(m.name)}, ${esc(m.role)}`))
+            : ''
         return (project.description && project.description !== seo.description ? `<p>${esc(project.description)}</p>` : '')
+            + prose('Problem', project.problem)
+            + team
+            + prose('What it does', project.solution)
+            + prose('Architecture', project.architecture)
+            + section('Key decisions', (project.keyDecisions || []).map(esc))
+            + section('What I learned', (project.lessonsLearned || []).map(esc))
             + section('Tech stack', (project.techStack || []).map(esc))
             + section('Links', links)
+            + section('Related projects', relatedProjects(project).map((p) => `${link(`/projects/${p.slug}`, p.title)}: ${esc(projectSummary(p))}`))
     }
     if (p === '/blog') {
         return section('Articles', getPublishedBlogs().map((blog) => `${link(`/blog/${blog.slug}`, blog.title)}: ${esc(blog.excerpt || '')}`))
@@ -217,7 +245,10 @@ function routeContent(seo) {
         return byline
             + `<article>${articleText(blog)}</article>`
             + `<h2>About the author</h2><p>${link('/about', NAME)}, ${esc(AUTHOR_BIO)}</p>`
-            + list([link('/blog', 'All Engineering Notes')])
+            + section('More Engineering Notes', getPublishedBlogs()
+                .filter((b) => b.slug !== blog.slug)
+                .map((b) => `${link(`/blog/${b.slug}`, b.title)}: ${esc(b.excerpt || '')}`))
+            + list([link('/blog', 'All Engineering Notes'), link('/projects', 'Projects')])
     }
     if (p === '/services') {
         return section('Services', servicesData.map((service) => `${link(service.path, service.title)} (${esc(service.priceLabel)}): ${esc(service.summary)}`))
@@ -231,6 +262,12 @@ function routeContent(seo) {
     if (p === '/skills') {
         return skillGroups.map((group) => `<h2>${esc(group.title)}</h2>`
             + list(group.categories.map((c) => `${esc(c.title)}: ${c.skills.map(esc).join(', ')}`))).join('')
+    }
+    if (p === '/about') {
+        return section('Now', NOW.map((item) => `${esc(item.label)}: ${esc(item.title)}, ${esc(item.org)} (${esc(item.meta)}). ${esc(item.status)}.`))
+            + FOCUS.map((area) => `<h2>${esc(`What I build: ${area.label}`)}</h2>${list(area.items.map(esc))}`).join('')
+            + `<h2>How I work</h2><ol>${STEPS.map(([verb, detail]) => `<li>${esc(verb)} ${esc(detail)}</li>`).join('')}</ol>`
+            + list([link('/journey', 'The full journey'), link('/projects', 'Projects'), link('/skills', 'Skills')])
     }
     if (p === '/journey') {
         return section('Milestones', journeyData.map((entry) => `${esc(entry.title)}${entry.organization ? `, ${esc(entry.organization)}` : ''}${entry.dateLabel ? ` (${esc(entry.dateLabel)})` : ''}`))
@@ -246,6 +283,7 @@ function renderNoscript(seo) {
         + `<p>${esc(seo.description)}</p>`
         + (seo.noindex ? '' : routeContent(seo))
         + `<ul>${NAV.map(([href, label]) => `<li><a href="${absoluteUrl(href)}">${label}</a></li>`).join('')}</ul>`
+        + `<ul>${SECONDARY_NAV.map(([href, label]) => `<li><a href="${absoluteUrl(href)}">${label}</a></li>`).join('')}</ul>`
         + '</noscript>'
 }
 

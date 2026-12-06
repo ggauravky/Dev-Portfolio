@@ -1,0 +1,64 @@
+{
+  "url": "https://ggauravky.vercel.app/about",
+  "total_blocks_analyzed": 1,
+  "average_citability_score": 53.0,
+  "optimal_length_passages": 0,
+  "grade_distribution": {
+    "A": 0,
+    "B": 0,
+    "C": 1,
+    "D": 0,
+    "F": 0
+  },
+  "top_5_citable": [
+    {
+      "heading": "About",
+      "word_count": 26,
+      "total_score": 53,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 15,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Gaurav Kumar Yadav is a BCA student at BBD University, Lucknow, specialising in AI and Data Science and working as a FullStack Intern at Ashoksoft Technologies."
+    }
+  ],
+  "bottom_5_citable": [
+    {
+      "heading": "About",
+      "word_count": 26,
+      "total_score": 53,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 15,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Gaurav Kumar Yadav is a BCA student at BBD University, Lucknow, specialising in AI and Data Science and working as a FullStack Intern at Ashoksoft Technologies."
+    }
+  ],
+  "all_blocks": [
+    {
+      "heading": "About",
+      "word_count": 26,
+      "total_score": 53,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 15,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Gaurav Kumar Yadav is a BCA student at BBD University, Lucknow, specialising in AI and Data Science and working as a FullStack Intern at Ashoksoft Technologies."
+    }
+  ]
+}

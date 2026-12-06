@@ -34,13 +34,13 @@ function ArticleShare({ title }) {
   return (
     <div className="article-share" role="group" aria-label="Share this article">
       <span className="article-share-label">Share</span>
-      <a href={`https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share this article on X or Twitter">
+      <a href={`https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share this article on X / Twitter">
         <span>X / Twitter</span>
       </a>
       <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share this article on LinkedIn">
         <span>LinkedIn</span>
       </a>
-      <button type="button" onClick={copyLink} aria-label="Copy article link">
+      <button type="button" onClick={copyLink}>
         <Link2 size={16} aria-hidden="true" />
         <span aria-live="polite">{copyLabel}</span>
       </button>

@@ -342,7 +342,8 @@ function Dock() {
                         className="dock-trigger"
                         aria-expanded={open}
                         aria-controls="dock-menu"
-                        aria-label={`Open menu. Current page: ${page.name}`}
+                        // Starts with the visible label (WCAG 2.5.3 label in name).
+                        aria-label={`${page.index} / ${page.name}: open menu`}
                         onClick={onTrigger}
                         onPointerEnter={onTriggerEnter}
                     >

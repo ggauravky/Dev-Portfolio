@@ -97,7 +97,7 @@
       "description": "A beautiful responsive calculator with glass-morphism design, backdrop blur effects, smooth animations, keyboard support, and full mathematical operations. Showcases advanced CSS techniques including Grid and custom properties.",
       "techStack": ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
       "categories": ["Frontend"],
-      "github": "https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/calculator",
+      "github": "",
       "demo": "https://gkycalculator.netlify.app/"
     },
     {
@@ -106,7 +106,7 @@
       "description": "A secure interactive CAPTCHA generator with random character generation, real-time verification, textured background overlay, reload functionality, and instant verification feedback.",
       "techStack": ["HTML5", "CSS3", "JavaScript", "FontAwesome"],
       "categories": ["Frontend"],
-      "github": "https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/captcha-generator",
+      "github": "",
       "demo": "https://gcapcha.netlify.app/"
     },
     {
@@ -115,7 +115,7 @@
       "description": "A comprehensive modern todo application with dark mode, Pomodoro focus timer, natural language input processing, drag-and-drop task management, advanced filtering, search, and statistics tracking.",
       "techStack": ["HTML5", "CSS3", "JavaScript", "Local Storage", "Responsive Design"],
       "categories": ["Frontend"],
-      "github": "https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/Todo%20List%20-%20Advanced",
+      "github": "",
       "demo": "https://gtodolista.netlify.app/"
     },
     {
@@ -124,7 +124,7 @@
       "description": "A browser-based Flappy Bird clone with smooth gameplay, gravity mechanics, collision detection, score tracking, and Canvas API-based rendering. Demonstrates JavaScript game logic and animations.",
       "techStack": ["HTML5", "CSS3", "JavaScript", "Canvas API"],
       "categories": ["Frontend"],
-      "github": "https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/flappy-bird",
+      "github": "",
       "demo": "https://flappy-bird-game-gaurav.netlify.app/"
     },
     {
@@ -133,7 +133,7 @@
       "description": "A Python tool that converts PDF documents into audiobooks using text-to-speech. Extracts text and converts it to natural-sounding speech — designed for students and researchers who prefer listening.",
       "techStack": ["Python", "PyPDF2", "pyttsx3", "gTTS"],
       "categories": ["Python"],
-      "github": "https://github.com/ggauravky/My-all-Python-Projects-/tree/main/PDF_to_Audio_Book_using_Python",
+      "github": "",
       "demo": "#"
     },
     {
@@ -142,7 +142,7 @@
       "description": "A responsive e-commerce shopping website with product browsing, cart management, promotional banners, newsletter popup, and modern UI/UX design principles with accessibility support.",
       "techStack": ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
       "categories": ["Frontend"],
-      "github": "https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/ecommerce-website-master",
+      "github": "",
       "demo": "https://gshoppingweb.netlify.app/"
     },
     {
@@ -151,7 +151,7 @@
       "description": "A responsive animated food delivery website with an interactive meal catalog, add-to-cart functionality, animated navigation, and a secure login/registration system. Built mobile-first using CSS Grid and Flexbox.",
       "techStack": ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
       "categories": ["Frontend"],
-      "github": "https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/food-delivery",
+      "github": "",
       "demo": "https://gfooddelievery.netlify.app/"
     },
     {
@@ -160,8 +160,8 @@
       "description": "A full-stack grocery store management system built with Python, Flask, and MySQL. Follows three-tier architecture with product management, customer orders, stock updates, and a live deployed demo.",
       "techStack": ["Python", "Flask", "MySQL", "HTML5", "CSS3", "JavaScript"],
       "categories": ["Full Stack", "Python"],
-      "github": "https://github.com/ggauravky/python-grocery-store",
-      "demo": "https://gauravky.pythonanywhere.com/static/index.html"
+      "github": "",
+      "demo": ""
     }
   ],
   "blogs": [

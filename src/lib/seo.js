@@ -97,6 +97,9 @@ export const PERSON = {
     // university is an affiliation, not alumniOf, and the degree is no credential.
     // Add alumniOf and a degree credential only once the degree is awarded.
     affiliation: BBDU,
+    // Current role (journeyData 'ashoksoft-fullstack-intern-2026', Aug 2026 – present).
+    // Remove when that entry ends.
+    worksFor: { '@type': 'Organization', name: 'Ashoksoft Technologies' },
     // Completed programme (journeyData 'iitmandi-ai-minor-2025', March 2025).
     hasCredential: {
         '@type': 'EducationalOccupationalCredential',

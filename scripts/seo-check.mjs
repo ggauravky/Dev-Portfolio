@@ -18,6 +18,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { journeyData } from '../src/data/journeyData.js'
+import { projectsData } from '../src/data/projectsData.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -111,6 +112,7 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim(
 if (!locs.length) fail('sitemap.xml', 'no <loc> entries')
 if (new Set(locs).size !== locs.length) fail('sitemap.xml', 'duplicate <loc> entries')
 
+const linkedFromElsewhere = new Set()
 const seenTitles = new Map()
 const seenDescriptions = new Map()
 
@@ -153,6 +155,16 @@ for (const loc of locs) {
         const target = new URL(decode(href), loc)
         if (target.origin !== SITE || target.pathname.startsWith('/api/')) continue
         if (!pageOrFileExists(target.pathname)) fail(route, `internal link to ${target.pathname} has no page`)
+        if (target.pathname !== new URL(loc).pathname) linkedFromElsewhere.add(target.pathname.replace(/\/$/, '') || '/')
+    }
+
+    // A case study's no-JS copy carries its sections (most AI crawlers run no JS).
+    const project = projectsData.find((p) => route === `/projects/${p.slug}`)
+    if (project) {
+        const text = textOf(markup)
+        for (const field of ['problem', 'solution']) {
+            if (project[field] && !text.includes(textOf(project[field]))) fail(route, `no-JS copy is missing the case study's ${field}`)
+        }
     }
 
     const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
@@ -186,6 +198,24 @@ for (const loc of locs) {
             if (size > SHARE_IMAGE_MAX_BYTES) fail(route, `${label} (max 5 MB)`)
             else if (size > SHARE_IMAGE_WARN_BYTES) warnings.push(`${route}: ${label}`)
         }
+    }
+}
+
+// Every sitemap URL is linked from another prerendered page, so crawlers that
+// read the HTML without running JS can reach it (no orphans).
+for (const loc of locs) {
+    const pathname = new URL(loc).pathname.replace(/\/$/, '') || '/'
+    if (pathname !== '/' && !linkedFromElsewhere.has(pathname)) fail(pathname, 'orphan: no other prerendered page links to it')
+}
+
+// robots.txt: a crawler obeys only the most specific group naming it (RFC 9309),
+// so every group must carry the same /api/ and /admin rules.
+const robotsTxt = fs.readFileSync(path.join(root, 'public', 'robots.txt'), 'utf8')
+const robotGroups = robotsTxt.split(/\r?\n(?:\s*\r?\n)+/).filter((g) => /^User-agent:/im.test(g))
+for (const group of robotGroups) {
+    const agents = [...group.matchAll(/^User-agent:\s*(\S+)/gim)].map((m) => m[1]).join(', ')
+    for (const rule of ['Disallow: /api/', 'Disallow: /admin', 'Allow: /api/content']) {
+        if (!new RegExp(`^${rule.replace(/[/]/g, '\\/')}\\s*$`, 'im').test(group)) fail('robots.txt', `group "${agents}" lacks "${rule}"`)
     }
 }
 
