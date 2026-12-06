@@ -1,0 +1,514 @@
+{
+  "url": "https://ggauravky.vercel.app/blog/uber-system-design",
+  "total_blocks_analyzed": 23,
+  "average_citability_score": 43.9,
+  "optimal_length_passages": 1,
+  "grade_distribution": {
+    "A": 0,
+    "B": 0,
+    "C": 12,
+    "D": 4,
+    "F": 7
+  },
+  "top_5_citable": [
+    {
+      "heading": "Where Kafka fits",
+      "word_count": 110,
+      "total_score": 60,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 19,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 3
+      },
+      "preview": "Apache Kafka is useful when many services need to react to the same event. For example, a driver-location event might be consumed by a location processor, an analytics service, and..."
+    },
+    {
+      "heading": "2. Capacity estimation: the location stream is the hard part",
+      "word_count": 136,
+      "total_score": 57,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 23,
+        "self_containment": 22,
+        "structural_readability": 12,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "A useful first step in system design is to estimate how much work the system receives. The figures below are a learning exercise, not Uber\u2019s published live traffic numbers. Assume..."
+    },
+    {
+      "heading": "6. K-ring search: expanding the search area",
+      "word_count": 102,
+      "total_score": 57,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 22,
+        "structural_readability": 5,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "What if no suitable driver is available in the rider\u2019s current H3 cell? The search can gradually expand into surrounding cells. Distance 0: check the rider\u2019s current cell.Distance 1: check..."
+    },
+    {
+      "heading": "Why is ride sharing a system-design challenge?",
+      "word_count": 68,
+      "total_score": 54,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 12,
+        "structural_readability": 12,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Booking a cab looks simple: open the app, choose a destination, and request a ride. Behind that button, several services must work together to find an available driver, estimate arrival..."
+    },
+    {
+      "heading": "7. Avoiding a double match with atomic reservations",
+      "word_count": 112,
+      "total_score": 54,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 24,
+        "self_containment": 22,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Two riders may try to book the same available driver at nearly the same moment. If two dispatch workers both read \u201cavailable\u201d before either updates the state, both might send..."
+    }
+  ],
+  "bottom_5_citable": [
+    {
+      "heading": "9. Dynamic pricing and ETA: two related problems",
+      "word_count": 28,
+      "total_score": 20,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 3,
+        "self_containment": 12,
+        "structural_readability": 5,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Ride-sharing demand changes quickly. A railway station, heavy rain, or a large event can bring many more ride requests into one area than the number of available drivers."
+    },
+    {
+      "heading": "3. Client, edge, and real-time communication",
+      "word_count": 25,
+      "total_score": 23,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 6,
+        "self_containment": 12,
+        "structural_readability": 5,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Riders and drivers need frequent status updates: driver accepted, driver arriving, trip started, and trip completed. Repeatedly refreshing a screen would be a poor experience."
+    },
+    {
+      "heading": "About the author",
+      "word_count": 26,
+      "total_score": 25,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 0,
+        "self_containment": 15,
+        "structural_readability": 8,
+        "statistical_density": 2,
+        "uniqueness_signals": 0
+      },
+      "preview": "Gaurav Kumar Yadav, AI/ML and Full Stack Developer from Lucknow, India, and a BCA student at BBD University, writing about software architecture, AI and practical engineering."
+    },
+    {
+      "heading": "Candidate selection",
+      "word_count": 33,
+      "total_score": 27,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 8,
+        "self_containment": 17,
+        "structural_readability": 2,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Gather available drivers from nearby geographic cells.Remove stale, unavailable, or unsuitable candidates.Estimate pickup time using the road network rather than distance alone.Rank candidates using constraints such as ETA, trip preferences,..."
+    },
+    {
+      "heading": "Uber System Design: How Ride Sharing Apps like Uber, Lyft Works at Scale",
+      "word_count": 30,
+      "total_score": 28,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 7,
+        "self_containment": 17,
+        "structural_readability": 2,
+        "statistical_density": 2,
+        "uniqueness_signals": 0
+      },
+      "preview": "What happens after you tap \u201cBook Ride\u201d? Learn how a scalable ride-sharing platform can find nearby drivers, match requests, and handle millions of moving parts. By Gaurav Kumar Yadav, 2026-10-13."
+    }
+  ],
+  "all_blocks": [
+    {
+      "heading": "Uber System Design: How Ride Sharing Apps like Uber, Lyft Works at Scale",
+      "word_count": 30,
+      "total_score": 28,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 7,
+        "self_containment": 17,
+        "structural_readability": 2,
+        "statistical_density": 2,
+        "uniqueness_signals": 0
+      },
+      "preview": "What happens after you tap \u201cBook Ride\u201d? Learn how a scalable ride-sharing platform can find nearby drivers, match requests, and handle millions of moving parts. By Gaurav Kumar Yadav, 2026-10-13."
+    },
+    {
+      "heading": "Why is ride sharing a system-design challenge?",
+      "word_count": 68,
+      "total_score": 54,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 12,
+        "structural_readability": 12,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Booking a cab looks simple: open the app, choose a destination, and request a ride. Behind that button, several services must work together to find an available driver, estimate arrival..."
+    },
+    {
+      "heading": "1. From a ride request to a confirmed trip",
+      "word_count": 96,
+      "total_score": 32,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 8,
+        "self_containment": 16,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Think of the booking process as a short chain of decisions: The rider app sends a pickup location, destination, and ride request.An API layer authenticates the request and sends it..."
+    },
+    {
+      "heading": "2. Capacity estimation: the location stream is the hard part",
+      "word_count": 136,
+      "total_score": 57,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 23,
+        "self_containment": 22,
+        "structural_readability": 12,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "A useful first step in system design is to estimate how much work the system receives. The figures below are a learning exercise, not Uber\u2019s published live traffic numbers. Assume..."
+    },
+    {
+      "heading": "Hot data vs. long-term history",
+      "word_count": 100,
+      "total_score": 53,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 23,
+        "self_containment": 22,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Hot state: the most recent driver position and availability are read frequently; an in-memory store such as Redis is one possible choice.Operational records: requests, bookings, and payment state need reliable..."
+    },
+    {
+      "heading": "3. Client, edge, and real-time communication",
+      "word_count": 25,
+      "total_score": 23,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 6,
+        "self_containment": 12,
+        "structural_readability": 5,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Riders and drivers need frequent status updates: driver accepted, driver arriving, trip started, and trip completed. Repeatedly refreshing a screen would be a poor experience."
+    },
+    {
+      "heading": "What the communication layer does",
+      "word_count": 84,
+      "total_score": 35,
+      "grade": "D",
+      "label": "Low Citability",
+      "breakdown": {
+        "answer_block_quality": 8,
+        "self_containment": 19,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "The API gateway handles request routing, authentication checks, and rate limits.The real-time push layer delivers important changes to the correct connected device.The client reconnects or catches up when a mobile..."
+    },
+    {
+      "heading": "Where Kafka fits",
+      "word_count": 110,
+      "total_score": 60,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 19,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 3
+      },
+      "preview": "Apache Kafka is useful when many services need to react to the same event. For example, a driver-location event might be consumed by a location processor, an analytics service, and..."
+    },
+    {
+      "heading": "4. H3: finding nearby drivers without searching the whole city",
+      "word_count": 99,
+      "total_score": 45,
+      "grade": "D",
+      "label": "Low Citability",
+      "breakdown": {
+        "answer_block_quality": 24,
+        "self_containment": 16,
+        "structural_readability": 5,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "A naive design would compare a rider\u2019s GPS coordinates with every online driver. That becomes slow as the number of drivers grows. H3 solves a related problem by dividing the..."
+    },
+    {
+      "heading": "Why hexagons?",
+      "word_count": 57,
+      "total_score": 52,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 14,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "A hexagon has six immediate edge-sharing neighbors, with a more uniform center-to-center distance than the horizontal and diagonal neighbors of a square grid. This makes neighborhood analysis and approximate-radius searches..."
+    },
+    {
+      "heading": "5. The matching engine: choosing a suitable driver",
+      "word_count": 31,
+      "total_score": 43,
+      "grade": "D",
+      "label": "Low Citability",
+      "breakdown": {
+        "answer_block_quality": 21,
+        "self_containment": 14,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Finding a nearby driver is not the same as deciding who should get the ride. The closest car by straight-line distance might be on a one-way road or stuck in..."
+    },
+    {
+      "heading": "Candidate selection",
+      "word_count": 33,
+      "total_score": 27,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 8,
+        "self_containment": 17,
+        "structural_readability": 2,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Gather available drivers from nearby geographic cells.Remove stale, unavailable, or unsuitable candidates.Estimate pickup time using the road network rather than distance alone.Rank candidates using constraints such as ETA, trip preferences,..."
+    },
+    {
+      "heading": "Why bipartite matching matters",
+      "word_count": 77,
+      "total_score": 34,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 8,
+        "self_containment": 14,
+        "structural_readability": 12,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Imagine three riders and three available drivers. Assigning the nearest driver to the first rider might make the remaining riders wait much longer. A matching algorithm can compare several possible..."
+    },
+    {
+      "heading": "Does the system batch requests?",
+      "word_count": 45,
+      "total_score": 52,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 14,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "A design may group requests into very short time windows to compare assignments. The trade-off is clear: a larger batch can improve matching opportunities, but the rider waits longer before..."
+    },
+    {
+      "heading": "6. K-ring search: expanding the search area",
+      "word_count": 102,
+      "total_score": 57,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 22,
+        "structural_readability": 5,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "What if no suitable driver is available in the rider\u2019s current H3 cell? The search can gradually expand into surrounding cells. Distance 0: check the rider\u2019s current cell.Distance 1: check..."
+    },
+    {
+      "heading": "7. Avoiding a double match with atomic reservations",
+      "word_count": 112,
+      "total_score": 54,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 24,
+        "self_containment": 22,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Two riders may try to book the same available driver at nearly the same moment. If two dispatch workers both read \u201cavailable\u201d before either updates the state, both might send..."
+    },
+    {
+      "heading": "8. Persistence: different data, different requirements",
+      "word_count": 124,
+      "total_score": 54,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 24,
+        "self_containment": 22,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "One database should not be forced to handle every workload. Ride-sharing systems have several very different kinds of data. User and trip records: need durable writes, clear relationships, and consistency..."
+    },
+    {
+      "heading": "9. Dynamic pricing and ETA: two related problems",
+      "word_count": 28,
+      "total_score": 20,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 3,
+        "self_containment": 12,
+        "structural_readability": 5,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Ride-sharing demand changes quickly. A railway station, heavy rain, or a large event can bring many more ride requests into one area than the number of available drivers."
+    },
+    {
+      "heading": "Surge pricing",
+      "word_count": 65,
+      "total_score": 45,
+      "grade": "D",
+      "label": "Low Citability",
+      "breakdown": {
+        "answer_block_quality": 23,
+        "self_containment": 17,
+        "structural_readability": 5,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Group supply and demand signals by geographic region.Measure how many drivers and ride requests are currently active.Use pricing rules and models to calculate a location-specific multiplier.Apply product constraints and update..."
+    },
+    {
+      "heading": "ETA prediction",
+      "word_count": 68,
+      "total_score": 51,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 21,
+        "self_containment": 17,
+        "structural_readability": 8,
+        "statistical_density": 2,
+        "uniqueness_signals": 3
+      },
+      "preview": "Estimated arrival time is another important piece. The route distance alone is not enough; road conditions, traffic history, and current conditions can change how long a pickup takes. In practice,..."
+    },
+    {
+      "heading": "10. What makes this architecture difficult at scale?",
+      "word_count": 102,
+      "total_score": 54,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 22,
+        "structural_readability": 2,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Freshness vs. cost: more GPS updates improve live accuracy but increase network and processing load.Fast matches vs. better matches: longer optimization windows can improve assignments but add waiting time.Durability vs...."
+    },
+    {
+      "heading": "Key takeaways",
+      "word_count": 81,
+      "total_score": 54,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 16,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "Use geospatial indexing to narrow the nearby-driver search.Keep the latest location state easy to query; do not confuse it with the event history.Separate real-time messaging, matching decisions, and durable trip..."
+    },
+    {
+      "heading": "About the author",
+      "word_count": 26,
+      "total_score": 25,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 0,
+        "self_containment": 15,
+        "structural_readability": 8,
+        "statistical_density": 2,
+        "uniqueness_signals": 0
+      },
+      "preview": "Gaurav Kumar Yadav, AI/ML and Full Stack Developer from Lucknow, India, and a BCA student at BBD University, writing about software architecture, AI and practical engineering."
+    }
+  ]
+}

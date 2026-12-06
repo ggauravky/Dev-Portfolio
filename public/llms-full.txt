@@ -6,9 +6,10 @@
 
 - Full Name: Gaurav Kumar Yadav
 - Alternate Names: Gaurav Kumar, ggauravky, Gaurav BBDU, Gaurav Kumar Yadav BBDU
-- Professional Title: AI/ML Developer & Web Developer
-- Degree / Institution: BCA Student at BBD University (BBDU), Lucknow, Uttar Pradesh, India
-- Credential: AI and Machine Learning Program Certificate — IIT Mandi x Masai School
+- Professional Title: AI/ML and Full Stack Developer
+- Current Role: Full-stack Developer Intern at Ashoksoft Technologies (August 2026 to present, remote)
+- Degree / Institution: BCA Student at BBD University (BBDU), Lucknow, Uttar Pradesh, India (in progress, expected March 2027)
+- Credential: Minor in Artificial Intelligence — IIT Mandi × NSDC × Masai School (completed March 2025)
 - Portfolio Website: https://ggauravky.vercel.app
 - GitHub: https://github.com/ggauravky
 - LinkedIn: https://www.linkedin.com/in/gauravky/
@@ -206,7 +207,7 @@
 
 ## Blog Articles
 
-- [Uber System Design: How Ride Sharing Apps like Uber, Lyft Works at Scale](https://ggauravky.vercel.app/blog/uber-system-design): What happens after you tap “Book Ride”? Learn how a scalable ride-sharing platform can find nearby drivers, match requests, and handle millions of moving parts.
+- [Uber System Design: How Ride-Sharing Apps Like Uber and Lyft Work at Scale](https://ggauravky.vercel.app/blog/uber-system-design): What happens after you tap “Book Ride”? See how ride-sharing apps find nearby drivers, distribute ride requests among them, and stay fast at scale.
 - [What is MCP? A Simple Guide to the Model Context Protocol](https://ggauravky.vercel.app/blog/what-is-mcp): A beginner-friendly guide to MCP, the open protocol that helps AI assistants connect to tools, data, and useful developer workflows.
 
 ## Services & Collaboration Offerings

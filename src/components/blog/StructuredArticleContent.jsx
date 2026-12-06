@@ -80,10 +80,11 @@ function StructuredArticleContent({ article, onHeadingsChange }) {
         return <h3 key={key} id={subheadingIds.get(block)}>{block.text}</h3>
       case 'metric':
         return (
-          <dl key={key} className="article-metric">
-            <div><dt>{block.label}</dt><dd>{block.value}</dd></div>
-            <p>{block.context}</p>
-          </dl>
+          // A <dl> may only hold dt/dd groups, so the context line sits beside it.
+          <div key={key} className="article-metric">
+            <dl><div><dt>{block.label}</dt><dd>{block.value}</dd></div></dl>
+            {block.context ? <p>{block.context}</p> : null}
+          </div>
         )
       case 'note':
         return (

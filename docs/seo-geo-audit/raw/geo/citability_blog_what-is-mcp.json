@@ -1,0 +1,304 @@
+{
+  "url": "https://ggauravky.vercel.app/blog/what-is-mcp",
+  "total_blocks_analyzed": 9,
+  "average_citability_score": 45.0,
+  "optimal_length_passages": 1,
+  "grade_distribution": {
+    "A": 0,
+    "B": 0,
+    "C": 5,
+    "D": 2,
+    "F": 2
+  },
+  "top_5_citable": [
+    {
+      "heading": "3. How Does MCP Work?",
+      "word_count": 135,
+      "total_score": 60,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 22,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "MCP uses a client-server design with three important parts. The MCP host is the AI application, such as an editor or assistant. Inside the host, an MCP client maintains communication..."
+    },
+    {
+      "heading": "7. Why Does MCP Matter?",
+      "word_count": 100,
+      "total_score": 55,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 17,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "MCP makes it easier to build AI applications that can work with useful systems outside the conversation. Its practical benefits are straightforward: AI applications can integrate with tools and data..."
+    },
+    {
+      "heading": "1. What is MCP?",
+      "word_count": 95,
+      "total_score": 54,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 16,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "MCP stands for Model Context Protocol. It is an open standard that helps AI applications connect to external tools and data in a consistent way. An assistant can use an..."
+    },
+    {
+      "heading": "2. Why Was MCP Needed?",
+      "word_count": 77,
+      "total_score": 54,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 14,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 2
+      },
+      "preview": "Imagine an AI assistant that needs to work with GitHub, a PostgreSQL database, and local files. Without a shared standard, each connection may use different commands, data shapes, authentication rules,..."
+    },
+    {
+      "heading": "5. How Does MCP Send Messages?",
+      "word_count": 92,
+      "total_score": 54,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 16,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "A transport is simply the communication path used to carry messages between an MCP client and server. MCP defines two common standard transports. stdio uses a program\u2019s standard input and..."
+    }
+  ],
+  "bottom_5_citable": [
+    {
+      "heading": "What is MCP? A Simple Guide to the Model Context Protocol",
+      "word_count": 29,
+      "total_score": 18,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 5,
+        "self_containment": 9,
+        "structural_readability": 2,
+        "statistical_density": 2,
+        "uniqueness_signals": 0
+      },
+      "preview": "A beginner-friendly guide to MCP, the open protocol that helps AI assistants connect to tools, data, and useful developer workflows. By Gaurav Kumar Yadav. By Gaurav Kumar Yadav, 2026-10-14."
+    },
+    {
+      "heading": "About the author",
+      "word_count": 26,
+      "total_score": 25,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 0,
+        "self_containment": 15,
+        "structural_readability": 8,
+        "statistical_density": 2,
+        "uniqueness_signals": 0
+      },
+      "preview": "Gaurav Kumar Yadav, AI/ML and Full Stack Developer from Lucknow, India, and a BCA student at BBD University, writing about software architecture, AI and practical engineering."
+    },
+    {
+      "heading": "4. The 3 Core Parts: Tools, Resources, and Prompts",
+      "word_count": 110,
+      "total_score": 38,
+      "grade": "D",
+      "label": "Low Citability",
+      "breakdown": {
+        "answer_block_quality": 7,
+        "self_containment": 19,
+        "structural_readability": 12,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "An MCP server can expose three main kinds of building blocks. Their names sound similar at first, but each has a different job. Tools \u2014 do something. A tool might..."
+    },
+    {
+      "heading": "6. A Simple Real-World Example",
+      "word_count": 74,
+      "total_score": 47,
+      "grade": "D",
+      "label": "Low Citability",
+      "breakdown": {
+        "answer_block_quality": 23,
+        "self_containment": 17,
+        "structural_readability": 5,
+        "statistical_density": 0,
+        "uniqueness_signals": 2
+      },
+      "preview": "Suppose a user asks an AI assistant, \u201cShow me my latest five projects from the database.\u201d Here is one way that request could work with PostgreSQL. The assistant receives the..."
+    },
+    {
+      "heading": "1. What is MCP?",
+      "word_count": 95,
+      "total_score": 54,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 16,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "MCP stands for Model Context Protocol. It is an open standard that helps AI applications connect to external tools and data in a consistent way. An assistant can use an..."
+    }
+  ],
+  "all_blocks": [
+    {
+      "heading": "What is MCP? A Simple Guide to the Model Context Protocol",
+      "word_count": 29,
+      "total_score": 18,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 5,
+        "self_containment": 9,
+        "structural_readability": 2,
+        "statistical_density": 2,
+        "uniqueness_signals": 0
+      },
+      "preview": "A beginner-friendly guide to MCP, the open protocol that helps AI assistants connect to tools, data, and useful developer workflows. By Gaurav Kumar Yadav. By Gaurav Kumar Yadav, 2026-10-14."
+    },
+    {
+      "heading": "1. What is MCP?",
+      "word_count": 95,
+      "total_score": 54,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 16,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "MCP stands for Model Context Protocol. It is an open standard that helps AI applications connect to external tools and data in a consistent way. An assistant can use an..."
+    },
+    {
+      "heading": "2. Why Was MCP Needed?",
+      "word_count": 77,
+      "total_score": 54,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 14,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 2
+      },
+      "preview": "Imagine an AI assistant that needs to work with GitHub, a PostgreSQL database, and local files. Without a shared standard, each connection may use different commands, data shapes, authentication rules,..."
+    },
+    {
+      "heading": "3. How Does MCP Work?",
+      "word_count": 135,
+      "total_score": 60,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 22,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "MCP uses a client-server design with three important parts. The MCP host is the AI application, such as an editor or assistant. Inside the host, an MCP client maintains communication..."
+    },
+    {
+      "heading": "4. The 3 Core Parts: Tools, Resources, and Prompts",
+      "word_count": 110,
+      "total_score": 38,
+      "grade": "D",
+      "label": "Low Citability",
+      "breakdown": {
+        "answer_block_quality": 7,
+        "self_containment": 19,
+        "structural_readability": 12,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "An MCP server can expose three main kinds of building blocks. Their names sound similar at first, but each has a different job. Tools \u2014 do something. A tool might..."
+    },
+    {
+      "heading": "5. How Does MCP Send Messages?",
+      "word_count": 92,
+      "total_score": 54,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 16,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "A transport is simply the communication path used to carry messages between an MCP client and server. MCP defines two common standard transports. stdio uses a program\u2019s standard input and..."
+    },
+    {
+      "heading": "6. A Simple Real-World Example",
+      "word_count": 74,
+      "total_score": 47,
+      "grade": "D",
+      "label": "Low Citability",
+      "breakdown": {
+        "answer_block_quality": 23,
+        "self_containment": 17,
+        "structural_readability": 5,
+        "statistical_density": 0,
+        "uniqueness_signals": 2
+      },
+      "preview": "Suppose a user asks an AI assistant, \u201cShow me my latest five projects from the database.\u201d Here is one way that request could work with PostgreSQL. The assistant receives the..."
+    },
+    {
+      "heading": "7. Why Does MCP Matter?",
+      "word_count": 100,
+      "total_score": 55,
+      "grade": "C",
+      "label": "Moderate Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 17,
+        "structural_readability": 8,
+        "statistical_density": 0,
+        "uniqueness_signals": 0
+      },
+      "preview": "MCP makes it easier to build AI applications that can work with useful systems outside the conversation. Its practical benefits are straightforward: AI applications can integrate with tools and data..."
+    },
+    {
+      "heading": "About the author",
+      "word_count": 26,
+      "total_score": 25,
+      "grade": "F",
+      "label": "Poor Citability",
+      "breakdown": {
+        "answer_block_quality": 0,
+        "self_containment": 15,
+        "structural_readability": 8,
+        "statistical_density": 2,
+        "uniqueness_signals": 0
+      },
+      "preview": "Gaurav Kumar Yadav, AI/ML and Full Stack Developer from Lucknow, India, and a BCA student at BBD University, writing about software architecture, AI and practical engineering."
+    }
+  ]
+}

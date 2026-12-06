@@ -1,0 +1,109 @@
+{
+  "url": "https://ggauravky.vercel.app/",
+  "total_blocks_analyzed": 2,
+  "average_citability_score": 62.5,
+  "optimal_length_passages": 1,
+  "grade_distribution": {
+    "A": 0,
+    "B": 1,
+    "C": 0,
+    "D": 1,
+    "F": 0
+  },
+  "top_5_citable": [
+    {
+      "heading": "Introduction",
+      "word_count": 138,
+      "total_score": 76,
+      "grade": "B",
+      "label": "Good Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 22,
+        "structural_readability": 16,
+        "statistical_density": 6,
+        "uniqueness_signals": 2
+      },
+      "preview": "Gaurav Kumar Yadav (ggauravky) is an AI/ML and Full Stack Developer from Lucknow, Uttar Pradesh, India, and a BCA student at BBD University (BBDU). He works with Python, React, Node.js..."
+    },
+    {
+      "heading": "GauravKumarYadav",
+      "word_count": 23,
+      "total_score": 49,
+      "grade": "D",
+      "label": "Low Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 15,
+        "structural_readability": 2,
+        "statistical_density": 0,
+        "uniqueness_signals": 2
+      },
+      "preview": "Gaurav Kumar Yadav is an AI/ML and full stack developer. I build machine learning projects and web products with Python, React and Node.js."
+    }
+  ],
+  "bottom_5_citable": [
+    {
+      "heading": "GauravKumarYadav",
+      "word_count": 23,
+      "total_score": 49,
+      "grade": "D",
+      "label": "Low Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 15,
+        "structural_readability": 2,
+        "statistical_density": 0,
+        "uniqueness_signals": 2
+      },
+      "preview": "Gaurav Kumar Yadav is an AI/ML and full stack developer. I build machine learning projects and web products with Python, React and Node.js."
+    },
+    {
+      "heading": "Introduction",
+      "word_count": 138,
+      "total_score": 76,
+      "grade": "B",
+      "label": "Good Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 22,
+        "structural_readability": 16,
+        "statistical_density": 6,
+        "uniqueness_signals": 2
+      },
+      "preview": "Gaurav Kumar Yadav (ggauravky) is an AI/ML and Full Stack Developer from Lucknow, Uttar Pradesh, India, and a BCA student at BBD University (BBDU). He works with Python, React, Node.js..."
+    }
+  ],
+  "all_blocks": [
+    {
+      "heading": "Introduction",
+      "word_count": 138,
+      "total_score": 76,
+      "grade": "B",
+      "label": "Good Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 22,
+        "structural_readability": 16,
+        "statistical_density": 6,
+        "uniqueness_signals": 2
+      },
+      "preview": "Gaurav Kumar Yadav (ggauravky) is an AI/ML and Full Stack Developer from Lucknow, Uttar Pradesh, India, and a BCA student at BBD University (BBDU). He works with Python, React, Node.js..."
+    },
+    {
+      "heading": "GauravKumarYadav",
+      "word_count": 23,
+      "total_score": 49,
+      "grade": "D",
+      "label": "Low Citability",
+      "breakdown": {
+        "answer_block_quality": 30,
+        "self_containment": 15,
+        "structural_readability": 2,
+        "statistical_density": 0,
+        "uniqueness_signals": 2
+      },
+      "preview": "Gaurav Kumar Yadav is an AI/ML and full stack developer. I build machine learning projects and web products with Python, React and Node.js."
+    }
+  ]
+}

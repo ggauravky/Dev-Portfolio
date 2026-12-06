@@ -304,9 +304,11 @@
   font: 400 13px/1.5 var(--font-mono);
 }
 .article-metric {
+  margin: 0 0 var(--space-3);
   padding-block: var(--space-2);
   border-block: 1px solid var(--article-border);
 }
+.article-content .article-metric dl { margin: 0; }
 .article-metric div { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); }
 .article-metric dt {
   color: var(--article-muted);

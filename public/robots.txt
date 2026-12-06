@@ -3,36 +3,39 @@
 #
 # Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 # Origin fingerprint: ggauravky-4f9e-orig-portfolio-2026
+#
+# A crawler obeys only the most specific group that names it (RFC 9309), so
+# every group repeats the same rules. /api/content is the documented read-only
+# Markdown endpoint (llms.txt, openapi.json, .well-known/mcp.json); the rest of
+# /api/ is application traffic. scripts/seo-check.mjs keeps the groups in step.
 
-# Allow all search engines and AI crawlers
+# All search engines
 User-agent: *
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /api/content
 Disallow: /admin
 Disallow: /api/
 
-# Explicit AI Crawlers & Agentic Browsers
+# AI crawlers, AI search and agentic browsers (explicitly welcome)
 User-agent: GPTBot
-Allow: /
-
+User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: Anthropic-ai
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
+User-agent: Perplexity-User
 User-agent: Google-Extended
-Allow: /
-
 User-agent: Applebot-Extended
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/content
+Disallow: /admin
+Disallow: /api/
 
 # Sitemap location
 Sitemap: https://ggauravky.vercel.app/sitemap.xml
