@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
-// Site search (Cmd/Ctrl+K) — v2 Monograph styling. Opens on real actions:
-// jump to a page, copy the email, open the resume, GitHub and LinkedIn.
-// Dark-only, so there is no theme action (D-028).
+// Site search (Cmd/Ctrl+K) — v2 Monograph, compact layout (D-143).
+// Idle: four destinations and two quick actions. Everything else is reached
+// by typing or by a category filter. Dark-only, so no theme action (D-028).
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
@@ -15,15 +15,16 @@ import injectStyle from '../lib/injectStyle'
 
 injectStyle('command-palette-css', paletteCss)
 import {
-    Search, X, Folder, Globe, Briefcase, Share2, Zap,
-    Copy, Check, Clock, FileText, Code2, Terminal, ArrowRight
+    Search, X, Check, Clock, SearchX, CornerDownLeft, ArrowUpRight,
+    House, UserRound, FolderKanban, Route, Layers, BriefcaseBusiness, NotebookPen,
+    Mail, Phone, CalendarCheck, LifeBuoy, History, Scale, ShieldCheck, ReceiptText,
+    FileText, MessagesSquare, Copy, Link2, AtSign, Code2,
 } from 'lucide-react'
 import { getAllCommands, CATEGORIES } from '../data/commandRegistry'
 import { searchCommands } from '../utils/searchEngine'
 import { useRecentSearches } from '../hooks/useRecentSearches'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { siteStatus } from '../data/siteStatus'
-import { NAV_PAGES } from './chrome/navPages'
 import { CHAT_ENABLED, openChat } from './chat/chatEvents'
 
 // ---------------------------------------------------------------------------
@@ -32,12 +33,12 @@ import { CHAT_ENABLED, openChat } from './chat/chatEvents'
 
 const FILTER_TABS = [
     { id: 'all', label: 'All' },
-    { id: 'PAGES', label: 'Pages' },
-    { id: 'PROJECTS', label: 'Projects' },
-    { id: 'SKILLS', label: 'Skills' },
-    { id: 'SERVICES', label: 'Services' },
-    { id: 'BLOG', label: 'Blog' },
-    { id: 'SOCIAL', label: 'Social' },
+    { id: CATEGORIES.PAGES, label: 'Pages' },
+    { id: CATEGORIES.PROJECTS, label: 'Projects' },
+    { id: CATEGORIES.SKILLS, label: 'Skills' },
+    { id: CATEGORIES.SERVICES, label: 'Services' },
+    { id: CATEGORIES.BLOG, label: 'Blog' },
+    { id: CATEGORIES.SOCIAL, label: 'Social' },
 ]
 
 // Display order for grouped search results
@@ -52,23 +53,22 @@ const CATEGORY_ORDER = [
     CATEGORIES.ACTIONS,
 ]
 
-// Idle state: real, runnable actions (arrow keys + Enter work on these).
-const IDLE_PAGES = NAV_PAGES.map((page) => ({
-    id: `idle-page-${page.name.toLowerCase()}`,
-    title: page.name,
-    category: CATEGORIES.PAGES,
-    type: 'internal',
-    url: page.path,
-}))
+// Close animation length; matches --dur-palette-out in the CSS.
+const EXIT_MS = 160
+
+// Idle state: real, runnable items (arrow keys + Enter work on these).
+const IDLE_PAGES = [
+    { id: 'idle-home', title: 'Home', desc: 'Highlights from the portfolio', url: '/' },
+    { id: 'idle-about', title: 'About', desc: 'Background and engineering approach', url: '/about' },
+    { id: 'idle-projects', title: 'Projects', desc: 'Case studies and live demos', url: '/projects' },
+    { id: 'idle-notes', title: 'Engineering Notes', desc: 'In-depth engineering write-ups', url: '/blog' },
+].map((item) => ({ ...item, category: CATEGORIES.PAGES, type: 'internal' }))
 
 const IDLE_ACTIONS = [
     ...(CHAT_ENABLED
-        ? [{ id: 'idle-ask', title: 'Ask the site assistant', desc: 'Questions about Gaurav’s work, answered from this site', category: CATEGORIES.ACTIONS, type: 'action', actionId: 'ask' }]
+        ? [{ id: 'idle-ask', title: 'Ask AI Assistant', desc: 'Questions about Gaurav’s work, answered from this site', category: CATEGORIES.ACTIONS, type: 'action', actionId: 'ask' }]
         : []),
-    { id: 'idle-copy-email', title: 'Copy email address', desc: siteStatus.email, category: CATEGORIES.ACTIONS, type: 'action', actionId: 'copy-email' },
-    { id: 'idle-resume', title: 'Open resume', desc: 'PDF, opens in a new tab', icon: FileText, category: CATEGORIES.QUICK_ACTIONS, type: 'external', url: siteStatus.resumeUrl },
-    { id: 'idle-github', title: 'Open GitHub', desc: siteStatus.links.github.replace('https://', ''), category: CATEGORIES.SOCIAL, type: 'external', url: siteStatus.links.github },
-    { id: 'idle-linkedin', title: 'Open LinkedIn', desc: siteStatus.links.linkedin.replace('https://', ''), category: CATEGORIES.SOCIAL, type: 'external', url: siteStatus.links.linkedin },
+    { id: 'idle-resume', title: 'View Resume', desc: 'PDF, opens in a new tab', category: CATEGORIES.QUICK_ACTIONS, type: 'external', url: siteStatus.resumeUrl },
 ]
 
 // Empty-state suggestions by query topic
@@ -83,26 +83,45 @@ function getEmptyHint(q) {
 }
 
 // ---------------------------------------------------------------------------
-// ICONS + LABELS — one muted icon per category; colour is not used for meaning
+// ICONS — one muted Lucide icon per item; colour is not used for meaning.
+// Page icons match the mobile drawer (D-142).
 // ---------------------------------------------------------------------------
-const CATEGORY_ICON = {
-    [CATEGORIES.QUICK_ACTIONS]: Zap,
-    [CATEGORIES.PAGES]: Globe,
-    [CATEGORIES.PROJECTS]: Folder,
-    [CATEGORIES.SKILLS]: Terminal,
-    [CATEGORIES.SERVICES]: Briefcase,
-    [CATEGORIES.BLOG]: FileText,
-    [CATEGORIES.SOCIAL]: Share2,
-    [CATEGORIES.ACTIONS]: Copy,
+const PAGE_ICON = {
+    '/': House,
+    '/about': UserRound,
+    '/projects': FolderKanban,
+    '/journey': Route,
+    '/skills': Layers,
+    '/services': BriefcaseBusiness,
+    '/blog': NotebookPen,
+    '/contact': Mail,
+    '/booknow': CalendarCheck,
+    '/support': LifeBuoy,
+    '/my-activity': History,
+    '/terms': Scale,
+    '/privacy': ShieldCheck,
+    '/refund': ReceiptText,
 }
 
-function ItemIcon({ category, type, icon }) {
-    let Icon = icon || CATEGORY_ICON[category] || Code2
-    if (!icon && type === 'action') Icon = Copy
-    else if (category === CATEGORIES.PAGES) Icon = ArrowRight
-    return <Icon className="h-4 w-4 shrink-0 text-muted" strokeWidth={1.5} aria-hidden="true" />
+const CATEGORY_ICON = {
+    [CATEGORIES.PROJECTS]: FolderKanban,
+    [CATEGORIES.SKILLS]: Code2,
+    [CATEGORIES.SERVICES]: BriefcaseBusiness,
+    [CATEGORIES.BLOG]: NotebookPen,
+    [CATEGORIES.SOCIAL]: AtSign,
 }
-ItemIcon.propTypes = { category: PropTypes.string, type: PropTypes.string, icon: PropTypes.elementType }
+
+const ACTION_ICON = { ask: MessagesSquare, 'copy-email': Copy, 'copy-url': Link2 }
+
+function iconFor(cmd) {
+    if (cmd.type === 'action') return ACTION_ICON[cmd.actionId] || Copy
+    const url = cmd.url || ''
+    if (url.startsWith('mailto:')) return Mail
+    if (url.startsWith('tel:')) return Phone
+    if (url.endsWith('.pdf')) return FileText
+    if (cmd.type === 'internal' && PAGE_ICON[url]) return PAGE_ICON[url]
+    return CATEGORY_ICON[cmd.category] || (cmd.type === 'external' ? ArrowUpRight : Code2)
+}
 
 // Registry categories are upper-case keys; show them in sentence case.
 const sentenceCase = (value = '') => value.charAt(0) + value.slice(1).toLowerCase()
@@ -113,17 +132,13 @@ const sentenceCase = (value = '') => value.charAt(0) + value.slice(1).toLowerCas
 function HighlightedTitle({ segments }) {
     if (!segments || segments.length === 0) return null
     return (
-        <span>
+        <>
             {segments.map((seg, i) =>
-                seg.highlight ? (
-                    <mark key={i} className="bg-transparent text-paper underline decoration-rule underline-offset-4">
-                        {seg.text}
-                    </mark>
-                ) : (
-                    <span key={i}>{seg.text}</span>
-                )
+                seg.highlight
+                    ? <mark key={i} className="palette-mark">{seg.text}</mark>
+                    : <span key={i}>{seg.text}</span>
             )}
-        </span>
+        </>
     )
 }
 HighlightedTitle.propTypes = {
@@ -131,54 +146,31 @@ HighlightedTitle.propTypes = {
 }
 
 // ---------------------------------------------------------------------------
-// ACTION INDICATOR (shown on selected item)
-// ---------------------------------------------------------------------------
-function ActionIndicator({ type }) {
-    let label = 'Open'
-    if (type === 'external') label = 'Visit ↗'
-    else if (type === 'action') label = 'Run'
-    return (
-        <span className="ml-2 hidden shrink-0 text-[13px] text-muted group-aria-selected:inline">
-            {label}
-        </span>
-    )
-}
-ActionIndicator.propTypes = { type: PropTypes.string }
-
-// ---------------------------------------------------------------------------
 // RESULT ITEM
 // ---------------------------------------------------------------------------
 function CommandItem({ cmd, onSelect, titleSegments }) {
-    const techStack = cmd._techStack && cmd._techStack.length > 0
+    const Icon = iconFor(cmd)
+    const detail = cmd._techStack && cmd._techStack.length > 0
         ? cmd._techStack.slice(0, 4).join(', ')
-        : null
+        : cmd.desc
+    const external = cmd.type === 'external'
 
     return (
-        <Command.Item
-            value={cmd.id}
-            onSelect={() => onSelect(cmd)}
-            className="palette-item group"
-        >
-            <ItemIcon category={cmd.category} type={cmd.type} icon={cmd.icon} />
-
-            <div className="min-w-0 flex-1">
-                <div className="flex min-w-0 items-center gap-2">
-                    <span className="truncate text-[15px] leading-snug text-paper">
-                        {titleSegments ? <HighlightedTitle segments={titleSegments} /> : cmd.title}
-                    </span>
-                    {cmd.badge && (
-                        <span className="shrink-0 rounded-control border border-rule px-1.5 py-0.5 text-[12px] leading-none text-muted">
-                            {cmd.badge}
-                        </span>
-                    )}
-                    <ActionIndicator type={cmd.type} />
-                </div>
-                {(techStack || cmd.desc) && (
-                    <p className="mt-0.5 truncate text-[13px] leading-snug text-muted">
-                        {techStack || cmd.desc}
-                    </p>
-                )}
-            </div>
+        <Command.Item value={cmd.id} onSelect={() => onSelect(cmd)} className="palette-item">
+            <Icon className="palette-item__icon" size={16} strokeWidth={1.5} aria-hidden="true" />
+            <span className="palette-item__body">
+                <span className="palette-item__title">
+                    {titleSegments ? <HighlightedTitle segments={titleSegments} /> : cmd.title}
+                </span>
+                {detail && <span className="palette-item__desc">{detail}</span>}
+            </span>
+            {cmd.badge && <span className="palette-item__badge">{cmd.badge}</span>}
+            {/* Shown on the selected row only: what Enter will do. */}
+            <span className="palette-item__enter" aria-hidden="true">
+                {external
+                    ? <ArrowUpRight size={14} strokeWidth={1.5} />
+                    : <CornerDownLeft size={14} strokeWidth={1.5} />}
+            </span>
         </Command.Item>
     )
 }
@@ -188,24 +180,33 @@ CommandItem.propTypes = {
     titleSegments: PropTypes.array,
 }
 
-// ---------------------------------------------------------------------------
-// GROUP HEADING
-// ---------------------------------------------------------------------------
-function GroupHeading({ category }) {
+function Group({ heading, items, onSelect, withSegments = false }) {
     return (
-        <div className="px-3 pb-1 pt-4 text-[13px] text-muted first:pt-2">
-            {sentenceCase(category)}
-        </div>
+        <Command.Group heading={heading} className="palette-group">
+            {items.map((cmd) => (
+                <CommandItem
+                    key={cmd.id}
+                    cmd={cmd}
+                    onSelect={onSelect}
+                    titleSegments={withSegments ? cmd._segments : undefined}
+                />
+            ))}
+        </Command.Group>
     )
 }
-GroupHeading.propTypes = { category: PropTypes.string }
+Group.propTypes = {
+    heading: PropTypes.string.isRequired,
+    items: PropTypes.array.isRequired,
+    onSelect: PropTypes.func.isRequired,
+    withSegments: PropTypes.bool,
+}
 
 // ---------------------------------------------------------------------------
-// FILTER CHIPS
+// FILTER TABS — scroll sideways on narrow screens
 // ---------------------------------------------------------------------------
-function FilterChips({ activeFilter, onFilterChange }) {
+function FilterTabs({ activeFilter, onFilterChange }) {
     return (
-        <div className="scrollbar-none flex shrink-0 items-center gap-4 overflow-x-auto border-b border-rule px-4" role="group" aria-label="Filter results">
+        <div className="palette-filters" role="group" aria-label="Filter results">
             {FILTER_TABS.map((tab) => (
                 <button
                     key={tab.id}
@@ -220,42 +221,36 @@ function FilterChips({ activeFilter, onFilterChange }) {
         </div>
     )
 }
-FilterChips.propTypes = {
+FilterTabs.propTypes = {
     activeFilter: PropTypes.string.isRequired,
     onFilterChange: PropTypes.func.isRequired,
 }
 
 // ---------------------------------------------------------------------------
-// IDLE STATE — RECENT + EXPLORE
+// IDLE STATE — destinations, quick actions, recent searches
 // ---------------------------------------------------------------------------
 function IdleState({ recents, onQuerySelect, onClearRecents, onRemoveRecent, onSelect }) {
     const hasRecents = recents && recents.length > 0
 
     return (
-        <div className="p-2">
-            <Command.Group>
-                <div className="px-3 pb-1 pt-2 text-[13px] text-muted">Jump to</div>
-                {IDLE_PAGES.map((cmd) => <CommandItem key={cmd.id} cmd={cmd} onSelect={onSelect} />)}
-            </Command.Group>
-            <Command.Group>
-                <div className="px-3 pb-1 pt-4 text-[13px] text-muted">Actions</div>
-                {IDLE_ACTIONS.map((cmd) => <CommandItem key={cmd.id} cmd={cmd} onSelect={onSelect} />)}
-            </Command.Group>
+        <>
+            <Group heading="Go to" items={IDLE_PAGES} onSelect={onSelect} />
+            <Group heading="Quick actions" items={IDLE_ACTIONS} onSelect={onSelect} />
 
             {hasRecents && (
-                <div className="mt-2">
-                    <div className="flex items-center justify-between px-3 pt-2">
-                        <span className="text-[13px] text-muted">Recent searches</span>
+                <div className="palette-recents">
+                    <div className="palette-recents__head">
+                        <span>Recent searches</span>
                         <button type="button" onClick={onClearRecents} className="palette-text-button">
-                            Clear all
+                            Clear
                         </button>
                     </div>
                     <ul>
                         {recents.map((item) => (
-                            <li key={item.ts || item.query} className="flex items-center">
-                                <button type="button" className="palette-row flex-1" onClick={() => onQuerySelect(item.query)}>
-                                    <Clock className="h-4 w-4 shrink-0 text-muted" strokeWidth={1.5} aria-hidden="true" />
-                                    <span className="truncate">{item.query}</span>
+                            <li key={item.ts || item.query} className="palette-recent">
+                                <button type="button" className="palette-row" onClick={() => onQuerySelect(item.query)}>
+                                    <Clock size={16} strokeWidth={1.5} aria-hidden="true" />
+                                    <span className="palette-row__text">{item.query}</span>
                                 </button>
                                 <button
                                     type="button"
@@ -263,14 +258,14 @@ function IdleState({ recents, onQuerySelect, onClearRecents, onRemoveRecent, onS
                                     className="palette-icon-button"
                                     aria-label={`Remove ${item.query} from recent searches`}
                                 >
-                                    <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                                    <X size={14} strokeWidth={1.5} aria-hidden="true" />
                                 </button>
                             </li>
                         ))}
                     </ul>
                 </div>
             )}
-        </div>
+        </>
     )
 }
 IdleState.propTypes = {
@@ -287,19 +282,20 @@ IdleState.propTypes = {
 function EmptyState({ query, onClear, onQuerySelect }) {
     const hints = getEmptyHint(query.toLowerCase())
     return (
-        <div className="px-6 py-8">
-            <p className="text-[15px] text-paper">No results for &ldquo;{query}&rdquo;</p>
-            <p className="mt-1 text-small text-muted">Check the spelling, or try one of these:</p>
-            <ul className="mt-3 flex flex-wrap gap-x-4">
+        <div className="palette-empty">
+            <SearchX className="palette-empty__icon" size={20} strokeWidth={1.5} aria-hidden="true" />
+            <p className="palette-empty__title">No results for &ldquo;{query}&rdquo;</p>
+            <p className="palette-empty__hint">Check the spelling, or try one of these</p>
+            <ul className="palette-empty__list">
                 {hints.map((hint) => (
                     <li key={hint}>
-                        <button type="button" onClick={() => onQuerySelect(hint.toLowerCase())} className="palette-text-button text-paper">
+                        <button type="button" onClick={() => onQuerySelect(hint.toLowerCase())} className="palette-suggestion">
                             {hint}
                         </button>
                     </li>
                 ))}
             </ul>
-            <button type="button" onClick={onClear} className="palette-text-button mt-2 underline decoration-rule underline-offset-4">
+            <button type="button" onClick={onClear} className="palette-text-button palette-empty__clear">
                 Clear search
             </button>
         </div>
@@ -317,8 +313,8 @@ EmptyState.propTypes = {
 function ToastBadge({ message }) {
     if (!message) return null
     return (
-        <span className="flex shrink-0 items-center gap-1.5 text-[13px] text-paper" role="status">
-            <Check className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+        <span className="palette-toast" role="status">
+            <Check size={14} strokeWidth={1.5} aria-hidden="true" />
             {message}
         </span>
     )
@@ -332,10 +328,13 @@ export default function CommandPalette({ isOpen, onClose }) {
     const [search, setSearch] = useState('')
     const [activeFilter, setActiveFilter] = useState('all')
     const [toastMessage, setToastMessage] = useState('')
+    // Stays true through the close animation, then the dialog unmounts.
+    const [rendered, setRendered] = useState(isOpen)
     const navigate = useNavigate()
     const listRef = useRef(null)
     const inputRef = useRef(null)
     const surfaceRef = useRef(null)
+    const rootRef = useRef(null)
     const { recents, addRecent, removeRecent, clearRecents } = useRecentSearches()
 
     // Tab stays inside the palette, Esc closes it, focus returns to the opener.
@@ -346,19 +345,27 @@ export default function CommandPalette({ isOpen, onClose }) {
         try { return getAllCommands() } catch (_) { return [] }
     }, [])
 
-    // Filter by active chip, then search
+    // Filter by active tab, then search
     const filteredCommands = useMemo(() => {
         if (activeFilter === 'all') return allCommands
         return allCommands.filter((cmd) => cmd.category === activeFilter)
     }, [allCommands, activeFilter])
 
     const isSearching = search.trim().length > 0
+    // A filter with no query lists that whole category, so every page,
+    // project, skill, service, article and profile stays one click away.
+    const isBrowsing = !isSearching && activeFilter !== 'all'
 
     // Search results (flat, scored list)
     const searchResults = useMemo(() => {
         if (!isSearching) return []
         return searchCommands(search, filteredCommands, 25)
     }, [search, filteredCommands, isSearching])
+
+    const browseResults = useMemo(() => {
+        if (!isBrowsing) return []
+        return [...filteredCommands].sort((a, b) => (b.priority || 0) - (a.priority || 0))
+    }, [filteredCommands, isBrowsing])
 
     // Group search results by category for display
     const groupedResults = useMemo(() => {
@@ -370,17 +377,36 @@ export default function CommandPalette({ isOpen, onClose }) {
         return groups
     }, [searchResults])
 
+    // Mount on open; on close keep it for the exit animation, then unmount and reset.
+    useEffect(() => {
+        if (isOpen) {
+            setRendered(true)
+            return undefined
+        }
+        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+        const timer = setTimeout(() => {
+            setRendered(false)
+            setSearch('')
+            setToastMessage('')
+            setActiveFilter('all')
+        }, reduce ? 0 : EXIT_MS)
+        return () => clearTimeout(timer)
+    }, [isOpen])
+
     // Auto-scroll selected item into view
     useEffect(() => {
-        if (!isOpen) return
+        if (!isOpen) return undefined
         const frame = requestAnimationFrame(() => {
-            const listEl = listRef.current
-            if (!listEl) return
-            const selected = listEl.querySelector('[cmdk-item][aria-selected="true"]')
-            if (selected) selected.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+            const selected = listRef.current?.querySelector('[cmdk-item][aria-selected="true"]')
+            if (selected) selected.scrollIntoView({ block: 'nearest' })
         })
         return () => cancelAnimationFrame(frame)
-    }, [search, searchResults, isOpen])
+    }, [search, searchResults, activeFilter, isOpen])
+
+    // A new filter starts the list from the top.
+    useEffect(() => {
+        if (listRef.current) listRef.current.scrollTop = 0
+    }, [activeFilter])
 
     // Body scroll lock — restores the previous value (the drawer may hold its own lock)
     useEffect(() => {
@@ -390,16 +416,19 @@ export default function CommandPalette({ isOpen, onClose }) {
         return () => { document.body.style.overflow = previousOverflow }
     }, [isOpen])
 
-    // ⌘/Ctrl+K is handled in App.jsx, so it works before this lazy chunk loads.
-
-    // Reset state when closed
+    // On-screen keyboards shrink the visual viewport, not the layout one: track
+    // it so the dialog's max-height always leaves the input and results visible.
     useEffect(() => {
-        if (!isOpen) {
-            setSearch('')
-            setToastMessage('')
-            setActiveFilter('all')
-        }
-    }, [isOpen])
+        const vv = window.visualViewport
+        const root = rootRef.current
+        if (!isOpen || !vv || !root) return undefined
+        const sync = () => root.style.setProperty('--palette-vh', `${Math.round(vv.height)}px`)
+        sync()
+        vv.addEventListener('resize', sync)
+        return () => vv.removeEventListener('resize', sync)
+    }, [isOpen, rendered])
+
+    // ⌘/Ctrl+K is handled in App.jsx, so it works before this lazy chunk loads.
 
     // Handle selection
     const handleSelectCommand = useCallback((cmd) => {
@@ -416,7 +445,6 @@ export default function CommandPalette({ isOpen, onClose }) {
             if (cmd.type === 'internal' || cmd.type === 'external') {
                 if (search.trim()) addRecent(search.trim())
                 onClose()
-                setSearch('')
             }
 
             if (cmd.type === 'internal') {
@@ -433,7 +461,6 @@ export default function CommandPalette({ isOpen, onClose }) {
                 else if (cmd.actionId === 'ask') {
                     // Close first, so the palette's focus trap is gone before the chat's starts.
                     onClose()
-                    setSearch('')
                     openChat()
                 }
             }
@@ -449,71 +476,61 @@ export default function CommandPalette({ isOpen, onClose }) {
         setTimeout(() => inputRef.current?.focus(), 10)
     }, [])
 
-    if (!isOpen) return null
+    // Back to the input after a filter, so typing and ↑/↓ keep working.
+    const handleFilterChange = (id) => {
+        setActiveFilter(id)
+        inputRef.current?.focus({ preventScroll: true })
+    }
 
-    // Modal positioning
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 640
-    const desktopMaxHeight = '80vh'
+    if (!isOpen && !rendered) return null
+
+    const count = isSearching ? searchResults.length : browseResults.length
+    const activeLabel = FILTER_TABS.find((tab) => tab.id === activeFilter)?.label
 
     return (
-        <div
-            className={`fixed inset-0 z-[500] flex justify-center bg-ink/80 sm:px-4 ${isMobile ? 'items-end' : 'items-start'}`}
-            style={isMobile ? undefined : { paddingTop: '12vh' }}
-            onClick={onClose}
-        >
+        <div ref={rootRef} className="palette" data-state={isOpen ? 'open' : 'closed'}>
+            <div className="palette__scrim" onClick={onClose} aria-hidden="true" />
             <div
                 ref={surfaceRef}
                 role="dialog"
                 aria-modal="true"
                 aria-label="Search the site"
-                className="flex w-full flex-col rounded-t-dialog border border-rule bg-ink-raised shadow-dialog sm:rounded-dialog"
-                style={{
-                    maxWidth: isMobile ? '100%' : '640px',
-                    maxHeight: isMobile ? '100dvh' : desktopMaxHeight,
-                    paddingBottom: isMobile ? 'env(safe-area-inset-bottom, 0px)' : undefined,
-                }}
-                onClick={(e) => e.stopPropagation()}
+                className="palette__panel"
             >
-                <Command
-                    label="Search the site"
-                    shouldFilter={false}
-                    className="flex h-full max-h-full w-full flex-col overflow-hidden"
-                >
-                    <div className="palette-search flex shrink-0 items-center gap-3 border-b border-rule pl-4 pr-2">
-                        <Search className="h-4 w-4 shrink-0 text-muted" strokeWidth={1.5} aria-hidden="true" />
+                <Command label="Search the site" shouldFilter={false} loop className="palette__command">
+                    <div className="palette-search">
+                        <Search className="palette-search__icon" size={18} strokeWidth={1.5} aria-hidden="true" />
                         <Command.Input
                             ref={inputRef}
                             value={search}
                             onValueChange={setSearch}
-                            placeholder="Search pages, projects, articles…"
+                            placeholder="Find anything…"
                             className="palette-input"
                             autoComplete="off"
+                            autoCorrect="off"
+                            autoCapitalize="off"
                             spellCheck={false}
+                            enterKeyHint="go"
                             maxLength={120}
                             aria-label="Search the site"
                         />
-                        <div className="flex shrink-0 items-center gap-1">
-                            <ToastBadge message={toastMessage} />
-                            {search && !toastMessage && (
-                                <button type="button" onClick={() => setSearch('')} className="palette-icon-button" aria-label="Clear search">
-                                    <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                                </button>
-                            )}
-                            <button type="button" onClick={onClose} className="palette-text-button px-2" aria-label="Close search">
-                                <span className="hidden font-mono text-[12px] sm:inline">Esc</span>
-                                <X className="h-4 w-4 sm:hidden" strokeWidth={1.5} aria-hidden="true" />
+                        <ToastBadge message={toastMessage} />
+                        {search && !toastMessage && (
+                            <button type="button" onClick={() => setSearch('')} className="palette-icon-button" aria-label="Clear search">
+                                <X size={16} strokeWidth={1.5} aria-hidden="true" />
                             </button>
-                        </div>
+                        )}
+                        {/* Pointer devices see the Esc key; touch gets a close button. */}
+                        <button type="button" onClick={onClose} className="palette-close" aria-label="Close search">
+                            <kbd className="palette-kbd palette-close__kbd" aria-hidden="true">Esc</kbd>
+                            <X className="palette-close__icon" size={18} strokeWidth={1.5} aria-hidden="true" />
+                        </button>
                     </div>
 
-                    <FilterChips activeFilter={activeFilter} onFilterChange={setActiveFilter} />
+                    <FilterTabs activeFilter={activeFilter} onFilterChange={handleFilterChange} />
 
-                    <Command.List
-                        ref={listRef}
-                        className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
-                        aria-label="Search results"
-                    >
-                        {!isSearching && (
+                    <Command.List ref={listRef} className="palette-list" aria-label="Search results">
+                        {!isSearching && !isBrowsing && (
                             <IdleState
                                 recents={recents}
                                 onQuerySelect={handleQuerySelect}
@@ -523,27 +540,17 @@ export default function CommandPalette({ isOpen, onClose }) {
                             />
                         )}
 
-                        {isSearching && searchResults.length > 0 && (
-                            <div className="p-2">
-                                {CATEGORY_ORDER.map((cat) => {
-                                    const items = groupedResults[cat]
-                                    if (!items || items.length === 0) return null
-                                    return (
-                                        <Command.Group key={cat}>
-                                            <GroupHeading category={cat} />
-                                            {items.map((cmd) => (
-                                                <CommandItem
-                                                    key={cmd.id}
-                                                    cmd={cmd}
-                                                    onSelect={handleSelectCommand}
-                                                    titleSegments={cmd._segments}
-                                                />
-                                            ))}
-                                        </Command.Group>
-                                    )
-                                })}
-                            </div>
+                        {isBrowsing && browseResults.length > 0 && (
+                            <Group heading={activeLabel} items={browseResults} onSelect={handleSelectCommand} />
                         )}
+
+                        {isSearching && searchResults.length > 0 && CATEGORY_ORDER.map((cat) => {
+                            const items = groupedResults[cat]
+                            if (!items || items.length === 0) return null
+                            return (
+                                <Group key={cat} heading={sentenceCase(cat)} items={items} onSelect={handleSelectCommand} withSegments />
+                            )
+                        })}
 
                         {isSearching && searchResults.length === 0 && (
                             <Command.Empty>
@@ -556,14 +563,14 @@ export default function CommandPalette({ isOpen, onClose }) {
                         )}
                     </Command.List>
 
-                    <div className="hidden shrink-0 items-center justify-between border-t border-rule px-4 py-2 text-[13px] text-muted sm:flex">
-                        <div className="flex items-center gap-4">
-                            <span><kbd className="palette-kbd">↑</kbd> <kbd className="palette-kbd">↓</kbd> to move</span>
-                            <span><kbd className="palette-kbd">↵</kbd> to open</span>
-                            <span><kbd className="palette-kbd">Esc</kbd> to close</span>
-                        </div>
+                    <div className={`palette-footer${isSearching || isBrowsing ? ' palette-footer--count' : ''}`}>
+                        <span className="palette-footer__keys">
+                            <span><kbd className="palette-kbd">↑</kbd><kbd className="palette-kbd">↓</kbd> Navigate</span>
+                            <span><kbd className="palette-kbd">↵</kbd> Open</span>
+                            <span><kbd className="palette-kbd">Esc</kbd> Close</span>
+                        </span>
                         <span aria-live="polite">
-                            {isSearching ? `${searchResults.length} result${searchResults.length !== 1 ? 's' : ''}` : ''}
+                            {isSearching || isBrowsing ? `${count} result${count !== 1 ? 's' : ''}` : ''}
                         </span>
                     </div>
                 </Command>
@@ -571,7 +578,6 @@ export default function CommandPalette({ isOpen, onClose }) {
         </div>
     )
 }
-
 CommandPalette.propTypes = {
     isOpen: PropTypes.bool.isRequired,
     onClose: PropTypes.func.isRequired,

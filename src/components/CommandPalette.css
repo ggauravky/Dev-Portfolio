@@ -2,8 +2,84 @@
  * Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
  * Source: https://github.com/ggauravky/Dev-Portfolio
  *
- * ⌘K palette — v2 Monograph. The accent marks only the active (selected) item.
+ * ⌘K palette — v2 Monograph, compact (D-143). A 580px dialog on wide screens,
+ * a top-anchored sheet on phones (so the keyboard never covers the input).
+ * Hairlines, one dialog shadow, transform/opacity motion. The accent marks
+ * only the selected result.
  */
+
+.palette {
+  --dur-palette-in: 240ms;
+  --dur-palette-out: 160ms;
+  --palette-w: 580px;
+  --palette-gap: 12vh;
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--palette-gap) var(--space-2) var(--space-2);
+}
+
+.palette[data-state='closed'] { pointer-events: none; }
+
+.palette__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--ink) / 0.72);
+  animation: palette-fade var(--dur-palette-in) var(--ease-out) both;
+}
+
+.palette__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--palette-w);
+  /* Controlled height: never taller than 560px, never past the visual viewport. */
+  max-height: min(560px, calc(var(--palette-vh, 100dvh) - var(--palette-gap) - var(--space-2)));
+  border: 1px solid rgb(var(--rule));
+  border-radius: var(--radius-dialog);
+  background: rgb(var(--ink-raised));
+  box-shadow: var(--shadow-dialog);
+  overflow: hidden;
+  transform-origin: 50% 0;
+  animation: palette-in var(--dur-palette-in) var(--ease-out) both;
+}
+
+.palette[data-state='closed'] .palette__scrim {
+  animation: palette-fade-out var(--dur-palette-out) var(--ease-out) both;
+}
+.palette[data-state='closed'] .palette__panel {
+  animation: palette-out var(--dur-palette-out) var(--ease-out) both;
+}
+
+@keyframes palette-fade { from { opacity: 0; } }
+@keyframes palette-fade-out { to { opacity: 0; } }
+@keyframes palette-in { from { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.98); } }
+@keyframes palette-out { to { opacity: 0; transform: translate3d(0, -4px, 0) scale(0.985); } }
+
+.palette__command {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+/* --- Search row ---------------------------------------------------------- */
+
+.palette-search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid rgb(var(--rule));
+}
+
+.palette-search__icon { flex-shrink: 0; color: rgb(var(--muted)); }
+.palette-search:focus-within .palette-search__icon { color: rgb(var(--paper)); }
 
 .palette-input {
   flex: 1;
@@ -13,75 +89,213 @@
   outline: 0;
   background: transparent;
   color: rgb(var(--paper));
+  /* 16px+ keeps iOS from zooming the page on focus. */
   font: 400 17px/1.4 var(--font-sans);
-  caret-color: rgb(var(--paper));
+  caret-color: rgb(var(--accent));
 }
 
 .palette-input::placeholder { color: rgb(var(--muted)); }
-
-/* The input's focus indicator is its full-width bottom rule turning accent,
-   instead of a ring drawn inside the dialog frame. */
+.palette-input::-webkit-search-cancel-button { display: none; }
+/* The caret is the focus cue; the dialog frame already says where focus is. */
 .palette-input:focus-visible { outline: none; }
-.palette-search:focus-within { border-bottom-color: rgb(var(--accent)); }
+
+.palette-close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: var(--radius-control);
+  color: rgb(var(--muted));
+}
+.palette-close:hover { color: rgb(var(--paper)); }
+.palette-close__icon { display: none; }
+
+.palette-toast {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  color: rgb(var(--paper));
+  font: 400 13px/1 var(--font-sans);
+}
+
+/* --- Filters ------------------------------------------------------------- */
+
+.palette-filters {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgb(var(--rule));
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 12px;
+}
+.palette-filters::-webkit-scrollbar { display: none; }
 
 .palette-filter {
   flex-shrink: 0;
-  position: relative;
-  height: 44px;
-  min-width: 0;
+  height: 32px;
+  min-height: 0; /* the global 44px touch floor applies from the coarse-pointer query below */
+  padding: 0 12px;
+  border-radius: var(--radius-control);
   color: rgb(var(--muted));
   font: 400 14px/1 var(--font-sans);
   white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
-.palette-filter:hover { color: rgb(var(--paper)); }
-.palette-filter[aria-pressed='true'] { color: rgb(var(--paper)); }
-.palette-filter[aria-pressed='true']::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: rgb(var(--paper));
+.palette-filter:hover { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.04); }
+.palette-filter[aria-pressed='true'] { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.08); }
+.palette-filter:focus-visible { outline-offset: -2px; }
+
+/* --- Results ------------------------------------------------------------- */
+
+.palette-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 8px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--rule)) transparent;
+}
+.palette-list::-webkit-scrollbar { width: 8px; }
+.palette-list::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  background: rgb(var(--rule)) padding-box;
+}
+.palette-list::-webkit-scrollbar-track { background: transparent; }
+
+.palette-group [cmdk-group-heading] {
+  padding: 12px 12px 4px;
+  color: rgb(var(--muted));
+  font: 400 13px/1.3 var(--font-sans);
 }
 
-.palette-item,
-.palette-row {
+.palette-item {
   position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
-  padding: 8px 12px;
+  min-height: 48px;
+  padding: 5px 12px;
   border-radius: var(--radius-control);
   color: rgb(var(--paper));
-  font: 400 15px/1.3 var(--font-sans);
-  text-align: left;
   cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
-.palette-row { color: rgb(var(--muted)); }
+.palette-item__icon {
+  flex-shrink: 0;
+  color: rgb(var(--muted));
+  transition: color var(--dur-fast) var(--ease-out);
+}
 
-.palette-item:hover,
-.palette-row:hover { background: rgb(var(--paper) / 0.04); }
-.palette-row:hover { color: rgb(var(--paper)); }
-.palette-row:focus-visible { outline-offset: -2px; }
+.palette-item__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
 
-/* Selected item: a raised tint plus a 2px accent bar on the left edge. */
-.palette-item[aria-selected='true'] { background: rgb(var(--paper) / 0.06); }
+.palette-item__title,
+.palette-item__desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette-item__title { font: 400 15px/1.35 var(--font-sans); }
+.palette-item__desc { margin-top: 2px; color: rgb(var(--muted)); font: 400 13px/1.35 var(--font-sans); }
+
+.palette-item__badge {
+  flex-shrink: 0;
+  color: rgb(var(--muted));
+  font: 400 12px/1 var(--font-sans);
+}
+
+.palette-item__enter {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgb(var(--rule));
+  border-radius: var(--radius-control);
+  color: rgb(var(--paper));
+  opacity: 0;
+  transform: translate3d(-4px, 0, 0);
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.palette-mark {
+  background: transparent;
+  color: rgb(var(--paper));
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--muted));
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .palette-item:hover { background: rgb(var(--paper) / 0.04); }
+}
+
+/* Selected (keyboard or pointer): raised tint, lime 2px bar, the Enter hint. */
+.palette-item[aria-selected='true'] { background: rgb(var(--paper) / 0.07); }
 .palette-item[aria-selected='true']::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 8px;
-  bottom: 8px;
+  top: 10px;
+  bottom: 10px;
   width: 2px;
   background: rgb(var(--accent));
 }
+.palette-item[aria-selected='true'] .palette-item__icon { color: rgb(var(--paper)); }
+.palette-item[aria-selected='true'] .palette-item__enter { opacity: 1; transform: none; }
+
+/* --- Recent searches ----------------------------------------------------- */
+
+.palette-recents { margin-top: 4px; }
+
+.palette-recents__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 0 12px;
+  color: rgb(var(--muted));
+  font: 400 13px/1.3 var(--font-sans);
+}
+
+.palette-recent { display: flex; align-items: center; }
+
+.palette-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  color: rgb(var(--muted));
+  font: 400 15px/1.3 var(--font-sans);
+  text-align: left;
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.palette-row:hover { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.04); }
+.palette-row:focus-visible { outline-offset: -2px; }
+.palette-row__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .palette-icon-button {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: 44px;
@@ -89,19 +303,73 @@
   border-radius: var(--radius-control);
   color: rgb(var(--muted));
 }
-
 .palette-icon-button:hover { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.06); }
 
 .palette-text-button {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  min-width: 0;
+  padding: 0 8px;
   color: rgb(var(--muted));
-  font: 400 14px/1 var(--font-sans);
+  font: 400 13px/1 var(--font-sans);
+}
+.palette-text-button:hover { color: rgb(var(--paper)); }
+
+/* --- Empty state --------------------------------------------------------- */
+
+.palette-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px 24px;
+  text-align: center;
 }
 
-.palette-text-button:hover { color: rgb(var(--paper)); }
+.palette-empty__icon { color: rgb(var(--muted)); }
+.palette-empty__title { margin-top: 12px; color: rgb(var(--paper)); font: 400 15px/1.4 var(--font-sans); overflow-wrap: anywhere; }
+.palette-empty__hint { margin-top: 4px; color: rgb(var(--muted)); font: 400 13px/1.4 var(--font-sans); }
+
+.palette-empty__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.palette-suggestion {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgb(var(--rule));
+  border-radius: var(--radius-control);
+  color: rgb(var(--paper));
+  font: 400 13px/1 var(--font-sans);
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.palette-suggestion:hover { border-color: rgb(var(--muted)); background: rgb(var(--paper) / 0.04); }
+
+.palette-empty__clear { margin-top: 8px; text-decoration: underline; text-decoration-color: rgb(var(--rule)); text-underline-offset: 4px; }
+
+/* --- Footer -------------------------------------------------------------- */
+
+.palette-footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 40px;
+  padding: 0 16px;
+  border-top: 1px solid rgb(var(--rule));
+  color: rgb(var(--muted));
+  font: 400 12px/1 var(--font-sans);
+}
+
+.palette-footer__keys { display: flex; align-items: center; gap: 16px; }
+.palette-footer > :last-child { margin-left: auto; }
+.palette-footer__keys > span { display: inline-flex; align-items: center; gap: 4px; }
 
 .palette-kbd {
   display: inline-flex;
@@ -113,5 +381,41 @@
   border: 1px solid rgb(var(--rule));
   border-radius: var(--radius-control);
   color: rgb(var(--paper));
-  font: 400 12px/1 var(--font-mono);
+  font: 400 11px/1 var(--font-mono);
+}
+
+/* --- Touch and small screens --------------------------------------------- */
+
+/* No hardware keyboard: a close icon instead of the Esc key, no key legend. */
+@media (hover: none), (pointer: coarse) {
+  .palette-filter { height: 44px; }
+  .palette-close__kbd { display: none; }
+  .palette-close__icon { display: block; }
+  .palette-footer__keys { display: none; }
+  .palette-footer:not(.palette-footer--count) { display: none; }
+}
+
+/* Phones: a sheet anchored under the top safe area. The keyboard rises from
+   the bottom, so the input stays visible and results shrink above it. */
+@media (max-width: 639px) {
+  .palette {
+    --palette-gap: calc(8px + env(safe-area-inset-top, 0px));
+    padding: var(--palette-gap) 8px 8px;
+  }
+  .palette__panel { max-height: min(560px, calc(var(--palette-vh, 100dvh) - var(--palette-gap) - 8px)); }
+  .palette-search { padding-left: 14px; padding-right: 4px; }
+  .palette-input { height: 52px; font-size: 16px; }
+  .palette-filters { padding: 8px; gap: 2px; }
+  .palette-filter { padding: 0 10px; }
+  .palette-item { min-height: 52px; }
+  .palette-item__badge { display: none; }
+  .palette-footer { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palette__scrim,
+  .palette__panel,
+  .palette[data-state='closed'] .palette__scrim,
+  .palette[data-state='closed'] .palette__panel { animation: none; }
+  .palette-item__enter { transform: none; }
 }
