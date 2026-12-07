@@ -1,0 +1,682 @@
+{
+  "id": "irctc-tatkal-system-design",
+  "slug": "irctc-tatkal-system-design",
+  "title": "IRCTC Tatkal: Designing for 10 AM, When the Whole Country Clicks at Once",
+  "seoTitle": "IRCTC Tatkal System Design: 10 AM Rush",
+  "subtitle": "Technical notes on a daily flash crowd: load-balancer layers, bot shedding, the in-memory question, the reservation ledger, and why you can pay and still lose the seat.",
+  "excerpt": "Technical notes on IRCTC Tatkal at 10 AM: load balancer layers, bot shedding, the CRIS ledger, the in-memory question, hot partitions and pay-then-allocate.",
+  "category": "System Design",
+  "status": "published",
+  "featured": false,
+  "author": "Gaurav Kumar Yadav",
+  "publishedDate": "2026-12-07",
+  "updatedDate": null,
+  "tags": [
+    "System Design",
+    "IRCTC",
+    "Tatkal",
+    "Load Balancing",
+    "Concurrency",
+    "In-Memory",
+    "Bot Mitigation"
+  ],
+  "coverImageId": "cover",
+  "images": [
+    {
+      "id": "cover",
+      "src": "/images/blogs/irctc-tatkal/cover.jpg",
+      "alt": "A packed platform at Dum Dum Junction railway station in Kolkata, seen from above, with crowds waiting on both sides of a suburban train.",
+      "caption": "A busy workday at Dum Dum Junction, Kolkata. Tatkal’s crowd is online, but it arrives the same way: all at once. Photo: Projjalm, CC0, via Wikimedia Commons (cropped).",
+      "credit": "Projjalm / Wikimedia Commons, CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Busy_workday_in_Dum_Dum_Junction_railway_station.jpg",
+      "usageRights": "CC0 1.0"
+    },
+    {
+      "id": "architecture",
+      "src": "/images/blogs/irctc-tatkal/architecture.svg",
+      "alt": "Four-column diagram: you; edge services (secure DNS, CDN, Akamai anti-bot, WAF) where about 58% of requests, the bots, are blocked; IRCTC’s NGeT front door (load balancer, many stateless web and app servers, session store, iPay and the bank, UIDAI OTP); and the CRIS ledger (transaction routers, partitions, a journal on disk, standby and shadow copies, and counters and RailOne sharing it).",
+      "caption": "The map. Solid lines are documented; dashed boxes and lines are patterns or inferred. The thick line is the booking write.",
+      "credit": "Original diagram by Gaurav Kumar Yadav",
+      "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2227511",
+      "usageRights": "original",
+      "scroll": true
+    },
+    {
+      "id": "itanium-server",
+      "src": "/images/blogs/irctc-tatkal/itanium-server.jpg",
+      "alt": "A grey two-unit HP Integrity rx2600 rack server with three drive bays on the front, photographed on a white background.",
+      "caption": "An HP Integrity rx2600, an Itanium server. The PRS has run on Itanium servers with OpenVMS since 2010 (PIB); the exact hardware CRIS uses is not public. HP is a trademark of its owner. Photo: Thomas Schanz, CC BY-SA 4.0, via Wikimedia Commons.",
+      "credit": "Thomas Schanz / Wikimedia Commons, CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HP-Integrity-RX2600_03.jpg",
+      "usageRights": "CC BY-SA 4.0"
+    },
+    {
+      "id": "load-balancing",
+      "src": "/images/blogs/irctc-tatkal/load-balancing.svg",
+      "alt": "Five stacked layers: DNS or GSLB picks a data centre; anycast edge sites share one IP and the nearest answers; an L4 balancer forwards TCP; an L7 balancer routes static, search and booking paths and rate-limits; read and write server pools, one server removed after failing health checks; all writes squeeze through one connection pool into the ledger.",
+      "caption": "Load balancing is five decisions, not one box. An industry pattern, not IRCTC’s published design; blue is the read path, the thick line the booking write.",
+      "credit": "Original diagram by Gaurav Kumar Yadav",
+      "sourceUrl": "https://www.digiater.nl/openvms/doc/ia64-lp-v8.3/databases/hprtrv51/gs.pdf",
+      "usageRights": "original",
+      "scroll": true
+    },
+    {
+      "id": "spike-funnel",
+      "src": "/images/blogs/irctc-tatkal/spike-funnel.svg",
+      "alt": "Bar chart of load shedding: all requests at 10:00; 57.74% blocked as bots at the edge (to scale); then CDN, admission control, availability reads; only booking writes reach the ledger, at a record 30,155 a minute; each ends as a PNR or No Room with a refund.",
+      "caption": "Where the crowd is shed. Only the bot row is to scale (Lok Sabha); the other widths are illustrative.",
+      "credit": "Original diagram by Gaurav Kumar Yadav",
+      "sourceUrl": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AS43_CDCExZ.pdf?source=lsapps",
+      "usageRights": "original",
+      "scroll": true
+    },
+    {
+      "id": "ledger-partitions",
+      "src": "/images/blogs/irctc-tatkal/ledger-partitions.svg",
+      "alt": "A router sends each booking to the partition that owns its key. In the hot partition, u1 to u4 queue for one writer; with two berths left, u1 gets B3, u2 gets B4, u3 and u4 get No Room. Each change goes to a journal on disk, a standby and a shadow. Below, pessimistic and optimistic locking are compared.",
+      "caption": "One writer per partition, state in memory, a journal on disk. Follows HP RTR’s documented partition model; how CRIS configures it is not public.",
+      "credit": "Original diagram by Gaurav Kumar Yadav",
+      "sourceUrl": "https://www.digiater.nl/openvms/doc/ia64-lp-v8.3/databases/hprtrv51/gs.pdf",
+      "usageRights": "original",
+      "scroll": true
+    },
+    {
+      "id": "booking-sequence",
+      "src": "/images/blogs/irctc-tatkal/booking-sequence.svg",
+      "alt": "Sequence diagram with lifelines you, IRCTC NGeT, UIDAI, iPay and bank, and CRIS PRS: OTP login, an availability read that may be seconds old, passengers, payment or Autopay lien, then allocation; either a PNR and capture, or No Room and a refund.",
+      "caption": "One booking. Blue is a read, the thick line is money or the ledger write, coral is the failure branch.",
+      "credit": "Original diagram by Gaurav Kumar Yadav",
+      "sourceUrl": "https://www.irctc.com/assets/images/IRCTC%20I%20pay%2004082021pdf.pdf",
+      "usageRights": "original",
+      "scroll": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-10am-problem",
+      "title": "1. The 10:00 problem, in numbers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tatkal is Indian Railways’ quota for last-minute travel. Booking opens one day before the journey, at 10:00 for AC classes and 11:00 for the rest. Everyone knows the minute, so demand does not rise like a curve; it arrives like a wall. The Tatkal charge is a capped share of the base fare (10% for second class, 30% for others), so price does not spread the crowd out. Being first is the only advantage."
+        },
+        {
+          "type": "table",
+          "caption": "Numbers that shape the design",
+          "columns": [
+            "What",
+            "Value",
+            "Source"
+          ],
+          "rows": [
+            [
+              "Record bookings in one minute",
+              "30,155 at 10:01 on 12 Mar 2025, about 500 a second",
+              "IRCTC"
+            ],
+            [
+              "Later record (reported)",
+              "31,814 a minute on 22 May 2025",
+              "DeshGujarat"
+            ],
+            [
+              "Requests that are bots",
+              "57.74% on average, Jan–Jun 2026; 65.95% in June",
+              "Lok Sabha"
+            ],
+            [
+              "Bot requests blocked",
+              "60.43 billion, Jul–Dec 2025",
+              "PIB"
+            ],
+            [
+              "User IDs deactivated",
+              "about 3.04 crore in 2025",
+              "Lok Sabha"
+            ],
+            [
+              "Current ledger capacity",
+              "about 25,000–32,000 bookings a minute",
+              "Parliament, PIB (2025)"
+            ],
+            [
+              "New ledger target",
+              "1.5 lakh+ bookings and 40 lakh enquiries a minute",
+              "PIB (2025)"
+            ],
+            [
+              "Planned downtime",
+              "35 minutes nightly, 23:45–00:20",
+              "IRCTC"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The rules already thin the crowd. Authorised agents cannot book in the first 30 minutes of each window. Since 1 July 2025 only Aadhaar-authenticated users can book Tatkal online, and since 15 July 2025 an Aadhaar OTP is required, at counters and for agents too (PIB)."
+        },
+        {
+          "type": "note",
+          "title": "How to read these notes",
+          "text": "Official facts (IRCTC, PIB, Parliament) are stated plainly. Press figures say “reported”. Anything marked “pattern” is how such systems are normally built, not a claim about IRCTC or CRIS internals."
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "2. The map: edge, front door, ledger",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Three owners touch every Tatkal click. Edge services (secure DNS, a CDN, Akamai’s anti-bot and a web application firewall) sit in front, as Parliament answers and PIB describe. IRCTC runs the front door, NGeT: the website, the Rail Connect app, logins and payments. CRIS runs the Passenger Reservation System (PRS), the ledger that holds every seat. Station counters and the RailOne app book against that same ledger."
+        },
+        {
+          "type": "image",
+          "imageId": "architecture"
+        },
+        {
+          "type": "paragraph",
+          "text": "The split is the key design idea. The front door is stateless, so you scale it by adding identical servers. The ledger holds the single truth about each berth, so you cannot just copy it. Each layer has its own capacity: the front end was reported at about 37,000 bookings a minute after an upgrade (Trak.in), the ledger about 25,000–32,000 (official). The new ledger targets over 1.5 lakh a minute, which could make the front door the next bottleneck (my inference)."
+        },
+        {
+          "type": "image",
+          "imageId": "itanium-server"
+        },
+        {
+          "type": "paragraph",
+          "text": "The ledger is old. PIB says the PRS was “deployed in 2010 on Itanium servers and the OpenVMS platform”. A “cloud-enabled” replacement has taken over train by train since August 2026: more than 2,200 trains had moved by 30 October 2026 (reported by Business Today). Moving one slice at a time while the old system keeps running is called the strangler pattern. IRCTC’s 2019 prospectus put all its servers at “one single location”; an active-active second site was reported only in August 2026."
+        }
+      ]
+    },
+    {
+      "id": "load-balancing",
+      "title": "3. How load balancing spreads the wave",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A “load balancer” is not one box. A request passes several layers, and each one decides where it goes next. IRCTC confirms the DNS, CDN and anti-bot layers; the inner layers below are the standard pattern."
+        },
+        {
+          "type": "image",
+          "imageId": "load-balancing"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "DNS / GSLB (global server load balancing) answers the domain name with the address of a healthy data centre. Short TTLs (how long the answer is cached) let it move traffic within minutes.",
+            "Anycast edge: many edge sites announce the same IP address and the network delivers you to the nearest one. A CDN there serves static files; one was reported to serve 87% of static content by June 2025 (DeshGujarat). Bot checks also run here.",
+            "L4 load balancer: sees only IP addresses and ports and forwards TCP connections. It is cheap per connection, so it absorbs the raw wave, but it cannot read URLs.",
+            "L7 load balancer or API gateway: reads the HTTP request. It can send searches to a read pool and bookings to a write pool, end TLS, and apply rate limits.",
+            "Server pools: stateless web and app servers. Because the session lives in a shared store or a signed token, any server can take any request."
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Which server gets the next request?",
+          "columns": [
+            "Algorithm",
+            "How it picks",
+            "At 10:00"
+          ],
+          "rows": [
+            [
+              "Round robin",
+              "the next server in turn",
+              "Weak: one slow payment call can pile work on one server"
+            ],
+            [
+              "Least connections",
+              "the server with the fewest open connections",
+              "Good: slow servers naturally get less"
+            ],
+            [
+              "Least response time",
+              "the fastest recent responder",
+              "Good, but everyone can rush to one server after a blip"
+            ],
+            [
+              "Power of two choices",
+              "pick two at random, take the less busy",
+              "Good at scale; cheap and avoids herding"
+            ],
+            [
+              "Consistent hashing",
+              "the same key always goes to the same server",
+              "For caches and ledger partitions, not general web traffic"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Health checks keep the pool honest: the balancer pings each server every few seconds and removes one that fails several checks in a row. Autoscaling alone cannot save 10:00, because new servers take minutes to boot and warm up. The pattern is scheduled scaling: have the capacity running before 09:55."
+        },
+        {
+          "type": "paragraph",
+          "text": "Then comes the neck. However many servers sit above, every booking write reaches one ledger through a connection pool, a fixed set of reused connections. That pool size is the real throttle, and Little’s Law (L = λ × W) tells you how big it must be: requests in flight equal the arrival rate times the time each one takes."
+        },
+        {
+          "type": "metric",
+          "label": "Little’s Law, worked (my arithmetic)",
+          "value": "≈ 1,070 to 5,300 in flight",
+          "context": "32,000 bookings a minute is about 533 a second. At 2 seconds each, about 1,070 are in flight; at 10 seconds (slow OTP or bank), about 5,300. Slow dependencies multiply the concurrency you must hold."
+        }
+      ]
+    },
+    {
+      "id": "shedding",
+      "title": "4. Shed load before it costs anything",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The cheapest request is the one that never reaches your servers. Each layer throws work away more cheaply than the layer behind it."
+        },
+        {
+          "type": "image",
+          "imageId": "spike-funnel"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Bots first. Parliament answers say “Anti-bot solutions such as AKAMAI are deployed to filter non-genuine users”. More than half of all requests are removed here, before any booking logic runs.",
+            "Static files next. Images, scripts and styles are answered by the CDN near the user.",
+            "Admission control. Aadhaar OTP, the agent ban and deactivated IDs decide who may book at all (confirmed). Pattern: a token bucket per user and per IP (each gets a fixed number of requests per second), bounded queues and short timeouts.",
+            "Back-pressure. When the ledger is full, refuse new work at the top with a fast “try again” (HTTP 429 or 503) instead of letting requests pile up and time out everywhere."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Reads and writes are treated differently. The new ledger’s targets of 40 lakh enquiries and 1.5 lakh bookings a minute mean about 27 reads for every write (my arithmetic). Availability can come from a cache that is a few seconds old, because the booking step re-checks the seat anyway. Only the write needs the exact, locked state."
+        },
+        {
+          "type": "note",
+          "title": "What about 40,000 clicks in one second?",
+          "text": "A thought experiment, not a statistic: that is about 75 times the record sustained rate. Nobody provisions for it. You drop the bots, admit what the ledger can serve, and make the rest retry."
+        }
+      ]
+    },
+    {
+      "id": "in-memory",
+      "title": "5. Does IRCTC really run on RAM?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You will often read that IRCTC “does everything in RAM”. No official source says so. What is public: the PRS runs on Itanium servers with OpenVMS (PIB); it uses an in-house CRIS database with HP Reliable Transaction Router (RTR) as middleware (PubAdmin.Institute); and an older HP case study from the Alpha era names RTR and Fortran."
+        },
+        {
+          "type": "paragraph",
+          "text": "The idea is plausible, though, because the hot data is small. A berth record needs only tens of bytes. Even 10 million berth-days at 64 bytes each is about 640 MB, which fits in one server’s memory (my arithmetic). Reading memory takes around 100 nanoseconds; a random read from an SSD takes around 100 microseconds, about a thousand times longer. For a seat check that runs millions of times a minute, that gap is everything."
+        },
+        {
+          "type": "paragraph",
+          "text": "But “in RAM” never means “only in RAM”. A ledger that loses power must not forget a sold berth. The standard pattern: keep live state in memory, append every change to a journal on disk (a write-ahead log) before saying “booked”, replay the journal after a crash, and keep a standby copy ready. The LMAX exchange is the best-known public example: one thread, all state in memory, about 6 million orders a second, made durable by its journal (Martin Fowler). RTR itself documents a transaction journal plus standby and shadow servers."
+        },
+        {
+          "type": "metric",
+          "label": "Memory vs SSD, one random read (typical)",
+          "value": "≈ 100 ns vs ≈ 100 µs",
+          "context": "Rough, widely quoted orders of magnitude, not CRIS measurements."
+        }
+      ]
+    },
+    {
+      "id": "partitions",
+      "title": "6. Inside the ledger: one writer per partition",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "RTR’s manuals describe how data is split. A key range (say, train numbers A to I) forms a partition. Each partition has a primary server; it can have a standby on another node that takes over if the primary fails, and a shadow at another site that receives every transaction. Routers send each transaction to the partition that owns its key. How CRIS keys its partitions is not public; train plus date would be the natural choice (pattern)."
+        },
+        {
+          "type": "image",
+          "imageId": "ledger-partitions"
+        },
+        {
+          "type": "paragraph",
+          "text": "This is how double booking is avoided. A popular train’s Tatkal quota in one class may be a few dozen berths, wanted by thousands. If one writer owns that partition and applies requests one at a time, two users can never get the same berth. Other trains live in other partitions and run in parallel, so one hot train never blocks the rest."
+        },
+        {
+          "type": "paragraph",
+          "text": "Inside a partition there are two locking styles. Pessimistic locking locks the row, checks, writes and unlocks: exact, but others wait. Optimistic locking writes only if the row’s version is unchanged and retries otherwise; with 1,000 users and 2 seats, 998 attempts fail and retry, a retry storm. Hot rows favour serialised, pessimistic writes."
+        },
+        {
+          "type": "subheading",
+          "text": "Idempotency: the double click"
+        },
+        {
+          "type": "paragraph",
+          "text": "Under load, people double-click and apps retry. Pattern: each booking attempt carries an idempotency key, and the server stores key → result, so a retry returns the first result instead of a second booking or a second debit. IRCTC’s handling is not documented; only its refund rules are."
+        }
+      ]
+    },
+    {
+      "id": "one-booking",
+      "title": "7. One booking, start to finish",
+      "blocks": [
+        {
+          "type": "image",
+          "imageId": "booking-sequence"
+        },
+        {
+          "type": "paragraph",
+          "text": "There are two paths. The read path (steps 3 and 4) asks “is there a seat?”; it runs far more often and can be a few seconds stale. The write path (steps 6 to 10) moves money and changes the ledger, and must be exact."
+        },
+        {
+          "type": "paragraph",
+          "text": "The order is the surprising part. IRCTC’s own iPay document describes tickets that do “not get booked even after deduction of payment” because of “Berth choice not met” or “No Room”. So payment comes before allocation. You can see “AVAILABLE”, pay, and still lose the berth to someone whose request reached the ledger first."
+        },
+        {
+          "type": "paragraph",
+          "text": "IRCTC’s fix is on the money side. iPay Autopay places “a lien on his payment instrument” (the money is blocked, not taken), and the account is “debited only once the system generates the PNR”. This is authorise-then-capture, the same trick hotels use with a card hold. For ordinary payments, the refund rules return the fare and IRCTC charges when money is debited but no ticket is issued."
+        }
+      ]
+    },
+    {
+      "id": "failure",
+      "title": "8. When it breaks",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Recent outages near Tatkal hours (press reports)",
+          "columns": [
+            "Date",
+            "Started",
+            "How long"
+          ],
+          "rows": [
+            [
+              "9 Dec 2024",
+              "around 10:00",
+              "about 1 hour (Business Today)"
+            ],
+            [
+              "26 Dec 2024",
+              "morning",
+              "about 1.5 hours (Business Standard)"
+            ],
+            [
+              "31 Dec 2024",
+              "around 10:00",
+              "not reported"
+            ],
+            [
+              "17 Oct 2025",
+              "around 11:00",
+              "nearly 40 minutes (DT Next)"
+            ],
+            [
+              "25 Oct 2025",
+              "around 10:00",
+              "a few hours (Lokmat Times)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "No root-cause analysis was published for any of them. The patterns that keep a system from falling over: serve cached availability when the ledger is slow; put a circuit breaker on slow dependencies such as OTP and banks (stop calling them for a while instead of queueing behind them); and make clients retry with exponential backoff and jitter, waiting 1, 2, then 4 seconds plus a random extra, so retries do not return as a second wave."
+        }
+      ]
+    },
+    {
+      "id": "glossary",
+      "title": "9. Terms in one line",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Glossary",
+          "columns": [
+            "Term",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Flash crowd",
+              "A huge burst of users at one known moment"
+            ],
+            [
+              "L4 / L7 load balancer",
+              "Routes by IP and port / by the HTTP request itself"
+            ],
+            [
+              "Anycast",
+              "Many sites share one IP; the network picks the nearest"
+            ],
+            [
+              "Token bucket",
+              "A rate limit: a bucket refills N tokens a second; each request spends one"
+            ],
+            [
+              "Back-pressure",
+              "Refusing work at the top when the bottom is full"
+            ],
+            [
+              "Little’s Law",
+              "In flight = arrival rate × time in system (L = λ × W)"
+            ],
+            [
+              "Partition (shard)",
+              "A slice of data owned by one server"
+            ],
+            [
+              "Single writer",
+              "Only one thread changes a partition, so no two users get one berth"
+            ],
+            [
+              "Write-ahead log",
+              "Write the change to disk first, then apply and confirm it"
+            ],
+            [
+              "Idempotency key",
+              "A request ID that makes a retry return the first result"
+            ],
+            [
+              "Circuit breaker",
+              "Stop calling a failing dependency for a while"
+            ],
+            [
+              "Strangler pattern",
+              "Replace an old system one slice at a time"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Confirmed: identity-based admission (Aadhaar OTP, agent window, ID clean-ups); Akamai anti-bot with CDN, DNS and WAF; payment before allocation; Autopay’s lien; refunds; an Itanium and OpenVMS PRS being replaced by a cloud-enabled one.",
+            "Patterns, not confirmed: the inner load-balancer layers, rate-limit rules, a waiting room, seat holds during payment (the evidence points the other way), idempotency keys, and how the PRS partitions, locks and keeps seats in memory."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Tatkal is not solved by one giant queue or one magic in-memory box. The crowd is shrunk before it reaches the ledger (identity rules, bot filtering, the CDN), the front door scales by cloning, and the ledger stays exact by letting one writer own each slice of seats. The customer’s money is held, not the seat. Watch the new ledger: at over 1.5 lakh bookings a minute, the bottleneck may move to the front door."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "From Queues to Clicks: PRS, RailOne and the next-generation PRS (backgrounder, 6 Aug 2026)",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc202686945401.pdf",
+      "publisher": "Press Information Bureau"
+    },
+    {
+      "title": "Internet Ticketing: records, capacity and maintenance window (accessed 7 Dec 2026)",
+      "url": "https://irctc.com/internet-ticketing.php",
+      "publisher": "IRCTC"
+    },
+    {
+      "title": "IRCTC Prospectus (7 Oct 2019), pp. 26, 28, 127",
+      "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf",
+      "publisher": "IRCTC, hosted by SEBI"
+    },
+    {
+      "title": "New PRS target: over 1.5 lakh bookings and 40 lakh enquiries a minute (29 Jun 2025)",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2140614",
+      "publisher": "Press Information Bureau"
+    },
+    {
+      "title": "PRS capacity of about 25,000 a minute (8 Aug 2025)",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2154363",
+      "publisher": "Press Information Bureau"
+    },
+    {
+      "title": "Lok Sabha Unstarred Question 4574 (20 Aug 2025)",
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/185/AU4574_Po0ILS.pdf?source=lsapps",
+      "publisher": "Lok Sabha"
+    },
+    {
+      "title": "Tatkal booking with Aadhaar authentication and OTP (11 Jun 2025)",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2135694",
+      "publisher": "Press Information Bureau"
+    },
+    {
+      "title": "New rules for Tatkal tickets: Aadhaar-based OTP from July 1 (12 Jun 2025)",
+      "url": "https://www.newsonair.gov.in/railways-announces-new-rules-for-tatkal-tickets-aadhaar-based-otp-authentication-must-from-july-1",
+      "publisher": "News On AIR"
+    },
+    {
+      "title": "Rajya Sabha Unstarred Question 2392: Tatkal charges (13 May 2016)",
+      "url": "https://sansad.in/getFile/annex/239/Au2392.docx?source=pqars",
+      "publisher": "Rajya Sabha"
+    },
+    {
+      "title": "Tatkal booking timings to change (13 Jun 2015)",
+      "url": "https://www.business-standard.com/article/current-affairs/tatkal-booking-timings-to-change-115061300569_1.html",
+      "publisher": "Business Standard"
+    },
+    {
+      "title": "Lok Sabha Unstarred Question 1736: Akamai anti-bot, OTP rollout (10 Dec 2025)",
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/186/AU1736_1DQ8MS.pdf?source=lsapps",
+      "publisher": "Lok Sabha"
+    },
+    {
+      "title": "Bot requests blocked; CDN, anti-bot, secure DNS and WAF services (13 Feb 2026)",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2227511",
+      "publisher": "Press Information Bureau"
+    },
+    {
+      "title": "Rajya Sabha Unstarred Question 1675 (13 Feb 2026)",
+      "url": "https://sansad.in/getFile/annex/270/AU1675_EBmrBA.pdf?source=pqars",
+      "publisher": "Rajya Sabha"
+    },
+    {
+      "title": "Lok Sabha Unstarred Question 5426: IDs deactivated in 2025 (25 Mar 2026)",
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/187/AU5426_I5InOM.pdf?source=lsapps",
+      "publisher": "Lok Sabha"
+    },
+    {
+      "title": "Lok Sabha Starred Question 43: bot share of requests (22 Jul 2026)",
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AS43_CDCExZ.pdf?source=lsapps",
+      "publisher": "Lok Sabha"
+    },
+    {
+      "title": "IRCTC iPay and Autopay (document dated 4 Aug 2021)",
+      "url": "https://www.irctc.com/assets/images/IRCTC%20I%20pay%2004082021pdf.pdf",
+      "publisher": "IRCTC"
+    },
+    {
+      "title": "IRCTC refund rules with effect from 12 Nov 2015 (reproduction)",
+      "url": "https://mail.irtsa.net/pdfdocs/IRCTC-Refund-Rules-wef-12-Nov-2015.pdf",
+      "publisher": "IRTSA copy of IRCTC rules"
+    },
+    {
+      "title": "Railways cracks down on Tatkal booking bots (4 Jun 2025)",
+      "url": "https://deshgujarat.com/2025/06/04/indian-railways-cracks-down-on-tatkal-booking-bots-2-5-crore-irctc-ids-deactivated/",
+      "publisher": "DeshGujarat"
+    },
+    {
+      "title": "IRCTC to upgrade ticket booking system (26 Aug 2026)",
+      "url": "https://trak.in/stories/irctc-to-upgrade-ticket-booking-system-promises-faster-tatkal-bookings-and-fewer-website-disruptions/",
+      "publisher": "Trak.in"
+    },
+    {
+      "title": "Railways shifts 2,200 trains to new reservation platform (18 Nov 2026)",
+      "url": "https://www.businesstoday.in/india/story/indian-railways-shifts-2200-trains-to-new-reservation-platform-what-changes-for-passengers-567985-2026-11-18",
+      "publisher": "Business Today"
+    },
+    {
+      "title": "IRCTC increases monthly online booking limit (6 Jun 2022)",
+      "url": "https://businesstoday.in/amp/latest/economy/story/irctc-increases-limit-of-online-booking-of-tickets-details-here-336459-2022-06-06",
+      "publisher": "Business Today"
+    },
+    {
+      "title": "IRCTC outage (9 Dec 2024)",
+      "url": "https://www.indiatvnews.com/technology/news/irctc-stops-many-user-activities-including-new-registration-after-brief-outage-2024-12-09-965325",
+      "publisher": "India TV"
+    },
+    {
+      "title": "Third major IRCTC outage in a month (31 Dec 2024)",
+      "url": "https://www.businesstoday.in/india/story/irctc-website-down-site-and-app-experience-major-outage-ahead-of-new-year-third-in-a-month-459099-2024-12-31",
+      "publisher": "Business Today"
+    },
+    {
+      "title": "IRCTC website crashes before Tatkal bookings in Diwali rush (17 Oct 2025)",
+      "url": "https://www.business-standard.com/india-news/diwali-rush-irctc-website-crashes-before-tatkal-bookings-users-frustrated-125101700604_1.html",
+      "publisher": "Business Standard"
+    },
+    {
+      "title": "IRCTC down again during Tatkal hours in Chhath rush (25 Oct 2025)",
+      "url": "https://www.lokmattimes.com/technology/irctc-down-indian-railways-ticket-booking-website-crashes-again-during-tatkal-hours-amid-chhath-festival-rush-a517/",
+      "publisher": "Lokmat Times"
+    },
+    {
+      "title": "Evolution of Indian Railways’ Passenger Reservation System (9 Dec 2025)",
+      "url": "https://pubadmin.institute/electronic-governance/evolution-indian-railways-passenger-reservation-system",
+      "publisher": "PubAdmin.Institute"
+    },
+    {
+      "title": "Indian Railways runs its PRS on HP OpenVMS AlphaServer systems (HP case study, copy)",
+      "url": "https://www.scribd.com/doc/36262386/indiarr",
+      "publisher": "HP, via Scribd"
+    },
+    {
+      "title": "Reliable Transaction Router: Getting Started (partitions, standby and shadow servers)",
+      "url": "https://www.digiater.nl/openvms/doc/ia64-lp-v8.3/databases/hprtrv51/gs.pdf",
+      "publisher": "HP, OpenVMS documentation mirror"
+    },
+    {
+      "title": "The LMAX Architecture (12 Jul 2011)",
+      "url": "https://martinfowler.com/articles/lmax.html",
+      "publisher": "Martin Fowler"
+    },
+    {
+      "title": "IRCTC outage lasted about 1.5 hours (26 Dec 2024)",
+      "url": "https://www.business-standard.com/india-news/irctc-down-outage-website-app-train-tatkal-eticket-booking-124122600217_1.html",
+      "publisher": "Business Standard"
+    },
+    {
+      "title": "IRCTC crashes in Deepavali rush (17 Oct 2025)",
+      "url": "https://www.dtnext.in/news/national/deepavali-rush-as-irctc-crashes-passengers-rush-to-railway-counters-for-tatkal-bookings-849853",
+      "publisher": "DT Next"
+    },
+    {
+      "title": "Photo: Busy workday in Dum Dum Junction railway station, by Projjalm (CC0 1.0)",
+      "url": "https://commons.wikimedia.org/wiki/File:Busy_workday_in_Dum_Dum_Junction_railway_station.jpg",
+      "publisher": "Wikimedia Commons"
+    },
+    {
+      "title": "Photo: HP-Integrity-RX2600 03, by Thomas Schanz (CC BY-SA 4.0)",
+      "url": "https://commons.wikimedia.org/wiki/File:HP-Integrity-RX2600_03.jpg",
+      "publisher": "Wikimedia Commons"
+    },
+    {
+      "title": "Creative Commons Attribution-ShareAlike 4.0 licence",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "publisher": "Creative Commons"
+    },
+    {
+      "title": "CC0 1.0 Universal public domain dedication",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "publisher": "Creative Commons"
+    }
+  ],
+  "disclaimer": "Independent educational article, not affiliated with or endorsed by IRCTC, CRIS or Indian Railways. Based on public sources available as of 7 December 2026; figures carry their own dates and may change. Official facts are stated as such, press reports are marked as reported, and anything labelled a pattern is the author’s explanation, not a description of IRCTC or CRIS systems. HP, Intel, Akamai and LMAX are trademarks of their respective owners; no logos are used."
+}

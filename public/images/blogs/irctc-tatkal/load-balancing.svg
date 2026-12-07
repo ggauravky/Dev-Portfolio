@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760" role="img" aria-labelledby="title desc">
+  <title id="title">Five layers of load balancing for a 10:00 spike</title>
+  <desc id="desc">A request passes five layers, each choosing where it goes. One: DNS or global server load balancing picks a data centre. Two: anycast edge points of presence; the nearest one answers and serves cached files. Three: a layer 4 load balancer forwards TCP connections by IP address and port. Four: a layer 7 load balancer or API gateway reads the HTTP request, sends static paths to the cache, searches to a read pool and bookings to a write pool, and applies rate limits. Five: stateless server pools with health checks; one unhealthy server has been removed. All booking writes then squeeze through a fixed-size connection pool into the one reservation ledger. This is an industry pattern, not IRCTC's published design.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9C978C"/></marker>
+    <marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#EDEAE3"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8FB3D9"/></marker>
+    <style>
+      .h{font:600 20px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#EDEAE3}
+      .t{font:500 15px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#EDEAE3}
+      .n{font:600 13px ui-monospace,Consolas,"Liberation Mono",monospace;fill:#0E0D0B}
+      .m{font:400 12.5px ui-monospace,Consolas,"Liberation Mono",monospace;fill:#9C978C}
+      .w{font:400 14px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#C9C5BC}
+      .rd{font:400 12.5px ui-monospace,Consolas,"Liberation Mono",monospace;fill:#8FB3D9}
+      .bad{font:400 12.5px ui-monospace,Consolas,"Liberation Mono",monospace;fill:#E07A5F}
+      .box{fill:#1B1A16;stroke:#5A564E;stroke-width:1}
+      .zone{fill:#13120F;stroke:#2A2824;stroke-width:1}
+      .ln{fill:none;stroke:#9C978C;stroke-width:1.5}
+      .rl{fill:none;stroke:#8FB3D9;stroke-width:1.5}
+      .wr{fill:none;stroke:#EDEAE3;stroke-width:2.5}
+      .rule{stroke:#2A2824;stroke-width:1}
+    </style>
+  </defs>
+  <rect width="960" height="760" fill="#0E0D0B"/>
+  <text class="h" x="24" y="38">Five layers of load balancing (industry pattern)</text>
+  <line x1="660" y1="33" x2="696" y2="33" class="rl"/><text class="m" x="704" y="37">read</text>
+  <line x1="760" y1="33" x2="796" y2="33" class="wr"/><text class="m" x="804" y="37">booking write</text>
+  <line class="rule" x1="624" y1="64" x2="624" y2="736"/>
+
+  <!-- Layer 1 -->
+  <circle cx="40" cy="98" r="12" fill="#EDEAE3"/><text class="n" x="40" y="103" text-anchor="middle">1</text>
+  <rect class="box" x="64" y="72" width="200" height="52"/><text class="t" x="76" y="96">DNS / GSLB</text><text class="m" x="76" y="114">which data centre?</text>
+  <rect class="box" x="320" y="72" width="128" height="52"/><text class="t" x="332" y="96">Site 1</text><text class="m" x="332" y="114">healthy</text>
+  <rect class="box" x="464" y="72" width="128" height="52"/><text class="t" x="476" y="96">Site 2</text><text class="m" x="476" y="114">healthy</text>
+  <path class="ln" d="M264 98 H316" marker-end="url(#a)"/>
+  <path class="ln" d="M290 98 V60 H528 V68" marker-end="url(#a)"/>
+  <text class="w" x="648" y="92">Answers the domain name with the</text>
+  <text class="w" x="648" y="112">address of a healthy site. Short TTLs</text>
+  <text class="w" x="648" y="132">let it move traffic in minutes.</text>
+
+  <!-- Layer 2 -->
+  <circle cx="40" cy="190" r="12" fill="#EDEAE3"/><text class="n" x="40" y="195" text-anchor="middle">2</text>
+  <rect class="box" x="64" y="164" width="120" height="52"/><text class="t" x="76" y="188">Edge PoP</text><text class="m" x="76" y="206">nearest</text>
+  <rect class="box" x="200" y="164" width="120" height="52"/><text class="t" x="212" y="188">Edge PoP</text><text class="m" x="212" y="206">same IP</text>
+  <rect class="box" x="336" y="164" width="120" height="52"/><text class="t" x="348" y="188">Edge PoP</text><text class="m" x="348" y="206">same IP</text>
+  <rect class="box" x="472" y="164" width="120" height="52"/><text class="t" x="484" y="188">Edge PoP</text><text class="m" x="484" y="206">same IP</text>
+  <text class="w" x="648" y="184">Anycast: many edge sites share one IP,</text>
+  <text class="w" x="648" y="204">the network picks the closest. Cached</text>
+  <text class="w" x="648" y="224">files and bot checks end here.</text>
+  <path class="ln" d="M124 124 V160" marker-end="url(#a)"/>
+  <path class="ln" d="M124 216 V252" marker-end="url(#a)"/>
+
+  <!-- Layer 3 -->
+  <circle cx="40" cy="282" r="12" fill="#EDEAE3"/><text class="n" x="40" y="287" text-anchor="middle">3</text>
+  <rect class="box" x="64" y="256" width="528" height="52"/><text class="t" x="76" y="280">L4 load balancer</text><text class="m" x="76" y="298">sees only IP and port; forwards TCP connections; very fast</text>
+  <text class="w" x="648" y="276">Cheap per connection, so it absorbs</text>
+  <text class="w" x="648" y="296">the raw wave. It cannot read URLs.</text>
+  <path class="ln" d="M328 308 V344" marker-end="url(#a)"/>
+
+  <!-- Layer 4 -->
+  <circle cx="40" cy="396" r="12" fill="#EDEAE3"/><text class="n" x="40" y="401" text-anchor="middle">4</text>
+  <rect class="box" x="64" y="348" width="528" height="112"/>
+  <text class="t" x="76" y="372">L7 load balancer / API gateway</text>
+  <text class="m" x="76" y="396">/static/*   → edge cache</text>
+  <text class="rd" x="76" y="416">/search     → read pool</text>
+  <text class="m" x="76" y="436" style="fill:#EDEAE3">/book       → write pool</text>
+  <text class="m" x="340" y="396">TLS ends here</text>
+  <text class="m" x="340" y="416">token bucket per user/IP</text>
+  <text class="bad" x="340" y="436">over limit → 429, retry later</text>
+  <text class="w" x="648" y="372">Reads the HTTP request, so it can</text>
+  <text class="w" x="648" y="392">split cheap reads from costly writes</text>
+  <text class="w" x="648" y="412">and refuse extra work early</text>
+  <text class="w" x="648" y="432">(back-pressure).</text>
+
+  <!-- Layer 5 -->
+  <circle cx="40" cy="530" r="12" fill="#EDEAE3"/><text class="n" x="40" y="535" text-anchor="middle">5</text>
+  <rect class="zone" x="64" y="492" width="248" height="88"/>
+  <text class="rd" x="76" y="512">read pool</text>
+  <rect class="box" x="76" y="524" width="64" height="40" stroke="#8FB3D9"/><text class="m" x="108" y="549" text-anchor="middle">r1</text>
+  <rect class="box" x="152" y="524" width="64" height="40" stroke="#8FB3D9"/><text class="m" x="184" y="549" text-anchor="middle">r2</text>
+  <rect class="box" x="228" y="524" width="64" height="40" stroke="#8FB3D9"/><text class="m" x="260" y="549" text-anchor="middle">r3</text>
+  <rect class="zone" x="344" y="492" width="248" height="88"/>
+  <text class="m" x="356" y="512" style="fill:#EDEAE3">write pool</text>
+  <rect class="box" x="356" y="524" width="64" height="40"/><text class="m" x="388" y="549" text-anchor="middle">w1</text>
+  <rect class="box" x="432" y="524" width="64" height="40" stroke="#E07A5F" stroke-dasharray="4 3"/>
+  <path d="M452 534 L476 554 M476 534 L452 554" stroke="#E07A5F" stroke-width="1.5"/>
+  <rect class="box" x="508" y="524" width="64" height="40"/><text class="m" x="540" y="549" text-anchor="middle">w3</text>
+  <path class="rl" d="M184 460 V488" marker-end="url(#r)"/>
+  <path class="wr" d="M468 460 V488" marker-end="url(#w)"/>
+  <text class="bad" x="464" y="584" text-anchor="middle">w2 removed</text>
+  <text class="w" x="648" y="512">Stateless servers: any one can take</text>
+  <text class="w" x="648" y="532">any request. The balancer pings each</text>
+  <text class="w" x="648" y="552">every few seconds and drops the sick.</text>
+
+  <!-- Funnel -->
+  <path class="wr" d="M388 564 V610 H460 V626" marker-end="url(#w)"/>
+  <path class="wr" d="M540 564 V610 H476 V626" marker-end="url(#w)"/>
+  <rect class="box" x="388" y="630" width="160" height="40" stroke="#EDEAE3"/><text class="t" x="468" y="655" text-anchor="middle">connection pool</text>
+  <path class="wr" d="M468 670 V690" marker-end="url(#w)"/>
+  <rect class="box" x="344" y="694" width="248" height="44"/><text class="t" x="468" y="721" text-anchor="middle">one ledger (PRS)</text>
+  <path class="rl" d="M184 580 V716 H340" marker-end="url(#r)"/>
+  <text class="rd" x="196" y="636">reads may hit a cache</text>
+  <text class="rd" x="196" y="654">or replica first</text>
+  <text class="w" x="648" y="652">The neck. However many servers sit</text>
+  <text class="w" x="648" y="672">above, all writes share a fixed pool</text>
+  <text class="w" x="648" y="692">of ledger connections. Its size is</text>
+  <text class="w" x="648" y="712">the real throttle.</text>
+</svg>

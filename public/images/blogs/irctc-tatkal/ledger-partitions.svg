@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">Inside the ledger: partitions, one writer, a journal and copies</title>
+  <desc id="desc">Booking requests for many trains reach a transaction router, which sends each one to the partition that owns its key, for example train plus date. Partitions B and C are quiet. Partition A, for one popular train's Tatkal quota in one class, is hot: requests from u1, u2, u3 and u4 wait in a queue and a single writer applies them one at a time against the seats held in memory. Two berths are left, so u1 gets B3, u2 gets B4, and u3 and u4 get No Room. Each change is appended to a journal on disk before the user is told it is booked. A standby server at the same site and a shadow server at another site receive the same transactions and can take over. Below, pessimistic locking, which makes others wait, is compared with optimistic locking, which retries on conflict and storms when a row is hot. This follows HP RTR's documented partition model; how CRIS configures it is not public.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9C978C"/></marker>
+    <marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#EDEAE3"/></marker>
+    <style>
+      .h{font:600 20px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#EDEAE3}
+      .z{font:600 16px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#EDEAE3}
+      .t{font:500 15px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#EDEAE3}
+      .s{font:400 14px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#C9C5BC}
+      .m{font:400 12.5px ui-monospace,Consolas,"Liberation Mono",monospace;fill:#9C978C}
+      .k{font:500 13px ui-monospace,Consolas,"Liberation Mono",monospace;fill:#EDEAE3}
+      .ok{font:500 13px ui-monospace,Consolas,"Liberation Mono",monospace;fill:#9BC98B}
+      .bad{font:500 13px ui-monospace,Consolas,"Liberation Mono",monospace;fill:#E07A5F}
+      .amb{font:500 13px ui-monospace,Consolas,"Liberation Mono",monospace;fill:#E0A84E}
+      .box{fill:#1B1A16;stroke:#5A564E;stroke-width:1}
+      .pat{fill:#1B1A16;stroke:#7A756B;stroke-width:1;stroke-dasharray:5 4}
+      .zone{fill:#13120F;stroke:#2A2824;stroke-width:1}
+      .ln{fill:none;stroke:#9C978C;stroke-width:1.5}
+      .dl{fill:none;stroke:#9C978C;stroke-width:1.5;stroke-dasharray:5 4}
+      .wr{fill:none;stroke:#EDEAE3;stroke-width:2.5}
+    </style>
+  </defs>
+  <rect width="960" height="720" fill="#0E0D0B"/>
+  <text class="h" x="24" y="38">Inside the ledger: one writer per partition</text>
+  <text class="m" x="24" y="60">Model: HP RTR key-range partitions (documented). CRIS's own keys and sizes: not public.</text>
+
+  <!-- router -->
+  <rect class="box" x="24" y="84" width="912" height="52"/>
+  <text class="t" x="40" y="108">Transaction router</text>
+  <text class="m" x="40" y="126">key = train + date (pattern) → the one partition that owns it</text>
+  <path class="wr" d="M168 136 V164" marker-end="url(#w)"/>
+  <path class="ln" d="M600 136 V164" marker-end="url(#a)"/>
+  <path class="ln" d="M816 136 V164" marker-end="url(#a)"/>
+
+  <!-- hot partition -->
+  <rect class="zone" x="24" y="168" width="504" height="292" style="stroke:#E0A84E"/>
+  <text class="z" x="40" y="194">Partition A · hot</text>
+  <text class="amb" x="200" y="194">Train X · 08 Dec · 3A Tatkal</text>
+  <text class="m" x="40" y="224">queue: thousands, in arrival order</text>
+  <rect class="box" x="40" y="236" width="44" height="32"/><text class="k" x="62" y="257" text-anchor="middle">u1</text>
+  <rect class="box" x="92" y="236" width="44" height="32"/><text class="k" x="114" y="257" text-anchor="middle">u2</text>
+  <rect class="box" x="144" y="236" width="44" height="32"/><text class="k" x="166" y="257" text-anchor="middle">u3</text>
+  <rect class="box" x="196" y="236" width="44" height="32"/><text class="k" x="218" y="257" text-anchor="middle">u4</text>
+  <path class="wr" d="M62 268 V296" marker-end="url(#w)"/>
+  <rect class="box" x="40" y="300" width="200" height="44" stroke="#EDEAE3"/>
+  <text class="t" x="52" y="327">single writer</text>
+  <text class="m" x="148" y="327">1 at a time</text>
+  <rect class="box" x="272" y="216" width="240" height="128"/>
+  <text class="t" x="284" y="240">seats in memory</text>
+  <text class="m" x="284" y="262">B1 sold  B2 sold</text>
+  <text class="k" x="284" y="284">B3 free  B4 free</text>
+  <text class="m" x="284" y="306">quota left: 2</text>
+  <text class="m" x="284" y="328">read + check + write = µs</text>
+  <path class="ln" d="M240 322 H268" marker-end="url(#a)"/>
+  <text class="ok" x="40" y="376">u1 → B3 booked</text>
+  <text class="ok" x="200" y="376">u2 → B4 booked</text>
+  <text class="bad" x="40" y="400">u3 → No Room</text>
+  <text class="bad" x="200" y="400">u4 → No Room</text>
+  <text class="s" x="40" y="436">No double booking: only one writer touches B3.</text>
+
+  <!-- quiet partitions -->
+  <rect class="zone" x="544" y="168" width="184" height="292"/>
+  <text class="z" x="560" y="194">Partition B</text>
+  <text class="m" x="560" y="216">other trains</text>
+  <rect class="box" x="560" y="236" width="152" height="44"/><text class="t" x="572" y="263">single writer</text>
+  <text class="s" x="560" y="312">runs in parallel</text>
+  <text class="s" x="560" y="332">with A and C</text>
+  <rect class="zone" x="744" y="168" width="192" height="292"/>
+  <text class="z" x="760" y="194">Partition C</text>
+  <text class="m" x="760" y="216">other trains</text>
+  <rect class="box" x="760" y="236" width="160" height="44"/><text class="t" x="772" y="263">single writer</text>
+  <text class="s" x="760" y="312">a slow train here</text>
+  <text class="s" x="760" y="332">never blocks A</text>
+
+  <!-- durability -->
+  <path class="wr" d="M140 344 V352 H500 V476"/>
+  <path class="dl" d="M500 476 V492" marker-end="url(#a)"/>
+  <rect class="box" x="24" y="496" width="288" height="64"/>
+  <text class="t" x="40" y="522">1 · journal on disk</text>
+  <text class="m" x="40" y="544">append, flush, then say "booked"</text>
+  <rect class="pat" x="336" y="496" width="288" height="64"/>
+  <text class="t" x="352" y="522">2 · standby, same site</text>
+  <text class="m" x="352" y="544">idle until the primary fails</text>
+  <rect class="pat" x="648" y="496" width="288" height="64"/>
+  <text class="t" x="664" y="522">3 · shadow, other site</text>
+  <text class="m" x="664" y="544">gets every transaction too</text>
+  <path class="wr" d="M500 476 H168 V492" marker-end="url(#w)"/>
+  <path class="dl" d="M500 476 H792 V492" marker-end="url(#a)"/>
+
+  <!-- locking -->
+  <line x1="24" y1="592" x2="936" y2="592" stroke="#2A2824"/>
+  <text class="t" x="24" y="620">Pessimistic lock</text>
+  <text class="s" x="24" y="644">lock the row, check, write, unlock.</text>
+  <text class="s" x="24" y="664">Exact; everyone else waits in line.</text>
+  <text class="ok" x="24" y="690">fits a hot Tatkal row</text>
+  <text class="t" x="488" y="620">Optimistic lock</text>
+  <text class="s" x="488" y="644">write only if the version is unchanged,</text>
+  <text class="s" x="488" y="664">else retry. 1,000 users, 2 seats: 998 retry.</text>
+  <text class="bad" x="488" y="690">retry storm on a hot row</text>
+</svg>

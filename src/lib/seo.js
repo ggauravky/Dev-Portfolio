@@ -354,7 +354,8 @@ export function blogSeo(blog) {
     if (blog.tags?.length) post.keywords = blog.tags.join(', ')
     return {
         path,
-        title: `${blog.title} — Gaurav Kumar Yadav`,
+        // seoTitle: an optional shorter <title> when the headline is too long for results.
+        title: `${blog.seoTitle || blog.title} — Gaurav Kumar Yadav`,
         description: fitDescription(blog.excerpt || blog.subtitle, [['Engineering notes by Gaurav Kumar Yadav.', 'By Gaurav Kumar Yadav.']]),
         type: 'article',
         noindex: blog.status === 'preview' || blog.status === 'draft',

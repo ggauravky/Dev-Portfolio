@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Who owns what on a Tatkal request</title>
+  <desc id="desc">Four columns. You, on the web or app. Edge services: secure DNS, a CDN for static files, Akamai anti-bot and a web application firewall; about 58 percent of requests were bots in early 2026 and are blocked here. IRCTC's NGeT front door: a load balancer, many stateless web and app servers, a session store, iPay with the bank, and UIDAI for the Aadhaar OTP. CRIS's PRS ledger: transaction routers that send each booking to the partition that owns its key, partition servers, a journal on disk, a standby and shadow copy, and station counters and the RailOne app sharing the same ledger. Solid lines are documented; dashed lines are patterns or inferred.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9C978C"/></marker>
+    <marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#EDEAE3"/></marker>
+    <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E0A84E"/></marker>
+    <style>
+      .h{font:600 20px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#EDEAE3}
+      .z{font:600 16px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#EDEAE3}
+      .t{font:500 15px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#EDEAE3}
+      .m{font:400 12.5px ui-monospace,Consolas,"Liberation Mono",monospace;fill:#9C978C}
+      .amb{font:400 12.5px ui-monospace,Consolas,"Liberation Mono",monospace;fill:#E0A84E}
+      .box{fill:#1B1A16;stroke:#5A564E;stroke-width:1}
+      .pat{fill:#1B1A16;stroke:#7A756B;stroke-width:1;stroke-dasharray:5 4}
+      .zone{fill:#13120F;stroke:#2A2824;stroke-width:1}
+      .ln{fill:none;stroke:#9C978C;stroke-width:1.5}
+      .dl{fill:none;stroke:#9C978C;stroke-width:1.5;stroke-dasharray:5 4}
+      .wr{fill:none;stroke:#EDEAE3;stroke-width:2.5}
+    </style>
+  </defs>
+  <rect width="960" height="620" fill="#0E0D0B"/>
+  <text class="h" x="24" y="38">Who owns what on a Tatkal request</text>
+  <line x1="560" y1="33" x2="596" y2="33" class="ln"/><text class="m" x="604" y="37">documented</text>
+  <line x1="700" y1="33" x2="736" y2="33" class="dl"/><text class="m" x="744" y="37">pattern</text>
+  <line x1="818" y1="33" x2="854" y2="33" class="wr"/><text class="m" x="862" y="37">booking</text>
+
+  <!-- You -->
+  <rect class="box" x="24" y="262" width="112" height="64"/>
+  <text class="t" x="80" y="290" text-anchor="middle">You</text>
+  <text class="m" x="80" y="310" text-anchor="middle">web or app</text>
+
+  <!-- Edge zone -->
+  <rect class="zone" x="160" y="64" width="208" height="500"/>
+  <text class="z" x="176" y="92">Edge services</text>
+  <text class="m" x="176" y="110">PIB, Parliament answers</text>
+  <rect class="box" x="176" y="128" width="176" height="52"/><text class="t" x="188" y="152">Secure DNS</text><text class="m" x="188" y="170">finds the site</text>
+  <rect class="box" x="176" y="204" width="176" height="52"/><text class="t" x="188" y="228">CDN</text><text class="m" x="188" y="246">static files, near you</text>
+  <rect class="box" x="176" y="280" width="176" height="52" stroke="#E0A84E"/><text class="t" x="188" y="304">Anti-bot (Akamai)</text><text class="amb" x="188" y="322">bots dropped here</text>
+  <rect class="box" x="176" y="356" width="176" height="52"/><text class="t" x="188" y="380">WAF</text><text class="m" x="188" y="398">blocks attack patterns</text>
+  <path class="ln" d="M264 180 V200" marker-end="url(#a)"/>
+  <path class="ln" d="M264 256 V276" marker-end="url(#a)"/>
+  <path class="ln" d="M264 332 V352" marker-end="url(#a)"/>
+  <path d="M352 306 H364 V536 H344" fill="none" stroke="#E0A84E" stroke-width="1.5" marker-end="url(#s)"/>
+  <text class="amb" x="176" y="448">57.74% of requests were</text>
+  <text class="amb" x="176" y="466">bots, Jan–Jun 2026</text>
+  <text class="amb" x="176" y="484">(Lok Sabha)</text>
+  <text class="amb" x="176" y="540">blocked here</text>
+
+  <!-- You -> DNS -->
+  <path class="ln" d="M136 294 H150 V154 H172" marker-end="url(#a)"/>
+
+  <!-- IRCTC zone -->
+  <rect class="zone" x="392" y="64" width="248" height="500"/>
+  <text class="z" x="408" y="92">IRCTC front door (NGeT)</text>
+  <text class="m" x="408" y="110">stateless: add more boxes</text>
+  <rect class="pat" x="408" y="128" width="216" height="52"/><text class="t" x="420" y="152">Load balancer</text><text class="m" x="420" y="170">spreads requests (pattern)</text>
+  <rect class="box" x="416" y="212" width="208" height="64"/>
+  <rect class="box" x="412" y="208" width="208" height="64"/>
+  <rect class="box" x="408" y="204" width="208" height="64"/><text class="t" x="420" y="230">Web and app servers ×N</text><text class="m" x="420" y="250">search, login, booking</text>
+  <rect class="pat" x="408" y="300" width="216" height="52"/><text class="t" x="420" y="324">Session store</text><text class="m" x="420" y="342">shared, so any server works</text>
+  <rect class="box" x="408" y="376" width="216" height="52"/><text class="t" x="420" y="400">iPay → bank</text><text class="m" x="420" y="418">payment, Autopay lien</text>
+  <rect class="box" x="408" y="452" width="216" height="52"/><text class="t" x="420" y="476">UIDAI</text><text class="m" x="420" y="494">Aadhaar OTP for Tatkal</text>
+  <path class="ln" d="M352 382 H380 V154 H404" marker-end="url(#a)"/>
+  <path class="ln" d="M516 180 V200" marker-end="url(#a)"/>
+  <path class="dl" d="M516 268 V296" marker-end="url(#a)"/>
+  <path class="ln" d="M408 252 H398 V402 H404" marker-end="url(#a)"/>
+  <path class="ln" d="M398 402 V478 H404" marker-end="url(#a)"/>
+  <text class="m" x="408" y="540">≈37,000 bookings/min after</text>
+  <text class="m" x="408" y="556">an upgrade (reported)</text>
+
+  <!-- CRIS zone -->
+  <rect class="zone" x="664" y="64" width="272" height="500"/>
+  <text class="z" x="680" y="92">CRIS ledger (PRS)</text>
+  <text class="m" x="680" y="110">one truth per berth</text>
+  <rect class="box" x="680" y="128" width="240" height="52"/><text class="t" x="692" y="152">Transaction routers (RTR)</text><text class="m" x="692" y="170">send by key range</text>
+  <rect class="box" x="680" y="204" width="72" height="64"/><text class="t" x="716" y="232" text-anchor="middle">Part. A</text><text class="m" x="716" y="252" text-anchor="middle">primary</text>
+  <rect class="box" x="764" y="204" width="72" height="64"/><text class="t" x="800" y="232" text-anchor="middle">Part. B</text><text class="m" x="800" y="252" text-anchor="middle">primary</text>
+  <rect class="box" x="848" y="204" width="72" height="64"/><text class="t" x="884" y="232" text-anchor="middle">Part. C</text><text class="m" x="884" y="252" text-anchor="middle">primary</text>
+  <path class="ln" d="M716 180 V200" marker-end="url(#a)"/>
+  <path class="ln" d="M800 180 V200" marker-end="url(#a)"/>
+  <path class="ln" d="M884 180 V200" marker-end="url(#a)"/>
+  <rect class="pat" x="680" y="300" width="240" height="52"/><text class="t" x="692" y="324">Journal on disk</text><text class="m" x="692" y="342">every commit, before "booked"</text>
+  <rect class="pat" x="680" y="376" width="240" height="52"/><text class="t" x="692" y="400">Standby and shadow copy</text><text class="m" x="692" y="418">take over on failure</text>
+  <rect class="box" x="680" y="452" width="240" height="52"/><text class="t" x="692" y="476">Counters and RailOne</text><text class="m" x="692" y="494">book the same seats</text>
+  <path class="dl" d="M800 268 V296" marker-end="url(#a)"/>
+  <path class="dl" d="M800 352 V372" marker-end="url(#a)"/>
+  <path class="ln" d="M920 478 H930 V154 H924" marker-end="url(#a)"/>
+  <text class="m" x="680" y="540">Itanium + OpenVMS since 2010</text>
+  <text class="m" x="680" y="556">(PIB); cloud PRS replacing it</text>
+
+  <!-- booking write path -->
+  <path class="wr" d="M616 230 H648 V154 H676" marker-end="url(#w)"/>
+  <text class="m" x="24" y="600">Partition, journal and standby boxes follow HP RTR's documented model; how CRIS configures them is not public.</text>
+</svg>
