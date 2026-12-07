@@ -80,6 +80,12 @@
 
 }
 
+/* Wide (D-141 breakpoint): the desktop bar is 4px taller, for the fuller
+   section pill. Pages offset by --chrome-h, so content moves with it. */
+@media (min-width: 1200px) {
+  :root { --chrome-h: 60px; }
+}
+
 * {
   margin: 0;
   padding: 0;

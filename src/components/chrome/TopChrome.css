@@ -40,7 +40,7 @@
   grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
   align-items: center;
   gap: var(--space-3);
-  height: calc(var(--bar-h) + env(safe-area-inset-top, 0px));
+  height: calc(var(--chrome-h) + env(safe-area-inset-top, 0px)); /* 56px, 60px wide */
   padding: env(safe-area-inset-top, 0px) var(--space-2) 0;
   border-bottom: 1px solid transparent;
   background: rgb(var(--ink));
@@ -210,10 +210,10 @@
   position: relative;
   display: flex;
   align-items: center;
-  height: 40px;
-  padding: 3px;
+  height: 44px;
+  padding: 5px 3px;
   border: 1px solid rgb(var(--rule));
-  border-radius: 20px; /* design-allow: the S1 pill (D-141) */
+  border-radius: 22px; /* design-allow: the S1 pill (D-141) */
   background: rgb(var(--ink-raised));
   /* A hairline of light on the top edge, not a glow: the pill reads as a
      raised piece of the bar. */
@@ -225,6 +225,7 @@
   display: flex;
   align-items: center;
   height: 32px;
+  min-height: 0; /* wide/pointer only; the global 44px touch floor would overflow the pill */
   padding: 0 12px;
   border-radius: 16px; /* design-allow: the S1 pill (D-141) */
   color: rgb(var(--muted));
@@ -253,7 +254,7 @@
 /* The current-section mark: one lime hairline that slides between links. */
 .nav-pill__mark {
   position: absolute;
-  bottom: 5px;
+  bottom: 7px;
   left: 0;
   width: 14px;
   height: 2px;
