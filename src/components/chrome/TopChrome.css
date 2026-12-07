@@ -4,7 +4,7 @@
  *
  * S1 chrome (D-141): one compact 56px bar on every width.
  * - Wide (>= 1200px): name | centred section pill | Search, Resume, account.
- * - Narrow: "Gaurav" | Resume, menu button; the menu drops over a backdrop.
+ * - Narrow: "Gaurav" | Resume, menu button; the menu is a right-side drawer.
  * - Every width: the floating Ask pill at the bottom centre (.ask-float).
  * 1200px is content-based (measured): the name (~190px), the pill (~550px) and
  * the tools (~290px) need ~1125px with their gaps; below 1200 the pill
@@ -269,16 +269,17 @@
     opacity var(--dur-fast) var(--ease-out);
 }
 
-/* === Narrow: the menu === */
+/* === Narrow: the drawer (D-142) === */
 .mnav {
   position: fixed;
   top: calc(var(--bar-h) + env(safe-area-inset-top, 0px));
   left: 0;
   right: 0;
   bottom: 0;
+  overflow: hidden;
   visibility: hidden;
   pointer-events: none;
-  transition: visibility 0s linear var(--dur-base);
+  transition: visibility 0s linear 280ms;
 }
 .mnav[data-open] {
   visibility: visible;
@@ -289,42 +290,44 @@
 .mnav__backdrop {
   position: absolute;
   inset: 0;
-  background: rgb(var(--ink) / 0.72);
+  background: rgb(var(--ink) / 0.6);
   opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-dock-in);
+  transition: opacity 280ms var(--ease-dock-in);
 }
 .mnav[data-open] .mnav__backdrop {
   opacity: 1;
   transition: opacity var(--dur-base) var(--ease-out);
 }
 
+/* About 68% of a phone; capped so tablets get a drawer, not half a screen. */
 .mnav__panel {
-  position: relative;
-  max-height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(68vw, 340px);
+  min-width: 232px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 0 var(--space-2) var(--space-3);
-  border-bottom: 1px solid rgb(var(--rule));
-  background: rgb(var(--ink));
-  box-shadow: var(--shadow-dialog);
-  opacity: 0;
-  transform: translate3d(0, -8px, 0);
-  transition:
-    opacity var(--dur-fast) var(--ease-dock-in),
-    transform var(--dur-fast) var(--ease-dock-in);
+  padding: var(--space-2) calc(var(--space-2) + env(safe-area-inset-right, 0px)) calc(var(--space-3) + env(safe-area-inset-bottom, 0px)) var(--space-2);
+  border-left: 1px solid rgb(var(--rule));
+  background: rgb(var(--ink-raised));
+  box-shadow: var(--shadow-float);
+  transform: translate3d(100%, 0, 0);
+  transition: transform 280ms var(--ease-dock-in);
 }
 .mnav[data-open] .mnav__panel {
-  opacity: 1;
   transform: none;
-  transition:
-    opacity var(--dur-base) var(--ease-out),
-    transform var(--dur-base) var(--ease-dock-out);
+  transition: transform 420ms var(--ease-dock-out);
 }
 
-/* Rows rise 6px and fade in, 24ms apart; on close they leave together. */
+/* Rows slide in 12px and fade, 24ms apart, after the drawer starts moving;
+   on close they go with the drawer. */
 .mnav__row {
   opacity: 0;
-  transform: translate3d(0, 6px, 0);
+  transform: translate3d(12px, 0, 0);
   transition:
     opacity var(--dur-fast) var(--ease-dock-in),
     transform var(--dur-fast) var(--ease-dock-in);
@@ -335,73 +338,77 @@
   transition:
     opacity var(--dur-dock-item) var(--ease-dock-out),
     transform var(--dur-dock-item) var(--ease-dock-out);
-  transition-delay: calc(60ms + var(--i, 0) * var(--dock-stagger));
+  transition-delay: calc(80ms + var(--i, 0) * var(--dock-stagger));
 }
 
-.mnav__list { list-style: none; }
-.mnav__link {
-  display: grid;
-  grid-template-columns: 36px 1fr;
-  align-items: baseline;
-  padding: 14px 0 12px;
-  border-bottom: 1px solid rgb(var(--rule));
+.mnav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+}
+.mnav__link,
+.mnav-tool {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
   color: rgb(var(--muted));
+  font: 400 15px/1 var(--font-sans);
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
 }
-.mnav__index {
-  color: rgb(var(--muted));
-  font: 400 11px/1 var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-.mnav__name {
-  font: 400 28px/1.1 var(--font-serif);
-  letter-spacing: -0.015em;
-}
+.mnav__link svg,
+.mnav-tool svg { flex: none; color: rgb(var(--muted)); }
 .mnav__link:hover,
 .mnav__link:focus-visible,
-.mnav__link[aria-current='page'] { color: rgb(var(--paper)); }
-.mnav__link[aria-current='page'] .mnav__index { color: rgb(var(--accent)); }
-.mnav__link:focus-visible { outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) {
-  .mnav__name { transition: transform var(--dur-fast) var(--ease-out); }
-  .mnav__link:hover .mnav__name { transform: translate3d(4px, 0, 0); }
+.mnav-tool:hover,
+.mnav-tool:focus-visible { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.04); }
+.mnav__link:hover svg,
+.mnav__link:focus-visible svg,
+.mnav-tool:hover svg,
+.mnav-tool:focus-visible svg { color: rgb(var(--paper)); }
+.mnav__link:focus-visible,
+.mnav-tool:focus-visible { outline-offset: -2px; }
+
+/* Current page: paper text and the lime bar on the leading edge. */
+.mnav__link[aria-current='page'] { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.04); }
+.mnav__link[aria-current='page'] svg { color: rgb(var(--paper)); }
+.mnav__link[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: rgb(var(--accent));
 }
 
 .mnav__tools {
   display: flex;
   flex-direction: column;
-  padding-top: var(--space-1);
+  gap: 2px;
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid rgb(var(--rule));
 }
-.mnav-tool {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 48px;
-  color: rgb(var(--paper));
-  font: 400 16px/1 var(--font-sans);
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-}
-.mnav-tool + .mnav-tool,
-.mnav-who + .mnav-tool { border-top: 1px solid rgb(var(--rule)); }
-.mnav-tool svg { flex: none; color: rgb(var(--muted)); }
-.mnav-tool:hover svg,
-.mnav-tool:focus-visible svg { color: rgb(var(--paper)); }
-.mnav-tool:focus-visible { outline-offset: 2px; }
 
 .mnav-who {
   display: flex;
   align-items: center;
   gap: 12px;
   min-width: 0;
-  padding: 12px 0;
-  border-top: 1px solid rgb(var(--rule));
+  padding: 8px 12px;
 }
 .mnav-who__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.mnav-who__name { overflow: hidden; color: rgb(var(--paper)); font: 400 15px/1.2 var(--font-sans); text-overflow: ellipsis; white-space: nowrap; }
-.mnav-who__email { overflow: hidden; color: rgb(var(--muted)); font: 400 13px/1.2 var(--font-sans); text-overflow: ellipsis; white-space: nowrap; }
+.mnav-who__name { overflow: hidden; color: rgb(var(--paper)); font: 400 14px/1.2 var(--font-sans); text-overflow: ellipsis; white-space: nowrap; }
+.mnav-who__email { overflow: hidden; color: rgb(var(--muted)); font: 400 12px/1.2 var(--font-sans); text-overflow: ellipsis; white-space: nowrap; }
 
 /* === The floating Ask pill (every width) === */
 .ask-float {

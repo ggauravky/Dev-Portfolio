@@ -5,7 +5,7 @@
 // - Wide: the name on the left, the eight-section pill in the centre, and
 //   Search, Resume and the account on the right.
 // - Narrow: "Gaurav" on the left, Resume and the menu button on the right. The
-//   menu (MobileMenu) drops under the bar over a dimmed backdrop and holds the
+//   menu (MobileMenu) is a drawer from the right, under the bar, holding the
 //   sections, site search and the account.
 // The site assistant is not in the bar: it is the floating Ask pill at the
 // bottom centre (FloatingAsk, mounted by App).
