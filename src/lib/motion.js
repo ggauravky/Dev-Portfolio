@@ -19,6 +19,76 @@ export const EASE = [0.22, 1, 0.36, 1]
 export const EASE_CSS = 'cubic-bezier(.22,1,.36,1)'
 
 /**
+ * Entrances, page transitions and scroll reveals (D-146, slowed in D-147).
+ * One vocabulary for everything that appears: the opening sequence on every
+ * load (CSS, index.css), the navbar mount, page transitions (ViewTransitionRouter
+ * and its RouteEnter fallback) and scroll reveals (Reveal).
+ * Slow and calm on purpose: long decelerating arrivals, short exits.
+ * CSS mirrors these as --dur-enter / --dur-reveal / --dur-page-out / --dur-page-in,
+ * --ease-enter / --ease-exit, --stagger / --stagger-tight and --enter-y.
+ * UI feedback (hover, press, menus) keeps DURATION / EASE above.
+ */
+export const MOTION = { enter: 720, reveal: 680, pageOut: 220, pageIn: 460 }
+export const EASE_ENTER = [0.16, 1, 0.3, 1]
+export const EASE_ENTER_CSS = 'cubic-bezier(.16,1,.3,1)'
+export const EASE_EXIT_CSS = 'cubic-bezier(.4,0,.2,1)'
+export const STAGGER = { tight: 40, base: 80 }
+export const ENTER_Y = 12
+export const REVEAL_Y = 16
+
+/** Web Animations keyframes for an entrance (composited: opacity + transform). */
+export const ENTER_KEYFRAMES = [
+    { opacity: 0, transform: `translate3d(0, ${ENTER_Y}px, 0)` },
+    { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+]
+
+/** Rise only, no fade: for an h1 (the LCP element stays at full opacity). */
+export const RISE_KEYFRAMES = [
+    { transform: `translate3d(0, ${ENTER_Y}px, 0)` },
+    { transform: 'translate3d(0, 0, 0)' },
+]
+
+/** Reveal keyframes; `from` is the signed travel (negative = arriving from above). */
+export const revealKeyframes = (from = REVEAL_Y) => [
+    { opacity: 0, transform: `translate3d(0, ${from}px, 0)` },
+    { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+]
+
+/**
+ * framer-motion variants with the same numbers, for any component that already
+ * uses framer. Plain objects: importing them does not pull framer-motion in.
+ */
+export const VARIANTS = {
+    fadeUp: {
+        hidden: { opacity: 0, y: ENTER_Y },
+        visible: { opacity: 1, y: 0, transition: { duration: MOTION.enter / 1000, ease: EASE_ENTER } },
+    },
+    fade: {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { duration: MOTION.enter / 1000, ease: EASE_ENTER } },
+    },
+    reveal: {
+        hidden: { opacity: 0, y: REVEAL_Y },
+        visible: { opacity: 1, y: 0, transition: { duration: MOTION.reveal / 1000, ease: EASE_ENTER } },
+    },
+    stagger: {
+        hidden: {},
+        visible: { transition: { staggerChildren: STAGGER.base / 1000 } },
+    },
+}
+
+/**
+ * Play an entrance with the Web Animations API: no re-render, no lingering
+ * styles (the element ends with no transform or opacity set). `keyframes`
+ * defaults to fade + rise. Returns the Animation, or null when skipped (no
+ * WAAPI or reduced motion).
+ */
+export function playEnter(el, { delay = 0, duration = MOTION.enter, keyframes = ENTER_KEYFRAMES } = {}) {
+    if (!el || typeof el.animate !== 'function' || prefersReducedMotion()) return null
+    return el.animate(keyframes, { duration, delay, easing: EASE_ENTER_CSS, fill: 'backwards' })
+}
+
+/**
  * Spring presets. framer-motion objects plus the same numbers for the tiny
  * rAF spring below (stiffness / damping / mass).
  * - snappy: active indicators (the S1 nav uses DOCK_MOTION in CSS instead)

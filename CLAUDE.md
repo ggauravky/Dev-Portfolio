@@ -57,6 +57,6 @@ Anti-slop rules:
 - Fonts are chosen in P2 from a type specimen (D-032; see DESIGN.md "Type"), self-hosted as woff2. Never use Inter, Roboto, Arial, Space Grotesk, Poppins, Montserrat or Playfair.
 - Use only facts already in the repo data. Don't invent numbers or claims, and remove filler stats.
 - The **Signature layer** (S1–S8 in DESIGN.md) is mandatory. At most 3 motion "moments" per page. Every phase fully converts what it touches and deletes the old styles; never leave a page half-migrated.
-- Motion tokens live only in `src/lib/motion.js` (160/280/520 ms, `cubic-bezier(.22,1,.36,1)`). Respect `prefers-reduced-motion`, and animate transform/opacity only. The one exception is the S6 hero-name font axis (D-031). The hero heading paints statically and is never animated in.
+- Motion tokens live only in `src/lib/motion.js` (UI 160/280/520 ms with `cubic-bezier(.22,1,.36,1)`; arrivals `MOTION` 720/680/220/460 ms with `cubic-bezier(.16,1,.3,1)`, D-147). Respect `prefers-reduced-motion`, and animate transform/opacity only. The one exception is the S6 hero-name font axis (D-031). The hero heading and lede (the LCP candidates) paint at full opacity on the first frame and never fade in; they may only rise ≤ 12px (D-147).
 - Reveals: content is visible by default, hidden only under a JS-added class, with a timeout fail-safe; never hide content permanently.
 - Don't reformat `src/data/projectsData.js`, because `scripts/generate-sitemap.js` regex-parses `slug:`.

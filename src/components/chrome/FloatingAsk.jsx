@@ -1,33 +1,26 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// The floating Ask pill (D-141): the site assistant's entry, bottom centre on
-// every width. It opens the existing chat (openChat), never the search palette,
-// and renders nothing when the chat is switched off (CHAT_ENABLED).
-// - Fine pointers: a real field. Enter or the lime arrow opens the chat with
-//   the question, which the chat sends at once; an empty field just opens it.
-// - Touch: one button that opens the chat, whose own composer owns the
-//   keyboard, so no fixed field ever sits under a phone keyboard.
+// The floating Ask pill (D-141, D-144): the site assistant's entry, fixed at
+// the bottom centre on every page and width. It opens the existing chat
+// (openChat), never the search palette, and renders nothing when the chat is
+// switched off (CHAT_ENABLED).
+// - One real field everywhere: tapping or clicking focuses it (on phones the
+//   keyboard opens). Enter or the lime arrow opens the chat with the question,
+//   which the chat sends once; an empty field just opens the chat.
+// - While its field has focus on a phone, it rides above the on-screen
+//   keyboard (visualViewport), so the field is never under the keys.
 //
-// It steps aside (slides down and fades; transform/opacity only):
-// - when a page action row or the footer reaches the band it floats over
-//   (an IntersectionObserver whose root is clipped to that band);
-// - when an overlay is open (the chat, the menu, any aria-modal dialog);
-// - when a text field elsewhere on the page has focus (the keyboard is up).
-// While its own field has focus it stays put, unless an overlay opens.
-// Anti-flicker: it hides at once and returns only after the way has been
-// clear for SHOW_DELAY, so scrolling past an action row is one hide and one
-// return. Nothing runs per scroll event; the observer does the work.
+// It stays visible while scrolling and over the footer: pages reserve room
+// for it instead (--dock-space). It hides only when it would conflict:
+// - an overlay is open (the chat, the mobile drawer, any aria-modal dialog);
+// - on touch screens, a text field elsewhere on the page has focus, so the
+//   keyboard belongs to that field.
 
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, MessageCircle } from 'lucide-react'
 import { CHAT_ENABLED, openChat, prefetchChat } from '../chat/chatEvents'
 
-// Elements the pill must never cover. Pages can opt in with data-bottom-clear.
-const OBSTACLES = '.home-hero__actions, .home-contact__actions, .home-more, .pg-actions, .case-actions, .nf-more, .colophon, [data-bottom-clear]'
-// The band, from the bottom edge, that the pill and its margin occupy.
-const BAND = 88
-const SHOW_DELAY = 220
 const PLACEHOLDER = 'Ask anything about Gaurav...'
 const TEXT_ENTRY = 'input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]), textarea, select, [contenteditable="true"]'
 const FINE_QUERY = '(hover: hover) and (pointer: fine)'
@@ -57,145 +50,88 @@ function useFinePointer() {
 
 function FloatingAsk() {
     const fine = useFinePointer()
-    // Starts hidden and enters once the first measurement says the way is
-    // clear, so it never flashes over a hero button on load.
+    // Starts hidden for one frame so it enters with its slide-up.
     const [hidden, setHidden] = useState(true)
-    // Hidden because of an overlay only: it stays focusable then, so a
-    // closing chat can hand focus back to it.
-    const [inert, setInert] = useState(true)
+    // Hidden for another field's keyboard: out of the tab order then. Hidden
+    // for an overlay it stays focusable, so a closing chat can hand focus back.
+    const [inert, setInert] = useState(false)
     const [value, setValue] = useState('')
     const rootRef = useRef(null)
+    const inputRef = useRef(null)
 
     useEffect(() => {
         if (!CHAT_ENABLED) return undefined
-        if (!('IntersectionObserver' in window)) {
-            setHidden(false)
-            setInert(false)
-            return undefined
-        }
-        const blocked = new Set()
-        const observed = new WeakSet()
-        let io = null
-        let showTimer = 0
-        let scanFrame = 0
-        let resizeFrame = 0
+        let frame = 0
         let typing = false
-        let measured = false
-        // Local mirror of the rendered state, so repeated calls are idempotent
-        // and a stream of DOM changes can't keep postponing the return.
-        let shownHidden = true
-        let showPending = false
-
-        const ownFocus = () => Boolean(rootRef.current?.contains(document.activeElement))
 
         const apply = () => {
-            if (!measured) return
             const overlay = overlayOpen()
-            const obstructed = !ownFocus() && (blocked.size > 0 || typing)
-            if (overlay || obstructed) {
-                window.clearTimeout(showTimer)
-                showPending = false
-                shownHidden = true
-                setHidden(true)
-                setInert(obstructed)
-                return
-            }
-            if (!shownHidden || showPending) return
-            showPending = true
-            showTimer = window.setTimeout(() => {
-                showPending = false
-                shownHidden = false
-                setHidden(false)
-                setInert(false)
-            }, SHOW_DELAY)
+            const keyboardElsewhere = typing && !rootRef.current?.contains(document.activeElement)
+            setHidden(overlay || keyboardElsewhere)
+            setInert(!overlay && keyboardElsewhere)
+        }
+        const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(() => { frame = 0; apply() })
         }
 
-        const observeAll = () => {
-            document.querySelectorAll(OBSTACLES).forEach((el) => {
-                if (observed.has(el)) return
-                observed.add(el)
-                io.observe(el)
-            })
-        }
-
-        const scan = () => {
-            scanFrame = 0
-            if (!io) return
-            for (const el of blocked) if (!el.isConnected) blocked.delete(el)
-            observeAll()
-            apply()
-        }
-        const scheduleScan = () => {
-            if (!scanFrame) scanFrame = requestAnimationFrame(scan)
-        }
-
-        const build = () => {
-            io?.disconnect()
-            blocked.clear()
-            const top = Math.max(0, window.innerHeight - BAND)
-            io = new IntersectionObserver((entries) => {
-                for (const entry of entries) {
-                    if (entry.isIntersecting) blocked.add(entry.target)
-                    else blocked.delete(entry.target)
-                }
-                measured = true
-                apply()
-            }, { rootMargin: `-${top}px 0px 0px 0px` })
-            // A fresh observer: observe everything again.
-            document.querySelectorAll(OBSTACLES).forEach((el) => {
-                observed.add(el)
-                io.observe(el)
-            })
-            // No obstacle on the page at all: the observer never calls back.
-            if (!document.querySelector(OBSTACLES)) {
-                measured = true
-                apply()
-            }
-        }
-
+        // Only touch screens give the keyboard to another field.
+        const touch = () => typeof window.matchMedia === 'function' && !window.matchMedia(FINE_QUERY).matches
         const onFocusIn = (event) => {
-            typing = isPageTextField(event.target)
-            apply()
+            typing = touch() && isPageTextField(event.target)
+            schedule()
         }
         const onFocusOut = () => {
             window.setTimeout(() => {
-                typing = isPageTextField(document.activeElement)
-                apply()
+                typing = touch() && isPageTextField(document.activeElement)
+                schedule()
             }, 0)
         }
 
-        let lastHeight = window.innerHeight
-        const onResize = () => {
-            if (resizeFrame) return
-            resizeFrame = requestAnimationFrame(() => {
-                resizeFrame = 0
-                // Mobile browsers resize as their toolbars slide; only rebuild
-                // when the height really changed.
-                if (Math.abs(window.innerHeight - lastHeight) < 2) return
-                lastHeight = window.innerHeight
-                build()
-            })
-        }
-
-        build()
-        const mo = new MutationObserver(scheduleScan)
-        mo.observe(document.body, { childList: true, subtree: true })
-        const rootMo = new MutationObserver(apply)
+        schedule()
+        // Overlays: the chat and drawer flag <html>; dialogs mount into <body>.
+        const rootMo = new MutationObserver(schedule)
         rootMo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-nav-open'] })
+        const bodyMo = new MutationObserver(schedule)
+        bodyMo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-modal'] })
         document.addEventListener('focusin', onFocusIn)
         document.addEventListener('focusout', onFocusOut)
-        window.addEventListener('resize', onResize, { passive: true })
 
         return () => {
-            io?.disconnect()
-            mo.disconnect()
+            cancelAnimationFrame(frame)
             rootMo.disconnect()
-            cancelAnimationFrame(scanFrame)
-            cancelAnimationFrame(resizeFrame)
-            window.clearTimeout(showTimer)
+            bodyMo.disconnect()
             document.removeEventListener('focusin', onFocusIn)
             document.removeEventListener('focusout', onFocusOut)
-            window.removeEventListener('resize', onResize)
+        }
+    }, [])
+
+    // Phones: while the field has focus, lift the pill by the part of the
+    // layout viewport the keyboard covers (0 when the browser resizes instead).
+    useEffect(() => {
+        const vv = window.visualViewport
+        const root = rootRef.current
+        if (!CHAT_ENABLED || !vv || !root) return undefined
+        let frame = 0
+        const sync = () => {
+            frame = 0
+            const focused = document.activeElement === inputRef.current
+            const covered = focused ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0
+            root.style.setProperty('--ask-kb', `${Math.round(covered)}px`)
+            if (focused && covered > 0) root.setAttribute('data-kb', '')
+            else root.removeAttribute('data-kb')
+        }
+        const schedule = () => { if (!frame) frame = requestAnimationFrame(sync) }
+        vv.addEventListener('resize', schedule)
+        vv.addEventListener('scroll', schedule)
+        const input = inputRef.current
+        input?.addEventListener('focus', schedule)
+        input?.addEventListener('blur', schedule)
+        return () => {
+            cancelAnimationFrame(frame)
+            vv.removeEventListener('resize', schedule)
+            vv.removeEventListener('scroll', schedule)
+            input?.removeEventListener('focus', schedule)
+            input?.removeEventListener('blur', schedule)
         }
     }, [])
 
@@ -205,67 +141,56 @@ function FloatingAsk() {
     const ask = () => {
         const question = value.trim()
         setValue('')
+        // On touch, drop the keyboard first; the chat's own composer takes over,
+        // and closing the chat must not pop this field's keyboard back up.
+        if (!fine) inputRef.current?.blur()
         openChat(question || undefined)
     }
 
     return (
         <div ref={rootRef} className="ask-float" data-hidden={hidden ? '' : undefined}>
-            {fine ? (
-                <form
-                    className="ask-float__pill"
-                    onSubmit={(event) => {
-                        event.preventDefault()
-                        ask()
-                    }}
-                >
-                    <MessageCircle className="ask-float__icon" size={18} strokeWidth={1.5} aria-hidden="true" />
-                    <input
-                        className="ask-float__input"
-                        type="text"
-                        name="question"
-                        value={value}
-                        onChange={(event) => setValue(event.target.value)}
-                        onFocus={prefetchChat}
-                        onPointerEnter={prefetchChat}
-                        onKeyDown={(event) => {
-                            if (event.key === 'Escape') event.currentTarget.blur()
-                        }}
-                        placeholder={PLACEHOLDER}
-                        aria-label="Ask anything about Gaurav"
-                        autoComplete="off"
-                        enterKeyHint="send"
-                        tabIndex={off ? -1 : undefined}
-                    />
-                    <button
-                        type="submit"
-                        className="ask-float__send"
-                        aria-label="Ask"
-                        onPointerEnter={prefetchChat}
-                        tabIndex={off ? -1 : undefined}
-                    >
-                        <ArrowUp size={16} strokeWidth={2} aria-hidden="true" />
-                    </button>
-                </form>
-            ) : (
-                <button
-                    type="button"
-                    className="ask-float__pill"
-                    onClick={() => openChat()}
-                    onTouchStart={prefetchChat}
+            <form
+                className="ask-float__pill"
+                onSubmit={(event) => {
+                    event.preventDefault()
+                    ask()
+                }}
+            >
+                <MessageCircle className="ask-float__icon" size={18} strokeWidth={1.5} aria-hidden="true" />
+                <input
+                    ref={inputRef}
+                    className="ask-float__input"
+                    type="text"
+                    name="question"
+                    value={value}
+                    onChange={(event) => setValue(event.target.value)}
                     onFocus={prefetchChat}
-                    aria-haspopup="dialog"
+                    onPointerEnter={prefetchChat}
+                    onTouchStart={prefetchChat}
+                    onKeyDown={(event) => {
+                        if (event.key === 'Escape') event.currentTarget.blur()
+                    }}
+                    placeholder={PLACEHOLDER}
+                    aria-label="Ask anything about Gaurav"
+                    autoComplete="off"
+                    enterKeyHint="send"
+                    maxLength={500}
                     tabIndex={off ? -1 : undefined}
-                    aria-hidden={off ? 'true' : undefined}
+                />
+                <button
+                    type="submit"
+                    className="ask-float__send"
+                    aria-label="Ask"
+                    onPointerEnter={prefetchChat}
+                    // Keep the field focused on tap so the keyboard doesn't
+                    // drop and shift the pill before the submit lands.
+                    onPointerDown={(event) => { if (event.pointerType !== 'mouse') event.preventDefault() }}
+                    tabIndex={off ? -1 : undefined}
                 >
-                    <MessageCircle className="ask-float__icon" size={18} strokeWidth={1.5} aria-hidden="true" />
-                    <span className="ask-float__placeholder">{PLACEHOLDER}</span>
-                    <span className="ask-float__send" aria-hidden="true">
-                        <ArrowUp size={16} strokeWidth={2} />
-                    </span>
+                    <ArrowUp size={16} strokeWidth={2} aria-hidden="true" />
                 </button>
-            )}
+            </form>
         </div>
     )
 }
-
 export default FloatingAsk

@@ -4,7 +4,7 @@
 // consent of the author. See LICENSE for details.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
-import { BrowserRouter as Router, Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
 import { MotionConfig } from 'framer-motion'
 import PropTypes from 'prop-types'
@@ -16,7 +16,9 @@ import ErrorBoundary from './components/ErrorBoundary'
 import TopChrome from './components/chrome/TopChrome'
 import FloatingAsk from './components/chrome/FloatingAsk'
 import Cursor from './components/chrome/Cursor'
-import RouteWipe from './components/chrome/RouteWipe'
+import RouteEnter from './components/chrome/RouteEnter'
+import Router from './components/chrome/ViewTransitionRouter'
+import { revealInstantFor } from './lib/revealGate'
 import NetworkStatusBanner from './components/NetworkStatusBanner'
 import { pingBackend } from './utils/backendPing'
 import { initializeAnalytics, trackPageView } from './utils/analytics'
@@ -48,8 +50,8 @@ const AdminRedirect = lazy(() => import('./pages/AdminRedirect'))
 const Kit = import.meta.env.DEV ? lazy(() => import('./pages/_Kit')) : null
 
 // Per-route loading fallback (P6): a quiet skeleton of the page head (rail,
-// h1, lede) in hairline blocks, announced to screen readers. The route wipe
-// usually covers it; it shows only on slow chunk loads.
+// h1, lede) in hairline blocks, announced to screen readers. It fades in only
+// after 150 ms (page.css), so fast route loads never flash it.
 const PageLoader = () => (
     <div className="pg-skel min-h-screen" role="status">
         <span className="sr-only">Loading page…</span>
@@ -115,6 +117,8 @@ function ScrollManager() {
         if (navType === 'POP' && !inPageAnchor) {
             const target = readPositions()[key]
             if (typeof target === 'number') {
+                // The restored screen appears whole, without replaying reveals.
+                revealInstantFor(1200)
                 // Lazy routes grow after first paint: retry until the page is
                 // tall enough to reach the saved position (max ~1 s).
                 let tries = 0
@@ -185,7 +189,7 @@ function AnalyticsRouteTracker() {
 
 // One persistent shell on every route (D-139, D-141): the fixed top bar (name,
 // section pill or menu, search, Resume, account), the footer, and the floating
-// Ask pill at the bottom centre, which steps aside from page actions.
+// Ask pill at the bottom centre, which stays put (D-144).
 // --chrome-h pads the top; --dock-space reserves room for the Ask pill.
 // A page that throws is caught inside the shell, so the navigation and the
 // sign-in control stay usable; the boundary resets when the path changes.
@@ -337,7 +341,7 @@ function App() {
                     </Suspense>
                 ) : null}
                 <NetworkStatusBanner />
-                <RouteWipe />
+                <RouteEnter />
                 <Cursor />
                 <Toaster
                     position="top-center"

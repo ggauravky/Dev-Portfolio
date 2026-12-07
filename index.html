@@ -72,8 +72,9 @@
     <!-- JSON-LD Structured Data — Person + WebSite schema for agents and search engines -->
     <!-- Home hero shell (P3): the hero is painted from this HTML before the app's JS
          runs, so mobile FCP/LCP don't wait for the bundles. It shows only on "/";
-         React replaces it on mount. Keep it in sync with src/pages/Home.jsx (hero). -->
-    <script>document.documentElement.classList.toggle('route-home',location.pathname==='/')</script>
+         React replaces it on mount. Keep it in sync with src/pages/Home.jsx (hero).
+         The same script sets html.intro, so the opening sequence plays on every load (D-146, D-147). -->
+    <script>(function(d){d.classList.toggle('route-home',location.pathname==='/');d.classList.add('intro')})(document.documentElement)</script>
     <style>#home-shell{display:none}.route-home #home-shell{display:block;padding-top:var(--chrome-h)}</style>
 
   </head>

@@ -57,8 +57,9 @@ const FINISHED = [
   'src/components/chat/chatStore.js',
   'src/components/chat/chatStream.js',
   'src/components/chat/starters.js',
-  'src/components/chrome/RouteWipe.jsx',
-  'src/components/chrome/RouteWipe.css',
+  'src/components/chrome/RouteEnter.jsx',
+  'src/components/chrome/ViewTransitionRouter.jsx',
+  'src/lib/revealGate.js',
   'src/App.jsx',
   // P3 — Home + colophon footer
   'src/pages/Home.jsx',

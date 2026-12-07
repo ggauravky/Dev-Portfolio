@@ -17,6 +17,8 @@
   max-width: 1200px;
   margin-inline: auto;
   padding: var(--space-6) var(--space-2) var(--space-4);
+  /* The page's last lines clear the always-visible Ask pill (D-144). */
+  padding-bottom: calc(var(--space-4) + var(--dock-space));
 }
 
 .colophon__grid {
@@ -165,7 +167,7 @@
 }
 
 @media (min-width: 1024px) {
-  .colophon__wrap { padding: var(--space-7) var(--space-4) var(--space-4); }
+  .colophon__wrap { padding: var(--space-7) var(--space-4) calc(var(--space-4) + var(--dock-space)); }
 
   .colophon__grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));

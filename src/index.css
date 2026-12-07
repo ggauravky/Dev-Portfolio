@@ -80,10 +80,10 @@
 
 }
 
-/* Wide (D-141 breakpoint): the desktop bar is 4px taller, for the fuller
+/* Wide (D-141 breakpoint): the desktop bar is 8px taller, for the fuller
    section pill. Pages offset by --chrome-h, so content moves with it. */
 @media (min-width: 1200px) {
-  :root { --chrome-h: 60px; }
+  :root { --chrome-h: 64px; }
 }
 
 * {
@@ -288,56 +288,107 @@ img, video, iframe {
 }
 
 
+/* ── Motion (D-146, slowed in D-147) — mirrors MOTION / EASE_ENTER / STAGGER /
+   ENTER_Y / REVEAL_Y in src/lib/motion.js; keep both in sync.
+   Arrivals are long and decelerate; exits are short. UI feedback (hover, press,
+   menus) keeps --dur-fast/--dur-base and --ease-out. Transform/opacity only. */
+:root {
+  --dur-enter: 720ms;
+  --dur-reveal: 680ms;
+  --dur-page-out: 220ms;
+  --dur-page-in: 460ms;
+  --ease-enter: cubic-bezier(.16, 1, .3, 1);
+  --ease-exit: cubic-bezier(.4, 0, .2, 1);
+  --enter-y: 12px;
+  --reveal-y: 16px;
+  --stagger: 80ms;
+  --stagger-tight: 40ms;
+}
+
+/* Opening sequence, on every load (html.intro is set before first paint by the
+   inline script in index.html). Only the static shell (#home-shell /
+   #route-shell) animates, never React's copy of the same markup, so nothing
+   replays when React takes over (main.jsx waits for these to finish).
+   The h1 and the lede are the LCP candidates (the lede is usually the larger):
+   they paint at full opacity on the first frame and only rise (enter-rise has
+   no opacity keyframe). Fading them from 0 would drop the shell's copy as an
+   LCP candidate and push LCP to React's copy, ~2 s later on a slow phone.
+   Rail → h1 → lede → live block → actions, ≈1 s in all. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro :is(#home-shell, #route-shell) :is(.home-hero__meta, .pg-head__rail, .hero-live, .home-hero__actions) {
+    animation: enter-up var(--dur-enter) var(--ease-enter) both;
+  }
+  .intro :is(#home-shell, #route-shell) :is(.hero-name, .pg-h1, .home-hero__lede, .pg-lede) {
+    animation: enter-rise var(--dur-enter) var(--ease-enter) both;
+  }
+  .intro :is(#home-shell, #route-shell) :is(.hero-name, .pg-h1) { animation-delay: var(--stagger-tight); }
+  .intro :is(#home-shell, #route-shell) :is(.home-hero__lede, .pg-lede) { animation-delay: calc(var(--stagger-tight) + var(--stagger)); }
+  .intro #home-shell .hero-live { animation-delay: calc(var(--stagger-tight) + 2 * var(--stagger)); }
+  .intro #home-shell .home-hero__actions { animation-delay: calc(var(--stagger-tight) + 3 * var(--stagger)); }
+}
+@keyframes enter-up {
+  from { opacity: 0; transform: translate3d(0, var(--enter-y), 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-rise {
+  from { transform: translate3d(0, var(--enter-y), 0); }
+  to { transform: none; }
+}
+
+/* ── Page transitions (ViewTransitionRouter, D-147) ──
+   The old page leaves quickly (fade, 8px up); the new one arrives slowly
+   (fade, 12px rise) once it has rendered, so there is never a blank frame.
+   The navbar and the Ask pill are their own groups with no animation, so they
+   stay perfectly still. Scoped to html.vt-page so the S7 shared-element
+   morph (src/lib/viewTransition.js) keeps its own timing. */
+.chrome { view-transition-name: site-chrome; }
+.ask-float { view-transition-name: ask-float; }
+::view-transition-group(site-chrome),
+::view-transition-group(ask-float),
+::view-transition-new(site-chrome),
+::view-transition-new(ask-float) {
+  animation: none;
+}
+::view-transition-old(site-chrome),
+::view-transition-old(ask-float) {
+  display: none;
+}
+html.vt-page::view-transition-old(root) {
+  animation: vt-page-out var(--dur-page-out) var(--ease-exit) both;
+}
+html.vt-page::view-transition-new(root) {
+  animation: vt-page-in var(--dur-page-in) var(--ease-enter) 60ms both;
+}
+@keyframes vt-page-out {
+  to { opacity: 0; transform: translate3d(0, -8px, 0); }
+}
+@keyframes vt-page-in {
+  from { opacity: 0; transform: translate3d(0, var(--enter-y), 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* ── Reveal (src/components/Reveal.jsx) — DESIGN.md "Reveal rules" ──
    Content is visible by default. It is hidden only while JS has armed reveals
-   (html.reveal-armed, never under reduced motion) and the element has not been
-   revealed yet ([data-revealed]); Reveal.jsx disarms everything on a timeout fail-safe. */
-/* Travel: 16px on phones (lighter motion budget), 24px from tablet up. */
-:root { --reveal-y: 16px; }
-@media (min-width: 768px) { :root { --reveal-y: 24px; } }
-
-/* Primary: a scroll-driven reveal on each element's own view timeline
-   (Chrome/Edge 115+, Safari 26+). Each list row has its own timeline, so the
-   stagger comes from scroll position, not JS delays. The range ends 40vh after
-   the element enters (≈ "cover 40%" for a row) instead of a percentage of
-   cover, so a tall section is never half-transparent while it is read. Gated on
-   .reveal-armed (JS-added, removed by the fail-safe) and on motion being allowed,
-   so content is visible without JS, under reduced motion and if the fail-safe
-   fires. Final keyframe is `translate: none`, so finished rows keep no transform
-   (hover previews stay positioned against the viewport). */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal-armed [data-reveal]:not([data-reveal-static]) {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40vh;
-    }
-
-    /* Rows are short: they finish as soon as they have fully entered, so a row
-       is only part-faded while it is crossing the bottom edge. */
-    .reveal-armed main :is(.pg-row, .pj-row, .work-row, .note-row, .journey-row, .jr-entry):not([data-reveal-static]) {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-  }
+   (html.reveal-armed, never under reduced motion) and the element is still
+   waiting: a <Reveal> without [data-revealed], or a list row marked
+   [data-reveal-pending]. Reveal.jsx plays the arrival with the Web Animations
+   API (time-based, once, from below or from above depending on the scroll
+   direction) and disarms everything on a timeout fail-safe. Anything on
+   screen when a page mounts is never hidden. */
+.reveal-armed [data-reveal]:not([data-revealed]),
+.reveal-armed main [data-reveal-pending] {
+  opacity: 0;
 }
-
-@keyframes reveal-in {
-  from { opacity: 0; translate: 0 var(--reveal-y); }
-  to { opacity: 1; translate: none; }
-}
-
-/* Fallback (no view timelines, e.g. Firefox without the flag): the
-   IntersectionObserver reveal from Reveal.jsx, one transition per section. */
-@supports not (animation-timeline: view()) {
-  .reveal-armed [data-reveal]:not([data-revealed]) {
-    opacity: 0;
-    transform: translate3d(0, var(--reveal-y), 0);
-  }
-
-  [data-reveal][data-revealed] {
-    transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+@media print {
+  .reveal-armed [data-reveal],
+  .reveal-armed main [data-reveal-pending] {
+    opacity: 1 !important;
   }
 }
 

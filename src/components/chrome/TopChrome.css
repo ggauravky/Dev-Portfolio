@@ -20,6 +20,10 @@
   --dur-dock-slide: 320ms;
   --dur-dock-item: 360ms;
   --dock-stagger: 24ms;
+  /* Micro-interactions (D-145): hover in/out, press, state changes. */
+  --dur-hover: 200ms;
+  --dur-press: 180ms;
+  --ease-hover: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: fixed;
   top: 0;
@@ -40,11 +44,23 @@
   grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
   align-items: center;
   gap: var(--space-3);
-  height: calc(var(--chrome-h) + env(safe-area-inset-top, 0px)); /* 56px, 60px wide */
+  height: calc(var(--chrome-h) + env(safe-area-inset-top, 0px)); /* 56px, 64px wide */
   padding: env(safe-area-inset-top, 0px) var(--space-2) 0;
   border-bottom: 1px solid transparent;
   background: rgb(var(--ink));
 }
+/* Mount (D-146): the bar mounts with React, after the static shell has
+   painted (after the opening sequence), so its contents settle in instead of
+   popping. The bar's own ink background is there at once, so nothing behind it
+   flashes. The three groups follow one another (html.intro, every load). Runs once per page load:
+   the chrome never remounts on navigation. */
+.chrome-bar > * { animation: chrome-enter var(--dur-slow) var(--ease-enter) both; }
+.intro .chrome-bar > :nth-child(2) { animation-delay: var(--stagger-tight); }
+.intro .chrome-bar > :nth-child(n + 3) { animation-delay: calc(2 * var(--stagger-tight)); }
+@keyframes chrome-enter {
+  from { opacity: 0; transform: translate3d(0, -4px, 0); }
+}
+
 /* A hairline only once the page runs under the bar, or the menu is open. */
 .chrome[data-scrolled] .chrome-bar,
 .chrome[data-menu-open] .chrome-bar { border-bottom-color: rgb(var(--rule)); }
@@ -61,10 +77,25 @@
   text-decoration: none;
   white-space: nowrap;
 }
-.chrome-wordmark:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+/* Hover draws a 1px rule under the name from the left (transform only). */
+.chrome-wordmark { position: relative; }
+.chrome-wordmark::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--dur-hover) var(--ease-hover);
+}
+.chrome-wordmark:hover::after,
+.chrome-wordmark:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition-duration: 280ms;
 }
 .chrome-wordmark__full { display: none; }
 
@@ -96,16 +127,49 @@
   text-decoration: none;
   cursor: pointer;
 }
-.chrome-action svg { flex: none; }
+.chrome-action {
+  position: relative;
+  isolation: isolate;
+  transition:
+    color var(--dur-hover) var(--ease-hover),
+    transform var(--dur-press) var(--ease-hover);
+}
+.chrome-action svg {
+  flex: none;
+  transition: transform var(--dur-hover) var(--ease-hover);
+}
+/* The plate: fades in behind the label, as on the section pill. The account
+   button (a fixed, right-aligned box) keeps text-only feedback. */
+.chrome-action:not(.chrome-account__button)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(var(--paper) / 0.06);
+  opacity: 0;
+  transition: opacity var(--dur-hover) var(--ease-hover);
+}
+.chrome-action:hover::before,
+.chrome-action:focus-visible::before,
+.chrome-action[aria-expanded='true']::before { opacity: 1; }
 .chrome-action:hover,
 .chrome-action:focus-visible,
 .chrome-action[aria-expanded='true'] { color: rgb(var(--paper)); }
+/* External link: the arrow leans the way it points. */
+@media (hover: hover) {
+  .chrome-action[target='_blank']:hover svg { transform: translate3d(1px, -1px, 0); }
+}
+/* Press: a slight give, released with the same ease. */
+.chrome-action:active { transform: scale(0.97); transition-duration: 90ms; }
 .chrome-action:focus-visible { outline-offset: -2px; }
+.chrome-action:hover .chrome-kbd { color: rgb(var(--paper)); border-color: rgb(var(--muted) / 0.6); }
 @media (pointer: coarse) {
   .chrome-action { height: 44px; }
 }
 
 .chrome-kbd {
+  transition: color var(--dur-hover) var(--ease-hover), border-color var(--dur-hover) var(--ease-hover);
   margin-left: 4px;
   padding: 3px 6px;
   border: 1px solid rgb(var(--rule));
@@ -128,6 +192,28 @@
   color: rgb(var(--paper));
   cursor: pointer;
 }
+.chrome-burger {
+  isolation: isolate;
+  transition: transform var(--dur-press) var(--ease-hover);
+}
+.chrome-burger::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border-radius: var(--radius-control);
+  background: rgb(var(--paper) / 0.06);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity var(--dur-hover) var(--ease-hover), transform var(--dur-hover) var(--ease-hover);
+}
+@media (hover: hover) {
+  .chrome-burger:hover::before { opacity: 1; transform: none; }
+}
+.chrome-burger:active { transform: scale(0.94); transition-duration: 90ms; }
+.chrome-burger:active::before { opacity: 1; transform: none; }
+/* Two stages, with the individual translate/rotate properties: opening, the
+   lines meet in the middle and then turn into an X; closing runs backwards. */
 .chrome-burger__line {
   position: absolute;
   left: 13px;
@@ -135,16 +221,26 @@
   height: 1.5px;
   border-radius: 1px;
   background: currentColor;
-  transition: transform var(--dur-base) var(--ease-dock-out);
+  rotate: 0deg;
+  transition:
+    translate 160ms var(--ease-hover) 120ms,
+    rotate 160ms var(--ease-dock-in);
 }
-.chrome-burger__line:first-child { transform: translate3d(0, -3.5px, 0); }
-.chrome-burger__line:last-child { transform: translate3d(0, 3.5px, 0); }
-.chrome-burger[aria-expanded='true'] .chrome-burger__line:first-child { transform: rotate(45deg); }
-.chrome-burger[aria-expanded='true'] .chrome-burger__line:last-child { transform: rotate(-45deg); }
+.chrome-burger__line:first-child { translate: 0 -3.5px; }
+.chrome-burger__line:last-child { translate: 0 3.5px; }
+.chrome-burger[aria-expanded='true'] .chrome-burger__line {
+  translate: 0 0;
+  transition:
+    translate 140ms var(--ease-dock-in),
+    rotate 220ms var(--ease-dock-out) 110ms;
+}
+.chrome-burger[aria-expanded='true'] .chrome-burger__line:first-child { rotate: 45deg; }
+.chrome-burger[aria-expanded='true'] .chrome-burger__line:last-child { rotate: -45deg; }
 .chrome-burger:focus-visible { outline-offset: -4px; }
 
 /* === Account slot: one fixed box, so its states never move the tools === */
 .chrome-account { position: relative; }
+.chrome-account__button:hover .chrome-avatar--initial { border-color: rgb(var(--muted)); }
 .chrome-account__button {
   /* Fits "Sign in" and an avatar plus a short first name (ellipsis beyond). */
   width: 104px;
@@ -170,6 +266,7 @@
   object-fit: cover;
 }
 .chrome-avatar--initial {
+  transition: border-color var(--dur-hover) var(--ease-hover);
   border: 1px solid rgb(var(--rule));
   color: rgb(var(--paper));
   font: 400 12px/1 var(--font-sans);
@@ -185,6 +282,11 @@
   border-radius: var(--radius-dialog);
   background: rgb(var(--ink-raised));
   box-shadow: var(--shadow-dialog);
+  transform-origin: top right;
+  animation: chrome-pop-in 220ms var(--ease-hover) both;
+}
+@keyframes chrome-pop-in {
+  from { opacity: 0; transform: translate3d(0, -4px, 0) scale(0.98); }
 }
 .chrome-account__who {
   padding: 4px var(--space-2) 12px;
@@ -201,7 +303,9 @@
   font: 400 15px/1 var(--font-sans);
   text-align: left;
   text-decoration: none;
+  transition: color var(--dur-hover) var(--ease-hover), background-color var(--dur-hover) var(--ease-hover);
 }
+.chrome-menu-item:active { background: rgb(var(--paper) / 0.08); transition-duration: 90ms; }
 .chrome-menu-item:hover,
 .chrome-menu-item:focus-visible { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.04); }
 
@@ -210,10 +314,10 @@
   position: relative;
   display: flex;
   align-items: center;
-  height: 44px;
-  padding: 5px 3px;
+  height: 48px;
+  padding: 7px 3px;
   border: 1px solid rgb(var(--rule));
-  border-radius: 22px; /* design-allow: the S1 pill (D-141) */
+  border-radius: 24px; /* design-allow: the S1 pill (D-141) */
   background: rgb(var(--ink-raised));
   /* A hairline of light on the top edge, not a glow: the pill reads as a
      raised piece of the bar. */
@@ -232,6 +336,8 @@
   font: 400 14px/1 var(--font-sans);
   text-decoration: none;
   white-space: nowrap;
+  /* The current label brightens while the mark slides to it (route change). */
+  transition: color var(--dur-hover) var(--ease-hover);
 }
 /* Hover: a quiet plate fades in behind the label (opacity only). */
 .nav-pill__link::before {
@@ -241,8 +347,12 @@
   border-radius: inherit;
   background: rgb(var(--paper) / 0.06);
   opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-out);
+  transition:
+    opacity var(--dur-hover) var(--ease-hover),
+    transform var(--dur-press) var(--ease-hover);
 }
+/* Press: the plate (not the label) gives slightly. */
+.nav-pill__link:active::before { opacity: 1; transform: scale(0.96); transition-duration: 90ms; }
 .nav-pill__link:hover::before,
 .nav-pill__link:focus-visible::before { opacity: 1; }
 .nav-pill__link[aria-current='page']::before { opacity: 0; }
@@ -254,7 +364,7 @@
 /* The current-section mark: one lime hairline that slides between links. */
 .nav-pill__mark {
   position: absolute;
-  bottom: 7px;
+  bottom: 9px;
   left: 0;
   width: 14px;
   height: 2px;
@@ -363,9 +473,22 @@
   text-align: left;
   text-decoration: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--dur-hover) var(--ease-hover),
+    background-color var(--dur-hover) var(--ease-hover);
 }
 .mnav__link svg,
-.mnav-tool svg { flex: none; color: rgb(var(--muted)); }
+.mnav-tool svg {
+  flex: none;
+  color: rgb(var(--muted));
+  transition: color var(--dur-hover) var(--ease-hover), transform var(--dur-hover) var(--ease-hover);
+}
+/* Tap: a firmer shade and the icon gives slightly, at once (no delay to feel). */
+.mnav__link:active,
+.mnav-tool:active { background: rgb(var(--paper) / 0.08); transition-duration: 60ms; }
+.mnav__link:active svg,
+.mnav-tool:active svg { transform: scale(0.92); transition-duration: 90ms; }
 .mnav__link:hover,
 .mnav__link:focus-visible,
 .mnav-tool:hover,
@@ -389,6 +512,13 @@
   width: 2px;
   border-radius: 1px;
   background: rgb(var(--accent));
+  /* Draws from the middle as the row arrives. */
+  transform: scaleY(0);
+  transition: transform 280ms var(--ease-dock-out) 0ms;
+}
+.mnav[data-open] .mnav__link[aria-current='page']::before {
+  transform: none;
+  transition-delay: calc(200ms + var(--i, 0) * var(--dock-stagger));
 }
 
 .mnav__tools {
@@ -424,7 +554,13 @@
   pointer-events: none;
   transition:
     transform var(--dur-base) var(--ease-out),
-    opacity var(--dur-base) var(--ease-out);
+    opacity var(--dur-base) var(--ease-out),
+    translate var(--dur-base) var(--ease-out);
+}
+/* Phones, field focused: rides above the on-screen keyboard (D-144). The
+   safe-area inset sits under the keyboard then, so it is taken back out. */
+.ask-float[data-kb] {
+  translate: 0 calc(env(safe-area-inset-bottom, 0px) - var(--ask-kb, 0px));
 }
 .ask-float[data-hidden] {
   opacity: 0;
@@ -450,11 +586,9 @@
   text-align: left;
   cursor: text;
 }
-button.ask-float__pill { cursor: pointer; }
 .ask-float[data-hidden] .ask-float__pill { pointer-events: none; }
 /* Focus is the hairline turning accent (the ⌘K precedent, D-024). */
-.ask-float__pill:focus-within,
-button.ask-float__pill:focus-visible { border-color: rgb(var(--accent)); outline: none; }
+.ask-float__pill:focus-within { border-color: rgb(var(--accent)); outline: none; }
 .ask-float__icon { flex: none; color: rgb(var(--paper)); }
 
 .ask-float__input {
@@ -468,12 +602,9 @@ button.ask-float__pill:focus-visible { border-color: rgb(var(--accent)); outline
   outline: none;
 }
 .ask-float__input::placeholder { color: rgb(var(--muted)); opacity: 1; }
-.ask-float__placeholder {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+/* 16px on touch screens: below that iOS zooms the page when the field gets focus. */
+@media (hover: none), (pointer: coarse) {
+  .ask-float__input { font-size: 16px; }
 }
 
 /* The one action: a small lime disc with an ink arrow. */
@@ -517,6 +648,10 @@ button.ask-float__pill:focus-visible { border-color: rgb(var(--accent)); outline
 
 @media (prefers-reduced-motion: reduce) {
   .chrome *,
+  .chrome *::before,
+  .chrome *::after,
   .ask-float,
-  .ask-float * { transition: none !important; }
+  .ask-float * { transition: none !important; animation: none !important; }
+  .chrome-action:active,
+  .chrome-burger:active { transform: none; }
 }

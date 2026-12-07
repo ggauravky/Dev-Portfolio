@@ -1,57 +1,87 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// Reveal — the one scroll reveal (DESIGN.md "Reveal rules", replaces ScrollReveal).
+// Reveal — the one scroll reveal (DESIGN.md "Reveal rules", D-147).
 // - Content is visible by default. CSS hides a [data-reveal] element only while
-//   <html> has .reveal-armed and the element lacks [data-revealed] (src/index.css).
-//   An attribute, not a class: React rewrites className on re-render.
+//   <html> has .reveal-armed and the element lacks [data-revealed], and a list
+//   row only while it carries [data-reveal-pending] (src/index.css).
+//   Attributes, not classes: React rewrites className on re-render.
 // - Armed only when IntersectionObserver exists and reduced motion is off.
-// - Elements already on screen (or above it) at mount are revealed before paint.
-// - Fail-safes: a scroll check reveals anything at or above the viewport bottom
-//   (covers jumps past an element that the observer never reports), and if the
-//   observer never calls back the whole system disarms.
+// - Anything on screen when a page mounts is shown at once and never animates.
+// - Time-based, not scroll-scrubbed: when an element enters the viewport it
+//   arrives over MOTION.reveal with the entrance curve, once. Entering from the
+//   bottom it rises; entering from the top (scrolling back up past content that
+//   was jumped over) it settles down. Items entering together get a short
+//   stagger. No scroll listeners, no scroll hijacking.
+// - Plays with the Web Animations API, so nothing is left behind afterwards
+//   (rows keep no transform; hover previews stay positioned).
+// - Fail-safe: if the observer never calls back, the whole system disarms and
+//   everything is shown.
 
 import { createElement, useLayoutEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
-import { prefersReducedMotion } from '../lib/motion'
+import { revealIsInstant } from '../lib/revealGate'
+import { EASE_ENTER_CSS, MOTION, REVEAL_Y, STAGGER, prefersReducedMotion, revealKeyframes } from '../lib/motion'
 
 const ARMED_CLASS = 'reveal-armed'
 const WATCHDOG_MS = 1500
+const MAX_STAGGER_STEPS = 4
+const MAX_OWN_DELAY_MS = 160
+
+const ROW_SELECTOR = 'main :is(.pg-row, .pj-row, .work-row, .note-row, .journey-row, .jr-entry)'
 
 const pending = new Set()
 let observer = null
 let observerAlive = false
 let armed = false
-let scrollFrame = 0
-
-function reveal(el) {
+function show(el) {
     pending.delete(el)
     observer?.unobserve(el)
-    el.dataset.revealed = ''
+    if ('revealPending' in el.dataset) delete el.dataset.revealPending
+    else el.dataset.revealed = ''
+}
+
+function reveal(el, from, delay) {
+    show(el)
+    if (typeof el.animate !== 'function') return
+    const own = Math.min(Number(el.dataset.revealDelay) || 0, MAX_OWN_DELAY_MS)
+    el.animate(revealKeyframes(from), {
+        duration: MOTION.reveal,
+        delay: own + delay,
+        easing: EASE_ENTER_CSS,
+        fill: 'backwards',
+    })
 }
 
 function disarm() {
     armed = false
     document.documentElement.classList.remove(ARMED_CLASS)
-    pending.forEach((el) => { el.dataset.revealed = '' })
+    ;[...pending].forEach(show)
     pending.clear()
     observer?.disconnect()
     observer = null
-    window.removeEventListener('scroll', onScroll)
 }
 
-// Reveal anything whose top has reached the viewport's bottom edge (including
-// elements scrolled past entirely).
-function sweep() {
-    scrollFrame = 0
-    const limit = window.innerHeight
-    pending.forEach((el) => {
-        if (el.getBoundingClientRect().top < limit) reveal(el)
-    })
-}
+function onIntersect(entries) {
+    observerAlive = true
+    const entering = entries.filter((entry) => entry.isIntersecting && pending.has(entry.target))
+    if (!entering.length) return
 
-function onScroll() {
-    if (!scrollFrame) scrollFrame = requestAnimationFrame(sweep)
+    if (revealIsInstant()) {
+        entering.forEach((entry) => show(entry.target))
+        return
+    }
+
+    // From below: reading order. From above: nearest the content already on
+    // screen first. Each group staggers on its own.
+    const viewTop = entries[0].rootBounds?.top ?? 0
+    const below = entering.filter((e) => e.boundingClientRect.top >= viewTop)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+    const above = entering.filter((e) => e.boundingClientRect.top < viewTop)
+        .sort((a, b) => b.boundingClientRect.top - a.boundingClientRect.top)
+
+    below.forEach((e, i) => reveal(e.target, REVEAL_Y, Math.min(i, MAX_STAGGER_STEPS) * STAGGER.tight))
+    above.forEach((e, i) => reveal(e.target, -REVEAL_Y, Math.min(i, MAX_STAGGER_STEPS) * STAGGER.tight))
 }
 
 function arm() {
@@ -59,32 +89,22 @@ function arm() {
     if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined' || prefersReducedMotion()) {
         return false
     }
-    observer = new IntersectionObserver((entries) => {
-        observerAlive = true
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) reveal(entry.target)
-        })
-    }, { rootMargin: '0px 0px 20% 0px', threshold: 0 })
+    // Trigger a little inside the bottom edge, so an arrival is seen, not missed.
+    observer = new IntersectionObserver(onIntersect, { rootMargin: '0px 0px -8% 0px', threshold: 0 })
+    observerAlive = false
     armed = true
     document.documentElement.classList.add(ARMED_CLASS)
-    window.addEventListener('scroll', onScroll, { passive: true })
     window.setTimeout(() => {
-        if (!observerAlive) disarm()
+        if (armed && !observerAlive) disarm()
     }, WATCHDOG_MS)
     return true
 }
 
-// Scroll-driven reveals (src/index.css) animate by position, so anything already
-// on screen when a page mounts would sit part-faded until the reader scrolls.
-// Mark those as static (fully shown, never animated); everything below the fold
-// keeps its reveal. Rows are marked once ("seen"), so a later sweep can never
-// freeze a row mid-animation.
-const ROW_SELECTOR = 'main :is(.pg-row, .pj-row, .work-row, .note-row, .journey-row, .jr-entry)'
-
 // Every Reveal mounted in one React commit is settled together in a microtask
 // (after the commit's layout effects, still before paint): all rect reads
-// first, then all data-attribute writes, so a page pays one layout instead of
-// one forced reflow per element (PSI "Forced reflow", D-126).
+// first, then all writes, so a page pays one layout instead of one forced
+// reflow per element (PSI "Forced reflow", D-126). List rows are picked up
+// here too, once each ("seen").
 const mountQueue = new Set()
 let mountScheduled = false
 
@@ -96,6 +116,13 @@ function settleMounted() {
     const isArmed = arm()
     const limit = window.innerHeight
 
+    // Forget rows left behind by the previous page.
+    pending.forEach((el) => {
+        if (el.isConnected) return
+        pending.delete(el)
+        observer?.unobserve(el)
+    })
+
     // Reads.
     const rows = isArmed
         ? [...document.querySelectorAll(ROW_SELECTOR)].filter((row) => !('revealSeen' in row.dataset))
@@ -106,12 +133,14 @@ function settleMounted() {
     // Writes.
     rows.forEach((row, i) => {
         row.dataset.revealSeen = ''
-        if (rowOnScreen[i]) row.dataset.revealStatic = ''
+        if (rowOnScreen[i]) return
+        row.dataset.revealPending = ''
+        pending.add(row)
+        observer.observe(row)
     })
     els.forEach((el, i) => {
         if (elOnScreen[i]) {
             el.dataset.revealed = ''
-            el.dataset.revealStatic = ''
             return
         }
         pending.add(el)
@@ -119,7 +148,7 @@ function settleMounted() {
     })
 }
 
-function Reveal({ as = 'div', delay = 0, className = '', style, children, ...rest }) {
+function Reveal({ as = 'div', delay = 0, className = '', children, ...rest }) {
     const ref = useRef(null)
 
     useLayoutEffect(() => {
@@ -137,15 +166,13 @@ function Reveal({ as = 'div', delay = 0, className = '', style, children, ...res
         }
     }, [])
 
-    const transitionDelay = delay ? `${Math.min(delay, 160)}ms` : undefined
-
     return createElement(
         as,
         {
             ref,
             'data-reveal': '',
+            'data-reveal-delay': delay ? String(delay) : undefined,
             className: className || undefined,
-            style: transitionDelay ? { ...style, transitionDelay } : style,
             ...rest,
         },
         children,

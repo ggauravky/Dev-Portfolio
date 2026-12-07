@@ -68,12 +68,22 @@ const settledPaint = () => new Promise((resolve) => {
 const homeShell = () => document.documentElement.classList.contains('route-home')
 const routeShell = () => Boolean(document.getElementById('route-shell'))
 
+// Every load (html.intro, D-146/D-147): the shell's lines settle in with CSS.
+// React must not replace them mid-animation, so the wait also covers those
+// (they end within ~1 s of first paint, inside the same cap).
+const shellIntroDone = () => {
+    if (!document.documentElement.classList.contains('intro')) return Promise.resolve()
+    const shell = document.getElementById('home-shell') || document.getElementById('route-shell')
+    if (!shell || typeof shell.getAnimations !== 'function') return Promise.resolve()
+    return Promise.all(shell.getAnimations({ subtree: true }).map((a) => a.finished.catch(() => {})))
+}
+
 const shellSettled = () => {
     const fonts = document.fonts
         ? Promise.all(SHELL_FONTS.map((font) => document.fonts.load(font).catch(() => {})))
         : Promise.resolve()
     const cap = new Promise((resolve) => { setTimeout(resolve, SHELL_WAIT_MS) })
-    return Promise.race([fonts.then(settledPaint), cap])
+    return Promise.race([Promise.all([fonts.then(settledPaint), shellIntroDone()]), cap])
 }
 
 // A route with a shell also fetches its own chunk alongside boot, not after it
