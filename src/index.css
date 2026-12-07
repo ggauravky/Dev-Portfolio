@@ -66,12 +66,17 @@
   --dur-base: 280ms;
   --dur-slow: 520ms;
 
-  /* Fixed chrome: top wordmark bar height, and the space the bottom dock needs */
-  --chrome-h: 56px;
-  --dock-space: calc(88px + env(safe-area-inset-bottom, 0px));
+  /* Fixed chrome (S1, D-141): one 56px bar on every width, and the floating
+     Ask pill at the bottom (48px + 16px margins), so --dock-space reserves room
+     for it at the end of the page. */
+  --bar-h: 56px;
+  --chrome-h: var(--bar-h);
+  --dock-space: calc(80px + env(safe-area-inset-bottom, 0px));
 
-  /* The only shadow token — dialogs */
+  /* Shadow tokens: dialogs, and (D-141) floating controls */
   --shadow-dialog: 0 16px 48px rgb(0 0 0 / 0.5);
+  /* Floating controls over moving content (the Ask pill, D-141): low and soft. */
+  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
 
 }
 
@@ -101,8 +106,8 @@ body {
   min-height: 100vh;
 }
 
-/* Dark-only (D-028): native controls and scrollbars match. Fixed chrome and the
-   dock must never cover the focused element or an anchor target. */
+/* Dark-only (D-028): native controls and scrollbars match. The fixed top chrome
+   must never cover the focused element or an anchor target. */
 html {
   color-scheme: dark;
   scroll-padding-top: var(--chrome-h);

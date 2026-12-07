@@ -10,13 +10,14 @@ The goal is an ownable design language, not generic effects. Rules:
 - Nothing may push mobile Lighthouse Performance below 90 or cost accessibility.
 - **Conversion rule:** every phase fully converts what it touches and deletes the old styles. No half-migrated pages, and two design languages never coexist on one page.
 
-**S1 Bottom pill dock** (replaces the top navbar)
-- Fixed at bottom-centre, and always a pill.
-- **Idle:** a compact pill showing the page index and name (e.g. "03 / Projects"), a small scroll-progress ring and the availability dot.
-- **Hover, click, tap or Enter:** it morphs into the full menu: Home, About, Projects, Journey, Skills, Services, Blog, Contact, plus ⌘/Ctrl+K and Resume. It has a sliding hover/current highlight. *Revised in D-132 and D-133:* the morph is compositor-only (transform and opacity, with no size or display changes). On desktop the menu's skin is two caps that translate plus a middle that scales on X, so corners and text never stretch. Below 1024px the sheet rises from the pill. The open/close is one slow, continuous motion on the dock motion token (below): the skin/sheet opens in 560 ms on an ease-out and closes in 440 ms on the mirrored ease-in. The pill's label dissolves over the growing skin. The items rise and fade in 24 ms apart on open, and drop together on close. The highlight is one element that slides by `translate` and `scaleX` on the same ease-out (320 ms, no overshoot). It is moved by CSS custom properties, so hover never re-renders React, and dock items have no colour transitions. There is no magnetic pull on dock items and no framer-motion.
-- **Mobile:** thumb-reachable, `env(safe-area-inset-bottom)`, targets ≥ 44px.
-- **Accessibility:** a `nav` landmark, `aria-current`, a focus trap while expanded (reuse `src/hooks/useFocusTrap.js`), and Esc closes it.
-- **Top chrome:** only a tiny fixed wordmark and a Resume link, with `mix-blend-mode: difference`.
+**S1 Compact navigation + floating Ask** (*D-141; replaces the two-row nav of D-140 and the morphing dock of D-132/D-133/D-139*)
+- **One 56px bar on every width**, solid ink, a hairline once the page scrolls under it.
+- **Wide (≥ 1200px, content-based: name ~190 + pill ~550 + tools ~290 ≈ 1125px with gaps):** the name in Fraunces on the left; the eight sections in one centred pill (40px, hairline border, a 1px inner top highlight); Search (⌘/Ctrl K hint from 1440px), Resume ↗ and the account slot on the right. The side columns never shrink below their content, so the pill drifts rather than overlaps (it is exactly centred from 1280px).
+- **Current section:** one 14×2px lime mark that slides between links on route change (transform, `DOCK_MOTION.slide`). Hover fades a quiet plate in behind the label (opacity, 160 ms).
+- **Narrow (< 1200px):** "Gaurav", Resume ↗ and a menu button whose two hairlines rotate into an X. The menu drops under the bar as a panel over a dimmed backdrop (tap to close): the eight sections in Fraunces 28px with mono `01–08` indexes and hairlines (current: paper name, lime index), then Search the site and the account. Backdrop fades, the panel settles 8px, rows rise 6px 24 ms apart; on close everything leaves together.
+- **Floating Ask pill (every width):** bottom centre, 48px, up to 440px wide, `--shadow-float`, a Lucide chat icon, "Ask anything about Gaurav..." and a 36px lime disc with an ink arrow. Fine pointers get a real field (Enter or the disc opens the chat with the question); touch gets one button that opens the chat, whose composer owns the keyboard. It opens the existing chat only, and is absent when `CHAT_ENABLED` is off. It steps aside from page action rows, the footer, overlays (chat, menu, any aria-modal) and focused page fields, hiding at once and returning after 220 ms clear. `--dock-space` reserves its height at the end of every page.
+- **Account slot:** a fixed 104×40 box (right-aligned), so signed out, checking and signed in never move the tools. Plain `useAuth()` (D-123).
+- **Accessibility:** one visible `nav` landmark per layout, `aria-current`, visible text is the accessible name, the menu traps focus across the header, Esc or the backdrop closes it and focus returns to the button.
 - **Reduced motion:** no spring; the state change is instant.
 
 **S2 Name as type** — *revised in P2 (D-034): English only, no Devanagari anywhere.*

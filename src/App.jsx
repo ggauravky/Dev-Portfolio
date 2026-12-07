@@ -14,7 +14,7 @@ import './App.css'
 import Footer from './components/Footer'
 import ErrorBoundary from './components/ErrorBoundary'
 import TopChrome from './components/chrome/TopChrome'
-import Dock from './components/chrome/Dock'
+import FloatingAsk from './components/chrome/FloatingAsk'
 import Cursor from './components/chrome/Cursor'
 import RouteWipe from './components/chrome/RouteWipe'
 import NetworkStatusBanner from './components/NetworkStatusBanner'
@@ -183,28 +183,30 @@ function AnalyticsRouteTracker() {
     return null
 }
 
-// Routes that should render without the chrome / footer (full-screen layouts)
-const FULL_SCREEN_ROUTES = new Set([])
-
-// The top chrome is transparent and fixed (var(--chrome-h)); the dock floats at
-// the bottom, so the page reserves var(--dock-space) to keep the footer clear.
+// One persistent shell on every route (D-139, D-141): the fixed top bar (name,
+// section pill or menu, search, Resume, account), the footer, and the floating
+// Ask pill at the bottom centre, which steps aside from page actions.
+// --chrome-h pads the top; --dock-space reserves room for the Ask pill.
+// A page that throws is caught inside the shell, so the navigation and the
+// sign-in control stay usable; the boundary resets when the path changes.
 function AppLayout({ children }) {
     const { pathname } = useLocation()
-    const isFullScreen = FULL_SCREEN_ROUTES.has(pathname)
 
     return (
         <div className="App">
             <a href="#main-content" className="skip-link">Skip to content</a>
-            {!isFullScreen && <TopChrome />}
+            <TopChrome />
             <div
                 id="main-content"
                 tabIndex={-1}
-                style={isFullScreen ? undefined : { paddingTop: 'var(--chrome-h)', paddingBottom: 'var(--dock-space)' }}
+                style={{ paddingTop: 'var(--chrome-h)', paddingBottom: 'var(--dock-space)' }}
             >
-                {children}
-                {!isFullScreen && <Footer />}
+                <ErrorBoundary key={pathname}>
+                    {children}
+                </ErrorBoundary>
+                <Footer />
             </div>
-            {!isFullScreen && <Dock />}
+            <FloatingAsk />
         </div>
     )
 }
@@ -373,6 +375,8 @@ function App() {
                         },
                     }}
                 />
+                {/* Last resort if the shell itself fails; pages have their own
+                    boundary inside AppLayout. */}
                 <ErrorBoundary>
                     <AppLayout>
                         <AppRoutes />

@@ -23,7 +23,7 @@ import { searchCommands } from '../utils/searchEngine'
 import { useRecentSearches } from '../hooks/useRecentSearches'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { siteStatus } from '../data/siteStatus'
-import { DOCK_PAGES } from './chrome/Dock'
+import { NAV_PAGES } from './chrome/navPages'
 import { CHAT_ENABLED, openChat } from './chat/chatEvents'
 
 // ---------------------------------------------------------------------------
@@ -53,7 +53,7 @@ const CATEGORY_ORDER = [
 ]
 
 // Idle state: real, runnable actions (arrow keys + Enter work on these).
-const IDLE_PAGES = DOCK_PAGES.map((page) => ({
+const IDLE_PAGES = NAV_PAGES.map((page) => ({
     id: `idle-page-${page.name.toLowerCase()}`,
     title: page.name,
     category: CATEGORIES.PAGES,

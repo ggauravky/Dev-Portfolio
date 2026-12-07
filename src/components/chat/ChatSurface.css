@@ -39,14 +39,13 @@
 /* The site recedes while the chat is open. */
 html.chat-open { overflow: hidden; }
 html.chat-open .chrome,
-html.chat-open .dock-cluster {
+html.chat-open .ask-float {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
 }
 html.chat-open .chrome { transform: translate3d(0, -8px, 0); }
-html.chat-open .dock-cluster { transform: translate3d(-50%, 8px, 0); }
 
 /* === Top bar: what this is, and the way out === */
 .chat__bar {
@@ -54,7 +53,7 @@ html.chat-open .dock-cluster { transform: translate3d(-50%, 8px, 0); }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: var(--chrome-h);
+  min-height: var(--bar-h);
   padding: 0 24px;
   border-bottom: 1px solid rgb(var(--rule));
 }
@@ -491,5 +490,5 @@ html.chat-open .dock-cluster { transform: translate3d(-50%, 8px, 0); }
   .chat-next__item,
   .chat-sources .chat-link { transition: none; }
   html.chat-open .chrome,
-  html.chat-open .dock-cluster { transition: none; }
+  html.chat-open .ask-float { transition: none; }
 }
