@@ -515,12 +515,12 @@ details[open] > summary .pg-toggle::after { transform: rotate(0deg); }
   .pg-skel__bar { animation: none; }
 }
 
-/* === NETWORK BANNER (P6) === a quiet ink-raised toast above the dock; the
+/* === NETWORK BANNER (P6) === a quiet ink-raised toast at the bottom right; the
    one dialog shadow; text says the state, no colour coding. */
 .net-banner {
   position: fixed;
   right: var(--space-2);
-  bottom: calc(var(--dock-space, 96px) + var(--space-1));
+  bottom: calc(var(--dock-space, 0px) + var(--space-2));
   z-index: 70;
   display: flex;
   align-items: center;

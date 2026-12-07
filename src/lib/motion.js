@@ -21,7 +21,7 @@ export const EASE_CSS = 'cubic-bezier(.22,1,.36,1)'
 /**
  * Spring presets. framer-motion objects plus the same numbers for the tiny
  * rAF spring below (stiffness / damping / mass).
- * - snappy: active indicators (the dock uses DOCK_MOTION in CSS instead)
+ * - snappy: active indicators (the S1 nav uses DOCK_MOTION in CSS instead)
  * - soft: hover previews, followers
  * - magnetic: buttons / cursor pull, settles fast with a little give
  */
@@ -45,7 +45,8 @@ const DOCK_EASE_OUT = [0.16, 1, 0.3, 1]
  * continuous motion; the menu items follow 24 ms apart. The sliding hover
  * indicator uses the same ease-out (no overshoot) at 320 ms.
  * CSS mirrors this as --ease-dock-out/-in, --dur-dock-open/-close/-item/-slide
- * and --dock-stagger, scoped to `.dock-cluster` in src/components/chrome/Dock.css.
+ * and --dock-stagger, scoped to `.chrome` in src/components/chrome/TopChrome.css
+ * (since D-140: the pill's sliding current mark and the mobile menu sheet).
  */
 export const DOCK_MOTION = {
     easeOut: bezierCss(DOCK_EASE_OUT), // cubic-bezier(0.16,1,0.3,1)

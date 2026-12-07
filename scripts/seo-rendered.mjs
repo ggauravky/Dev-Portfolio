@@ -111,7 +111,7 @@ const INSPECT = `(() => {
     const meta = (attr, key) => document.head.querySelector('meta[' + attr + '="' + key + '"]')?.getAttribute('content') ?? null
     const visible = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' }
     return {
-        mounted: Boolean(document.querySelector('.dock-trigger')),
+        mounted: Boolean(document.querySelector('#site-header nav[aria-label="Main"]')),
         title: document.title,
         description: meta('name', 'description'),
         canonical: document.head.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? null,

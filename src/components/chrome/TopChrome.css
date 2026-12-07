@@ -2,79 +2,193 @@
  * Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
  * Source: https://github.com/ggauravky/Dev-Portfolio
  *
- * S1 top chrome. Transparent; the wordmark and Resume use difference blending so
- * they stay legible over any page. The avatar menu is not blended.
+ * S1 chrome (D-141): one compact 56px bar on every width.
+ * - Wide (>= 1200px): name | centred section pill | Search, Resume, account.
+ * - Narrow: "Gaurav" | Resume, menu button; the menu drops over a backdrop.
+ * - Every width: the floating Ask pill at the bottom centre (.ask-float).
+ * 1200px is content-based (measured): the name (~190px), the pill (~550px) and
+ * the tools (~290px) need ~1125px with their gaps; below 1200 the pill
+ * crowds the name. The Ctrl K hint (~50px) shows from 1440px, where the pill still sits centred.
+ * Keep the media queries below and WIDE_QUERY in TopChrome.jsx in step.
+ * Hairlines first; lime marks the current section, focus and the Ask arrow.
  */
 
 .chrome {
+  /* Mirrors DOCK_MOTION in src/lib/motion.js (D-132): S1 only. */
+  --ease-dock-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-dock-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-dock-slide: 320ms;
+  --dur-dock-item: 360ms;
+  --dock-stagger: 24ms;
+
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  height: var(--chrome-h);
-  padding: 0 var(--space-2);
-  color: rgb(var(--paper));
-  mix-blend-mode: difference;
+  z-index: 100;
   pointer-events: none;
 }
 
-@media (min-width: 640px) {
-  .chrome { padding: 0 var(--space-3); }
+/* === The bar === */
+.chrome-bar {
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  /* Equal side columns keep the pill centred; they never shrink below their
+     content, so if one side outgrows its half the pill moves, never overlaps. */
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  height: calc(var(--bar-h) + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) var(--space-2) 0;
+  border-bottom: 1px solid transparent;
+  background: rgb(var(--ink));
 }
-
-.chrome > * { pointer-events: auto; }
-.chrome.has-account { padding-right: calc(var(--space-2) + 52px); }
-
-.chrome-account {
-  position: fixed;
-  top: 6px;
-  right: var(--space-2);
-  z-index: 61;
-}
-
-@media (min-width: 640px) {
-  .chrome.has-account { padding-right: calc(var(--space-3) + 52px); }
-  .chrome-account { right: var(--space-3); }
-}
+/* A hairline only once the page runs under the bar, or the menu is open. */
+.chrome[data-scrolled] .chrome-bar,
+.chrome[data-menu-open] .chrome-bar { border-bottom-color: rgb(var(--rule)); }
 
 .chrome-wordmark {
+  grid-column: 1;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  color: rgb(var(--paper));
   font: 400 19px/1 var(--font-serif);
   letter-spacing: -0.01em;
   text-decoration: none;
+  white-space: nowrap;
 }
-
-.chrome-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 44px;
-  padding: 0 4px;
-  font: 400 14px/1 var(--font-sans);
-  text-decoration: none;
-}
-
-.chrome-link:hover,
 .chrome-wordmark:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
+.chrome-wordmark__full { display: none; }
 
-.chrome-icon-button {
+.chrome-center {
+  grid-column: 2;
+  display: none;
+}
+
+.chrome-tools {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.chrome-tools--wide { display: none; }
+
+/* One text tool: icon + label. */
+.chrome-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  color: rgb(var(--muted));
+  font: 400 14px/1 var(--font-sans);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+.chrome-action svg { flex: none; }
+.chrome-action:hover,
+.chrome-action:focus-visible,
+.chrome-action[aria-expanded='true'] { color: rgb(var(--paper)); }
+.chrome-action:focus-visible { outline-offset: -2px; }
+@media (pointer: coarse) {
+  .chrome-action { height: 44px; }
+}
+
+.chrome-kbd {
+  margin-left: 4px;
+  padding: 3px 6px;
+  border: 1px solid rgb(var(--rule));
+  border-radius: var(--radius-control);
+  color: rgb(var(--muted));
+  font: 400 11px/1 var(--font-mono);
+  letter-spacing: 0;
+}
+
+/* Menu button: two hairlines that rotate into an X. */
+.chrome-burger {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
+  margin-right: -10px;
   border-radius: var(--radius-control);
+  color: rgb(var(--paper));
+  cursor: pointer;
+}
+.chrome-burger__line {
+  position: absolute;
+  left: 13px;
+  width: 18px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform var(--dur-base) var(--ease-dock-out);
+}
+.chrome-burger__line:first-child { transform: translate3d(0, -3.5px, 0); }
+.chrome-burger__line:last-child { transform: translate3d(0, 3.5px, 0); }
+.chrome-burger[aria-expanded='true'] .chrome-burger__line:first-child { transform: rotate(45deg); }
+.chrome-burger[aria-expanded='true'] .chrome-burger__line:last-child { transform: rotate(-45deg); }
+.chrome-burger:focus-visible { outline-offset: -4px; }
+
+/* === Account slot: one fixed box, so its states never move the tools === */
+.chrome-account { position: relative; }
+.chrome-account__button {
+  /* Fits "Sign in" and an avatar plus a short first name (ellipsis beyond). */
+  width: 104px;
+  justify-content: flex-end;
+  padding: 0 0 0 8px;
+}
+.chrome-account__name {
+  overflow: hidden;
+  min-width: 0;
+  max-width: 64px;
+  text-overflow: ellipsis;
+}
+.chrome-account__name.is-pending { opacity: 0; }
+
+.chrome-avatar {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-control);
+  object-fit: cover;
+}
+.chrome-avatar--initial {
+  border: 1px solid rgb(var(--rule));
+  color: rgb(var(--paper));
+  font: 400 12px/1 var(--font-sans);
+}
+
+.chrome-account__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 256px;
+  padding: var(--space-1) 0;
+  border: 1px solid rgb(var(--rule));
+  border-radius: var(--radius-dialog);
+  background: rgb(var(--ink-raised));
+  box-shadow: var(--shadow-dialog);
+}
+.chrome-account__who {
+  padding: 4px var(--space-2) 12px;
+  border-bottom: 1px solid rgb(var(--rule));
 }
 
 .chrome-menu-item {
@@ -88,11 +202,313 @@
   text-align: left;
   text-decoration: none;
 }
-
 .chrome-menu-item:hover,
 .chrome-menu-item:focus-visible { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.04); }
 
-/* Accent ring like everywhere else. Inside the difference-blended header it
-   shows as lime over ink (#B8E727, ≈ 12:1) and inverts to blue over light
-   imagery, so it stays visible on both. */
+/* === The section pill (wide) === */
+.nav-pill__list {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 3px;
+  border: 1px solid rgb(var(--rule));
+  border-radius: 20px; /* design-allow: the S1 pill (D-141) */
+  background: rgb(var(--ink-raised));
+  /* A hairline of light on the top edge, not a glow: the pill reads as a
+     raised piece of the bar. */
+  box-shadow: inset 0 1px 0 rgb(var(--paper) / 0.04);
+  list-style: none;
+}
+.nav-pill__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px; /* design-allow: the S1 pill (D-141) */
+  color: rgb(var(--muted));
+  font: 400 14px/1 var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* Hover: a quiet plate fades in behind the label (opacity only). */
+.nav-pill__link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(var(--paper) / 0.06);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.nav-pill__link:hover::before,
+.nav-pill__link:focus-visible::before { opacity: 1; }
+.nav-pill__link[aria-current='page']::before { opacity: 0; }
+.nav-pill__link:hover,
+.nav-pill__link:focus-visible,
+.nav-pill__link[aria-current='page'] { color: rgb(var(--paper)); }
+.nav-pill__link:focus-visible { outline-offset: -2px; }
+
+/* The current-section mark: one lime hairline that slides between links. */
+.nav-pill__mark {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgb(var(--accent));
+  opacity: var(--mark-o, 0);
+  transform: translateX(calc(var(--mark-x, 0px) - 7px));
+  pointer-events: none;
+}
+.nav-pill__list.is-ready .nav-pill__mark {
+  transition:
+    transform var(--dur-dock-slide) var(--ease-dock-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+/* === Narrow: the menu === */
+.mnav {
+  position: fixed;
+  top: calc(var(--bar-h) + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  bottom: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear var(--dur-base);
+}
+.mnav[data-open] {
+  visibility: visible;
+  pointer-events: auto;
+  transition: visibility 0s;
+}
+
+.mnav__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--ink) / 0.72);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-dock-in);
+}
+.mnav[data-open] .mnav__backdrop {
+  opacity: 1;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.mnav__panel {
+  position: relative;
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--space-2) var(--space-3);
+  border-bottom: 1px solid rgb(var(--rule));
+  background: rgb(var(--ink));
+  box-shadow: var(--shadow-dialog);
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
+  transition:
+    opacity var(--dur-fast) var(--ease-dock-in),
+    transform var(--dur-fast) var(--ease-dock-in);
+}
+.mnav[data-open] .mnav__panel {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-dock-out);
+}
+
+/* Rows rise 6px and fade in, 24ms apart; on close they leave together. */
+.mnav__row {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition:
+    opacity var(--dur-fast) var(--ease-dock-in),
+    transform var(--dur-fast) var(--ease-dock-in);
+}
+.mnav[data-open] .mnav__row {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-dock-item) var(--ease-dock-out),
+    transform var(--dur-dock-item) var(--ease-dock-out);
+  transition-delay: calc(60ms + var(--i, 0) * var(--dock-stagger));
+}
+
+.mnav__list { list-style: none; }
+.mnav__link {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: baseline;
+  padding: 14px 0 12px;
+  border-bottom: 1px solid rgb(var(--rule));
+  color: rgb(var(--muted));
+  text-decoration: none;
+}
+.mnav__index {
+  color: rgb(var(--muted));
+  font: 400 11px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.mnav__name {
+  font: 400 28px/1.1 var(--font-serif);
+  letter-spacing: -0.015em;
+}
+.mnav__link:hover,
+.mnav__link:focus-visible,
+.mnav__link[aria-current='page'] { color: rgb(var(--paper)); }
+.mnav__link[aria-current='page'] .mnav__index { color: rgb(var(--accent)); }
+.mnav__link:focus-visible { outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .mnav__name { transition: transform var(--dur-fast) var(--ease-out); }
+  .mnav__link:hover .mnav__name { transform: translate3d(4px, 0, 0); }
+}
+
+.mnav__tools {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-1);
+}
+.mnav-tool {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  color: rgb(var(--paper));
+  font: 400 16px/1 var(--font-sans);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.mnav-tool + .mnav-tool,
+.mnav-who + .mnav-tool { border-top: 1px solid rgb(var(--rule)); }
+.mnav-tool svg { flex: none; color: rgb(var(--muted)); }
+.mnav-tool:hover svg,
+.mnav-tool:focus-visible svg { color: rgb(var(--paper)); }
+.mnav-tool:focus-visible { outline-offset: 2px; }
+
+.mnav-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 0;
+  border-top: 1px solid rgb(var(--rule));
+}
+.mnav-who__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mnav-who__name { overflow: hidden; color: rgb(var(--paper)); font: 400 15px/1.2 var(--font-sans); text-overflow: ellipsis; white-space: nowrap; }
+.mnav-who__email { overflow: hidden; color: rgb(var(--muted)); font: 400 13px/1.2 var(--font-sans); text-overflow: ellipsis; white-space: nowrap; }
+
+/* === The floating Ask pill (every width) === */
+.ask-float {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--space-2);
+  pointer-events: none;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+.ask-float[data-hidden] {
+  opacity: 0;
+  transform: translate3d(0, calc(100% + var(--space-3)), 0);
+  transition:
+    transform var(--dur-fast) cubic-bezier(0.7, 0, 0.84, 0),
+    opacity var(--dur-fast) cubic-bezier(0.7, 0, 0.84, 0);
+}
+.ask-float__pill {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 440px);
+  height: 48px;
+  padding: 0 6px 0 16px;
+  border: 1px solid rgb(var(--rule));
+  border-radius: 24px; /* design-allow: the floating Ask pill (D-141) */
+  background: rgb(var(--ink-raised));
+  box-shadow: var(--shadow-float);
+  color: rgb(var(--muted));
+  font: 400 15px/1 var(--font-sans);
+  text-align: left;
+  cursor: text;
+}
+button.ask-float__pill { cursor: pointer; }
+.ask-float[data-hidden] .ask-float__pill { pointer-events: none; }
+/* Focus is the hairline turning accent (the ⌘K precedent, D-024). */
+.ask-float__pill:focus-within,
+button.ask-float__pill:focus-visible { border-color: rgb(var(--accent)); outline: none; }
+.ask-float__icon { flex: none; color: rgb(var(--paper)); }
+
+.ask-float__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: rgb(var(--paper));
+  font: inherit;
+  outline: none;
+}
+.ask-float__input::placeholder { color: rgb(var(--muted)); opacity: 1; }
+.ask-float__placeholder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The one action: a small lime disc with an ink arrow. */
+.ask-float__send {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px; /* design-allow: the Ask pill's send disc (D-141) */
+  background: rgb(var(--accent));
+  color: rgb(var(--ink));
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.ask-float__send svg { transition: transform var(--dur-fast) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .ask-float__send:hover svg { transform: translate3d(0, -2px, 0); }
+}
+.ask-float__send:active { transform: scale(0.94); }
+.ask-float__send:focus-visible { outline: 2px solid rgb(var(--paper)); outline-offset: 2px; }
+
+/* === Wide layout === */
+@media (min-width: 1200px) {
+  .chrome-bar { padding-left: var(--space-3); padding-right: var(--space-3); }
+  .chrome-wordmark__full { display: inline; }
+  .chrome-wordmark__short { display: none; }
+  .chrome-center { display: block; }
+  .chrome-tools--wide { display: flex; }
+  .chrome-tools--narrow,
+  .mnav { display: none; }
+}
+
+/* The search shortcut hint only with room to spare and a likely keyboard. */
+@media (max-width: 1439.98px), (pointer: coarse) {
+  .chrome-kbd { display: none; }
+}
+
 .chrome :focus-visible { outline-color: rgb(var(--accent)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome *,
+  .ask-float,
+  .ask-float * { transition: none !important; }
+}

@@ -1,143 +1,165 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// S1 top chrome: only a tiny fixed wordmark and a Resume link, drawn with
-// mix-blend-mode: difference. A signed-in user also gets the account menu here
-// (D-002: Sign-in itself stays out of the navigation).
+// S1 chrome (D-141): one compact fixed bar, always visible.
+// - Wide: the name on the left, the eight-section pill in the centre, and
+//   Search, Resume and the account on the right.
+// - Narrow: "Gaurav" on the left, Resume and the menu button on the right. The
+//   menu (MobileMenu) drops under the bar over a dimmed backdrop and holds the
+//   sections, site search and the account.
+// The site assistant is not in the bar: it is the floating Ask pill at the
+// bottom centre (FloatingAsk, mounted by App).
+// The switch is one content-based breakpoint, 1200px (see TopChrome.css):
+// below it the name, the pill and the tools no longer fit on one row.
+// Both layouts are in the DOM and CSS shows one, so nothing swaps after boot.
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import PropTypes from 'prop-types'
-import toast from 'react-hot-toast'
-import useAuth from '../../hooks/useAuth'
+import { ArrowUpRight, Search } from 'lucide-react'
+import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { siteStatus } from '../../data/siteStatus'
+import { AccountSlot } from './Account'
+import MobileMenu from './MobileMenu'
+import NavPill from './NavPill'
+import { SHORTCUT_LABEL, openSearch, prefetchSearch } from './navPages'
 import './TopChrome.css'
 
-const getProfileInitial = (user) => String(user?.name || user?.email || 'U').slice(0, 1).toUpperCase()
+// Keep in step with the wide breakpoint in TopChrome.css.
+const WIDE_QUERY = '(min-width: 1200px)'
+const MENU_ID = 'mobile-menu'
 
-function ProfileAvatar({ user }) {
-    const [imageFailed, setImageFailed] = useState(false)
-    useEffect(() => setImageFailed(false), [user?.picture])
-
-    if (user?.picture && !imageFailed) {
-        return (
-            <img
-                src={user.picture}
-                alt=""
-                className="h-7 w-7 shrink-0 rounded-control object-cover"
-                referrerPolicy="no-referrer"
-                onError={() => setImageFailed(true)}
-            />
-        )
-    }
+function ResumeLink({ className }) {
     return (
-        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control border border-rule text-small text-paper" aria-hidden="true">
-            {getProfileInitial(user)}
-        </span>
+        <a
+            href={siteStatus.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={className}
+            aria-label="Resume (PDF, opens in a new tab)"
+        >
+            <span>Resume</span>
+            <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+        </a>
     )
 }
 
-ProfileAvatar.propTypes = { user: PropTypes.object }
-
-function AccountMenu({ user, onLogout }) {
-    const [open, setOpen] = useState(false)
-    const rootRef = useRef(null)
-    const buttonRef = useRef(null)
-    const { pathname } = useLocation()
-
-    useEffect(() => setOpen(false), [pathname])
-
-    useEffect(() => {
-        if (!open) return undefined
-        const closeIfOutside = (event) => {
-            if (!rootRef.current?.contains(event.target)) setOpen(false)
-        }
-        const onKey = (event) => {
-            if (event.key === 'Escape') {
-                setOpen(false)
-                buttonRef.current?.focus()
-            }
-        }
-        document.addEventListener('mousedown', closeIfOutside)
-        document.addEventListener('keydown', onKey)
-        document.addEventListener('focusin', closeIfOutside)
-        return () => {
-            document.removeEventListener('mousedown', closeIfOutside)
-            document.removeEventListener('keydown', onKey)
-            document.removeEventListener('focusin', closeIfOutside)
-        }
-    }, [open])
-
-    return (
-        <div ref={rootRef} className="relative">
-            <button
-                ref={buttonRef}
-                type="button"
-                onClick={() => setOpen((value) => !value)}
-                className="chrome-icon-button"
-                aria-label="Account menu"
-                aria-expanded={open}
-                aria-controls="chrome-account-menu"
-            >
-                <ProfileAvatar user={user} />
-            </button>
-            {open ? (
-                <div id="chrome-account-menu" className="absolute right-0 top-full mt-2 w-64 rounded-dialog border border-rule bg-ink-raised py-2 shadow-dialog">
-                    <div className="border-b border-rule px-4 pb-3 pt-1">
-                        <p className="truncate text-small text-paper">{user.name || 'Google account'}</p>
-                        <p className="truncate text-small text-muted">{user.email}</p>
-                    </div>
-                    <Link to="/my-activity" className="chrome-menu-item">My activity</Link>
-                    <button type="button" onClick={onLogout} className="chrome-menu-item">Log out</button>
-                </div>
-            ) : null}
-        </div>
-    )
-}
-
-AccountMenu.propTypes = {
-    user: PropTypes.object.isRequired,
-    onLogout: PropTypes.func.isRequired,
-}
+ResumeLink.propTypes = { className: PropTypes.string }
 
 function TopChrome() {
-    const { user, isAuthenticated, signOut } = useAuth()
-    const signedIn = isAuthenticated && Boolean(user)
+    const { pathname } = useLocation()
+    const [menuOpen, setMenuOpen] = useState(false)
+    const headerRef = useRef(null)
+    const menuButtonRef = useRef(null)
+    const firstLinkRef = useRef(null)
 
-    const handleLogout = useCallback(async () => {
-        try {
-            await signOut()
-            toast.success('Logged out')
-        } catch (error) {
-            toast.error(error?.message || 'Unable to log out right now')
+    const closeMenu = useCallback(() => setMenuOpen(false), [])
+
+    // The trap spans the whole header, so the close button stays reachable.
+    useFocusTrap(headerRef, menuOpen, {
+        onEscape: closeMenu,
+        initialFocusRef: firstLinkRef,
+        returnFocusTo: menuButtonRef.current,
+        deferFocus: true,
+    })
+
+    useEffect(() => setMenuOpen(false), [pathname])
+
+    // Crossing into the wide layout closes the menu (its button is gone there).
+    useEffect(() => {
+        if (typeof window.matchMedia !== 'function') return undefined
+        const mql = window.matchMedia(WIDE_QUERY)
+        const onChange = () => {
+            if (mql.matches) setMenuOpen(false)
         }
-    }, [signOut])
+        mql.addEventListener('change', onChange)
+        return () => mql.removeEventListener('change', onChange)
+    }, [])
 
-    // The header itself carries the blend: a fixed element is its own stacking
-    // context, so blending on a child would only mix with the transparent header.
-    // The account menu sits outside it so the avatar and panel are not inverted.
+    // While the menu is open the page behind it doesn't scroll, and the
+    // floating Ask pill knows to step aside.
+    useEffect(() => {
+        if (!menuOpen) return undefined
+        const root = document.documentElement
+        root.dataset.navOpen = ''
+        root.style.overflow = 'hidden'
+        return () => {
+            delete root.dataset.navOpen
+            root.style.overflow = ''
+        }
+    }, [menuOpen])
+
+    // A hairline under the bar once the page has scrolled under it. Written to
+    // the element directly: one attribute flip, no React render on scroll.
+    useEffect(() => {
+        const header = headerRef.current
+        if (!header) return undefined
+        let frame = 0
+        const update = () => {
+            frame = 0
+            header.toggleAttribute('data-scrolled', window.scrollY > 4)
+        }
+        const onScroll = () => {
+            if (!frame) frame = requestAnimationFrame(update)
+        }
+        update()
+        window.addEventListener('scroll', onScroll, { passive: true })
+        return () => {
+            cancelAnimationFrame(frame)
+            window.removeEventListener('scroll', onScroll)
+        }
+    }, [])
+
     return (
-        <>
-            <header id="site-header" className={`chrome ${signedIn ? 'has-account' : ''}`}>
+        <header ref={headerRef} id="site-header" className="chrome" data-menu-open={menuOpen ? '' : undefined}>
+            <div className="chrome-bar">
                 <Link to="/" className="chrome-wordmark" aria-label="Gaurav Kumar Yadav, home">
-                    Gaurav Kumar Yadav
+                    <span className="chrome-wordmark__full">Gaurav Kumar Yadav</span>
+                    <span className="chrome-wordmark__short" aria-hidden="true">Gaurav</span>
                 </Link>
-                <a
-                    href={siteStatus.resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="chrome-link"
-                    aria-label="Resume (PDF, opens in a new tab)"
-                >
-                    Resume <span aria-hidden="true">↗</span>
-                </a>
-            </header>
-            {signedIn ? (
-                <div className="chrome-account">
-                    <AccountMenu user={user} onLogout={handleLogout} />
+
+                <div className="chrome-center">
+                    <NavPill />
                 </div>
-            ) : null}
-        </>
+
+                <div className="chrome-tools chrome-tools--wide">
+                    <button
+                        type="button"
+                        className="chrome-action"
+                        onClick={openSearch}
+                        onPointerEnter={prefetchSearch}
+                        onFocus={prefetchSearch}
+                        aria-keyshortcuts="Control+K Meta+K"
+                        aria-haspopup="dialog"
+                    >
+                        <Search size={16} strokeWidth={1.5} aria-hidden="true" />
+                        <span className="chrome-action__label">Search</span>
+                        <kbd className="chrome-kbd" aria-hidden="true">{SHORTCUT_LABEL}</kbd>
+                    </button>
+                    <ResumeLink className="chrome-action" />
+                    <AccountSlot />
+                </div>
+
+                <div className="chrome-tools chrome-tools--narrow">
+                    <ResumeLink className="chrome-action" />
+                    <button
+                        ref={menuButtonRef}
+                        type="button"
+                        className="chrome-burger"
+                        onClick={() => setMenuOpen((value) => !value)}
+                        aria-expanded={menuOpen}
+                        aria-controls={MENU_ID}
+                        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                    >
+                        {/* Two hairlines that turn into an X (transform only). */}
+                        <span className="chrome-burger__line" aria-hidden="true" />
+                        <span className="chrome-burger__line" aria-hidden="true" />
+                    </button>
+                </div>
+            </div>
+
+            <MobileMenu ref={firstLinkRef} id={MENU_ID} open={menuOpen} onClose={closeMenu} />
+        </header>
     )
 }
 
