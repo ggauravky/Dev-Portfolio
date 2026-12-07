@@ -209,6 +209,7 @@
 
 - [Uber System Design: How Ride-Sharing Apps Like Uber and Lyft Work at Scale](https://ggauravky.vercel.app/blog/uber-system-design): What happens after you tap “Book Ride”? See how ride-sharing apps find nearby drivers, distribute ride requests among them, and stay fast at scale.
 - [What is MCP? A Simple Guide to the Model Context Protocol](https://ggauravky.vercel.app/blog/what-is-mcp): A beginner-friendly guide to MCP, the open protocol that helps AI assistants connect to tools, data, and useful developer workflows.
+- [IRCTC Tatkal: Designing for 10 AM, When the Whole Country Clicks at Once](https://ggauravky.vercel.app/blog/irctc-tatkal-system-design): Technical notes on how IRCTC's Tatkal booking survives the daily 10:00 spike: five layers of load balancing (DNS, anycast CDN, L4, L7, server pools), bot shedding with Akamai, Little's Law, whether the CRIS reservation ledger runs in RAM, RTR-style partitions with one writer each, idempotency, outages, and why payment comes before seat allocation. Confirmed IRCTC facts (IRCTC, PIB, Parliament answers) are kept apart from labelled industry patterns; figures are dated as of 7 Dec 2026.
 
 ## Services & Collaboration Offerings
 

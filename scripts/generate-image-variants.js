@@ -13,7 +13,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PUBLIC_IMAGES_DIR = path.join(__dirname, "../public/images");
-const TARGET_DIRS = ["projects", "blogs", "journey"];
+// An article folder is listed here when its photos need variants (the -1200
+// file is the og:image, see scripts/share-images.mjs).
+const TARGET_DIRS = ["projects", "blogs", "blogs/irctc-tatkal", "journey"];
 const WIDTHS = [480, 768, 1200];
 const SUPPORTED_EXT = new Set([".png", ".jpg", ".jpeg", ".webp", ".avif"]);
 const ORIGINAL_ONLY_BLOG_IMAGES = new Set([

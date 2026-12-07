@@ -18,6 +18,21 @@ html.has-cursor [contenteditable='true'] {
   cursor: text !important;
 }
 
+/* A modal <dialog> renders in the browser's top layer, above any z-index, so
+   the custom cursor would be hidden behind it. Hand the system cursor back
+   inside open modal dialogs. */
+html.has-cursor dialog[open],
+html.has-cursor dialog[open] * {
+  cursor: auto !important;
+}
+html.has-cursor dialog[open] button,
+html.has-cursor dialog[open] a[href],
+html.has-cursor dialog[open] [role='button'] {
+  cursor: pointer !important;
+}
+/* …and hide the custom dot, which would otherwise sit stranded under the backdrop. */
+html:has(dialog[open]) .cursor { opacity: 0; }
+
 .cursor {
   position: fixed;
   top: 0;

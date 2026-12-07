@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="780" viewBox="0 0 960 780" role="img" aria-labelledby="title desc">
+  <title id="title">One Tatkal booking as a sequence diagram</title>
+  <desc id="desc">Five lifelines: you, IRCTC's NGeT, UIDAI, iPay and the bank, and the CRIS PRS. Step 1, you log in and NGeT asks UIDAI for an Aadhaar OTP; step 2 the OTP is verified. Step 3, you search and NGeT reads availability from the PRS; step 4 it shows AVAILABLE, a figure that can be seconds old. Step 5, you enter passengers. Step 6, NGeT sends the payment, or an Autopay mandate that only blocks the money, to iPay and the bank; step 7 the bank confirms. Step 8, NGeT asks the PRS to allocate a berth: this is the only exact, locked step. If a berth is left, step 9 returns a PNR, step 10 captures the Autopay money, and step 11 shows your ticket. If not, step 9 returns No Room or berth choice not met, and step 10 refunds the money or releases the lien.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9C978C"/></marker>
+    <marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#EDEAE3"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8FB3D9"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E07A5F"/></marker>
+    <style>
+      .h{font:600 20px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#EDEAE3}
+      .t{font:500 15px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#EDEAE3}
+      .s{font:400 14px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#C9C5BC}
+      .m{font:400 12.5px ui-monospace,Consolas,"Liberation Mono",monospace;fill:#9C978C}
+      .n{font:600 12px ui-monospace,Consolas,"Liberation Mono",monospace;fill:#0E0D0B}
+      .rd{font:400 14px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#8FB3D9}
+      .bad{font:400 14px ui-sans-serif,system-ui,"Segoe UI",sans-serif;fill:#E07A5F}
+      .box{fill:#1B1A16;stroke:#5A564E;stroke-width:1}
+      .life{stroke:#3A3731;stroke-width:1;stroke-dasharray:3 5}
+      .ln{fill:none;stroke:#9C978C;stroke-width:1.5}
+      .rp{fill:none;stroke:#9C978C;stroke-width:1.5;stroke-dasharray:5 4}
+      .rl{fill:none;stroke:#8FB3D9;stroke-width:1.5}
+      .rld{fill:none;stroke:#8FB3D9;stroke-width:1.5;stroke-dasharray:5 4}
+      .wr{fill:none;stroke:#EDEAE3;stroke-width:2.5}
+      .cr{fill:none;stroke:#E07A5F;stroke-width:1.5;stroke-dasharray:5 4}
+      .frame{fill:none;stroke:#2A2824;stroke-width:1}
+    </style>
+  </defs>
+  <rect width="960" height="780" fill="#0E0D0B"/>
+  <text class="h" x="24" y="38">One booking, step by step</text>
+  <line x1="560" y1="33" x2="590" y2="33" class="rl"/><text class="m" x="596" y="37">read</text>
+  <line x1="644" y1="33" x2="674" y2="33" class="wr"/><text class="m" x="680" y="37">write / money</text>
+  <line x1="790" y1="33" x2="820" y2="33" class="rp"/><text class="m" x="826" y="37">reply</text>
+
+  <!-- lifelines at x: you 96, nget 288, uidai 480, bank 672, prs 864 -->
+  <rect class="box" x="40" y="60" width="112" height="44"/><text class="t" x="96" y="87" text-anchor="middle">You</text>
+  <rect class="box" x="224" y="60" width="128" height="44"/><text class="t" x="288" y="87" text-anchor="middle">IRCTC NGeT</text>
+  <rect class="box" x="424" y="60" width="112" height="44"/><text class="t" x="480" y="87" text-anchor="middle">UIDAI</text>
+  <rect class="box" x="600" y="60" width="144" height="44"/><text class="t" x="672" y="87" text-anchor="middle">iPay · bank</text>
+  <rect class="box" x="800" y="60" width="128" height="44" stroke="#EDEAE3"/><text class="t" x="864" y="87" text-anchor="middle">CRIS PRS</text>
+  <line class="life" x1="96" y1="104" x2="96" y2="760"/>
+  <line class="life" x1="288" y1="104" x2="288" y2="760"/>
+  <line class="life" x1="480" y1="104" x2="480" y2="760"/>
+  <line class="life" x1="672" y1="104" x2="672" y2="760"/>
+  <line class="life" x1="864" y1="104" x2="864" y2="760"/>
+
+  <!-- 1 -->
+  <circle cx="20" cy="140" r="10" fill="#9C978C"/><text class="n" x="20" y="144" text-anchor="middle">1</text>
+  <path class="ln" d="M96 144 H284" marker-end="url(#a)"/><text class="s" x="108" y="136">log in</text>
+  <path class="ln" d="M288 144 H476" marker-end="url(#a)"/><text class="s" x="300" y="136">send Aadhaar OTP</text>
+  <!-- 2 -->
+  <circle cx="20" cy="184" r="10" fill="#9C978C"/><text class="n" x="20" y="188" text-anchor="middle">2</text>
+  <path class="rp" d="M480 188 H292" marker-end="url(#a)"/><text class="s" x="300" y="180">OTP verified</text>
+
+  <!-- 3 -->
+  <circle cx="20" cy="240" r="10" fill="#8FB3D9"/><text class="n" x="20" y="244" text-anchor="middle">3</text>
+  <path class="rl" d="M96 244 H284" marker-end="url(#r)"/><text class="rd" x="108" y="236">search train</text>
+  <path class="rl" d="M288 244 H860" marker-end="url(#r)"/><text class="rd" x="300" y="236">availability? (read)</text>
+  <!-- 4 -->
+  <circle cx="20" cy="284" r="10" fill="#8FB3D9"/><text class="n" x="20" y="288" text-anchor="middle">4</text>
+  <path class="rld" d="M864 288 H292" marker-end="url(#r)"/><text class="rd" x="600" y="280">AVAILABLE 12</text>
+  <path class="rld" d="M288 288 H100" marker-end="url(#r)"/><text class="rd" x="108" y="306">may be seconds old</text>
+
+  <!-- 5 -->
+  <circle cx="20" cy="340" r="10" fill="#9C978C"/><text class="n" x="20" y="344" text-anchor="middle">5</text>
+  <path class="ln" d="M96 344 H284" marker-end="url(#a)"/><text class="s" x="108" y="336">passengers</text>
+
+  <!-- 6 -->
+  <circle cx="20" cy="396" r="10" fill="#EDEAE3"/><text class="n" x="20" y="400" text-anchor="middle">6</text>
+  <path class="wr" d="M288 400 H668" marker-end="url(#w)"/><text class="s" x="300" y="392">pay, or Autopay: block money (lien)</text>
+  <!-- 7 -->
+  <circle cx="20" cy="440" r="10" fill="#EDEAE3"/><text class="n" x="20" y="444" text-anchor="middle">7</text>
+  <path class="rp" d="M672 444 H292" marker-end="url(#a)"/><text class="s" x="300" y="436">debited, or lien placed</text>
+
+  <!-- 8 -->
+  <circle cx="20" cy="496" r="10" fill="#EDEAE3"/><text class="n" x="20" y="500" text-anchor="middle">8</text>
+  <path class="wr" d="M288 500 H860" marker-end="url(#w)"/><text class="s" x="300" y="492">allocate a berth (write, exact, locked)</text>
+  <rect x="852" y="484" width="24" height="40" fill="#EDEAE3"/>
+
+  <!-- alt frame -->
+  <rect class="frame" x="40" y="536" width="896" height="224"/>
+  <rect x="40" y="536" width="60" height="22" fill="#2A2824"/><text class="m" x="50" y="552" style="fill:#EDEAE3">alt</text>
+  <text class="m" x="112" y="553">[berth left]</text>
+  <circle cx="20" cy="580" r="10" fill="#EDEAE3"/><text class="n" x="20" y="584" text-anchor="middle">9</text>
+  <path class="rp" d="M864 584 H292" marker-end="url(#a)"/><text class="s" x="600" y="576">PNR</text>
+  <circle cx="20" cy="618" r="10" fill="#EDEAE3"/><text class="n" x="20" y="622" text-anchor="middle">10</text>
+  <path class="wr" d="M288 622 H668" marker-end="url(#w)"/><text class="s" x="300" y="614">capture Autopay money</text>
+  <circle cx="20" cy="654" r="10" fill="#EDEAE3"/><text class="n" x="20" y="658" text-anchor="middle">11</text>
+  <path class="rp" d="M288 658 H100" marker-end="url(#a)"/><text class="s" x="108" y="650">ticket</text>
+
+  <line x1="40" y1="676" x2="936" y2="676" stroke="#2A2824" stroke-dasharray="4 4"/>
+  <text class="m" x="112" y="694">[no berth]</text>
+  <circle cx="20" cy="714" r="10" fill="#E07A5F"/><text class="n" x="20" y="718" text-anchor="middle">9</text>
+  <path class="cr" d="M864 718 H292" marker-end="url(#c)"/><text class="bad" x="560" y="710">"No Room" / berth choice not met</text>
+  <circle cx="20" cy="744" r="10" fill="#E07A5F"/><text class="n" x="20" y="748" text-anchor="middle">10</text>
+  <path class="cr" d="M288 748 H668" marker-end="url(#c)"/><text class="bad" x="300" y="740">refund, or release the lien</text>
+</svg>

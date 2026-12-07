@@ -17,7 +17,14 @@ const createSubheadingId = (sectionId, text, index) => {
 function ArticleFigure({ image }) {
   return (
     <figure className="article-figure">
-      <EditorialImage image={image} className="article-diagram" zoomable />
+      {image.scroll ? (
+        // Focusable so keyboard users can scroll a diagram wider than the screen.
+        <div className="article-figure__scroll" tabIndex={0} role="region" aria-label="Scrollable diagram">
+          <EditorialImage image={image} className="article-diagram" zoomable />
+        </div>
+      ) : (
+        <EditorialImage image={image} className="article-diagram" zoomable />
+      )}
       <figcaption>
         <span>{image.caption}</span>
         <span className="article-image-credit">
@@ -37,6 +44,7 @@ ArticleFigure.propTypes = {
     credit: PropTypes.string.isRequired,
     sourceUrl: PropTypes.string.isRequired,
     usageRights: PropTypes.string,
+    scroll: PropTypes.bool,
   }).isRequired,
 }
 
@@ -92,6 +100,27 @@ function StructuredArticleContent({ article, onHeadingsChange }) {
             {block.title ? <strong>{block.title}</strong> : null}
             <p>{block.text}</p>
           </aside>
+        )
+      case 'table':
+        // Wide tables scroll sideways inside their own frame, never the page.
+        return (
+          <div key={key} className="article-table" role="region" aria-label={block.caption} tabIndex={0}>
+            <table>
+              <caption>{block.caption}</caption>
+              <thead>
+                <tr>{block.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row, rowIndex) => (
+                  <tr key={`${key}-${rowIndex}`}>
+                    {row.map((cell, cellIndex) => (cellIndex === 0
+                      ? <th key={cellIndex} scope="row">{cell}</th>
+                      : <td key={cellIndex}>{cell}</td>))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )
       case 'image': {
         if (block.imageId === article.coverImageId) return null

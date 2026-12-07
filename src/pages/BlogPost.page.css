@@ -246,6 +246,20 @@
   outline: 2px solid var(--article-accent);
   outline-offset: 2px;
 }
+/* Dense diagrams ("scroll": true) keep a readable minimum width: on a narrow
+   screen they scroll sideways inside their own frame, never the page. */
+.article-figure__scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.article-figure__scroll > .editorial-image-trigger,
+.article-figure__scroll > img {
+  min-width: 640px;
+}
+.article-figure__scroll:focus-visible {
+  outline: 2px solid var(--article-accent);
+  outline-offset: 2px;
+}
 /* The "Expand" chip sits on the diagram's corner. */
 .editorial-image-trigger > span {
   position: absolute;
@@ -283,9 +297,13 @@
   outline: 2px solid var(--article-accent);
   outline-offset: 2px;
 }
+/* The global `* { margin: 0 }` reset removes the UA `margin: auto` that
+   centres a modal <dialog>; restore it so the expanded diagram sits mid-screen. */
 .editorial-image-dialog {
+  margin: auto;
   max-width: min(96vw, 1400px);
   max-height: 92vh;
+  overflow: auto;
   padding: 0;
   border: 1px solid var(--article-border);
   border-radius: var(--radius-dialog);
@@ -322,6 +340,42 @@
   line-height: 1.1;
 }
 .article-metric p { margin: var(--space-1) 0 0; color: var(--article-muted); font-size: 15px; }
+.article-table {
+  margin: 0 0 var(--space-3);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.article-table:focus-visible {
+  outline: 2px solid var(--article-accent);
+  outline-offset: 2px;
+}
+.article-table table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.article-table caption {
+  padding-bottom: var(--space-1);
+  color: var(--article-muted);
+  font: 400 13px/1.5 var(--font-mono);
+  text-align: left;
+}
+.article-table th,
+.article-table td {
+  padding: var(--space-1) var(--space-2) var(--space-1) 0;
+  border-bottom: 1px solid var(--article-border);
+  text-align: left;
+  vertical-align: top;
+}
+.article-table thead th {
+  border-bottom-color: var(--article-text);
+  color: var(--article-muted);
+  font: 400 13px/1.5 var(--font-mono);
+}
+.article-table tbody th { color: var(--article-text); font-weight: 500; }
+.article-table td { color: var(--article-muted); }
 .article-note {
   padding-left: var(--space-3);
   border-left: 1px solid var(--article-text);

@@ -27,7 +27,7 @@ const archivedSlugs = [
 test('active collection publishes the complete structured Uber article', () => {
   const article = getBlogBySlug('uber-system-design')
 
-  assert.equal(blogsData.length, 2)
+  assert.equal(blogsData.length, 3)
   assert.equal(article.status, 'published')
   assert.equal(article.contentType, 'structured')
   assert.equal(article.publishedDate, '2026-10-13')
@@ -64,14 +64,14 @@ test('all archived slugs remain resolvable without entering public discovery', (
 })
 
 test('published and featured selectors respect publishing state', () => {
-  assert.deepEqual(getPublishedBlogs().map((blog) => blog.slug), ['uber-system-design', 'what-is-mcp'])
+  assert.deepEqual(getPublishedBlogs().map((blog) => blog.slug), ['uber-system-design', 'what-is-mcp', 'irctc-tatkal-system-design'])
   assert.deepEqual(getFeaturedBlogs().map((blog) => blog.slug), ['uber-system-design'])
 })
 
 test('editorial archive lists published articles newest first', () => {
   const archive = getPublishedBlogArchive()
 
-  assert.deepEqual(archive?.map((blog) => blog.slug), ['what-is-mcp', 'uber-system-design'])
+  assert.deepEqual(archive?.map((blog) => blog.slug), ['irctc-tatkal-system-design', 'what-is-mcp', 'uber-system-design'])
 })
 
 test('editorial archive filters by the selected category', () => {
@@ -79,7 +79,7 @@ test('editorial archive filters by the selected category', () => {
     category: BLOG_CATEGORIES.SYSTEM_DESIGN,
   })
 
-  assert.deepEqual(archive?.map((blog) => blog.slug), ['uber-system-design'])
+  assert.deepEqual(archive?.map((blog) => blog.slug), ['irctc-tatkal-system-design', 'uber-system-design'])
 })
 
 test('editorial archive searches titles, excerpts, categories, and tags', () => {
@@ -88,6 +88,7 @@ test('editorial archive searches titles, excerpts, categories, and tags', () => 
     [' SCALE ', ['uber-system-design']],
     ['engineering deep dives', ['what-is-mcp']],
     ['developer tools', ['what-is-mcp']],
+    ['tatkal', ['irctc-tatkal-system-design']],
   ]
 
   for (const [query, expectedSlugs] of cases) {
@@ -97,8 +98,8 @@ test('editorial archive searches titles, excerpts, categories, and tags', () => 
 })
 
 test('category filtering controls the featured article', () => {
-  assert.deepEqual(getBlogsByCategory('All').map((blog) => blog.slug), ['uber-system-design', 'what-is-mcp'])
-  assert.deepEqual(getBlogsByCategory(BLOG_CATEGORIES.SYSTEM_DESIGN).map((blog) => blog.slug), ['uber-system-design'])
+  assert.deepEqual(getBlogsByCategory('All').map((blog) => blog.slug), ['uber-system-design', 'what-is-mcp', 'irctc-tatkal-system-design'])
+  assert.deepEqual(getBlogsByCategory(BLOG_CATEGORIES.SYSTEM_DESIGN).map((blog) => blog.slug), ['uber-system-design', 'irctc-tatkal-system-design'])
   assert.deepEqual(
     getBlogsByCategory(BLOG_CATEGORIES.ENGINEERING_DEEP_DIVES).map((blog) => blog.slug),
     ['what-is-mcp'],
@@ -151,7 +152,57 @@ test('MCP guide references five original local illustrations', () => {
 })
 
 test('related articles contain only other published public records', () => {
-  assert.deepEqual(getRelatedBlogs(blogsData[0]), [])
+  assert.deepEqual(getRelatedBlogs(blogsData[0]).map((blog) => blog.slug), ['irctc-tatkal-system-design'])
+  assert.deepEqual(getRelatedBlogs(getBlogBySlug('irctc-tatkal-system-design')).map((blog) => blog.slug), ['uber-system-design'])
+  assert.deepEqual(getRelatedBlogs(getBlogBySlug('what-is-mcp')), [])
+})
+
+test('IRCTC Tatkal article is published with local, credited images', () => {
+  const article = getBlogBySlug('irctc-tatkal-system-design')
+  const imageIds = article.images.map((image) => image.id)
+  const bodyImageIds = article.sections.flatMap((section) => (
+    section.blocks.filter((block) => block.type === 'image').map((block) => block.imageId)
+  ))
+
+  assert.equal(article.status, 'published')
+  assert.equal(article.category, BLOG_CATEGORIES.SYSTEM_DESIGN)
+  assert.equal(article.publishedDate, '2026-12-07')
+  assert.equal(article.coverImage, '/images/blogs/irctc-tatkal/cover.jpg')
+  assert.ok(article.seoTitle.length + ' — Gaurav Kumar Yadav'.length <= 60)
+  assert.ok(article.excerpt.length >= 150 && article.excerpt.length <= 160)
+  assert.equal(new Set(imageIds).size, imageIds.length)
+  assert.deepEqual(bodyImageIds, ['architecture', 'itanium-server', 'load-balancing', 'spike-funnel', 'ledger-partitions', 'booking-sequence'])
+  assert.match(article.readTime, /^(9|10|11) min read$/)
+
+  // Table blocks need a caption, headers and rows as wide as the headers.
+  for (const block of article.sections.flatMap((section) => section.blocks)) {
+    if (block.type !== 'table') continue
+    assert.ok(block.caption && block.columns.length > 1 && block.rows.length > 0)
+    assert.ok(block.rows.every((row) => row.length === block.columns.length), block.caption)
+  }
+  assert.equal(bodyImageIds.includes(article.coverImageId), false)
+
+  for (const image of article.images) {
+    assert.ok(image.alt && image.caption && image.credit && image.sourceUrl && image.usageRights)
+    assert.equal(image.src.startsWith('/images/blogs/irctc-tatkal/'), true)
+    assert.equal(fs.existsSync(new URL(`../public${image.src}`, import.meta.url)), true, `missing ${image.src}`)
+    if (image.src.endsWith('.svg')) {
+      assert.equal(image.usageRights, 'original')
+      assert.equal(image.scroll, true, `${image.id} should scroll inside its figure on narrow screens`)
+      const svg = fs.readFileSync(new URL(`../public${image.src}`, import.meta.url), 'utf8')
+      assert.match(svg, /viewBox=/)
+      assert.match(svg, /<title[ >]/)
+      assert.match(svg, /<desc[ >]/)
+    } else {
+      // Photos are freely licensed Wikimedia Commons files, attributed in the caption.
+      assert.match(image.sourceUrl, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
+      assert.match(image.caption, /Photo: .+, (CC0|CC BY-SA 4\.0), via Wikimedia Commons/)
+    }
+  }
+
+  assert.ok(article.references.every((reference) => reference.title && reference.publisher && reference.url))
+  assert.equal(new Set(article.references.map((reference) => reference.url)).size, article.references.length)
+  assert.match(article.disclaimer, /not affiliated/)
 })
 
 test('published Uber article is indexable and retains author-supplied source metadata', () => {
@@ -175,5 +226,7 @@ test('sitemap uses real blog dates without fabricating static-page dates', () =>
 
   assert.match(articleEntry || '', /<lastmod>2026-10-13<\/lastmod>/)
   assert.match(mcpEntry || '', /<lastmod>2026-10-14<\/lastmod>/)
+  const irctcEntry = sitemap.match(/<url>\s*<loc>https:\/\/ggauravky\.vercel\.app\/blog\/irctc-tatkal-system-design<\/loc>[\s\S]*?<\/url>/)?.[0]
+  assert.match(irctcEntry || '', /<lastmod>2026-12-07<\/lastmod>/)
   assert.doesNotMatch(aboutEntry || '', /<lastmod>/)
 })
