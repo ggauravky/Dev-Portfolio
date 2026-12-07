@@ -115,7 +115,7 @@ test('MCP guide is a concise seven-section structured article', () => {
   assert.equal(article.category, BLOG_CATEGORIES.ENGINEERING_DEEP_DIVES)
   assert.equal(article.status, 'published')
   assert.equal(article.featured, false)
-  assert.equal(article.publishedDate, '2026-10-14')
+  assert.equal(article.publishedDate, '2026-11-14')
   assert.equal(article.sections.length, 7)
   assert.equal(article.images.length, 5)
   assert.ok(article.wordCount >= 650 && article.wordCount <= 900, `unexpected word count ${article.wordCount}`)
@@ -225,7 +225,7 @@ test('sitemap uses real blog dates without fabricating static-page dates', () =>
   const aboutEntry = sitemap.match(/<url>\s*<loc>https:\/\/ggauravky\.vercel\.app\/about<\/loc>[\s\S]*?<\/url>/)?.[0]
 
   assert.match(articleEntry || '', /<lastmod>2026-10-13<\/lastmod>/)
-  assert.match(mcpEntry || '', /<lastmod>2026-10-14<\/lastmod>/)
+  assert.match(mcpEntry || '', /<lastmod>2026-11-14<\/lastmod>/)
   const irctcEntry = sitemap.match(/<url>\s*<loc>https:\/\/ggauravky\.vercel\.app\/blog\/irctc-tatkal-system-design<\/loc>[\s\S]*?<\/url>/)?.[0]
   assert.match(irctcEntry || '', /<lastmod>2026-12-07<\/lastmod>/)
   assert.doesNotMatch(aboutEntry || '', /<lastmod>/)
