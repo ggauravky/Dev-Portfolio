@@ -18,6 +18,7 @@ import PageSection from '../components/page/PageSection'
 import { Button, RowArrow, TextLink } from '../components/ui'
 import { servicesData } from '../data/servicesData'
 import { siteStatus } from '../data/siteStatus'
+import SupportLink from '../components/support/SupportLink'
 import { displayRanges, formatPriceLabel } from '../lib/format'
 // Page-only CSS ships with this chunk, not the global stylesheet (D-128).
 import servicesCss from './Services.css?inline'
@@ -99,6 +100,8 @@ function Services() {
                 <div className="pg-actions">
                     <Button to={BOOK_DEFAULT} arrow>Book a service</Button>
                     <TextLink to="/contact">Ask first</TextLink>
+                    <span className="sv-sep" aria-hidden="true" />
+                    <SupportLink />
                 </div>
             </PageHead>
 

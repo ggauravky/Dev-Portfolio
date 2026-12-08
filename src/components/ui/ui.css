@@ -473,3 +473,90 @@
 @media (prefers-reduced-motion: reduce) {
   .field__box.is-shaking { animation: none; }
 }
+
+/* === SUPPORT LINK (D-149) === a quiet text link, never a donate button. The
+   lime is a 14px heart outline (the owner's call) plus the hover underline;
+   the heart grows, lightens and fills faintly on hover. Hover-in quick, hover-out slow (D-148);
+   press settles the line by 3%. */
+.support-link {
+  --support-heart-hi: color-mix(in srgb, rgb(var(--accent)) 78%, rgb(var(--paper)));
+  display: inline-grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 44px;
+  color: rgb(var(--paper) / 0.88);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur-hover-out) var(--ease-enter);
+}
+.support-link__line {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font: 500 15px/1.4 var(--font-sans);
+  transform-origin: left center;
+  transition: scale var(--dur-release) var(--ease-enter);
+}
+.support-link__heart {
+  flex: none;
+  color: rgb(var(--accent));
+  fill: rgb(var(--accent) / 0);
+  transform-origin: center;
+  transition:
+    scale var(--dur-hover-out) var(--ease-enter),
+    fill var(--dur-hover-out) var(--ease-enter),
+    color var(--dur-hover-out) var(--ease-enter);
+}
+.support-link__label {
+  position: relative;
+}
+.support-link__label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: rgb(var(--accent));
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--dur-hover-out) var(--ease-enter);
+}
+.support-link__arrow { color: rgb(var(--muted)); }
+.support-link__note {
+  padding-left: 22px; /* heart 14 + gap 8: the note hangs under the label */
+  color: rgb(var(--muted));
+  font: 400 13px/1.5 var(--font-mono);
+  letter-spacing: 0.02em;
+  transition: color var(--dur-hover-out) var(--ease-enter);
+}
+.support-link:focus-visible { color: rgb(var(--paper)); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
+.support-link:focus-visible .support-link__note { color: rgb(var(--paper) / 0.72); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
+/* Hover / focus: the heart grows a touch and lifts to a lighter lime (accent
+   mixed toward paper), never a glow. Hover-out runs the same path back, slower. */
+.support-link:focus-visible .support-link__heart { scale: 1.12; color: var(--support-heart-hi); fill: rgb(var(--accent) / 0.2); }
+.support-link:focus-visible .support-link__label::after { transform: scaleX(1); transform-origin: left center; }
+.support-link:focus-visible .support-link__heart,
+.support-link:focus-visible .support-link__label::after { transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
+@media (hover: hover) {
+  .support-link:hover { color: rgb(var(--paper)); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
+  .support-link:hover .support-link__note { color: rgb(var(--paper) / 0.72); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
+  .support-link:hover .support-link__heart {
+    scale: 1.12;
+    color: var(--support-heart-hi);
+    fill: rgb(var(--accent) / 0.2);
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
+  .support-link:hover .support-link__label::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
+}
+.support-link:active .support-link__line {
+  scale: 0.97;
+  transition-duration: var(--dur-press-in);
+  transition-timing-function: var(--ease-out);
+}

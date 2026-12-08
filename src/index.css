@@ -158,6 +158,8 @@ body::after {
   [data-reveal],
   main :is(.pg-row, .pj-row, .work-row, .note-row, .journey-row, .jr-entry),
   .hero-live,
+  .hero-support,
+  .support-link__heart,
   .ac-pulse,
   .pg-skel__bar,
   [data-ambient],
@@ -171,7 +173,8 @@ body::after {
 
   [data-reveal],
   .line-mask__line,
-  .hero-live {
+  .hero-live,
+  .hero-support {
     opacity: 1 !important;
     transform: none !important;
     translate: none !important;
@@ -367,7 +370,7 @@ html[data-doc-hidden] [data-ambient] *::after {
    LCP candidate and push LCP to React's copy, ~2 s later on a slow phone.
    Rail → h1 → lede → live block → actions, ≈1 s in all. */
 @media (prefers-reduced-motion: no-preference) {
-  .intro :is(#home-shell, #route-shell) :is(.home-hero__meta, .pg-head__rail, .hero-live, .home-hero__actions) {
+  .intro :is(#home-shell, #route-shell) :is(.home-hero__meta, .pg-head__rail, .hero-live, .hero-support, .home-hero__actions) {
     animation: enter-up var(--dur-enter) var(--ease-enter) both;
   }
   .intro :is(#home-shell, #route-shell) :is(.hero-name, .pg-h1, .home-hero__lede, .pg-lede) {
@@ -376,6 +379,7 @@ html[data-doc-hidden] [data-ambient] *::after {
   .intro :is(#home-shell, #route-shell) :is(.hero-name, .pg-h1) { animation-delay: var(--stagger-tight); }
   .intro :is(#home-shell, #route-shell) :is(.home-hero__lede, .pg-lede) { animation-delay: calc(var(--stagger-tight) + var(--stagger)); }
   .intro #home-shell .hero-live { animation-delay: calc(var(--stagger-tight) + 2 * var(--stagger)); }
+  .intro #home-shell .hero-support { animation-delay: calc(var(--stagger-tight) + 2.5 * var(--stagger)); }
   .intro #home-shell .home-hero__actions { animation-delay: calc(var(--stagger-tight) + 3 * var(--stagger)); }
 }
 @keyframes enter-up {

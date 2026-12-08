@@ -112,6 +112,13 @@
   background: rgb(var(--accent));
 }
 
+/* Support line (D-149): the shared SupportLink (ui.css) under the status.
+   Only its place is set here. */
+.hero-support {
+  justify-self: start; /* the tap target is the words, not the whole column */
+  margin-top: var(--space-3);
+}
+
 .home-hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -140,6 +147,13 @@
     align-self: end; /* fallback */
     margin-top: 0;
   }
+  /* The support line hangs under the panel in the lede's row, so the panel's
+     baseline lock with the name is untouched. */
+  .hero-support {
+    grid-column: 8 / span 5;
+    grid-row: 2;
+    align-self: start;
+  }
   /* The panel's last line sits on the baseline of "Yadav". */
   .hero-name,
   .hero-live { align-self: last baseline; }
@@ -156,7 +170,8 @@
 @supports (animation-timeline: scroll()) {
   @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
     .home-hero { overflow-y: clip; }
-    .hero-live {
+    .hero-live,
+    .hero-support {
       animation: hero-live-drift linear both;
       animation-timeline: scroll(root block);
       animation-range: 0 100vh;

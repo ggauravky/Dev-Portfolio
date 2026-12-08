@@ -25,6 +25,7 @@ import Reveal from '../components/Reveal'
 import LineMask from '../components/LineMask'
 import HeroName from '../components/home/HeroName'
 import HeroLive from '../components/home/HeroLive'
+import SupportLink from '../components/support/SupportLink'
 import { usePointerParallax } from '../hooks/usePointerParallax'
 import { Button, RowArrow, TextLink } from '../components/ui'
 import './Home.css'
@@ -109,6 +110,7 @@ function Home() {
                             Gaurav Kumar Yadav is an AI/ML and full stack developer. I build machine learning projects and web products with Python, React and Node.js.
                         </p>
                         <HeroLive />
+                        <SupportLink className="hero-support" note="Help me keep building and sharing." />
                         <div className="home-hero__actions">
                             <Button to="/projects" arrow>View projects</Button>
                             <Button to="/services" variant="secondary">Book a service</Button>

@@ -138,3 +138,16 @@
   color: rgb(var(--muted));
   line-height: var(--leading-body);
 }
+
+/* Support link beside "Ask first" (D-149): a hairline separates it from the
+   booking pair on wider screens; on phones it wraps to its own line and the
+   separator would dangle, so it goes. */
+.sv-sep {
+  display: none;
+  width: 1px;
+  height: 20px;
+  background: rgb(var(--rule));
+}
+@media (min-width: 768px) {
+  .sv-sep { display: block; }
+}
