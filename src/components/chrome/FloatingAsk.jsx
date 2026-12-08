@@ -20,6 +20,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, MessageCircle } from 'lucide-react'
 import { CHAT_ENABLED, openChat, prefetchChat } from '../chat/chatEvents'
+import { DURATION, EASE_CSS, prefersReducedMotion } from '../../lib/motion'
 
 const PLACEHOLDER = 'Ask anything about Gaurav...'
 const TEXT_ENTRY = 'input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]), textarea, select, [contenteditable="true"]'
@@ -31,6 +32,15 @@ const overlayOpen = () => {
         || 'navOpen' in root.dataset
         || Boolean(document.querySelector('[aria-modal="true"]'))
 }
+
+// The send arrow leaves upward and comes back from below on submit (WAAPI:
+// no re-render, nothing left on the element afterwards).
+const SEND_KEYFRAMES = [
+    { transform: 'translate3d(0, 0, 0)', opacity: 1 },
+    { transform: 'translate3d(0, -14px, 0)', opacity: 0, offset: 0.42 },
+    { transform: 'translate3d(0, 12px, 0)', opacity: 0, offset: 0.43 },
+    { transform: 'translate3d(0, 0, 0)', opacity: 1 },
+]
 
 const isPageTextField = (el) => el instanceof Element
     && el.matches(TEXT_ENTRY)
@@ -58,6 +68,7 @@ function FloatingAsk() {
     const [value, setValue] = useState('')
     const rootRef = useRef(null)
     const inputRef = useRef(null)
+    const arrowRef = useRef(null)
 
     useEffect(() => {
         if (!CHAT_ENABLED) return undefined
@@ -141,6 +152,10 @@ function FloatingAsk() {
     const ask = () => {
         const question = value.trim()
         setValue('')
+        const arrow = arrowRef.current
+        if (arrow && typeof arrow.animate === 'function' && !prefersReducedMotion()) {
+            arrow.animate(SEND_KEYFRAMES, { duration: DURATION.slow, easing: EASE_CSS })
+        }
         // On touch, drop the keyboard first; the chat's own composer takes over,
         // and closing the chat must not pop this field's keyboard back up.
         if (!fine) inputRef.current?.blur()
@@ -156,6 +171,8 @@ function FloatingAsk() {
                     ask()
                 }}
             >
+                {/* The border beam (owner-approved): a soft highlight travelling the hairline. */}
+                <span className="ask-float__beam" aria-hidden="true" />
                 <MessageCircle className="ask-float__icon" size={18} strokeWidth={1.5} aria-hidden="true" />
                 <input
                     ref={inputRef}
@@ -187,7 +204,7 @@ function FloatingAsk() {
                     onPointerDown={(event) => { if (event.pointerType !== 'mouse') event.preventDefault() }}
                     tabIndex={off ? -1 : undefined}
                 >
-                    <ArrowUp size={16} strokeWidth={2} aria-hidden="true" />
+                    <ArrowUp ref={arrowRef} size={16} strokeWidth={2} aria-hidden="true" />
                 </button>
             </form>
         </div>

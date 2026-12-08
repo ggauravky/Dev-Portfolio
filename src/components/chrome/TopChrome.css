@@ -570,6 +570,8 @@
     opacity var(--dur-fast) cubic-bezier(0.7, 0, 0.84, 0);
 }
 .ask-float__pill {
+  position: relative;
+  isolation: isolate;
   pointer-events: auto;
   display: flex;
   align-items: center;
@@ -579,17 +581,95 @@
   padding: 0 6px 0 16px;
   border: 1px solid rgb(var(--rule));
   border-radius: 24px; /* design-allow: the floating Ask pill (D-141) */
-  background: rgb(var(--ink-raised));
-  box-shadow: var(--shadow-float);
+  /* Depth without glow: a near-opaque raised surface, a 1px top light and a
+     1px bottom shade inside the hairline, then the low float shadow. */
+  background: rgb(var(--ink-raised) / 0.94);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--paper) / 0.05),
+    inset 0 -1px 0 rgb(0 0 0 / 0.35),
+    var(--shadow-float);
   color: rgb(var(--muted));
   font: 400 15px/1 var(--font-sans);
   text-align: left;
   cursor: text;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+/* The surface lifts a shade on hover and focus: an overlay's opacity, not a
+   repainted background. */
+.ask-float__pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(var(--paper) / 0.035);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out);
 }
 .ask-float[data-hidden] .ask-float__pill { pointer-events: none; }
 /* Focus is the hairline turning accent (the ⌘K precedent, D-024). */
 .ask-float__pill:focus-within { border-color: rgb(var(--accent)); outline: none; }
-.ask-float__icon { flex: none; color: rgb(var(--paper)); }
+.ask-float__pill:focus-within::before { opacity: 1; }
+
+/* The border beam (owner-approved, chat-pill motion): a soft lime-white
+   highlight travelling the whole rounded hairline, one lap every 6 s. The
+   ring is a mask over the 1px border; the highlight is a short strip moved
+   along the ring's own rounded rect with offset-distance (constant speed on
+   the straights and the ends, and 100% meets 0% with no jump). */
+.ask-float__beam {
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  padding: 1px;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity var(--dur-slow) var(--ease-out);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); /* design-allow: border-beam ring mask */
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); /* design-allow: border-beam ring mask */
+}
+.ask-float__beam::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 112px;
+  height: 24px;
+  offset-path: rect(0 auto auto 0 round 24px);
+  offset-anchor: 100% 50%;
+  offset-rotate: auto;
+  background: linear-gradient(90deg, transparent, rgb(var(--accent) / 0.35) 55%, rgb(var(--accent) / 0.8) 85%, rgb(var(--paper))); /* design-allow: border-beam highlight (owner-approved) */
+  animation: ask-beam 6s linear infinite;
+}
+@keyframes ask-beam { /* design-allow: border-beam travel along its motion path (offset-distance) */
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+/* While focused the whole hairline is accent, so the beam steps aside. */
+.ask-float__pill:focus-within .ask-float__beam { opacity: 0; }
+.ask-float[data-hidden] .ask-float__beam::after { animation-play-state: paused; }
+@supports not (offset-path: rect(0 auto auto 0 round 1px)) {
+  .ask-float__beam { display: none; }
+}
+
+/* The icon breathes once every few seconds: a small tilt, then still. */
+.ask-float__icon {
+  flex: none;
+  color: rgb(var(--paper));
+  transform-origin: 50% 60%;
+  animation: ask-icon-idle 8s var(--ease-out) 2s infinite;
+  transition: translate var(--dur-base) var(--ease-out);
+}
+@keyframes ask-icon-idle {
+  0%, 84%, 100% { transform: rotate(0deg); }
+  88% { transform: rotate(-9deg); }
+  92% { transform: rotate(5deg); }
+  96% { transform: rotate(-2deg); }
+}
+.ask-float__pill:focus-within .ask-float__icon { translate: 0 -1px; }
 
 .ask-float__input {
   flex: 1;
@@ -601,7 +681,12 @@
   font: inherit;
   outline: none;
 }
-.ask-float__input::placeholder { color: rgb(var(--muted)); opacity: 1; }
+.ask-float__input::placeholder {
+  color: rgb(var(--muted));
+  opacity: 1;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.ask-float__input:focus::placeholder { opacity: 0.6; }
 /* 16px on touch screens: below that iOS zooms the page when the field gets focus. */
 @media (hover: none), (pointer: coarse) {
   .ask-float__input { font-size: 16px; }
@@ -619,14 +704,31 @@
   background: rgb(var(--accent));
   color: rgb(var(--ink));
   cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-out);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
 }
-.ask-float__send svg { transition: transform var(--dur-fast) var(--ease-out); }
-@media (hover: hover) and (pointer: fine) {
-  .ask-float__send:hover svg { transform: translate3d(0, -2px, 0); }
+.ask-float__send svg { transition: transform var(--dur-base) var(--ease-out); }
+.ask-float__send:active {
+  transform: scale(0.9);
+  transition-duration: var(--dur-fast);
 }
-.ask-float__send:active { transform: scale(0.94); }
 .ask-float__send:focus-visible { outline: 2px solid rgb(var(--paper)); outline-offset: 2px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .ask-float__pill:hover { border-color: rgb(var(--paper) / 0.16); }
+  .ask-float__pill:focus-within:hover { border-color: rgb(var(--accent)); }
+  .ask-float__pill:hover::before { opacity: 1; }
+  .ask-float__pill:hover .ask-float__beam { opacity: 0.9; }
+  .ask-float__pill:focus-within:hover .ask-float__beam { opacity: 0; }
+  .ask-float__pill:hover .ask-float__icon { translate: 0 -1px; }
+  .ask-float__send:hover {
+    background: color-mix(in srgb, rgb(var(--accent)) 82%, rgb(var(--paper)));
+    transform: scale(1.05);
+  }
+  .ask-float__send:hover svg { transform: translate3d(0, -2px, 0); }
+  .ask-float__send:hover:active { transform: scale(0.9); }
+}
 
 /* === Wide layout === */
 @media (min-width: 1200px) {
@@ -651,7 +753,11 @@
   .chrome *::before,
   .chrome *::after,
   .ask-float,
-  .ask-float * { transition: none !important; animation: none !important; }
+  .ask-float *,
+  .ask-float *::before,
+  .ask-float *::after { transition: none !important; animation: none !important; }
+  /* No travelling beam: a parked highlight would read as a stray mark. */
+  .ask-float__beam { display: none; }
   .chrome-action:active,
   .chrome-burger:active { transform: none; }
 }

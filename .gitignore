@@ -72,3 +72,6 @@ docs/audit/**/*.png
 # launch-video/); the Remotion source and src/captures/*.json are committed.
 scripts/launch-video/out/
 launch-video/public/clips/
+
+# Medium exports (npm run export:medium): local, re-creatable output
+exports/
