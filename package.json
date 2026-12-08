@@ -19,7 +19,9 @@
         "test:chat": "node --test scripts/chat.test.mjs scripts/chat-eval.test.mjs scripts/chat-reliability.test.mjs scripts/chat-overhaul.test.mjs scripts/chat-stabilization.test.mjs",
         "check:seo": "node scripts/seo-check.mjs",
         "sync:ai": "node scripts/sync-ai-resources.mjs",
-        "test:seo:rendered": "node scripts/seo-rendered.mjs"
+        "test:seo:rendered": "node scripts/seo-rendered.mjs",
+        "export:medium": "node scripts/medium-export/export.mjs",
+        "verify:medium": "node scripts/medium-export/verify.mjs"
     },
     "dependencies": {
         "cmdk": "^1.1.1",

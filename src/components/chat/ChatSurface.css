@@ -23,17 +23,29 @@
   clip-path: inset(0 0 0 0);
 }
 
-/* The route wipe in reverse: the panel rises from the dock. */
-.chat--in { animation: chat-wipe-in var(--dur-slow) var(--ease-out) both; }
-.chat--out { animation: chat-wipe-out var(--dur-base) var(--ease-out) both; pointer-events: none; }
-
-@keyframes chat-wipe-in { /* design-allow: DESIGN.md clip-path wipe, reversed (D-104) */
-  from { clip-path: inset(100% 0 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+/* The panel grows out of the Ask pill and folds back into it: the clip starts
+   and ends on the pill's own rounded rect (48px tall, 16px above the safe
+   area, at most 440px wide and centred). Opening stays opaque (the pill
+   fades under it); closing crossfades into the pill on the last stretch, so
+   the two read as one surface. */
+.chat {
+  --ask-x: calc(50% - 220px);
+  --ask-clip: inset(calc(100% - 64px - env(safe-area-inset-bottom, 0px)) var(--ask-x) calc(16px + env(safe-area-inset-bottom, 0px)) var(--ask-x) round 24px);
 }
-@keyframes chat-wipe-out { /* design-allow: DESIGN.md clip-path wipe, reversed (D-104) */
-  from { clip-path: inset(0 0 0 0); }
-  to { clip-path: inset(100% 0 0 0); }
+@media (max-width: 471.98px) {
+  .chat { --ask-x: 16px; }
+}
+.chat--in { animation: chat-wipe-in var(--dur-slow) var(--ease-enter) both; }
+.chat--out { animation: chat-wipe-out var(--dur-slow) var(--ease-out) both; pointer-events: none; }
+
+@keyframes chat-wipe-in { /* design-allow: DESIGN.md clip-path wipe, grown from the Ask pill (D-104) */
+  from { clip-path: var(--ask-clip); }
+  to { clip-path: inset(0 0 0 0 round 0); }
+}
+@keyframes chat-wipe-out { /* design-allow: DESIGN.md clip-path wipe, folded into the Ask pill (D-104) */
+  from { clip-path: inset(0 0 0 0 round 0); opacity: 1; }
+  70% { opacity: 1; }
+  to { clip-path: var(--ask-clip); opacity: 0; }
 }
 
 /* The site recedes while the chat is open. */
@@ -46,6 +58,15 @@ html.chat-open .ask-float {
   transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
 }
 html.chat-open .chrome { transform: translate3d(0, -8px, 0); }
+/* Opening: the pill stays in place and fades as the panel grows from it. */
+html.chat-open .ask-float[data-hidden] { transform: none; }
+/* Closing: the pill is back in place under the folding panel, so the panel's
+   last frame lands on it. */
+html.chat-open:has(.chat--out) .ask-float {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
 
 /* === Top bar: what this is, and the way out === */
 .chat__bar {
