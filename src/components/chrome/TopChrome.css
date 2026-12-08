@@ -576,7 +576,9 @@
   gap: 10px;
   width: min(100%, 440px);
   height: 48px;
-  padding: 0 6px 0 16px;
+  /* 1px right padding: the send button's 44px box then centres its 36px disc
+     5px from the inner edge on the right, as it is above and below. */
+  padding: 0 1px 0 16px;
   border: 1px solid rgb(var(--rule));
   border-radius: 24px; /* design-allow: the floating Ask pill (D-141) */
   /* Depth without glow: a near-opaque raised surface, a 1px top light and a
@@ -690,28 +692,44 @@
   .ask-float__input { font-size: 16px; }
 }
 
-/* The one action: a small lime disc with an ink arrow. */
+/* The one action: a small lime disc with an ink arrow. The button is the
+   site's 44px touch target (index.css gives every button min 44 × 44); the
+   visible disc is 36px, drawn centred inside it. Sizing the button itself to
+   36px let that global minimum stretch it to 44 × 44 with an 18px radius, so
+   it filled the 46px inner height (1px above and below) and sat 6px off the
+   right edge. Now the gap around the disc is 5px on all three sides. */
 .ask-float__send {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 18px; /* design-allow: the Ask pill's send disc (D-141) */
-  background: rgb(var(--accent));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%; /* design-allow: the Ask pill's send disc (D-141) */
+  background: transparent;
   color: rgb(var(--ink));
   cursor: pointer;
-  transition:
-    transform var(--dur-base) var(--ease-out),
-    background-color var(--dur-base) var(--ease-out);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.ask-float__send::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border-radius: 50%; /* design-allow: the Ask pill's send disc (D-141) */
+  background: rgb(var(--accent));
+  transition: background-color var(--dur-base) var(--ease-out);
 }
 .ask-float__send svg { transition: transform var(--dur-base) var(--ease-out); }
 .ask-float__send:active {
   transform: scale(0.9);
   transition-duration: var(--dur-fast);
 }
-.ask-float__send:focus-visible { outline: 2px solid rgb(var(--paper)); outline-offset: 2px; }
+.ask-float__send:focus-visible { outline: 2px solid rgb(var(--paper)); outline-offset: -2px; } /* hugs the disc: 2px outside it, inside the pill */
 
 @media (hover: hover) and (pointer: fine) {
   .ask-float__pill:hover { border-color: rgb(var(--paper) / 0.16); }
@@ -720,10 +738,8 @@
   .ask-float__pill:hover .ask-float__beam { opacity: 0.9; }
   .ask-float__pill:focus-within:hover .ask-float__beam { opacity: 0; }
   .ask-float__pill:hover .ask-float__icon { translate: 0 -1px; }
-  .ask-float__send:hover {
-    background: color-mix(in srgb, rgb(var(--accent)) 82%, rgb(var(--paper)));
-    transform: scale(1.05);
-  }
+  .ask-float__send:hover { transform: scale(1.05); }
+  .ask-float__send:hover::before { background: color-mix(in srgb, rgb(var(--accent)) 82%, rgb(var(--paper))); }
   .ask-float__send:hover svg { transform: translate3d(0, -2px, 0); }
   .ask-float__send:hover:active { transform: scale(0.9); }
 }
