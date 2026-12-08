@@ -36,6 +36,23 @@ export const STAGGER = { tight: 40, base: 80 }
 export const ENTER_Y = 12
 export const REVEAL_Y = 16
 
+/**
+ * Interaction states (D-148, Living UI): deliberate, asymmetric feedback.
+ * Hover/focus arrive in `in` on the quick --ease-out; leaving settles over
+ * `out` on the long --ease-enter, so an interrupted hover retargets from where
+ * it is and never jumps. Press goes down in `press`, comes back in `release`.
+ * CSS mirrors these as --dur-hover-in / --dur-hover-out / --dur-press-in /
+ * --dur-release (src/index.css). The chrome keeps its own D-145 tokens.
+ */
+export const INTERACT = { in: 320, out: 480, press: 120, release: 360 }
+
+/**
+ * Ambient loops (D-148): the live-dot breath. CSS mirrors it as --dur-breath.
+ * Every ambient loop carries [data-ambient] and pauses offscreen and in hidden
+ * tabs (src/lib/ambient.js).
+ */
+export const AMBIENT = { breath: 4800, ease: 'cubic-bezier(.45,0,.55,1)' }
+
 /** Web Animations keyframes for an entrance (composited: opacity + transform). */
 export const ENTER_KEYFRAMES = [
     { opacity: 0, transform: `translate3d(0, ${ENTER_Y}px, 0)` },
@@ -162,7 +179,8 @@ export const useFinePointer = () => useMediaQuery(FINE_QUERY)
  * cursor). Framer-free, so components on every page don't pull framer-motion in.
  * `onUpdate(x, y)` runs inside rAF; the loop stops itself once settled.
  */
-export function createSpring2D(onUpdate, { stiffness, damping, mass } = SPRING.magnetic) {
+export function createSpring2D(onUpdate, params = SPRING.magnetic) {
+    let { stiffness, damping, mass } = params
     let x = 0
     let y = 0
     let vx = 0
@@ -210,6 +228,10 @@ export function createSpring2D(onUpdate, { stiffness, damping, mass } = SPRING.m
         stop() {
             cancelAnimationFrame(frame)
             frame = 0
+        },
+        /** Swap the spring's physics mid-flight (e.g. a softer release, D-148). */
+        configure(next) {
+            ({ stiffness, damping, mass } = next)
         },
     }
 }

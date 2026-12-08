@@ -319,31 +319,8 @@ ol.case-list .case-list__item {
   text-wrap: balance;
 }
 
-.case-next__title::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1px;
-  background: rgb(var(--accent));
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.case-next__arrow {
-  color: rgb(var(--muted));
-  font-size: 24px;
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-@media (hover: hover) {
-  .case-next__link:hover .case-next__title::after { transform: scaleX(1); }
-  .case-next__link:hover .case-next__arrow { color: rgb(var(--paper)); transform: translate3d(4px, 0, 0); }
-}
-
-.case-next__link:focus-visible .case-next__title::after { transform: scaleX(1); }
+/* Underline, wash and arrow: the shared row motion (D-148). */
+.case-next__arrow { font-size: 24px; }
 
 .case-next__all {
   margin-top: var(--space-2);

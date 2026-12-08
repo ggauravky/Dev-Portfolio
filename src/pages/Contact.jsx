@@ -81,6 +81,7 @@ function SubmitIcon({ status }) {
         <span className="ct-icon" data-state={status}>
             <span className="ct-icon__arrow">→</span>
             {status === 'sending' ? <span className="btn__spinner" /> : null}
+            {status === 'failed' ? <span className="ct-icon__alert">!</span> : null}
             <span className="ct-icon__check">
                 <span className="ct-icon__wipe">
                     <svg viewBox="0 0 16 16" width="16" height="16">
@@ -92,7 +93,7 @@ function SubmitIcon({ status }) {
     )
 }
 
-SubmitIcon.propTypes = { status: PropTypes.oneOf(['idle', 'sending', 'sent']).isRequired }
+SubmitIcon.propTypes = { status: PropTypes.oneOf(['idle', 'sending', 'sent', 'failed']).isRequired }
 
 function ContactForm() {
     const [data, setData] = useState(EMPTY)
@@ -138,9 +139,14 @@ function ContactForm() {
         if (!current || PREFILLS.has(current)) update('subject', option.subject)
     }
 
+    // A failed send shows on the button too (D-148): an alert mark and one
+    // small nudge, then the button is ready again. What was typed is kept.
     const fail = (message) => {
         setFormError(message)
         setAnnouncement(message)
+        window.clearTimeout(sentTimer.current)
+        setStatus('failed')
+        sentTimer.current = window.setTimeout(() => setStatus('idle'), SENT_MS)
     }
 
     const submit = async (event) => {

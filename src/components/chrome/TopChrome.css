@@ -156,10 +156,8 @@
 .chrome-action:hover,
 .chrome-action:focus-visible,
 .chrome-action[aria-expanded='true'] { color: rgb(var(--paper)); }
-/* External link: the arrow leans the way it points. */
-@media (hover: hover) {
-  .chrome-action[target='_blank']:hover svg { transform: translate3d(1px, -1px, 0); }
-}
+/* External link (Resume): the arrow makes a trip the way it points, out and
+   back in (RowArrow, D-148), and once more on click. */
 /* Press: a slight give, released with the same ease. */
 .chrome-action:active { transform: scale(0.97); transition-duration: 90ms; }
 .chrome-action:focus-visible { outline-offset: -2px; }
@@ -583,7 +581,7 @@
   border-radius: 24px; /* design-allow: the floating Ask pill (D-141) */
   /* Depth without glow: a near-opaque raised surface, a 1px top light and a
      1px bottom shade inside the hairline, then the low float shadow. */
-  background: rgb(var(--ink-raised) / 0.94);
+  background: rgb(var(--ink-raised) / 0.97);
   box-shadow:
     inset 0 1px 0 rgb(var(--paper) / 0.05),
     inset 0 -1px 0 rgb(0 0 0 / 0.35),

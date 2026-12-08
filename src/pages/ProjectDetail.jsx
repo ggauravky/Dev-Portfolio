@@ -41,7 +41,7 @@ import Reveal from '../components/Reveal'
 import LineMask from '../components/LineMask'
 import Arch from '../components/Arch'
 import ReadingProgress from '../components/blog/ReadingProgress'
-import { Button, TextLink } from '../components/ui'
+import { Button, RowArrow, TextLink } from '../components/ui'
 import './ProjectDetail.css'
 
 const TOTAL = RANKED_PROJECTS.length
@@ -304,14 +304,14 @@ function ProjectDetail() {
                     <div className="page-main">
                         <Link
                             to={`/projects/${next.slug}`}
-                            className="case-next__link"
+                            className="case-next__link row-live"
                             data-cursor="View"
                             onPointerEnter={preloadCaseStudy}
                             onClick={onNext}
                         >
                             <span className="case-next__no" aria-hidden="true">{pad2(RANK_BY_SLUG.get(next.slug))}</span>
-                            <span ref={nextTitleRef} className="case-next__title">{next.title}</span>
-                            <span className="case-next__arrow" aria-hidden="true">→</span>
+                            <span ref={nextTitleRef} className="case-next__title row-underline">{next.title}</span>
+                            <RowArrow className="case-next__arrow" />
                         </Link>
                         <p className="case-next__all">
                             <TextLink to="/projects">All {TOTAL} projects →</TextLink>

@@ -8,9 +8,10 @@ import { SPRING, createSpring2D, hasFinePointer, prefersReducedMotion } from '..
  * Magnetic pull (DESIGN.md buttons: 8–12px, spring). Moves the element toward the
  * pointer while it is over it and springs back on leave. Writes the CSS
  * `translate` property, so it composes with `transform` and `scale` (press).
- * Fine pointers only; off under reduced motion.
+ * Fine pointers only; off under reduced motion. D-148: restrained pull, and
+ * the way back uses the softer spring so the release settles rather than snaps.
  */
-export function useMagnetic(ref, { max = 10, strength = 0.35, enabled = true } = {}) {
+export function useMagnetic(ref, { max = 8, strength = 0.25, enabled = true } = {}) {
     useEffect(() => {
         const el = ref.current
         if (!el || !enabled || !hasFinePointer() || prefersReducedMotion()) return undefined
@@ -22,13 +23,17 @@ export function useMagnetic(ref, { max = 10, strength = 0.35, enabled = true } =
         const clamp = (v) => Math.max(-max, Math.min(max, v))
         const onMove = (event) => {
             if (event.pointerType !== 'mouse') return
+            spring.configure(SPRING.magnetic)
             const r = el.getBoundingClientRect()
             spring.set(
                 clamp((event.clientX - (r.left + r.width / 2)) * strength),
                 clamp((event.clientY - (r.top + r.height / 2)) * strength),
             )
         }
-        const onLeave = () => spring.set(0, 0)
+        const onLeave = () => {
+            spring.configure(SPRING.soft)
+            spring.set(0, 0)
+        }
 
         el.addEventListener('pointermove', onMove)
         el.addEventListener('pointerleave', onLeave)

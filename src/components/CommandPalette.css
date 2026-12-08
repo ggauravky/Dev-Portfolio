@@ -113,6 +113,7 @@
 .palette-close__icon { display: none; }
 
 .palette-toast {
+  animation: enter-up var(--dur-base) var(--ease-enter) both;
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -187,13 +188,43 @@
   border-radius: var(--radius-control);
   color: rgb(var(--paper));
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .palette-item__icon {
   flex-shrink: 0;
   color: rgb(var(--muted));
-  transition: color var(--dur-fast) var(--ease-out);
+  transition: color var(--dur-hover-out) var(--ease-enter);
+}
+
+/* The selection plate (D-148): one raised tint with the 2px accent bar that
+   travels to the selected result. 48px tall, scaled to the item's height. */
+.palette-list [cmdk-list-sizer] { position: relative; }
+.palette-plate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  border-radius: var(--radius-control);
+  background: rgb(var(--paper) / 0.07);
+  opacity: 0;
+  transform-origin: center top;
+  pointer-events: none;
+}
+.palette-plate::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: rgb(var(--accent));
+}
+.palette-plate[data-on] { opacity: 1; }
+.palette-plate[data-glide] {
+  transition:
+    transform var(--dur-base) var(--ease-enter),
+    opacity var(--dur-fast) var(--ease-out);
 }
 
 .palette-item__body {
@@ -231,7 +262,7 @@
   color: rgb(var(--paper));
   opacity: 0;
   transform: translate3d(-4px, 0, 0);
-  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-enter);
 }
 
 .palette-mark {
@@ -242,22 +273,9 @@
   text-underline-offset: 4px;
 }
 
-@media (hover: hover) {
-  .palette-item:hover { background: rgb(var(--paper) / 0.04); }
-}
-
-/* Selected (keyboard or pointer): raised tint, lime 2px bar, the Enter hint. */
-.palette-item[aria-selected='true'] { background: rgb(var(--paper) / 0.07); }
-.palette-item[aria-selected='true']::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 10px;
-  bottom: 10px;
-  width: 2px;
-  background: rgb(var(--accent));
-}
-.palette-item[aria-selected='true'] .palette-item__icon { color: rgb(var(--paper)); }
+/* Selected (keyboard or pointer): the travelling plate above, plus the icon
+   brightening and the Enter hint sliding in. */
+.palette-item[aria-selected='true'] .palette-item__icon { color: rgb(var(--paper)); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
 .palette-item[aria-selected='true'] .palette-item__enter { opacity: 1; transform: none; }
 
 /* --- Recent searches ----------------------------------------------------- */

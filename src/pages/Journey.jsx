@@ -16,6 +16,7 @@
 // fine pointers only), (2) the scroll-linked spine fill, (3) line-masked year
 // headings.
 
+import LiveDot from '../components/ui/LiveDot'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import PropTypes from 'prop-types'
@@ -120,7 +121,7 @@ function Entry({ item, open, onToggle, preview }) {
     return (
         <li id={`journey-${item.id}`} className="jr-entry" data-now={isNow(item) ? 'true' : undefined}>
             <span className="jr-node" aria-hidden="true">
-                {isNow(item) ? <span className="pg-dot" /> : null}
+                {isNow(item) ? <LiveDot className="pg-dot" /> : null}
             </span>
             <p className="pg-row__label jr-entry__date">{shortDateLabel(item.dateLabel)}</p>
             <div className="jr-entry__body">
@@ -257,11 +258,25 @@ function useSpine(timelineRef, spineRef, fillRef, deps) {
         let height = 0
         let anchor = 0
         let frame = 0
+        // Milestones (D-148): each node's distance down the spine, and whether
+        // the fill has reached it. Attributes are written only when that flips.
+        let nodeEls = []
+        let nodeAt = []
+        let passed = []
 
         const paint = () => {
             frame = 0
-            const p = height > 0 ? (window.scrollY + anchor - top) / height : 0
-            fill.style.transform = `scaleY(${Math.min(1, Math.max(0, p))})`
+            const p = Math.min(1, Math.max(0, height > 0 ? (window.scrollY + anchor - top) / height : 0))
+            fill.style.transform = `scaleY(${p})`
+            const reached = p * height + 0.5
+            for (let i = 0; i < nodeEls.length; i += 1) {
+                const on = nodeAt[i] <= reached
+                if (on !== passed[i]) {
+                    passed[i] = on
+                    if (on) nodeEls[i].setAttribute('data-passed', '')
+                    else nodeEls[i].removeAttribute('data-passed')
+                }
+            }
         }
         const measure = () => {
             const nodes = timeline.querySelectorAll('.jr-node')
@@ -274,6 +289,9 @@ function useSpine(timelineRef, spineRef, fillRef, deps) {
             // Layout offsets, not client rects: a reveal's transform must not skew them.
             const centre = (node) => offsetWithin(node, timeline) + node.offsetHeight / 2
             const y0 = centre(nodes[0])
+            nodeEls = Array.from(nodes)
+            nodeAt = nodeEls.map((node) => centre(node) - y0)
+            passed = nodeEls.map((node) => node.hasAttribute('data-passed'))
             height = Math.max(0, centre(nodes[nodes.length - 1]) - y0)
             spine.style.top = `${y0}px`
             spine.style.height = `${height}px`

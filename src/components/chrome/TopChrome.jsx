@@ -19,6 +19,7 @@ import PropTypes from 'prop-types'
 import { ArrowUpRight, Search } from 'lucide-react'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { siteStatus } from '../../data/siteStatus'
+import RowArrow, { sendArrow } from '../ui/RowArrow'
 import { AccountSlot } from './Account'
 import MobileMenu from './MobileMenu'
 import NavPill from './NavPill'
@@ -30,6 +31,7 @@ const WIDE_QUERY = '(min-width: 1200px)'
 const MENU_ID = 'mobile-menu'
 
 function ResumeLink({ className }) {
+    const arrowRef = useRef(null)
     return (
         <a
             href={siteStatus.resumeUrl}
@@ -37,9 +39,11 @@ function ResumeLink({ className }) {
             rel="noopener noreferrer"
             className={className}
             aria-label="Resume (PDF, opens in a new tab)"
+            // D-148: the arrow makes its trip as the PDF opens.
+            onClick={() => sendArrow(arrowRef.current, 'ne')}
         >
             <span>Resume</span>
-            <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+            <RowArrow ref={arrowRef} dir="ne" className="chrome-resume__arrow" glyph={<ArrowUpRight size={14} strokeWidth={1.5} />} />
         </a>
     )
 }

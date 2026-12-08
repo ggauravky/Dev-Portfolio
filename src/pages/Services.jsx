@@ -15,7 +15,7 @@ import { staticSeo } from '../lib/seo'
 import PageHead from '../components/page/PageHead'
 import { servicesHead } from '../lib/pageHeads'
 import PageSection from '../components/page/PageSection'
-import { Button, TextLink } from '../components/ui'
+import { Button, RowArrow, TextLink } from '../components/ui'
 import { servicesData } from '../data/servicesData'
 import { siteStatus } from '../data/siteStatus'
 import { displayRanges, formatPriceLabel } from '../lib/format'
@@ -105,7 +105,7 @@ function Services() {
             <PageSection id="list" index={1} title="Price list">
                 <ul className="pg-rows">
                     {servicesData.map((service) => (
-                        <li key={service.slug} className="pg-row sv-row">
+                        <li key={service.slug} className="pg-row sv-row row-live">
                             <p className="pg-row__label sv-price">{formatPriceLabel(service.priceLabel)}</p>
                             <div className="pg-row__body">
                                 <h3 className="pg-row__title">{service.title}</h3>
@@ -115,7 +115,7 @@ function Services() {
                                 </ul>
                                 <p className="pg-row__meta">{displayRanges(service.timeline)}</p>
                                 <p className="sv-links">
-                                    <TextLink to={service.path}>Details<span className="sr-only">: {service.title}</span></TextLink>
+                                    <TextLink to={service.path} className="sv-link">Details<span className="sr-only">: {service.title}</span> <RowArrow /></TextLink>
                                     <TextLink to={`/booknow?service=${service.slug}`}>Book<span className="sr-only">: {service.title}</span></TextLink>
                                 </p>
                             </div>

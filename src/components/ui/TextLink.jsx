@@ -25,7 +25,7 @@ const TextLink = forwardRef(function TextLink(
     const label = (
         <span className="text-link__label">
             {children}
-            {external ? <span aria-hidden="true">&nbsp;↗</span> : null}
+            {external ? <span aria-hidden="true">&nbsp;<span className="text-link__ext">↗</span></span> : null}
         </span>
     )
 

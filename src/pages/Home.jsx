@@ -10,6 +10,7 @@
 // line-masked headings. Nothing else moves on its own; the hero live panel
 // (HeroLive, D-074) only changes text once a minute.
 
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import useSEO from '../hooks/useSEO'
@@ -24,7 +25,8 @@ import Reveal from '../components/Reveal'
 import LineMask from '../components/LineMask'
 import HeroName from '../components/home/HeroName'
 import HeroLive from '../components/home/HeroLive'
-import { Button, TextLink } from '../components/ui'
+import { usePointerParallax } from '../hooks/usePointerParallax'
+import { Button, RowArrow, TextLink } from '../components/ui'
 import './Home.css'
 
 const SEO = staticSeo('/')
@@ -83,6 +85,10 @@ Section.propTypes = {
 }
 
 function Home() {
+    const heroRef = useRef(null)
+    const metaRef = useRef(null)
+    // Depth, not light (D-148): the meta rail drifts a few px against the pointer.
+    usePointerParallax(metaRef, heroRef, { max: 4 })
     useSEO({
         ...SEO,
     })
@@ -90,9 +96,9 @@ function Home() {
     return (
         <main className="home">
             {/* Title page */}
-            <section className="home-hero" aria-labelledby="home-title">
+            <section ref={heroRef} className="home-hero" aria-labelledby="home-title">
                 <div className="page-wrap page-grid">
-                    <p className="page-rail home-hero__meta">
+                    <p ref={metaRef} className="page-rail home-hero__meta">
                         <span>Lucknow, India</span>
                         <span>BCA, BBD University</span>
                     </p>
@@ -161,10 +167,10 @@ function Home() {
                 <ol className="work-index">
                     {SELECTED_WORK.map((project, i) => (
                         <li key={project.id}>
-                            <Link to={`/projects/${project.slug}`} className="work-row" data-cursor="View">
+                            <Link to={`/projects/${project.slug}`} className="work-row row-live" data-cursor="View">
                                 <span className="work-row__no" aria-hidden="true">{pad(i + 1)}</span>
                                 <span className="work-row__body">
-                                    <span className="work-row__title">{titleParts(project.title).map((part, k) => (part.keep ? <span key={k} className="nowrap">{part.text}</span> : part.text))}</span>
+                                    <span className="work-row__title row-underline">{titleParts(project.title).map((part, k) => (part.keep ? <span key={k} className="nowrap">{part.text}</span> : part.text))}</span>
                                     <span className="work-row__desc">{projectSummary(project)}</span>
                                 </span>
                                 <span className="work-row__meta">
@@ -172,7 +178,7 @@ function Home() {
                                     <span>{project.isCollaborative ? 'Team' : 'Solo'}</span>
                                     <span className="work-row__stack">{project.techStack.slice(0, 3).join(', ')}</span>
                                 </span>
-                                <span className="work-row__arrow" aria-hidden="true">→</span>
+                                <RowArrow className="work-row__arrow" />
                             </Link>
                         </li>
                     ))}
@@ -207,12 +213,12 @@ function Home() {
                     <ul className="note-list">
                         {NOTEBOOK.map((post) => (
                             <li key={post.id}>
-                                <Link to={`/blog/${post.slug}`} className="note-row" data-cursor="Open">
+                                <Link to={`/blog/${post.slug}`} className="note-row row-live" data-cursor="Open">
                                     <span className="note-row__meta">
                                         <span>{post.category}</span>
                                         <span>{post.status === 'preview' ? 'Preview' : post.readTime}</span>
                                     </span>
-                                    <span className="note-row__title">{post.title}</span>
+                                    <span className="note-row__title row-underline">{post.title}</span>
                                     <span className="note-row__excerpt">{post.excerpt}</span>
                                 </Link>
                             </li>

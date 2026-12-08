@@ -153,6 +153,19 @@
   height: 9px;
   border: 1px solid rgb(var(--muted));
   background: rgb(var(--ink));
+  transition:
+    transform var(--dur-hover-out) var(--ease-enter),
+    border-color var(--dur-hover-out) var(--ease-enter);
+}
+
+/* Milestones the reading position has reached (useSpine, D-148): the node
+   firms up to paper and grows a touch, as the fill passes it. Scrolling back
+   up lets it settle again, slowly. */
+.jr-node[data-passed] {
+  border-color: rgb(var(--paper));
+  transform: scale(1.12);
+  transition-duration: var(--dur-hover-in);
+  transition-timing-function: var(--ease-out);
 }
 
 @media (min-width: 640px) {

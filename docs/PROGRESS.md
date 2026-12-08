@@ -3,6 +3,11 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Living UI: premium motion and micro-interactions (2026-12-08, D-148): built on `feat/living-ui`, uncommitted, awaiting the owner's review
+- Foundations: `INTERACT`/`AMBIENT` tokens (motion.js + index.css), `src/lib/ambient.js` (offscreen / hidden-tab pause), `LiveDot`, `RowArrow` + `sendArrow`, `.row-live`/`.row-underline`, asymmetric TextLink and Button states, `--danger` tokens, `createSpring2D.configure`.
+- Areas: hero parallax, breathing live dots, project/work/note/case-next/services/skills/blog rows, Journey milestones, reading bar, TOC tick, diagram dialog, Contact field and send states, Resume and back-to-top arrows, palette plate, toasts, skeleton wave, LazyImage settle (and a local error placeholder instead of via.placeholder.com). Ask pill surface 0.94 → 0.97 for legibility.
+- Untouched: GitHub activity line, contribution stats, heatmap, ActivityTimeline, `api/`, `lib/chat/`.
+
 ## Navbar V3: compact bar + floating Ask (2026-12-08, D-141): built on `feat/top-control-cluster`, uncommitted, awaiting the owner's review
 - **Built:** one-row `TopChrome` (name | `NavPill` | Search, Resume, account), `MobileMenu` with backdrop, search and animated burger, `FloatingAsk.jsx` (replaces `MobileSearch.jsx` and `ChatTrigger.jsx`). `--chrome-h` is 56px everywhere; `--dock-space` reserves the Ask pill; `--shadow-float` added.
 - **Gates:** `npm run build` ✓ (CSP hashes, seo-check 47), `test:blog` 15/15 ✓, `test:chat` 171/171 ✓, `check:design` 0 ✓, `test:seo:rendered` 47 ✓, `git diff --check` ✓.

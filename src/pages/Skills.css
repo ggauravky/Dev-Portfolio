@@ -5,7 +5,9 @@
 
 /* Skills (P5) on the shared .pg-* primitives (src/styles/page.css). */
 
-.skills-list {
+/* Scoped: Home has its own .skills-list (a <dl>), and both sheets stay loaded
+   after client-side navigation. */
+.skills .skills-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-3);
@@ -15,6 +17,23 @@
   color: rgb(var(--paper));
   font-size: 20px;
   line-height: var(--leading-body);
+}
+
+/* Rows respond as a whole (D-148): the shared wash, and the category label
+   steps forward 2px and brightens. Skills are not links, so nothing else
+   pretends to be clickable. */
+.skills .pg-row__label {
+  transition:
+    transform var(--dur-hover-out) var(--ease-enter),
+    color var(--dur-hover-out) var(--ease-enter);
+}
+@media (hover: hover) and (pointer: fine) {
+  .skills .pg-row:hover .pg-row__label {
+    color: rgb(var(--paper));
+    transform: translate3d(2px, 0, 0);
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
 }
 
 .skills-close {

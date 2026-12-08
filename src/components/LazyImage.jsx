@@ -60,6 +60,8 @@ const buildVariantSet = (src, responsive, format, responsiveWidths) => {
     return responsiveWidths.map((width) => `${base}-${width}.${format} ${width}w`).join(', ')
 }
 
+const FALLBACK_SRC = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%23161512" width="400" height="300"/%3E%3Crect x="0.5" y="0.5" width="399" height="299" fill="none" stroke="%232A2824"/%3E%3C/svg%3E'
+
 function LazyImage({
     src,
     alt,
@@ -135,9 +137,9 @@ function LazyImage({
             fallbackAttemptedRef.current = true
             setIsFallback(true)
             setIsLoaded(false)
-            setImageSrc(
-                `https://via.placeholder.com/400x300/0f172a/64748b?text=${encodeURIComponent(alt || 'Media')}`
-            )
+            // A local, ink-toned frame with a hairline (no third-party request,
+            // nothing about the visitor leaves the site). The alt text stays on <img>.
+            setImageSrc(FALLBACK_SRC)
         }
         if (onError) {
             onError(event)

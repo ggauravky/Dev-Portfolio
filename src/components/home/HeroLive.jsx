@@ -8,6 +8,7 @@
 // only change is the minute ticking over. The static shell in index.html renders
 // the same rows with the time blank, so nothing shifts when React takes over.
 
+import LiveDot from '../ui/LiveDot'
 import { siteStatus, isAvailable } from '../../data/siteStatus'
 import { timeFormat, formatGitHubStat, useLucknowTime, useGitHubActivity } from '../../lib/liveStatus'
 
@@ -42,7 +43,7 @@ function HeroLive() {
                     <div className="hero-live__row hero-live__row--status">
                         <dt className="sr-only">Availability</dt>
                         <dd>
-                            {available ? <span className="hero-live__dot" aria-hidden="true" /> : null}
+                            {available ? <LiveDot className="hero-live__dot" /> : null}
                             {availability.label}
                         </dd>
                     </div>

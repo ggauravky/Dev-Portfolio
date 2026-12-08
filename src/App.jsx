@@ -9,7 +9,7 @@ import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
 import { MotionConfig } from 'framer-motion'
 import PropTypes from 'prop-types'
 
-import { Toaster } from 'react-hot-toast'
+import { Toaster, ToastBar } from 'react-hot-toast'
 import './App.css'
 import Footer from './components/Footer'
 import ErrorBoundary from './components/ErrorBoundary'
@@ -367,7 +367,7 @@ function App() {
                         },
                         error: {
                             iconTheme: {
-                                primary: '#ef4444',
+                                primary: 'rgb(var(--danger))',
                                 secondary: 'rgb(var(--ink))',
                             },
                         },
@@ -378,7 +378,21 @@ function App() {
                             },
                         },
                     }}
-                />
+                >
+                    {/* D-148: the site's own arrival and exit (index.css toast-in /
+                        toast-out), not the library's default bounce. */}
+                    {(t) => (
+                        <ToastBar
+                            toast={t}
+                            style={{
+                                ...t.style,
+                                animation: t.visible
+                                    ? 'toast-in var(--dur-enter) var(--ease-enter) both'
+                                    : 'toast-out var(--dur-page-out) var(--ease-exit) both',
+                            }}
+                        />
+                    )}
+                </Toaster>
                 {/* Last resort if the shell itself fails; pages have their own
                     boundary inside AppLayout. */}
                 <ErrorBoundary>

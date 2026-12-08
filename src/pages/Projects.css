@@ -120,7 +120,8 @@
 /* With the preview (fine pointer): the other rows step back while one is
    hovered or keyboard-focused. Opacity only; same value on Journey. */
 @media (hover: hover) and (pointer: fine) {
-  .pj-row { transition: opacity var(--dur-base) var(--ease-out); }
+  .pj-row { transition: opacity var(--dur-hover-out) var(--ease-enter); }
+  .pj-row:is(:hover, :focus-visible) { transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
   .pj-body:has(.pj-row:hover, .pj-row:focus-visible) .pj-row:not(:hover, :focus-visible) { opacity: 0.45; }
 }
 
@@ -148,19 +149,8 @@
 
 .pj-row--compact .pj-row__title { font-size: 20px; line-height: 1.35; }
 
-/* Title underline draws on hover/focus, like TextLink. */
-.pj-row__title::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1px;
-  background: rgb(var(--accent));
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--dur-base) var(--ease-out);
-}
+/* Title underline, row wash and arrow: the shared row motion (.row-live,
+   .row-underline, RowArrow in src/components/ui, D-148). */
 
 .pj-row__desc {
   max-width: 60ch;
@@ -181,20 +171,13 @@
 .pj-row__arrow {
   grid-column: 3;
   grid-row: 1;
-  color: rgb(var(--muted));
+  justify-self: end;
   font-size: 20px;
   line-height: 2;
-  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .pj-row--compact .pj-row__arrow { line-height: 1.5; }
 
-@media (hover: hover) {
-  .pj-row:hover .pj-row__title::after { transform: scaleX(1); }
-  .pj-row:hover .pj-row__arrow { color: rgb(var(--paper)); transform: translate3d(4px, 0, 0); }
-}
-
-.pj-row:focus-visible .pj-row__title::after { transform: scaleX(1); }
 
 /* Desktop: the index takes cols 3–12. Case-study rows keep a stacked meta
    column; compact rows become a real index: no. | title | type | category |

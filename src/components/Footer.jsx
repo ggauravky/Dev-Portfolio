@@ -10,6 +10,8 @@
 // hero, D-094), copy-email with a toast, a big wordmark and
 // back-to-top. It is also where signed-out visitors find "Sign in" (D-002).
 
+import RowArrow, { sendArrow } from './ui/RowArrow'
+import LiveDot from './ui/LiveDot'
 import PropTypes from 'prop-types'
 import toast from 'react-hot-toast'
 import useAuth from '../hooks/useAuth'
@@ -64,7 +66,9 @@ const copyEmail = async () => {
     }
 }
 
-const backToTop = () => {
+const backToTop = (event) => {
+    // D-148: the arrow leaves upward with the page and comes back in.
+    sendArrow(event.currentTarget.querySelector('.row-arrow'), 'n')
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
     document.getElementById('main-content')?.focus({ preventScroll: true })
 }
@@ -108,7 +112,9 @@ function Footer() {
                             <div>
                                 <dt>Status</dt>
                                 <dd className="colophon__status">
-                                    <span className={`colophon__dot ${available ? 'is-live' : ''}`} aria-hidden="true" />
+                                    {available
+                                        ? <LiveDot className="colophon__dot is-live" />
+                                        : <span className="colophon__dot" aria-hidden="true" />}
                                     {siteStatus.availability.label}
                                 </dd>
                             </div>
@@ -188,7 +194,7 @@ function Footer() {
                         </p>
                     </div>
                     <button type="button" onClick={backToTop} className="footer-link text-link text-link--muted">
-                        <span className="text-link__label">Back to top ↑</span>
+                        <span className="text-link__label">Back to top <RowArrow dir="n" glyph="↑" /></span>
                     </button>
                 </div>
             </div>

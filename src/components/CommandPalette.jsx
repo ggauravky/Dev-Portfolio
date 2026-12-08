@@ -25,6 +25,7 @@ import { searchCommands } from '../utils/searchEngine'
 import { useRecentSearches } from '../hooks/useRecentSearches'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { siteStatus } from '../data/siteStatus'
+import { DURATION } from '../lib/motion'
 import { CHAT_ENABLED, openChat } from './chat/chatEvents'
 
 // ---------------------------------------------------------------------------
@@ -54,7 +55,7 @@ const CATEGORY_ORDER = [
 ]
 
 // Close animation length; matches --dur-palette-out in the CSS.
-const EXIT_MS = 160
+const EXIT_MS = DURATION.fast // = --dur-palette-out in CommandPalette.css
 
 // Idle state: real, runnable items (arrow keys + Enter work on these).
 const IDLE_PAGES = [
@@ -332,6 +333,7 @@ export default function CommandPalette({ isOpen, onClose }) {
     const [rendered, setRendered] = useState(isOpen)
     const navigate = useNavigate()
     const listRef = useRef(null)
+    const plateRef = useRef(null)
     const inputRef = useRef(null)
     const surfaceRef = useRef(null)
     const rootRef = useRef(null)
@@ -392,6 +394,44 @@ export default function CommandPalette({ isOpen, onClose }) {
         }, reduce ? 0 : EXIT_MS)
         return () => clearTimeout(timer)
     }, [isOpen])
+
+    // D-148: one selection plate travels to the selected result (transform
+    // only) instead of each item flashing its own tint. cmdk moves the
+    // selection by flipping aria-selected; a MutationObserver hears that and
+    // one rAF measures the item (layout offsets inside the list's sizer).
+    // The first placement after opening snaps; later ones glide.
+    useEffect(() => {
+        const list = listRef.current
+        const plate = plateRef.current
+        if (!isOpen || !list || !plate) return undefined
+        let frame = 0
+        plate.removeAttribute('data-glide')
+        plate.removeAttribute('data-on')
+        const place = () => {
+            frame = 0
+            const item = list.querySelector('[cmdk-item][aria-selected="true"]')
+            if (!item) {
+                plate.removeAttribute('data-on')
+                return
+            }
+            let top = 0
+            for (let el = item; el && el !== plate.offsetParent; el = el.offsetParent) top += el.offsetTop
+            const h = item.offsetHeight
+            plate.style.transform = `translate3d(0, ${top}px, 0) scaleY(${h / 48})`
+            if (!plate.hasAttribute('data-on')) {
+                plate.setAttribute('data-on', '')
+                requestAnimationFrame(() => plate.setAttribute('data-glide', ''))
+            }
+        }
+        const schedule = () => { if (!frame) frame = requestAnimationFrame(place) }
+        const mo = new MutationObserver(schedule)
+        mo.observe(list, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-selected'] })
+        schedule()
+        return () => {
+            mo.disconnect()
+            cancelAnimationFrame(frame)
+        }
+    }, [isOpen, rendered])
 
     // Auto-scroll selected item into view
     useEffect(() => {
@@ -530,6 +570,7 @@ export default function CommandPalette({ isOpen, onClose }) {
                     <FilterTabs activeFilter={activeFilter} onFilterChange={handleFilterChange} />
 
                     <Command.List ref={listRef} className="palette-list" aria-label="Search results">
+                        <span ref={plateRef} className="palette-plate" aria-hidden="true" />
                         {!isSearching && !isBrowsing && (
                             <IdleState
                                 recents={recents}

@@ -38,23 +38,38 @@
   line-height: 1.35;
   text-decoration: none;
   border-radius: var(--radius-control);
+  transition: color var(--dur-hover-out) var(--ease-enter);
 }
 .article-toc a[data-level='3'] { display: none; }
-/* Moment 2: the current section gets the accent tick ("current"). */
+.article-toc nav { position: relative; }
+/* Moment 2: the current section's accent tick, one mark that travels
+   (ArticleTOC.jsx, D-148). It sits in the gutter each link leaves for it. */
+.article-toc__mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 1px;
+  background: var(--article-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.article-toc__mark[data-on] { opacity: 1; }
+.article-toc__mark[data-glide] {
+  transition:
+    transform var(--dur-hover-out) var(--ease-enter),
+    opacity var(--dur-hover-in) var(--ease-out);
+}
+/* The gutter the travelling tick sits in. */
 .article-toc a::before {
   content: '';
   width: 8px;
   height: 1px;
   flex: none;
-  background: var(--article-accent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--dur-base) var(--ease-out);
 }
-.article-toc a.is-active { color: var(--article-text); }
-.article-toc a.is-active::before { transform: scaleX(1); }
+.article-toc a.is-active { color: var(--article-text); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
 @media (hover: hover) {
-  .article-toc a:hover { color: var(--article-text); }
+  .article-toc a:hover { color: var(--article-text); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
 }
 .article-toc a:focus-visible {
   outline: 2px solid var(--article-accent);
@@ -130,9 +145,10 @@
   text-decoration-color: var(--article-border);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
+  transition: text-decoration-color var(--dur-hover-out) var(--ease-enter);
 }
 @media (hover: hover) {
-  .article-content a:hover { text-decoration-color: var(--article-accent); }
+  .article-content a:hover { text-decoration-color: var(--article-accent); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
 }
 .article-content a:focus-visible {
   outline: 2px solid var(--article-accent);
@@ -238,9 +254,15 @@
   display: block;
   width: 100%;
   padding: 0;
+  overflow: hidden;
   border: 1px solid var(--article-border);
   background: none;
   cursor: zoom-in;
+}
+/* D-148: the diagram leans in a touch under the pointer (clipped by its own
+   frame) and the Expand chip brightens: quick in, slow out. */
+.editorial-image-trigger > img {
+  transition: transform var(--dur-enter) var(--ease-enter);
 }
 .editorial-image-trigger:focus-visible {
   outline: 2px solid var(--article-accent);
@@ -275,9 +297,12 @@
   background: var(--article-bg);
   color: var(--article-muted);
   font: 400 12px/1 var(--font-mono);
+  transition: color var(--dur-hover-out) var(--ease-enter);
 }
-@media (hover: hover) {
-  .editorial-image-trigger:hover > span { color: var(--article-text); }
+.editorial-image-trigger:focus-visible > span { color: var(--article-text); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .editorial-image-trigger:hover > span { color: var(--article-text); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
+  .editorial-image-trigger:hover > img { transform: scale(1.015); }
 }
 .editorial-image-dialog > button {
   position: absolute;
@@ -310,7 +335,41 @@
   background: var(--article-surface);
   box-shadow: var(--shadow-dialog);
 }
-.editorial-image-dialog::backdrop { background: rgb(0 0 0 / 0.8); }
+/* Open/close (D-148): the dialog rises 8px and fades, the backdrop fades.
+   Browsers without @starting-style / allow-discrete simply open instantly. */
+.editorial-image-dialog {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0) scale(0.98);
+  transition:
+    opacity var(--dur-page-out) var(--ease-exit),
+    transform var(--dur-page-out) var(--ease-exit),
+    overlay var(--dur-page-out) allow-discrete,
+    display var(--dur-page-out) allow-discrete;
+}
+.editorial-image-dialog[open] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-hover-in) var(--ease-out),
+    transform var(--dur-enter) var(--ease-enter),
+    overlay var(--dur-enter) allow-discrete,
+    display var(--dur-enter) allow-discrete;
+}
+@starting-style {
+  .editorial-image-dialog[open] { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.98); }
+}
+.editorial-image-dialog::backdrop {
+  background: rgb(0 0 0 / 0.8);
+  opacity: 0;
+  transition:
+    opacity var(--dur-page-out) var(--ease-exit),
+    overlay var(--dur-page-out) allow-discrete,
+    display var(--dur-page-out) allow-discrete;
+}
+.editorial-image-dialog[open]::backdrop { opacity: 1; transition-duration: var(--dur-hover-in); }
+@starting-style {
+  .editorial-image-dialog[open]::backdrop { opacity: 0; }
+}
 .editorial-image-dialog img { display: block; max-width: 100%; max-height: 90vh; }
 .editorial-image-fallback {
   display: grid;
@@ -447,10 +506,11 @@
   text-decoration-color: var(--article-border);
   text-underline-offset: 4px;
   cursor: pointer;
+  transition: text-decoration-color var(--dur-hover-out) var(--ease-enter);
 }
 @media (hover: hover) {
   .article-share a:hover,
-  .article-share button:hover { text-decoration-color: var(--article-accent); }
+  .article-share button:hover { text-decoration-color: var(--article-accent); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
 }
 .article-share a:focus-visible,
 .article-share button:focus-visible {

@@ -35,7 +35,7 @@ function Skills() {
                 <PageSection key={group.id} id={group.id} index={i + 1} title={group.title}>
                     <ul className="pg-rows">
                         {group.categories.map((cat) => (
-                            <li key={cat.title} className="pg-row">
+                            <li key={cat.title} className="pg-row row-live">
                                 <h3 className="pg-row__label">{cat.title}</h3>
                                 <ul className="skills-list">
                                     {cat.skills.map((skill) => <li key={skill}>{skill}</li>)}

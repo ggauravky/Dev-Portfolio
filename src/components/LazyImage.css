@@ -11,14 +11,26 @@
   display: block;
   width: 100%;
   height: 100%;
+  overflow: hidden; /* the settle below never spills past the frame */
 }
 
+/* D-148: a lazy image settles as it arrives: opacity 0.6 → 1 and a slow
+   zoom-out from 1.02, clipped by its frame. Eager/priority images (the LCP
+   candidates) render loaded from the first frame and never move. */
 .lazy-image-loading {
   opacity: 0.6; /* never 0: an invisible image is skipped as LCP */
-  transition: opacity var(--dur-base) var(--ease-out);
+  /* The individual `scale` property, so a page's own transform (the case-study
+     frontis crop) is kept and multiplied, never replaced. */
+  scale: 1.02;
+  transition:
+    opacity var(--dur-enter) var(--ease-enter),
+    scale var(--dur-enter) var(--ease-enter);
 }
 
 .lazy-image-loaded {
   opacity: 1;
-  transition: opacity var(--dur-base) var(--ease-out);
+  scale: 1;
+  transition:
+    opacity var(--dur-enter) var(--ease-enter),
+    scale calc(var(--dur-enter) * 1.5) var(--ease-enter);
 }

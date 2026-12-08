@@ -254,25 +254,11 @@
 }
 
 /* ── Selected work: a contents page ───────────────────────── */
-/* Row titles draw the accent underline on hover/focus, like TextLink. */
+/* Row titles draw the accent underline on hover/focus: .row-underline. */
 .work-row__title,
 .note-row__title {
   position: relative;
   text-wrap: balance;
-}
-
-.work-row__title::after,
-.note-row__title::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1px;
-  background: rgb(var(--accent));
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .work-index,
@@ -330,21 +316,12 @@
 .work-row__arrow {
   grid-column: 3;
   grid-row: 1;
-  color: rgb(var(--muted));
+  justify-self: end;
   font-size: 20px;
   line-height: 2;
-  transition: transform var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
 }
-
-@media (hover: hover) {
-  .work-row:hover .work-row__title::after { transform: scaleX(1); }
-  .work-row:hover .work-row__arrow { color: rgb(var(--paper)); transform: translate3d(4px, 0, 0); }
-}
-/* Keyboard parity (P6): focus shows the same underline and arrow as hover. */
-.work-row:focus-visible .work-row__title::after { transform: scaleX(1); }
-.work-row:focus-visible .work-row__arrow { color: rgb(var(--paper)); transform: translate3d(4px, 0, 0); }
-
-.work-row:focus-visible .work-row__title::after { transform: scaleX(1); }
+/* Underline, wash and arrow (hover and keyboard focus alike): the shared row
+   motion in src/components/ui/ui.css (D-148). */
 
 @media (min-width: 1024px) {
   .work-row {
@@ -363,21 +340,21 @@
 }
 
 /* ── Skills: a plain list ─────────────────────────────────── */
-.skills-list { border-top: 1px solid rgb(var(--rule)); }
+.home .skills-list { border-top: 1px solid rgb(var(--rule)); }
 
-.skills-list__row {
+.home .skills-list__row {
   display: grid;
   gap: var(--space-1);
   padding-block: var(--space-2);
   border-bottom: 1px solid rgb(var(--rule));
 }
 
-.skills-list dt {
+.home .skills-list dt {
   color: rgb(var(--muted));
   font: 400 13px/1.7 var(--font-mono);
 }
 
-.skills-list dd {
+.home .skills-list dd {
   margin: 0;
   color: rgb(var(--paper));
   font-size: var(--text-body);
@@ -385,7 +362,7 @@
 }
 
 @media (min-width: 640px) {
-  .skills-list__row { grid-template-columns: 160px minmax(0, 1fr); gap: var(--space-3); }
+  .home .skills-list__row { grid-template-columns: 160px minmax(0, 1fr); gap: var(--space-3); }
 }
 
 /* ── Notebook ─────────────────────────────────────────────── */
@@ -418,12 +395,6 @@
   line-height: 1.55;
 }
 
-@media (hover: hover) {
-  .note-row:hover .note-row__title::after { transform: scaleX(1); }
-}
-.note-row:focus-visible .note-row__title::after { transform: scaleX(1); }
-
-.note-row:focus-visible .note-row__title::after { transform: scaleX(1); }
 
 /* ── Journey ──────────────────────────────────────────────── */
 .home-intro + .journey-list { margin-top: var(--space-4); }

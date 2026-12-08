@@ -170,7 +170,7 @@ function Blog() {
                 {filtered.length ? (
                     <ol className="pg-rows">
                         {filtered.map((article) => (
-                            <li key={article.id} className="pg-row bl-row">
+                            <li key={article.id} className="pg-row bl-row row-live">
                                 <p className="pg-row__label">
                                     <time dateTime={article.publishedDate}>{article.date}</time>
                                 </p>

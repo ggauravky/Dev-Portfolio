@@ -64,7 +64,7 @@
 }
 
 .ct-count.is-warn { color: rgb(var(--paper)); }
-.ct-count.is-full { color: #fca5a5; }
+.ct-count.is-full { color: rgb(var(--danger-text)); }
 
 /* ── Submit: both labels share one cell, so the width never changes ── */
 .ct-submit[data-state='sending'] { cursor: progress; }
@@ -84,7 +84,22 @@
 
 .ct-icon > * { grid-area: 1 / 1; }
 
-.ct-icon__arrow { transition: opacity var(--dur-fast) var(--ease-out); }
+.ct-icon__arrow { transition: opacity var(--dur-hover-out) var(--ease-enter); }
+.ct-icon[data-state='idle'] .ct-icon__arrow { transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
+
+/* Failed: an alert mark arrives and the button nudges once (transform only). */
+.ct-icon__alert {
+  color: rgb(var(--danger-text));
+  font: 600 14px/1 var(--font-sans);
+  animation: field-check-in var(--dur-hover-in) var(--ease-out) both;
+}
+.ct-submit[data-state='failed'] .btn__label { animation: ct-nudge var(--dur-slow) var(--ease-out); }
+@keyframes ct-nudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-1px); }
+}
 .ct-icon:not([data-state='idle']) .ct-icon__arrow { opacity: 0; }
 
 /* The check draws in left to right: a translate-only wipe (outer slides in,
@@ -99,7 +114,7 @@
 .ct-icon__wipe,
 .ct-icon__wipe svg {
   display: block;
-  transition: transform var(--dur-base) var(--ease-out);
+  transition: transform var(--dur-slow) var(--ease-enter);
 }
 
 .ct-icon__wipe {
@@ -122,6 +137,7 @@
 .ct-thanks {
   padding-top: var(--space-2);
   border-top: 1px solid rgb(var(--rule));
+  animation: enter-up var(--dur-enter) var(--ease-enter) both;
 }
 
 .ct-thanks__title {

@@ -21,6 +21,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, MessageCircle } from 'lucide-react'
 import { CHAT_ENABLED, openChat, prefetchChat } from '../chat/chatEvents'
 import { DURATION, EASE_CSS, prefersReducedMotion } from '../../lib/motion'
+import { useAmbient } from '../../lib/ambient'
 
 const PLACEHOLDER = 'Ask anything about Gaurav...'
 const TEXT_ENTRY = 'input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]), textarea, select, [contenteditable="true"]'
@@ -69,6 +70,8 @@ function FloatingAsk() {
     const rootRef = useRef(null)
     const inputRef = useRef(null)
     const arrowRef = useRef(null)
+    // The beam and the icon's idle tilt pause in a hidden tab (D-148).
+    useAmbient(rootRef, CHAT_ENABLED)
 
     useEffect(() => {
         if (!CHAT_ENABLED) return undefined

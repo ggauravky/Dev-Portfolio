@@ -58,7 +58,7 @@ const Button = forwardRef(function Button(
     const inactive = disabled || loading
     const isLink = variant === 'link'
 
-    useMagnetic(innerRef, { max: 10, strength: 0.3, enabled: magnetic && !isLink && !inactive })
+    useMagnetic(innerRef, { max: 8, strength: 0.25, enabled: magnetic && !isLink && !inactive })
 
     const setRef = useCallback((node) => {
         innerRef.current = node

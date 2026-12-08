@@ -29,6 +29,8 @@
   --muted: 156 151 140;     /* #9C978C secondary text */
   --accent: 198 244 50;     /* #C6F432 live / current — 15.16:1 on ink (DESIGN.md "Where lime is / isn't allowed") */
   --accent-contrast-text: 14 13 11; /* #0E0D0B ink — text on an accent fill, 15.16:1 */
+  --danger: 248 113 113;      /* #F87171 field error hairline and toast error icon (D-148 tokenized) */
+  --danger-text: 252 165 165; /* #FCA5A5 error message text on ink */
   --accent-muted: 78 94 25; /* #4E5E19 accent at 35% over ink — tracks and the resting primary-CTA outline, never text */
 
   --font-serif: 'Fraunces', 'Fraunces Fallback', Georgia, serif;
@@ -157,7 +159,13 @@ body::after {
   main :is(.pg-row, .pj-row, .work-row, .note-row, .journey-row, .jr-entry),
   .hero-live,
   .ac-pulse,
-  .pg-skel__bar {
+  .pg-skel__bar,
+  [data-ambient],
+  [data-ambient] *,
+  [data-ambient]::before,
+  [data-ambient]::after,
+  [data-ambient] *::before,
+  [data-ambient] *::after {
     animation: none !important;
   }
 
@@ -303,6 +311,50 @@ img, video, iframe {
   --reveal-y: 16px;
   --stagger: 80ms;
   --stagger-tight: 40ms;
+
+  /* Interaction states (D-148) — mirrors INTERACT / AMBIENT in src/lib/motion.js.
+     Base rules carry the -out transition, :hover/:focus-visible the -in one. */
+  --dur-hover-in: 320ms;
+  --dur-hover-out: 480ms;
+  --dur-press-in: 120ms;
+  --dur-release: 360ms;
+  --dur-breath: 4800ms;
+  --ease-breath: cubic-bezier(.45, 0, .55, 1); /* symmetric, for loops that breathe */
+}
+
+/* Ambient loops pause when offscreen or when the tab is hidden (src/lib/ambient.js). */
+[data-ambient-off],
+[data-ambient-off] *,
+[data-ambient-off]::before,
+[data-ambient-off]::after,
+[data-ambient-off] *::before,
+[data-ambient-off] *::after,
+html[data-doc-hidden] [data-ambient],
+html[data-doc-hidden] [data-ambient] *,
+html[data-doc-hidden] [data-ambient]::before,
+html[data-doc-hidden] [data-ambient]::after,
+html[data-doc-hidden] [data-ambient] *::before,
+html[data-doc-hidden] [data-ambient] *::after {
+  animation-play-state: paused !important;
+}
+
+/* The live-dot breath (D-148, supersedes D-093's no-pulse rule for genuine
+   live dots only): opacity only, slow, no scale, no glow. */
+@keyframes dot-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.live-dot { animation: dot-breathe var(--dur-breath) var(--ease-breath) infinite; }
+
+/* Toasts (react-hot-toast, rendered through ToastBar in App.jsx, D-148):
+   they settle down from the top edge and lift away. */
+@keyframes toast-in {
+  from { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.98); }
 }
 
 /* Opening sequence, on every load (html.intro is set before first paint by the

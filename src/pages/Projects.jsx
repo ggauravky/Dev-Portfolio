@@ -45,7 +45,7 @@ import Reveal from '../components/Reveal'
 import FilterDisclosure from '../components/FilterDisclosure'
 import LineMask from '../components/LineMask'
 import HoverPreview from '../components/ui/HoverPreview'
-import { Button, Input, TextLink } from '../components/ui'
+import { Button, Input, RowArrow, TextLink } from '../components/ui'
 import './Projects.css'
 
 const SEO = staticSeo('/projects')
@@ -85,7 +85,7 @@ function ProjectRow({ project, compact, onEnter, onFocusRow, onBlurRow, onActiva
         <li>
             <Link
                 to={`/projects/${project.slug}`}
-                className={`pj-row${compact ? ' pj-row--compact' : ''}`}
+                className={`pj-row row-live${compact ? ' pj-row--compact' : ''}`}
                 data-cursor="View"
                 onPointerEnter={(event) => onEnter(event, project)}
                 onFocus={(event) => onFocusRow(event, project, titleRef.current)}
@@ -94,7 +94,7 @@ function ProjectRow({ project, compact, onEnter, onFocusRow, onBlurRow, onActiva
             >
                 <span className="pj-row__no" aria-hidden="true">{pad2(RANK_BY_SLUG.get(project.slug))}</span>
                 <span className="pj-row__body">
-                    <span ref={titleRef} className="pj-row__title">{titleParts(project.title).map((part, k) => (part.keep ? <span key={k} className="nowrap">{part.text}</span> : part.text))}</span>
+                    <span ref={titleRef} className="pj-row__title row-underline">{titleParts(project.title).map((part, k) => (part.keep ? <span key={k} className="nowrap">{part.text}</span> : part.text))}</span>
                     {compact ? null : <span className="pj-row__desc">{projectSummary(project)}</span>}
                 </span>
                 <span className="pj-row__meta">
@@ -105,7 +105,7 @@ function ProjectRow({ project, compact, onEnter, onFocusRow, onBlurRow, onActiva
                         {extra > 0 ? ` +${extra}` : ''}
                     </span>
                 </span>
-                <span className="pj-row__arrow" aria-hidden="true">→</span>
+                <RowArrow className="pj-row__arrow" />
             </Link>
         </li>
     )

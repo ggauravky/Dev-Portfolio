@@ -59,7 +59,13 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 0;
+  /* The image settles inside its frame as it arrives (D-148): a slow zoom-out
+     from 1.06, clipped by the frame, never past it. */
+  transform: scale(1.06);
+  transition: transform var(--dur-enter) var(--ease-enter);
 }
+.hover-preview[data-visible='true'] .hover-preview__slot[data-active='true'] img { transform: scale(1); }
+.hover-preview[data-snap='true'] .hover-preview__slot img { transform: none; transition: none; }
 
 /* No image: a quiet solid tile with the label (mono, bottom left). */
 .hover-preview__tile {

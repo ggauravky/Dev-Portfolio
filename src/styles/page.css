@@ -389,7 +389,7 @@
   width: 16px;
   height: 1px;
   background: rgb(var(--muted));
-  transition: transform var(--dur-base) var(--ease-out);
+  transition: transform var(--dur-hover-in) var(--ease-enter);
 }
 
 .pg-toggle::after { transform: rotate(90deg); }
@@ -484,10 +484,10 @@ details[open] > summary .pg-toggle::after { transform: rotate(0deg); }
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
-  transition: text-decoration-color var(--dur-fast) var(--ease-out);
+  transition: text-decoration-color var(--dur-hover-out) var(--ease-enter);
 }
 .lg-prose a:hover,
-.lg-prose a:focus-visible { text-decoration-color: rgb(var(--accent)); }
+.lg-prose a:focus-visible { text-decoration-color: rgb(var(--accent)); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
 .lg-note {
   padding-left: var(--space-2);
   border-left: 1px solid rgb(var(--rule));
@@ -501,19 +501,21 @@ details[open] > summary .pg-toggle::after { transform: rotate(0deg); }
   height: 16px;
   border-radius: 4px;
   background: rgb(var(--rule));
-  animation: pg-skel-pulse 1.4s var(--ease-out) infinite alternate;
+  /* D-148: one coordinated wave, top to bottom: every bar breathes on the
+     same slow curve, each a stagger later than the one above. */
+  animation: pg-skel-pulse calc(var(--dur-breath) / 3) var(--ease-breath) calc(var(--i, 0) * var(--stagger) * 2) infinite alternate both;
 }
-.pg-skel__bar--rail { width: 96px; height: 12px; }
-.pg-skel__bar--h1 { width: min(560px, 80%); height: clamp(3rem, 8vw, 6rem); }
-.pg-skel__bar--lede { width: min(46ch, 100%); margin-top: var(--space-3); }
-.pg-skel__bar--short { width: min(30ch, 70%); margin-top: var(--space-1); }
+.pg-skel__bar--rail { --i: 0; width: 96px; height: 12px; }
+.pg-skel__bar--h1 { --i: 1; width: min(560px, 80%); height: clamp(3rem, 8vw, 6rem); }
+.pg-skel__bar--lede { --i: 2; width: min(46ch, 100%); margin-top: var(--space-3); }
+.pg-skel__bar--short { --i: 3; width: min(30ch, 70%); margin-top: var(--space-1); }
 /* The skeleton appears only if the page takes longer than 150 ms, so a fast
    (cached or prefetched) route never flashes it. */
 .pg-skel { animation: pg-skel-appear var(--dur-fast) var(--ease-out) 150ms both; }
 @keyframes pg-skel-appear { from { opacity: 0; } }
 @keyframes pg-skel-pulse {
-  from { opacity: 0.5; }
-  to { opacity: 1; }
+  from { opacity: 0.9; }
+  to { opacity: 0.45; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pg-skel__bar { animation: none; }

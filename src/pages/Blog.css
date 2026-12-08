@@ -9,11 +9,17 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
   text-decoration-color: rgb(var(--rule));
+  /* D-148: titles wrap, so the line stays a text decoration; its colour eases
+     to accent (quick in) and back to the hairline (slow out). */
+  transition: text-decoration-color var(--dur-hover-out) var(--ease-enter);
 }
 
-/* Accent underline on hover: "live / current" (instant, no colour transition). */
 @media (hover: hover) {
-  .bl-row__link:hover { text-decoration-color: rgb(var(--accent)); }
+  .bl-row__link:hover {
+    text-decoration-color: rgb(var(--accent));
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
 }
 
 .bl-row__link:focus-visible {
