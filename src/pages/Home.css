@@ -159,20 +159,26 @@
   .hero-live { align-self: last baseline; }
 }
 
-/* The site's one parallax (owner decision, 2026-11-13): as the title page
-   leaves, the live panel moves at 60% of the name's speed (it lags 0.4 × the
-   scroll over the first viewport). A root scroll timeline, compositor-only
-   `translate`, no JS. Only at ≥ 1200px: below that the drifting panel reaches
+/* The site's one parallax (owner decision, 2026-11-13; distance fixed in
+   D-150): as the title page leaves, the live panel and the support line under
+   it lag the scroll, starting at about 0.4 × and easing to a stop.
+   The distance is a fixed 128px, not a share of the viewport: the room under
+   the support line (lede row, actions and the hero's bottom padding) is about
+   258px at every desktop size, so a 40vh drift (280-576px) pushed the link
+   past the hero's clipped edge into the About section. 128px always leaves
+   the full bottom padding clear. The ease-out curve keeps the opening lag at
+   the original ~0.4 (3 × 128 / ~900) and ends the motion without a kink.
+   A root scroll timeline, compositor-only `translate`, no JS. Only at ≥ 1200px: below that the drifting panel reaches
    the "Contact" link (measured at 1024), and from 768–1023px it is stacked
    above the actions.
-   Off under reduced motion; the hero clips vertically so the panel never
-   drifts into the next section. Browsers without scroll timelines get none. */
+   Off under reduced motion. The hero's vertical clip is only a safety net
+   now; the distance above is what keeps the panel inside the hero. Browsers without scroll timelines get none. */
 @supports (animation-timeline: scroll()) {
   @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
     .home-hero { overflow-y: clip; }
     .hero-live,
     .hero-support {
-      animation: hero-live-drift linear both;
+      animation: hero-live-drift cubic-bezier(0.33, 1, 0.68, 1) both;
       animation-timeline: scroll(root block);
       animation-range: 0 100vh;
     }
@@ -181,7 +187,7 @@
 
 @keyframes hero-live-drift {
   from { translate: none; }
-  to { translate: 0 40vh; }
+  to { translate: 0 var(--space-8); }
 }
 
 /* ── Sections ─────────────────────────────────────────────── */
