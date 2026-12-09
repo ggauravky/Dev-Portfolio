@@ -8,6 +8,7 @@
 // Vercel serves for unmatched URLs; keep the two in step. Shows the path that
 // missed so a typo is easy to spot. No motion moments.
 
+import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import useSEO from '../hooks/useSEO'
 import { NOT_FOUND_SEO } from '../lib/seo'
@@ -23,13 +24,29 @@ const MORE = [
 
 function NotFound() {
     const { pathname } = useLocation()
+    const railRef = useRef(null)
 
     useSEO(NOT_FOUND_SEO)
+
+    // D-164: listens while this page is mounted; loads nothing more until used.
+    useEffect(() => {
+        let alive = true
+        let destroy = null
+        import('../eggs/found/index.js')
+            .then(({ mountFound }) => {
+                if (alive) destroy = mountFound({ rail: railRef.current })
+            })
+            .catch(() => {})
+        return () => {
+            alive = false
+            destroy?.()
+        }
+    }, [])
 
     return (
         <main className="pg nf">
             <header className="pg-head page-wrap page-grid">
-                <p className="page-rail pg-head__rail"><span>404</span></p>
+                <p className="page-rail pg-head__rail"><span ref={railRef}>404</span></p>
                 <div className="page-main">
                     <h1 className="pg-h1">Not found</h1>
                     <p className="pg-lede">

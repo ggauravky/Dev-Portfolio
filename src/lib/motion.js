@@ -210,6 +210,11 @@ export const useFinePointer = () => useMediaQuery(FINE_QUERY)
  * cursor). Framer-free, so components on every page don't pull framer-motion in.
  * `onUpdate(x, y)` runs inside rAF; the loop stops itself once settled.
  */
+// Longest single integration step (a hair over 1/60 s so rAF jitter at 60 fps
+// stays one step), and the offset from target treated as a blow-up.
+const SPRING_MAX_STEP = 1 / 56
+const SPRING_MAX_OFFSET = 1e5
+
 export function createSpring2D(onUpdate, params = SPRING.magnetic) {
     let { stiffness, damping, mass } = params
     let x = 0
@@ -224,12 +229,27 @@ export function createSpring2D(onUpdate, params = SPRING.magnetic) {
     const step = (now) => {
         const dt = Math.min(0.032, (now - (last || now)) / 1000) || 1 / 60
         last = now
-        const ax = (-stiffness * (x - tx) - damping * vx) / mass
-        const ay = (-stiffness * (y - ty) - damping * vy) / mass
-        vx += ax * dt
-        vy += ay * dt
-        x += vx * dt
-        y += vy * dt
+        // Semi-implicit Euler is only stable for small steps with stiff springs
+        // (the cursor's 900/56/0.6 diverges at dt = 0.032). Split slow frames
+        // into sub-steps no longer than ~1/60 s; a normal 60 fps frame stays a
+        // single step, so the feel there is unchanged.
+        const n = Math.ceil(dt / SPRING_MAX_STEP)
+        const h = dt / n
+        for (let i = 0; i < n; i++) {
+            const ax = (-stiffness * (x - tx) - damping * vx) / mass
+            const ay = (-stiffness * (y - ty) - damping * vy) / mass
+            vx += ax * h
+            vy += ay * h
+            x += vx * h
+            y += vy * h
+        }
+        // Last-resort guard: never let a blown-up state reach the DOM.
+        if (!Number.isFinite(x + y + vx + vy) || Math.abs(x - tx) + Math.abs(y - ty) > SPRING_MAX_OFFSET) {
+            x = tx
+            y = ty
+            vx = 0
+            vy = 0
+        }
         const settled = Math.abs(x - tx) < 0.05 && Math.abs(y - ty) < 0.05 && Math.abs(vx) < 0.05 && Math.abs(vy) < 0.05
         if (settled) {
             x = tx

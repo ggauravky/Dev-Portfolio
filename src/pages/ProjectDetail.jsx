@@ -43,6 +43,7 @@ import Arch from '../components/Arch'
 import ReadingProgress from '../components/blog/ReadingProgress'
 import { Button, RowArrow, TextLink } from '../components/ui'
 import AskAbout from '../components/chat/AskAbout'
+import { isKhushi } from '../lib/easterEggs/secret'
 import './ProjectDetail.css'
 
 const TOTAL = RANKED_PROJECTS.length
@@ -165,7 +166,7 @@ function ProjectDetail() {
             body: (
                 <ul className="case-team">
                     {team.map((member) => (
-                        <li key={member.name} className="case-team__row">
+                        <li key={member.name} className="case-team__row" data-cursor={isKhushi(member) ? 'heart' : undefined}>
                             {member.portfolio
                                 ? <TextLink href={member.portfolio} external className="case-team__name">{member.name}</TextLink>
                                 : <span className="case-team__name">{member.name}</span>}

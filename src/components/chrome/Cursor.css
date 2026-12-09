@@ -94,3 +94,59 @@ html:has(dialog[open]) .cursor { opacity: 0; }
 }
 
 .cursor[data-visible='false'] { opacity: 0; }
+
+/* Heart (D-164): one collaborator row only. The dot swells, then hands over to
+   a small rose heart that beats gently; leaving reverses it from wherever it is
+   (transitions retarget, so fast in/out never jumps). Normal blending keeps
+   the rose true; on the ink background the switch is invisible. Transform and
+   opacity only. Never rendered under reduced motion or on touch (Cursor.jsx). */
+.cursor[data-mode='heart'] { mix-blend-mode: normal; }
+
+.cursor[data-mode='heart'] .cursor__dot {
+  opacity: 0;
+  transform: scale(0.55);
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out) 60ms, background-color 0s;
+}
+
+.cursor__heart {
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.cursor__heart svg {
+  display: block;
+  fill: rgb(var(--rose));
+  stroke: rgb(var(--ink) / 0.6);
+  stroke-width: 0.75;
+  transform-origin: 50% 55%;
+}
+
+.cursor[data-mode='heart'] .cursor__heart {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform var(--dur-slow) var(--ease-spring) 90ms, opacity var(--dur-base) var(--ease-out) 90ms;
+}
+
+.cursor[data-mode='heart'] .cursor__heart svg {
+  animation: cursor-heartbeat 1400ms var(--ease-breath) 600ms infinite;
+}
+
+.cursor[data-mode='heart'][data-pressed='true'] .cursor__heart {
+  transform: scale(0.88);
+  transition: transform var(--dur-press-in) var(--ease-out);
+}
+
+/* Lub-dub: two small beats, then rest. Low amplitude on purpose. */
+@keyframes cursor-heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.07); }
+  28% { transform: scale(1); }
+  40% { transform: scale(1.04); }
+  56% { transform: scale(1); }
+}

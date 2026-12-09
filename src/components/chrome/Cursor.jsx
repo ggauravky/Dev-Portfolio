@@ -6,11 +6,14 @@
 // - over links/buttons it opens into a ring;
 // - over [data-cursor="View|Open|Copy|Drag"] (or an external link → "Open") it
 //   becomes a labelled chip;
-// - over text fields it hides, and the system I-beam shows.
+// - over text fields it hides, and the system I-beam shows;
+// - over [data-cursor="heart"] (one collaborator row, D-164) it opens into a
+//   small rose heart that beats gently, and folds back into the dot on leave.
 // Only transform/opacity animate. The system cursor is hidden only while this
 // component is mounted (html.has-cursor), so a crash restores it.
 
 import { useEffect, useRef } from 'react'
+import { useLocation } from 'react-router-dom'
 import { createSpring2D, useFinePointer, useReducedMotion } from '../../lib/motion'
 import './Cursor.css'
 
@@ -22,7 +25,12 @@ function resolveState(target) {
     if (!(target instanceof Element)) return { mode: 'default', label: '' }
     if (target.closest(TEXT_FIELD)) return { mode: 'text', label: '' }
     const labelled = target.closest('[data-cursor]')
-    if (labelled) return { mode: 'chip', label: labelled.getAttribute('data-cursor') || '' }
+    if (labelled) {
+        const label = labelled.getAttribute('data-cursor') || ''
+        // The heart covers the whole row, its link included, so moving between
+        // the row's children never changes the mode.
+        return label === 'heart' ? { mode: 'heart', label: '' } : { mode: 'chip', label }
+    }
     const interactive = target.closest(INTERACTIVE)
     if (!interactive) return { mode: 'default', label: '' }
     if (interactive.matches('a[target="_blank"]')) return { mode: 'chip', label: 'Open' }
@@ -30,9 +38,15 @@ function resolveState(target) {
     return { mode: 'link', label: '' }
 }
 
+const HEART_PATH = 'M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17.1 3 13.4 3 8.9 3 6.2 5.1 4 7.7 4c1.7 0 3.2.9 4.3 2.3C13.1 4.9 14.6 4 16.3 4 18.9 4 21 6.2 21 8.9c0 4.5-4.4 8.2-8.2 11.4-.2.2-.5.3-.8.3Z'
+
 function CursorFollower() {
     const rootRef = useRef(null)
     const labelRef = useRef(null)
+    // Reset hook for a route change: the element under a still pointer may be
+    // gone, and no pointermove arrives to say so (D-164).
+    const resetRef = useRef(null)
+    const { pathname } = useLocation()
 
     useEffect(() => {
         const root = rootRef.current
@@ -75,13 +89,21 @@ function CursorFollower() {
         }
         const onDown = () => { root.dataset.pressed = 'true' }
         const onUp = () => { root.dataset.pressed = 'false' }
+        const reset = () => {
+            lastTarget = null
+            root.dataset.pressed = 'false'
+            setState({ mode: 'default', label: '' })
+        }
+        resetRef.current = reset
 
         window.addEventListener('pointermove', onMove, { passive: true })
         document.addEventListener('mouseout', onLeaveWindow)
         document.addEventListener('mouseover', onEnterWindow)
         window.addEventListener('pointerdown', onDown, { passive: true })
         window.addEventListener('pointerup', onUp, { passive: true })
+        window.addEventListener('pointercancel', reset, { passive: true })
         return () => {
+            resetRef.current = null
             spring.stop()
             html.classList.remove('has-cursor')
             window.removeEventListener('pointermove', onMove)
@@ -89,13 +111,23 @@ function CursorFollower() {
             document.removeEventListener('mouseover', onEnterWindow)
             window.removeEventListener('pointerdown', onDown)
             window.removeEventListener('pointerup', onUp)
+            window.removeEventListener('pointercancel', reset)
         }
     }, [])
+
+    useEffect(() => {
+        resetRef.current?.()
+    }, [pathname])
 
     return (
         <div ref={rootRef} className="cursor" data-mode="default" data-visible="false" aria-hidden="true">
             <span className="cursor__dot" />
             <span ref={labelRef} className="cursor__chip" />
+            <span className="cursor__heart">
+                <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
+                    <path d={HEART_PATH} />
+                </svg>
+            </span>
         </div>
     )
 }

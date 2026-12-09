@@ -31,6 +31,7 @@
   --accent-contrast-text: 14 13 11; /* #0E0D0B ink — text on an accent fill, 15.16:1 */
   --danger: 248 113 113;      /* #F87171 field error hairline and toast error icon (D-148 tokenized) */
   --danger-text: 252 165 165; /* #FCA5A5 error message text on ink */
+  --rose: 227 163 173;        /* #E3A3AD hidden notes only (D-164): the heart cursor and the 404 note, 8.5:1 on ink */
   --accent-muted: 78 94 25; /* #4E5E19 accent at 35% over ink — tracks and the resting primary-CTA outline, never text */
 
   --font-serif: 'Fraunces', 'Fraunces Fallback', Georgia, serif;

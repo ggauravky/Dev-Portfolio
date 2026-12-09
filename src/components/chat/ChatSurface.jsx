@@ -21,6 +21,7 @@ import { contextFor, headingFor, startersFor } from './chatContext'
 import { fetchQuota, streamChat } from './chatStream'
 import { clearThread, fromServer, getSessionId, interrupted, newerQuota, onQuotaChange, readQuota, readThread, resetSession, writeQuota, writeThread } from './chatStore'
 import { answerPlainText, parseAnswer, parseInline, safeHref } from './answerFormat'
+import { isSecretCode } from '../../lib/easterEggs/secret'
 // cssCodeSplit is off (D-046), so a plain import would put this CSS in the one
 // render-blocking stylesheet on every page. It ships with this lazy chunk instead.
 import chatCss from './ChatSurface.css?inline'
@@ -255,7 +256,8 @@ SourceLink.propTypes = { source: PropTypes.object.isRequired, onNavigate: PropTy
 
 function Turn({ turn, onAsk, onRetry, onNavigate, isLast, locked, hideNext = false }) {
     const streaming = turn.status === 'streaming'
-    const reveal = useSmoothText(turn.a || '', streaming)
+    // `reveal`: a local note (D-164) that arrives whole but is still revealed.
+    const reveal = useSmoothText(turn.a || '', streaming || turn.reveal === true)
     // Sources and follow-ups appear once the answer has finished showing.
     const settled = turn.status === 'done' && reveal.done
     return (
@@ -434,6 +436,9 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
         if (open) setCtx(context || contextFor(pathname))
     }, [open, opened, context, pathname])
     const [thread, setThread] = useState(readThread)
+    // The hidden note (D-164): shown in the thread but never part of it, so it is
+    // never stored, sent to the server or used as context for later questions.
+    const [secretTurn, setSecretTurn] = useState(null)
     const [draft, setDraft] = useState('')
     const [inputError, setInputError] = useState('')
     const [announce, setAnnounce] = useState('')
@@ -534,15 +539,15 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
 
     useEffect(() => {
         const node = scrollRef.current
-        if (node && thread.length && stickRef.current) node.scrollTop = node.scrollHeight
-    }, [thread])
+        if (node && (thread.length || secretTurn) && stickRef.current) node.scrollTop = node.scrollHeight
+    }, [thread, secretTurn])
 
     // The answer grows inside its row while it is revealed, without a thread
     // change: keep the view pinned to the bottom as the column grows.
     // With no conversation yet, the chat opens at the top (heading, intro and
     // starters), never scrolled to the bottom while fonts and starters lay out.
     const threadLength = useRef(thread.length)
-    threadLength.current = thread.length
+    threadLength.current = thread.length + (secretTurn ? 1 : 0)
     useEffect(() => {
         const col = colRef.current
         const node = scrollRef.current
@@ -637,6 +642,16 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
         setDraft('')
         stickRef.current = true
 
+        // The hidden note (D-164): answered here, before any request, quota or storage.
+        if (isSecretCode(q)) {
+            const { CHAT_NOTE } = await import('../../lib/easterEggs/notes.js')
+            setSecretTurn({ id: newId(), q, a: CHAT_NOTE, status: 'done', reveal: true, sources: [], followUps: [] })
+            setAnnounce(CHAT_NOTE)
+            if (!touchFirst) requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }))
+            return
+        }
+        setSecretTurn(null)
+
         const id = newId()
         // `page`: what the turn was asked about (D-156), so a new context can offer its own questions.
         const turn = { id, q, a: '', status: 'streaming', sources: [], followUps: [], page: ctxRef.current?.path || null }
@@ -713,6 +728,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
         clearThread()
         resetSession()
         setThread([])
+        setSecretTurn(null)
         setAnnounce('')
         inputRef.current?.focus()
     }
@@ -731,7 +747,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
     // measure after, animate the difference with a transform.
     const composerRef = useRef(null)
     const glideFrom = useRef(null)
-    const empty = thread.length === 0
+    const empty = thread.length === 0 && !secretTurn
     useLayoutEffect(() => {
         const node = composerRef.current
         const from = glideFrom.current
@@ -895,6 +911,18 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
                                         hideNext={newContext}
                                     />
                                 ))}
+                                {secretTurn ? (
+                                    <Turn
+                                        key={secretTurn.id}
+                                        turn={secretTurn}
+                                        isLast={false}
+                                        onAsk={ask}
+                                        onRetry={retry}
+                                        onNavigate={onNavigate}
+                                        locked={locked}
+                                        hideNext
+                                    />
+                                ) : null}
                             </ol>
                             {newContext ? (
                                 <div className="chat-next chat-next--context" role="group" aria-labelledby="chat-next-context">

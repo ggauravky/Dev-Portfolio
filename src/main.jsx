@@ -117,6 +117,13 @@ else {
     afterPaint(() => shellSettled().then(start))
 }
 
+// unlock("…") for the curious (D-164): a lazy chunk, registered once the page
+// is idle, so it never touches the boot path. Silent until called.
+const idle = (fn) => ('requestIdleCallback' in window ? window.requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 2000))
+idle(() => {
+    import('./lib/easterEggs/console.js').then((m) => m.registerUnlock()).catch(() => {})
+})
+
 // ── Service Worker registration ─────────────────────────────────────────────
 function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return
