@@ -132,26 +132,69 @@ const NOTES = getPublishedBlogArchive()
 
 const projectLink = (p) => ({ label: shortTitle(p), to: `/projects/${p.slug}` })
 
+const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const sentences = (text) => (text || '').split(/(?<=[.!?])\s+(?=[A-Z])/).map((x) => x.trim()).filter(Boolean)
+const clip = (text, max = 170) => {
+    const t = text.replace(/\s+/g, ' ').replace(/[.;,]\s*$/, '')
+    if (t.length <= max) return `${t}.`
+    return `${t.slice(0, t.lastIndexOf(' ', max - 1)).replace(/[,;:]$/, '')}…`
+}
+
 /**
- * Skill groups. Each group lists its skills and, once, the projects that use
- * them (selected projects first, at most four), plus any published notes.
+ * How a project used a technology, quoted from the project's own text (D-162):
+ * the first key decision that names it, else the shortest sentence of its
+ * architecture, solution or description that does (not a pipeline or a
+ * stack list). Null when none names it,
+ * so the page never claims more than the stack list says.
+ */
+function usageLine(p, terms) {
+    const re = new RegExp(`(^|[^A-Za-z])(${terms.map(escapeRe).join('|')})([^A-Za-z]|$)`, 'i')
+    // A pipeline ("A ↔ B → C") or a bare stack list says nothing about use.
+    const explains = (x) => re.test(x) && !/[↔→➔]/.test(x) && (x.match(/,/g) || []).length < 5
+    const decision = (p.keyDecisions || []).find(explains)
+    if (decision) return clip(decision)
+    const pool = [p.architecture, p.solution, p.description].flatMap(sentences).filter(explains)
+    pool.sort((a, b) => a.length - b.length)
+    return pool[0] ? clip(pool[0]) : null
+}
+
+const SKILL_EVIDENCE_LIMIT = 4
+
+/**
+ * Skill groups (D-160, evidence D-162). Every skill carries the projects whose
+ * stack names it (or that the config lists in `uses`), selected projects first,
+ * each with a usage line from its own text; and the group, once, the projects
+ * that use any of its skills (the printed "Used in" line).
  */
 export const RECRUITER_SKILL_GROUPS = RECRUITER_SKILLS.map((group) => {
     const used = new Map()
     const notes = []
-    for (const skill of group.skills) {
+    const skills = group.skills.map((skill) => {
         const match = new Set(skill.match.map((m) => m.toLowerCase()))
         const slugs = new Set(skill.uses || [])
-        for (const p of RANKED_WITH_SELECTED_FIRST) {
-            if (slugs.has(p.slug) || p.techStack.some((t) => match.has(t.toLowerCase()))) used.set(p.slug, p)
+        const terms = [...new Set([...skill.match, ...(skill.keys || [])])]
+        const projects = RANKED_WITH_SELECTED_FIRST.filter((p) => slugs.has(p.slug) || p.techStack.some((t) => match.has(t.toLowerCase())))
+        for (const p of projects) used.set(p.slug, p)
+        const skillNotes = skill.notes
+            ? NOTES.filter((x) => x.category === skill.notes).map((n) => ({ label: n.title, to: `/blog/${n.slug}`, excerpt: n.excerpt }))
+            : []
+        notes.push(...skillNotes)
+        return {
+            id: `${group.id}-${skill.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
+            name: skill.name,
+            total: projects.length,
+            evidence: projects.slice(0, SKILL_EVIDENCE_LIMIT).map((p) => ({
+                ...projectLink(p),
+                slug: p.slug,
+                selected: SELECTED.has(p.slug),
+                how: terms.length ? usageLine(p, terms) : null,
+            })),
+            notes: skillNotes,
         }
-        if (skill.notes) {
-            for (const n of NOTES.filter((x) => x.category === skill.notes)) notes.push({ label: n.title, to: `/blog/${n.slug}` })
-        }
-    }
+    })
     // Keep the ranked order, not the order skills were scanned in.
     const projects = RANKED_WITH_SELECTED_FIRST.filter((p) => used.has(p.slug)).slice(0, 4).map(projectLink)
-    return { id: group.id, title: group.title, skills: group.skills.map((s) => s.name), projects, notes }
+    return { id: group.id, title: group.title, skills, projects, notes }
 })
 
 /** Education: the degree (journeyData) and the minor (aboutData NOW). */

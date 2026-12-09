@@ -14,13 +14,19 @@
 // - Narrower screens: a short band under the support line that a finger can
 //   drag through (horizontal drags; vertical ones still scroll the page) and
 //   that ripples once on a tap.
+// - Depth (D-163, desktop with a mouse): the whole grid drifts a few pixels
+//   against the cursor on the same per-frame spring as the dots, while the
+//   dots part locally, so the field reads as a plane behind the hero text; it
+//   returns to rest when the pointer leaves. It is an offset inside the draw
+//   the loop already does while the pointer moves: no second loop, no style
+//   writes (a separately animated layer measured ~25% more frame time).
 // - Drawn only after the page is idle (never part of LCP), redrawn only while
 //   something moves; offscreen it does no work, and reduced motion gets the
 //   still grid with no listeners. Decorative: aria-hidden.
 
 import { useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
-import { prefersReducedMotion } from '../../lib/motion'
+import { hasFinePointer, prefersReducedMotion } from '../../lib/motion'
 
 const GAP = 18 // grid pitch, px
 const DOT = 1.1 // dot radius, px
@@ -30,6 +36,8 @@ const STIFF = 0.09 // spring pull per 16 ms frame
 const DAMP = 0.8 // velocity kept per 16 ms frame
 const REST = 0.02 // below this every dot counts as settled
 const WIDE = '(min-width: 1024px)'
+const DEPTH_X = 10 // layer drift at the hero's edge, px
+const DEPTH_Y = 6
 
 const rgbVar = (name, fallback) => {
     const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim()
@@ -61,6 +69,14 @@ function NeuralField({ heroRef }) {
         let last = 0
         let visible = true
         let alive = true
+        // The grid's depth offset, its velocity and its target (px).
+        let lx = 0
+        let ly = 0
+        let lvx = 0
+        let lvy = 0
+        let ltx = 0
+        let lty = 0
+        const depth = hasFinePointer()
 
         const layout = () => {
             const wide = window.matchMedia(WIDE).matches
@@ -93,17 +109,30 @@ function NeuralField({ heroRef }) {
             }
         }
 
+        const restFill = `rgba(${paper[0]}, ${paper[1]}, ${paper[2]}, 0.13)`
         const draw = () => {
             ctx.clearRect(0, 0, width, height)
+            // Dots at rest (nearly all of them) share one path and one fill.
+            ctx.fillStyle = restFill
+            ctx.beginPath()
+            for (const d of dots) {
+                if (d.glow > 0.004) continue
+                const x = d.x + d.ox + lx
+                const y = d.y + d.oy + ly
+                ctx.moveTo(x + DOT, y)
+                ctx.arc(x, y, DOT, 0, Math.PI * 2)
+            }
+            ctx.fill()
             for (const d of dots) {
                 const g = d.glow
+                if (g <= 0.004) continue
                 if (g > 0.55) {
                     ctx.fillStyle = `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${0.35 + 0.5 * g})`
                 } else {
                     ctx.fillStyle = `rgba(${paper[0]}, ${paper[1]}, ${paper[2]}, ${0.13 + 0.45 * g})`
                 }
                 ctx.beginPath()
-                ctx.arc(d.x + d.ox, d.y + d.oy, DOT + g * 0.6, 0, Math.PI * 2)
+                ctx.arc(d.x + d.ox + lx, d.y + d.oy + ly, DOT + g * 0.6, 0, Math.PI * 2)
                 ctx.fill()
             }
         }
@@ -114,6 +143,11 @@ function NeuralField({ heroRef }) {
             const k = Math.min(3, last ? (now - last) / 16.67 : 1)
             last = now
             let moving = false
+            lvx = (lvx + (ltx - lx) * 0.05 * k) * 0.84 ** k
+            lvy = (lvy + (lty - ly) * 0.05 * k) * 0.84 ** k
+            lx += lvx * k
+            ly += lvy * k
+            if (Math.abs(lx - ltx) + Math.abs(ly - lty) + Math.abs(lvx) + Math.abs(lvy) > REST) moving = true
             const ringR = pulse ? ((now - pulse.t0) / 700) * REACH * 1.6 : 0
             if (pulse && ringR > REACH * 1.6) pulse = null
             for (const d of dots) {
@@ -167,12 +201,19 @@ function NeuralField({ heroRef }) {
         // the pointer). Touch: the band itself, horizontal drags only.
         const onHeroMove = (event) => {
             if (event.pointerType !== 'mouse') return
+            if (depth && box.dataset.mode === 'column') {
+                const r = hero.getBoundingClientRect()
+                const nx = ((event.clientX - r.left) / r.width) * 2 - 1
+                const ny = ((event.clientY - r.top) / r.height) * 2 - 1
+                ltx = -nx * DEPTH_X
+                lty = -ny * DEPTH_Y
+            }
             const p = local(event)
             const near = p.x > -REACH && p.x < width + REACH && p.y > -REACH && p.y < height + REACH
             pointer = near ? p : null
             wake()
         }
-        const onHeroLeave = () => { pointer = null; wake() }
+        const onHeroLeave = () => { pointer = null; ltx = 0; lty = 0; wake() }
         const onTouchDown = (event) => {
             if (event.pointerType === 'mouse') return
             const p = local(event)

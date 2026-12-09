@@ -228,9 +228,10 @@
 .chrome-burger__line:last-child { translate: 0 3.5px; }
 .chrome-burger[aria-expanded='true'] .chrome-burger__line {
   translate: 0 0;
+  /* D-163: the X turns past its angle by a degree or two and settles. */
   transition:
     translate 140ms var(--ease-dock-in),
-    rotate 220ms var(--ease-dock-out) 110ms;
+    rotate 380ms var(--ease-spring) 110ms;
 }
 .chrome-burger[aria-expanded='true'] .chrome-burger__line:first-child { rotate: 45deg; }
 .chrome-burger[aria-expanded='true'] .chrome-burger__line:last-child { rotate: -45deg; }
@@ -373,8 +374,10 @@
   pointer-events: none;
 }
 .nav-pill__list.is-ready .nav-pill__mark {
+  /* D-163: the mark arrives on the shared spring (one small overshoot past the
+     link, then settles), so a quick second navigation retargets mid-flight. */
   transition:
-    transform var(--dur-dock-slide) var(--ease-dock-out),
+    transform var(--dur-spring) var(--ease-spring),
     opacity var(--dur-fast) var(--ease-out);
 }
 
@@ -519,26 +522,95 @@
   transition-delay: calc(200ms + var(--i, 0) * var(--dock-stagger));
 }
 
-/* Recruiter view row (D-158): first, highlighted, the same 44px height and
-   single line as the others. A faint lime plate and hairline, the icon in
-   paper, an arrow that leans on under the finger. Not a featured card. */
+/* Recruiter view row (D-158, refined D-161): first, highlighted, the same
+   44px single line as the others; not a card. A lime-shaded plate with a
+   hairline and an inner top highlight, a lime mark on the leading edge that
+   draws in once the row has arrived, the icon in a small lime-tinted square,
+   and an arrow that slides in after the row and leans on under the finger.
+   Press compresses the whole row a touch and releases on a spring. */
 .mnav__link--recruiter {
-  margin-bottom: 6px;
-  border: 1px solid rgb(var(--accent) / 0.22);
-  background: rgb(var(--accent) / 0.05);
+  margin-bottom: 8px;
+  padding-left: 8px;
+  border: 1px solid rgb(var(--accent) / 0.24);
+  background: rgb(var(--accent) / 0.06);
+  box-shadow: inset 0 1px 0 rgb(var(--accent) / 0.1);
   color: rgb(var(--paper));
+  font-weight: 450;
+  transform: translate3d(0, 0, 0);
+  transition:
+    background-color var(--dur-hover) var(--ease-hover),
+    border-color var(--dur-hover) var(--ease-hover),
+    transform 360ms cubic-bezier(.22, 1, .36, 1);
 }
-.mnav__link--recruiter svg { color: rgb(var(--paper)); }
+.mnav__rv-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgb(var(--accent) / 0.32);
+  border-radius: var(--radius-control);
+  background: rgb(var(--accent) / 0.1);
+  color: rgb(var(--accent));
+  transition: transform 360ms cubic-bezier(.22, 1, .36, 1);
+}
+.mnav__link--recruiter .mnav__rv-icon svg { color: rgb(var(--accent)); }
+.mnav__link--recruiter::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: -1px;
+  width: 2px;
+  border-radius: 1px;
+  background: rgb(var(--accent));
+  transform: scaleY(0);
+  transition: transform 280ms var(--ease-dock-out) 0ms;
+}
+.mnav[data-open] .mnav__link--recruiter::before {
+  transform: none;
+  transition-delay: 260ms;
+}
 .mnav__link--recruiter .mnav__go {
   margin-left: auto;
   color: rgb(var(--accent));
+  opacity: 0;
+  transform: translate3d(-6px, 0, 0);
+  transition:
+    opacity 280ms var(--ease-dock-in),
+    transform 280ms var(--ease-dock-in);
+}
+.mnav[data-open] .mnav__link--recruiter .mnav__go {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 360ms var(--ease-dock-out) 300ms,
+    transform 420ms cubic-bezier(.22, 1, .36, 1) 300ms;
 }
 .mnav__link--recruiter:hover,
-.mnav__link--recruiter:focus-visible { background: rgb(var(--accent) / 0.09); }
-.mnav__link--recruiter:active { background: rgb(var(--accent) / 0.12); }
-.mnav__link--recruiter:active .mnav__go { transform: translate3d(3px, 0, 0); }
-.mnav__link--recruiter[aria-current='page'] { background: rgb(var(--accent) / 0.09); }
-.mnav__link--recruiter[aria-current='page']::before { display: none; }
+.mnav__link--recruiter:focus-visible { background: rgb(var(--accent) / 0.1); border-color: rgb(var(--accent) / 0.4); }
+.mnav__link--recruiter:hover svg,
+.mnav__link--recruiter:focus-visible svg { color: rgb(var(--accent)); }
+.mnav__link--recruiter:active {
+  background: rgb(var(--accent) / 0.13);
+  transform: scale(0.98);
+  transition-duration: 90ms;
+}
+.mnav__link--recruiter:active .mnav__rv-icon { transform: scale(0.92); transition-duration: 90ms; }
+.mnav[data-open] .mnav__link--recruiter:active .mnav__go { transform: translate3d(4px, 0, 0); transition-delay: 0ms; transition-duration: 90ms; }
+/* On /recruiter the row is "Back to portfolio" (D-162): the same plate, the
+   arrow now inside the icon square, stepping back under the finger. Each state
+   is its own keyed element, so the swap arrives with the row (fade, 12px). */
+.mnav__link--rv-back .mnav__rv-icon svg { transition: transform 360ms cubic-bezier(.22, 1, .36, 1); }
+.mnav__link--rv-back:hover .mnav__rv-icon svg,
+.mnav__link--rv-back:focus-visible .mnav__rv-icon svg { transform: translate3d(-2px, 0, 0); }
+.mnav__link--rv-back:active .mnav__rv-icon svg { transform: translate3d(-3px, 0, 0); transition-duration: 90ms; }
+@media (prefers-reduced-motion: reduce) {
+  .mnav__link--recruiter,
+  .mnav__link--recruiter::before,
+  .mnav__link--recruiter .mnav__go,
+  .mnav__rv-icon { transition: none !important; }
+}
 
 .mnav__tools {
   display: flex;
@@ -749,6 +821,25 @@
   width: 96px;
   background: linear-gradient(90deg, rgb(var(--paper) / 0), rgb(var(--paper) / 0.5) 70%, rgb(var(--paper))); /* design-allow: Ask pill submit sweep (D-155) */
   opacity: 0;
+}
+/* Touch screens (D-161, measured): the beam's offset-distance animation is not
+   compositor-run, so it repainted the masked ring every frame forever: at 4x
+   CPU throttle ~70% of idle main-thread time on every page with the pill.
+   Phones get a still, faint lime arc instead; the focus ring and the submit
+   sweep (one lap, on demand) stay. The backdrop blur goes too: re-blurring
+   the page under a fixed layer on every scroll frame is the other big cost on
+   phone GPUs, and at 0.97 the surface reads the same. */
+@media (hover: none) {
+  .ask-float__beam::after {
+    animation: none;
+    offset-distance: 18%;
+    opacity: 0.45;
+  }
+  .ask-float__pill {
+    background: rgb(var(--ink-raised) / 0.97);
+    -webkit-backdrop-filter: none; /* design-allow: Ask pill translucency off on touch (D-161) */
+    backdrop-filter: none; /* design-allow: Ask pill translucency off on touch (D-161) */
+  }
 }
 @keyframes ask-beam { /* design-allow: border-beam travel along its motion path (offset-distance) */
   from { offset-distance: 0%; }

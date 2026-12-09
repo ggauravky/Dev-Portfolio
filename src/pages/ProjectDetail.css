@@ -265,6 +265,27 @@ ol.case-list .case-list__item {
   font: 400 13px/var(--leading-body) var(--font-mono);
 }
 
+/* Parallax (D-163): the frontispiece image drifts inside its arch as the page
+   scrolls, a plane behind the title. Scroll-driven (no JS, off the main
+   thread where supported); laptops and desktops with a mouse only. The image
+   is already scaled 1.16 inside the mask, so the drift never shows an edge.
+   The timeline belongs to the figure: the mask clips (overflow), which would
+   make it the image's own, never-scrolling scroll container. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+    .case-frontis { view-timeline: --case-frontis block; }
+    .case-frontis__img {
+      animation: case-frontis-drift linear both;
+      animation-timeline: --case-frontis;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+@keyframes case-frontis-drift {
+  from { transform: translate3d(0, -4%, 0) scale(1.16); }
+  to { transform: translate3d(0, 4%, 0) scale(1.16); }
+}
+
 /* Screens: full screenshots, uncropped, hairline frame */
 .case-screens {
   display: grid;

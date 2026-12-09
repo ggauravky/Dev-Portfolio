@@ -179,9 +179,9 @@ export const RECRUITER_SKILLS = [
         id: 'genai',
         title: 'Generative AI',
         skills: [
-            { name: 'LLM integration', match: ['Google Gemini API', 'Mistral AI', 'Ollama'] },
-            { name: 'RAG', match: ['LangChain', 'ChromaDB'], uses: ['rag-ai-teaching-assistant'] },
-            { name: 'Prompt engineering', match: ['Google Gemini API'] },
+            { name: 'LLM integration', match: ['Google Gemini API', 'Mistral AI', 'Ollama'], keys: ['Gemini', 'Mistral', 'LLM'] },
+            { name: 'RAG', match: ['LangChain', 'ChromaDB'], uses: ['rag-ai-teaching-assistant'], keys: ['RAG', 'retrieval', 'embedding'] },
+            { name: 'Prompt engineering', match: ['Google Gemini API'], keys: ['prompt', 'Gemini'] },
             { name: 'AI agents', match: [] },
         ],
     },
@@ -192,8 +192,8 @@ export const RECRUITER_SKILLS = [
             { name: 'Vercel', match: ['Vercel'] },
             { name: 'Render', match: ['Render'] },
             { name: 'Cloudflare Workers', match: ['Cloudflare Workers'] },
-            { name: 'Neon', match: ['Neon'], uses: ['instax'] },
-            { name: 'MongoDB Atlas', match: ['MongoDB Atlas'], uses: ['smart-lms'] },
+            { name: 'Neon', match: ['Neon'], uses: ['instax'], keys: ['Neon'] },
+            { name: 'MongoDB Atlas', match: ['MongoDB Atlas'], uses: ['smart-lms'], keys: ['Atlas'] },
         ],
     },
     {
@@ -213,7 +213,7 @@ export const RECRUITER_SKILLS = [
         skills: [
             { name: 'Data structures and algorithms', match: [] },
             { name: 'System design', match: [], notes: 'System Design' },
-            { name: 'Database design', match: [], uses: ['instax', 'smart-lms'] },
+            { name: 'Database design', match: [], uses: ['instax', 'smart-lms'], keys: ['index', 'schema', 'relational'] },
             { name: 'Authentication and API security', match: ['JWT', 'Google OAuth 2.0', 'Clerk'] },
         ],
     },

@@ -323,6 +323,16 @@ img, video, iframe {
   --dur-release: 360ms;
   --dur-breath: 4800ms;
   --ease-breath: cubic-bezier(.45, 0, .55, 1); /* symmetric, for loops that breathe */
+
+  /* Motion V2 (D-163) — mirrors SPRING_CSS / SPRING_DURATION / ANTICIPATE_CSS.
+     Spring: arrivals at a place (indicators, selected marks, press release).
+     Anticipate: small directional marks on hover-in only. */
+  --ease-spring: cubic-bezier(.34, 1.3, .64, 1);
+  --dur-spring: 600ms;
+  --ease-anticipate: cubic-bezier(.45, -0.45, .3, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --ease-spring: linear(0, 0.036, 0.123, 0.24, 0.368, 0.494, 0.612, 0.716, 0.804, 0.875, 0.93, 0.972, 1.001, 1.02, 1.032, 1.037, 1.038, 1.037, 1.033, 1.028, 1.023, 1.019, 1.014, 1.01, 1.007, 1.004, 1.002, 1.001, 1, 0.999, 1); }
 }
 
 /* Ambient loops pause when offscreen or when the tab is hidden (src/lib/ambient.js). */

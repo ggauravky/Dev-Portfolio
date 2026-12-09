@@ -52,7 +52,30 @@ export const INTERACT = { in: 320, out: 480, press: 120, release: 360 }
  * intro stagger. Mirrored in CSS on `.rv` only (src/pages/Recruiter.css):
  * --dur-rv-indicator, --dur-rv-open, --dur-rv-close, --dur-rv-confirm.
  */
-export const RECRUITER_MOTION = { indicator: 300, open: 400, close: 280, confirm: 300, confirmHold: 2400, stagger: 90 }
+// Recruiter view V2 (D-161): deliberate, tactile, never sluggish. `button`
+// is hover-in/out for its control surfaces, `press` the compression,
+// `indicator` the index mark's travel, `open`/`close` the disclosures.
+export const RECRUITER_MOTION = { button: 360, press: 120, indicator: 480, open: 420, close: 360, confirm: 320, confirmHold: 2400, stagger: 90 }
+
+/**
+ * Motion V2 (D-163): physical accents on top of the existing curves.
+ * - SPRING_CSS: a damped spring (ζ 0.72) sampled into CSS linear(): one 3.8%
+ *   overshoot, then settles. For things that arrive at a place: active
+ *   indicators, a selected filter's mark, a released press. CSS transitions
+ *   retarget from where they are, so it stays interruptible. Browsers without
+ *   linear() get the overshooting cubic in --ease-spring's fallback.
+ * - ANTICIPATE_CSS: dips ~4% backwards before travelling, no overshoot. Only
+ *   for small directional marks on hover-in (arrows). Never delays an action.
+ * - MOUNT_STAGGER: rows already on screen when a page is reached by in-app
+ *   navigation arrive in reading order (Reveal.jsx); first loads and
+ *   back/forward restores stay instant.
+ * CSS mirrors these as --ease-spring, --dur-spring, --ease-anticipate.
+ */
+export const SPRING_CSS = 'linear(0, 0.036, 0.123, 0.24, 0.368, 0.494, 0.612, 0.716, 0.804, 0.875, 0.93, 0.972, 1.001, 1.02, 1.032, 1.037, 1.038, 1.037, 1.033, 1.028, 1.023, 1.019, 1.014, 1.01, 1.007, 1.004, 1.002, 1.001, 1, 0.999, 1)'
+export const SPRING_FALLBACK_CSS = 'cubic-bezier(.34,1.3,.64,1)'
+export const SPRING_DURATION = 600
+export const ANTICIPATE_CSS = 'cubic-bezier(.45,-0.45,.3,1)'
+export const MOUNT_STAGGER = { start: 90, step: 36, max: 6 }
 
 /**
  * Ambient loops (D-148): the live-dot breath. CSS mirrors it as --dur-breath.

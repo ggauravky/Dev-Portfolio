@@ -93,20 +93,30 @@ function ScrollManager() {
         if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
     }, [])
 
-    // Remember this entry's position as the user scrolls (rAF-throttled).
+    // Remember this entry's position as the user scrolls. Saved once scrolling
+    // pauses (150 ms), on leaving the page and on route change, not every
+    // frame: sessionStorage is synchronous, and parsing and rewriting it on
+    // each scroll frame was measurable main-thread work on phones (D-161).
     useEffect(() => {
-        let frame = 0
+        let timer = 0
         const save = () => {
-            frame = 0
+            timer = 0
             const positions = readPositions()
             positions[key] = window.scrollY
             try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify(positions)) } catch { /* private mode */ }
         }
-        const onScroll = () => { if (!frame) frame = requestAnimationFrame(save) }
+        const onScroll = () => {
+            window.clearTimeout(timer)
+            timer = window.setTimeout(save, 150)
+        }
+        const onHide = () => { if (timer) { window.clearTimeout(timer); save() } }
         window.addEventListener('scroll', onScroll, { passive: true })
+        window.addEventListener('pagehide', onHide)
         return () => {
             window.removeEventListener('scroll', onScroll)
-            if (frame) cancelAnimationFrame(frame)
+            window.removeEventListener('pagehide', onHide)
+            // A pending save belongs to this entry: write it before the key changes.
+            onHide()
         }
     }, [key])
 

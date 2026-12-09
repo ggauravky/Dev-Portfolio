@@ -21,7 +21,7 @@
 import { createElement, useLayoutEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
 import { revealIsInstant } from '../lib/revealGate'
-import { EASE_ENTER_CSS, MOTION, REVEAL_Y, STAGGER, prefersReducedMotion, revealKeyframes } from '../lib/motion'
+import { EASE_ENTER_CSS, MOTION, MOUNT_STAGGER, REVEAL_Y, STAGGER, prefersReducedMotion, revealKeyframes } from '../lib/motion'
 
 const ARMED_CLASS = 'reveal-armed'
 const WATCHDOG_MS = 1500
@@ -107,6 +107,8 @@ function arm() {
 // here too, once each ("seen").
 const mountQueue = new Set()
 let mountScheduled = false
+// The app's first settle is the first paint (route shell, LCP): never animated.
+let firstSettle = true
 
 function settleMounted() {
     mountScheduled = false
@@ -129,11 +131,28 @@ function settleMounted() {
         : []
     const rowOnScreen = rows.map((row) => row.getBoundingClientRect().top < limit)
     const elOnScreen = els.map((el) => !isArmed || el.getBoundingClientRect().top < limit)
+    // Staggering (D-163): rows already on screen when a page is reached by
+    // in-app navigation arrive in reading order, a beat apart, after the page
+    // itself; a first load or a back/forward restore shows them at once.
+    const choreograph = isArmed && !firstSettle && !revealIsInstant()
+    firstSettle = false
+    let onScreenIndex = 0
 
     // Writes.
     rows.forEach((row, i) => {
         row.dataset.revealSeen = ''
-        if (rowOnScreen[i]) return
+        if (rowOnScreen[i]) {
+            if (choreograph && onScreenIndex < MOUNT_STAGGER.max && typeof row.animate === 'function') {
+                row.animate(revealKeyframes(REVEAL_Y / 2), {
+                    duration: MOTION.reveal,
+                    delay: MOUNT_STAGGER.start + onScreenIndex * MOUNT_STAGGER.step,
+                    easing: EASE_ENTER_CSS,
+                    fill: 'backwards',
+                })
+            }
+            onScreenIndex += 1
+            return
+        }
         row.dataset.revealPending = ''
         pending.add(row)
         observer.observe(row)

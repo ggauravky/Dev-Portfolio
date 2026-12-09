@@ -27,14 +27,15 @@
   /* `scale` (press) and `translate` (magnetic) are independent of `transform`.
      D-148: the resting rule carries the slow, soft way back (release, hover-out);
      hover/focus and press carry the quick way in. */
+  /* D-163: a released press springs back through rest, once. */
   transition:
-    scale var(--dur-release) var(--ease-enter),
+    scale var(--dur-spring) var(--ease-spring),
     border-color var(--dur-hover-out) var(--ease-enter),
     color var(--dur-hover-out) var(--ease-enter);
 }
 .btn:is(:hover, :focus-visible) {
   transition:
-    scale var(--dur-release) var(--ease-enter),
+    scale var(--dur-spring) var(--ease-spring),
     border-color var(--dur-hover-in) var(--ease-out),
     color var(--dur-hover-in) var(--ease-out);
 }
@@ -69,6 +70,8 @@
   transition-duration: var(--dur-hover-in);
   transition-timing-function: var(--ease-out);
 }
+/* Anticipation (D-163): the arrow gathers back a hair, then goes. */
+.btn:is(:hover, :focus-visible) .btn__arrow { transition-timing-function: var(--ease-anticipate); }
 
 /* Primary CTA (owner decision, 2026-11-13): an accent outline, never a fill.
    Resting: a muted-accent hairline, so it is not a full lime moment at rest
@@ -308,11 +311,17 @@
 :is(a, button):focus-visible .row-arrow__a { transform: translate3d(var(--arrow-x), var(--arrow-y), 0); }
 :is(a, button):focus-visible .row-arrow__b { transform: translate3d(0, 0, 0); }
 :is(a, button):focus-visible .row-arrow > span { transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
+/* Overlapping action (D-163): the leaving arrow gathers back before it goes;
+   the arriving one starts a beat later and settles on the spring. */
+:is(a, button):focus-visible .row-arrow__a { transition-timing-function: var(--ease-anticipate); }
+:is(a, button):focus-visible .row-arrow__b { transition: transform var(--dur-spring) var(--ease-spring) 60ms; }
 @media (hover: hover) {
   :is(a, button):hover .row-arrow { color: rgb(var(--paper)); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
   :is(a, button):hover .row-arrow__a { transform: translate3d(var(--arrow-x), var(--arrow-y), 0); }
   :is(a, button):hover .row-arrow__b { transform: translate3d(0, 0, 0); }
   :is(a, button):hover .row-arrow > span { transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
+  :is(a, button):hover .row-arrow__a { transition-timing-function: var(--ease-anticipate); }
+  :is(a, button):hover .row-arrow__b { transition: transform var(--dur-spring) var(--ease-spring) 60ms; }
 }
 
 /* Row-title underline (shared timing): leaves to the right, slowly. */

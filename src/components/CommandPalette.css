@@ -60,6 +60,16 @@
 @keyframes palette-in { from { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.98); } }
 @keyframes palette-out { to { opacity: 0; transform: translate3d(0, -4px, 0) scale(0.985); } }
 
+/* Overlapping action (D-163): the panel lands first; the search row and the
+   results follow a beat behind it, so the dialog settles instead of arriving
+   in one block. Opening only; closing leaves as one piece. */
+.palette[data-state='open'] .palette__command > * {
+  animation: palette-follow 320ms var(--ease-enter) both;
+  animation-delay: 60ms;
+}
+.palette[data-state='open'] .palette__command > * + * { animation-delay: 110ms; }
+@keyframes palette-follow { from { opacity: 0; transform: translate3d(0, -4px, 0); } }
+
 .palette__command {
   display: flex;
   flex-direction: column;
@@ -434,6 +444,7 @@
   .palette__scrim,
   .palette__panel,
   .palette[data-state='closed'] .palette__scrim,
-  .palette[data-state='closed'] .palette__panel { animation: none; }
+  .palette[data-state='closed'] .palette__panel,
+  .palette[data-state='open'] .palette__command > * { animation: none; }
   .palette-item__enter { transform: none; }
 }

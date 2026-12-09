@@ -3,6 +3,20 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Motion V2 (2026-12-10, D-163): on `main`, uncommitted, awaiting the owner's review
+- Tokens: `SPRING_CSS`/`--ease-spring`, `--dur-spring`, `ANTICIPATE_CSS`/`--ease-anticipate`, `MOUNT_STAGGER` (`src/lib/motion.js`, `src/index.css`).
+- Touched: `Reveal.jsx` (on-screen rows choreographed after in-app navigation), `NeuralField.jsx` (layer depth, batched resting dots), `ui.css` (button press spring, arrow anticipation and overlap), `page.css` (segment underline spring), `TopChrome.css` (dock mark spring, burger X), `CommandPalette.css` (contents follow the panel), `ProjectDetail.css` + `Recruiter.css` (scroll-driven parallax, spring index mark and plus).
+
+## Recruiter view interactive refinements (2026-12-10, D-162): on `main`, uncommitted, awaiting the owner's review
+- Route-aware drawer row (`MobileMenu.jsx`, `TopChrome.css`); copy confirmations, section links, shared `Collapse` and the evidence-backed skills explorer (`Recruiter.jsx`/`.css`); per-skill evidence and usage lines in `src/lib/recruiter.js` (`keys` search terms in `recruiterData.js`); `copy`/`link` icons and a drawable check in `recruiterIcons.js`; the shell's share button mirrors the new markup.
+- Verified headless at 1440 and 390: skill toggles (Next.js and PostgreSQL → InstaX), rapid toggling, Esc and focus return, details reversing mid-flight, section-link and email copy (clipboard contents checked), forced clipboard failure (no tick), drawer swap across navigation, back/forward and reload. CLS 0, no overflow, no heading jumps at 375/768/1280.
+
+## Recruiter view V2 (2026-12-10, D-161): on `main`, uncommitted, awaiting the owner's review
+- `src/pages/Recruiter.jsx` + `.css` rewritten (control system, section index, intro, timeline, projects, skills, mobile disclosures); `scripts/route-shells.js` `recruiterShell()` mirrors the new bar, index and intro; `MobileMenu.jsx` / `TopChrome.css` refine the drawer's Recruiter row; `motion.js` `RECRUITER_MOTION`; `recruiterIcons.js` `external`.
+- Shared fixes: Ask pill beam and blur off on touch (`TopChrome.css`), `ScrollManager` save debounced (`App.jsx`), `public/images/projects/smart-lms.png` restored (1440px) with its variants.
+- Measured (390px, 4x CPU, idle main-thread ms per 3 s): `/` 2171 → 210, `/projects` 2862 → 393, `/about` 1895 → 325, `/recruiter` 31 → 59; no janky frames while scrolling. CLS 0 at 375/768/1280. Index checked under fast, reverse, bottom, click, hash-load and back/forward scrolling.
+- Gates: `npm run build` (CSP, seo-check), `check:design` 0, `test:blog` 15/15, `test:chat` 183/183, `test:seo:rendered` 48 OK, `git diff --check` clean.
+
 ## Recruiter view content refinement (2026-12-09, D-160): on `feat/interactive-enhancements`, uncommitted, awaiting the owner's review
 - `src/data/recruiterData.js`: InstaX leads six selected projects, `PROJECT_FOCUS` lines, experience entries carry a group and plainer summaries, nine skill groups. `src/lib/recruiter.js`: `RECRUITER_EXPERIENCE_GROUPS`, group-level skill evidence, new summary, `coreStack`. `Recruiter.jsx` / `.css`: grouped experience, inline skill lists, focus-first project heads. `scripts/route-shells.js`: Core stack fact.
 - Not backed by repo evidence, listed on the owner's word: Shadcn/UI, Cloudflare Workers, AI agents.

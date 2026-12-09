@@ -1286,6 +1286,19 @@
       "shopease-1200.png"
     ]
   },
+  "/images/projects/smart-lms.png": {
+    "hash": "172b9afb015b286d5d23a42ec7895dc258763ec4",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "smart-lms-480.webp",
+      "smart-lms-480.avif",
+      "smart-lms-768.webp",
+      "smart-lms-768.avif",
+      "smart-lms-1200.webp",
+      "smart-lms-1200.avif"
+    ]
+  },
   "/images/projects/smartmess.png": {
     "hash": "d2992c22fb4cb0d2414baa3e6ae0fb7a342d5907",
     "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",

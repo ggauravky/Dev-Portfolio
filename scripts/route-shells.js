@@ -165,57 +165,57 @@ function articleHeader(blog) {
         + `${figure}</article></main>`
 }
 
-// src/pages/Recruiter.jsx (D-158): the bar, the section index and the
-// introduction, i.e. the whole first viewport, so React swaps in place.
-const textLink = (href, label, external) => `<a href="${esc(href)}" class="text-link"`
-    + (external ? ' target="_blank" rel="noopener noreferrer"' : '')
-    + `><span class="text-link__label">${esc(label)}`
-    + (external ? '<span aria-hidden="true">&nbsp;<span class="text-link__ext">↗</span></span>' : '')
-    + '</span></a>'
+// src/pages/Recruiter.jsx (D-158, V2 D-161): the bar, the section index and
+// the introduction, i.e. the whole first viewport, so React swaps in place.
+// Mirrors RvLink / .rv-btn markup exactly.
+const rvLink = (href, label) => `<a href="${esc(href)}" class="rv-link rv-link--external" target="_blank" rel="noopener noreferrer">`
+    + `<span class="rv-link__label">${esc(label)}</span>${rvIconHtml('external', 14, 'rv-icon rv-link__arrow')}`
+    + '<span class="sr-only"> (opens in a new tab)</span></a>'
 
 function recruiterShell() {
     const i = RECRUITER_INTRO
     const pad = (n) => String(n).padStart(2, '0')
     const bar = '<div class="rv-bar page-wrap">'
-        + `<a class="rv-back" href="/">${rvIconHtml('back')}<span>Back<span class="rv-back__more"> to portfolio</span></span></a>`
+        + `<a class="rv-back" href="/">${rvIconHtml('back', 16, 'rv-icon rv-back__icon')}<span>Back<span class="rv-back__more"> to portfolio</span></span></a>`
         + '<p class="rv-bar__label">Recruiter view</p><div class="rv-bar__tools">'
-        + '<button type="button" class="rv-tool" data-state="idle" aria-label="Share profile link"><span class="rv-tool__swap">'
-        + `<span class="rv-tool__face rv-tool__face--idle">${rvIconHtml('share')}<span class="rv-tool__text">Share profile</span></span>`
-        + `<span class="rv-tool__face rv-tool__face--done" aria-hidden="true">${rvIconHtml('check')}<span class="rv-tool__text">Link ready</span></span>`
-        + '</span></button>'
-        + `<button type="button" class="rv-tool" aria-label="Print or save as PDF">${rvIconHtml('print')}<span class="rv-tool__text">Print / Save as PDF</span></button>`
-        + `<a class="rv-tool rv-tool--resume" href="${esc(siteStatus.resumeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)">${rvIconHtml('file')}<span>Resume</span></a>`
+        + '<button type="button" class="rv-btn rv-btn--secondary rv-btn--tool rv-share" data-state="idle" aria-label="Share profile link">'
+        + `<span class="rv-swapicon" aria-hidden="true">${rvIconHtml('share', 16, 'rv-icon rv-swapicon__a')}${rvIconHtml('check', 16, 'rv-icon rv-swapicon__b')}</span>`
+        + '<span class="rv-btn__text rv-share__swap"><span class="rv-share__face rv-share__face--idle">Share profile</span>'
+        + '<span class="rv-share__face rv-share__face--done" aria-hidden="true">Link copied</span></span></button>'
+        + `<button type="button" class="rv-btn rv-btn--secondary rv-btn--tool" aria-label="Print or save as PDF">${rvIconHtml('print')}<span class="rv-btn__text">Print / Save as PDF</span></button>`
+        + `<a class="rv-btn rv-btn--primary" href="${esc(siteStatus.resumeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)">${rvIconHtml('file')}<span>Resume</span></a>`
         + '<span class="sr-only" role="status" aria-live="polite"></span></div></div>'
-    const nav = '<nav class="rv-nav" aria-label="Recruiter view sections"><div class="rv-nav__scroll"><div class="rv-nav__track"><ol class="rv-nav__list">'
+    const nav = '<nav class="rv-nav" aria-label="Recruiter view sections"><div class="rv-nav__scroll"><div class="rv-nav__track">'
+        + '<span class="rv-nav__ind" aria-hidden="true"></span><ol class="rv-nav__list">'
         + RECRUITER_SECTIONS.map((s, n) => `<li><a href="#${s.id}" class="rv-nav__link" data-section="${s.id}"${n === 0 ? ' aria-current="true"' : ''}>`
-            + `<span class="rv-nav__no">${pad(n + 1)}</span><span>${esc(s.label)}</span></a></li>`).join('')
-        + '</ol><span class="rv-nav__ind" aria-hidden="true"></span></div></div></nav>'
+            + `<span class="rv-nav__no">${pad(n + 1)}</span><span class="rv-nav__label">${esc(s.label)}</span></a></li>`).join('')
+        + '</ol></div></div></nav>'
     const fact = (dt, dd, wide) => `<div class="rv-fact${wide ? ' rv-fact--wide' : ''}"><dt>${esc(dt)}</dt>${dd}</div>`
     const status = i.availability
-        ? fact('Availability', `<dd class="rv-fact__status">${i.availability.available ? '<span class="live-dot rv-dot" aria-hidden="true"></span>' : ''}${esc(i.availability.label)}</dd>`)
+        ? `<p class="rv-status">${i.availability.available ? '<span class="live-dot rv-dot" aria-hidden="true"></span>' : ''}<span>${esc(i.availability.label)}</span></p>`
         : ''
-    const intro = '<section id="rv-intro" class="rv-sec rv-intro" aria-labelledby="rv-intro-title"><div class="rv-intro__text">'
+    const intro = '<section id="rv-intro" class="rv-sec rv-intro" aria-labelledby="rv-intro-title"><div class="rv-intro__head">'
         + '<p class="rv-kicker"><span aria-hidden="true">01</span> Introduction</p>'
         + `<h1 id="rv-intro-title" class="rv-name" tabindex="-1">${esc(i.name)}</h1>`
         + `<p class="rv-role">${esc(i.designation)}</p>`
-        + '<dl class="rv-facts">'
-        + fact('Location', `<dd>${esc(i.location)}</dd>`)
         + status
-        + fact('Current role', `<dd>${esc(i.currentRole)}<span class="rv-fact__sub">${esc(i.currentSince)}</span></dd>`)
-        + fact('Education', `<dd>${esc(i.education)}<span class="rv-fact__sub">${esc(i.graduation)}</span></dd>`)
-        + fact('Preferred roles', `<dd>${esc(i.roles)}</dd>`, true)
-        + fact('Core stack', `<dd>${esc(i.coreStack)}</dd>`, true)
-        + '</dl><div class="rv-intro__links">'
-        + button(RECRUITER_CONTACT.resumeUrl, 'View resume', 'primary')
-        + textLink(`mailto:${RECRUITER_CONTACT.email}`, RECRUITER_CONTACT.email, false).replace('class="text-link"', 'class="text-link" translate="no"')
-        + textLink(siteStatus.links.github, 'GitHub', true)
-        + textLink(siteStatus.links.linkedin, 'LinkedIn', true)
-        + '</div></div><figure class="rv-portrait">'
+        + '</div><figure class="rv-portrait">'
         + arch('<picture>'
-            + `<source type="image/webp" srcset="${esc(i.portrait.webp)}" sizes="(min-width: 1024px) 240px, 160px">`
+            + `<source type="image/webp" srcset="${esc(i.portrait.webp)}" sizes="(min-width: 1024px) 232px, (min-width: 768px) 200px, 96px">`
             + `<img src="${esc(i.portrait.src)}" alt="${esc(i.portrait.alt)}" width="640" height="800" decoding="async" fetchpriority="high">`
             + '</picture>')
-        + '</figure></section>'
+        + '</figure><div class="rv-intro__body"><dl class="rv-facts">'
+        + fact('Current role', `<dd>${esc(i.currentRole)}<span class="rv-fact__sub">${esc(i.currentSince)}</span></dd>`)
+        + fact('Education', `<dd>${esc(i.education)}<span class="rv-fact__sub">${esc(i.graduation)}</span></dd>`)
+        + fact('Location', `<dd>${esc(i.location)}</dd>`)
+        + fact('Looking for', `<dd>${esc(i.roles)}</dd>`)
+        + fact('Core stack', `<dd class="rv-fact__stack">${esc(i.coreStack)}</dd>`, true)
+        + '</dl><div class="rv-intro__links">'
+        + `<a class="rv-btn rv-btn--primary" href="${esc(RECRUITER_CONTACT.resumeUrl)}" target="_blank" rel="noopener noreferrer">${rvIconHtml('file')}<span>View resume</span><span class="sr-only"> (PDF, opens in a new tab)</span></a>`
+        + `<a class="rv-btn rv-btn--secondary" href="mailto:${esc(RECRUITER_CONTACT.email)}">${rvIconHtml('mail')}<span>Email</span></a>`
+        + rvLink(siteStatus.links.github, 'GitHub')
+        + rvLink(siteStatus.links.linkedin, 'LinkedIn')
+        + '</div></div></section>'
     return `<main class="rv">${bar}<div class="rv-layout page-wrap">${nav}<div class="rv-body">${intro}</div></div></main>`
 }
 

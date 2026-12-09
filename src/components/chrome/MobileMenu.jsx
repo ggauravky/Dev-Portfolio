@@ -17,6 +17,7 @@ import { forwardRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import {
+    ArrowLeft,
     ArrowRight,
     Briefcase,
     BriefcaseBusiness,
@@ -46,6 +47,7 @@ const ICONS = {
 const MobileMenu = forwardRef(function MobileMenu({ id, open, onClose }, firstLinkRef) {
     const { pathname } = useLocation()
     const current = currentNavIndex(pathname)
+    const onRecruiter = pathname.replace(/\/+$/, '') === '/recruiter'
 
     const searchFromMenu = () => {
         onClose()
@@ -59,20 +61,36 @@ const MobileMenu = forwardRef(function MobileMenu({ id, open, onClose }, firstLi
             <div className="mnav__panel">
                 <nav aria-label="Main">
                     <ul className="mnav__list">
-                        {/* Recruiter view (D-158): first and highlighted, the
-                            same height as the other rows. */}
+                        {/* Recruiter view (D-158, D-161): first and highlighted,
+                            the same 44px height as the other rows. Route-aware
+                            (D-162): on /recruiter itself it becomes the way
+                            back to the portfolio, in the same plate. Keyed by
+                            state, so a swap replays the row's arrival. */}
                         <li className="mnav__row" style={{ '--i': 0 }}>
-                            <Link
-                                ref={firstLinkRef}
-                                to="/recruiter"
-                                className="mnav__link mnav__link--recruiter"
-                                aria-current={pathname.replace(/\/+$/, '') === '/recruiter' ? 'page' : undefined}
-                                onClick={onClose}
-                            >
-                                <Briefcase size={18} strokeWidth={1.5} aria-hidden="true" />
-                                <span>Recruiter view</span>
-                                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" className="mnav__go" />
-                            </Link>
+                            {onRecruiter ? (
+                                <Link
+                                    key="back"
+                                    ref={firstLinkRef}
+                                    to="/"
+                                    className="mnav__link mnav__link--recruiter mnav__link--rv-back"
+                                    onClick={onClose}
+                                >
+                                    <span className="mnav__rv-icon" aria-hidden="true"><ArrowLeft size={16} strokeWidth={1.6} /></span>
+                                    <span>Back to portfolio</span>
+                                </Link>
+                            ) : (
+                                <Link
+                                    key="recruiter"
+                                    ref={firstLinkRef}
+                                    to="/recruiter"
+                                    className="mnav__link mnav__link--recruiter"
+                                    onClick={onClose}
+                                >
+                                    <span className="mnav__rv-icon" aria-hidden="true"><Briefcase size={16} strokeWidth={1.6} /></span>
+                                    <span>Recruiter view</span>
+                                    <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" className="mnav__go" />
+                                </Link>
+                            )}
                         </li>
                         {NAV_PAGES.map((page, index) => {
                             const Icon = ICONS[page.path]

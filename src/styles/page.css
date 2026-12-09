@@ -337,12 +337,19 @@
   height: 1px;
   background: rgb(var(--accent));
   transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--dur-base) var(--ease-out);
+  /* Leaving: retracts quickly to the right, out of the way. */
+  transform-origin: right center;
+  transition: transform var(--dur-page-out) var(--ease-exit);
 }
 
 .pj-seg__option:has(input:checked) { color: rgb(var(--paper)); }
-.pj-seg__option input:checked + span::after { transform: scaleX(1); }
+/* Chosen (D-163): draws from the left on the spring, running a hair past its
+   word before settling, while the previous mark is already leaving. */
+.pj-seg__option input:checked + span::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform var(--dur-spring) var(--ease-spring) 40ms;
+}
 .pj-seg__option:has(input:focus-visible) { color: rgb(var(--paper)); }
 
 @media (hover: hover) {
