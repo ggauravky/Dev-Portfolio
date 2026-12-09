@@ -75,3 +75,28 @@ launch-video/public/clips/
 
 # Medium exports (npm run export:medium): local, re-creatable output
 exports/
+
+# Media guard: raw photos and videos never go into this repo.
+# The site serves only the optimised images already in public/images
+# (they stay tracked); originals belong outside the repo.
+# Note: core.ignorecase is on, so *.jpg/*.png patterns are avoided here
+# on purpose — they would also hide the site's own images.
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.m4v
+*.heic
+*.heif
+*.raw
+*.dng
+*.cr2
+*.nef
+*.arw
+*.psd
+*.tif
+*.tiff
+# Scratch output and audit recordings
+tmp/
+docs/audit/**/*.mp4

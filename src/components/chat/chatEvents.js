@@ -19,4 +19,9 @@ export function prefetchChat() {
     loadChatSurface().catch(() => { prefetched = false })
 }
 
-export const openChat = (question) => window.dispatchEvent(new CustomEvent(OPEN_CHAT_EVENT, { detail: { question } }))
+/**
+ * Open the chat, optionally with a question to ask and a context (D-156):
+ * { path, label, kind } of the project, article or service it is about.
+ * Without a context the chat takes the page the visitor is on.
+ */
+export const openChat = (question, { context = null } = {}) => window.dispatchEvent(new CustomEvent(OPEN_CHAT_EVENT, { detail: { question, context } }))

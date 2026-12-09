@@ -18,13 +18,18 @@
 //   holds it, and it never touches what the visitor typed. Sending an empty
 //   field asks the question on screen (the generic invitation opens the chat).
 //
+// - Its states (D-155): a slow beam at rest, a brighter surface and a light
+//   that follows the pointer on hover, a still accent outline on focus and
+//   while typing, a lime disc once words are typed, and on send a quick lap
+//   of light while the chat grows out of the pill (never delayed by it).
+//
 // It stays visible while scrolling and over the footer: pages reserve room
 // for it instead (--dock-space). It hides only when it would conflict:
 // - an overlay is open (the chat, the mobile drawer, any aria-modal dialog);
 // - on touch screens, a text field elsewhere on the page has focus, so the
 //   keyboard belongs to that field.
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ArrowUp, MessageCircle } from 'lucide-react'
 import { CHAT_ENABLED, openChat, prefetchChat } from '../chat/chatEvents'
@@ -67,9 +72,40 @@ const SEND_KEYFRAMES = [
     { transform: 'translate3d(0, 0, 0)', opacity: 1 },
 ]
 
+// Submit (D-155): one quick lap of light around the hairline, and the disc
+// compresses. Both run alongside openChat, never before it.
+const SWEEP_KEYFRAMES = [
+    { offsetDistance: '0%', opacity: 0 },
+    { opacity: 1, offset: 0.2 },
+    { offsetDistance: '100%', opacity: 0 },
+]
+const PRESS_KEYFRAMES = [
+    { transform: 'scale(1)' },
+    { transform: 'scale(0.9)', offset: 0.3 },
+    { transform: 'scale(1)' },
+]
+// Back from the chat: the arrow rises into place, as if it came home.
+const RETURN_KEYFRAMES = [
+    { transform: 'translate3d(0, 10px, 0)', opacity: 0 },
+    { transform: 'translate3d(0, 0, 0)', opacity: 1 },
+]
+
 const isPageTextField = (el) => el instanceof Element
     && el.matches(TEXT_ENTRY)
     && !el.closest('[aria-modal="true"], .ask-float')
+
+// The field grows from one line to three (D-157), then scrolls inside.
+const MAX_LINES = 3
+const DRAFT_KEY = 'ask-float-draft'
+function readDraft() {
+    try { return window.sessionStorage.getItem(DRAFT_KEY) || '' } catch { return '' }
+}
+function writeDraft(text) {
+    try {
+        if (text) window.sessionStorage.setItem(DRAFT_KEY, text)
+        else window.sessionStorage.removeItem(DRAFT_KEY)
+    } catch { /* storage off: the draft just isn't kept */ }
+}
 
 function useFinePointer() {
     const [fine, setFine] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia(FINE_QUERY).matches)
@@ -90,17 +126,25 @@ function FloatingAsk() {
     // Hidden for another field's keyboard: out of the tab order then. Hidden
     // for an overlay it stays focusable, so a closing chat can hand focus back.
     const [inert, setInert] = useState(false)
-    const [value, setValue] = useState('')
+    // The draft survives a reload or a route change in this tab (never sent anywhere).
+    const [value, setValue] = useState(readDraft)
     const [focused, setFocused] = useState(false)
     const [composing, setComposing] = useState(false)
     const rootRef = useRef(null)
     const inputRef = useRef(null)
+    const measureRef = useRef(null)
+    const shiftEnterRef = useRef(false)
     const arrowRef = useRef(null)
     const hintRef = useRef(null)
     const hoverRef = useRef(false)
     const composeEndRef = useRef(0)
     const submitRef = useRef(0)
     const enteringRef = useRef(false)
+    const sendRef = useRef(null)
+    const sweepRef = useRef(null)
+    const lightRef = useRef(null)
+    const lightFrame = useRef(0)
+    const returningRef = useRef(false)
 
     // The page's suggestions. A case study's questions name the project, read
     // from the page's h1 once the route has rendered.
@@ -119,7 +163,7 @@ function FloatingAsk() {
     useEffect(() => { setHintAt(0) }, [hints])
     const hint = hints[hintAt] || ASK_PLACEHOLDER
     const showHint = value === '' && !composing
-    // The beam and the icon's idle tilt pause in a hidden tab (D-148).
+    // The beam pauses offscreen and in a hidden tab (D-148).
     useAmbient(rootRef, CHAT_ENABLED)
 
     useEffect(() => {
@@ -198,6 +242,73 @@ function FloatingAsk() {
         }
     }, [])
 
+    // Back from the chat after a send: the arrow settles in and one sweep
+    // runs, once the pill is visible again.
+    useEffect(() => {
+        if (hidden || !returningRef.current) return
+        returningRef.current = false
+        if (prefersReducedMotion()) return
+        const arrow = arrowRef.current
+        if (arrow && typeof arrow.animate === 'function') {
+            arrow.getAnimations().forEach((a) => a.cancel())
+            arrow.animate(RETURN_KEYFRAMES, { duration: MOTION.pageIn, easing: EASE_ENTER_CSS, delay: DURATION.fast })
+        }
+    }, [hidden])
+
+    useEffect(() => () => cancelAnimationFrame(lightFrame.current), [])
+
+    // ── The growing field (D-157) ──
+    // A hidden mirror with the field's width and type measures the text, so
+    // the field's own height only ever moves from its current value to the
+    // new one (a CSS transition), never through 'auto'. One line keeps the
+    // pill's 48px; up to three lines it grows upward; past that it scrolls.
+    const fit = useCallback(() => {
+        const el = inputRef.current
+        const mirror = measureRef.current
+        const pill = el?.closest('.ask-float__pill')
+        if (!el || !mirror || !pill) return
+        mirror.textContent = `${el.value}​` // a trailing newline still counts as a line
+        const style = getComputedStyle(el)
+        const lh = parseFloat(style.lineHeight) || 20
+        const pad = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0)
+        const lines = Math.max(1, Math.round((mirror.offsetHeight - pad) / lh))
+        const shown = Math.min(lines, MAX_LINES)
+        el.style.height = `${shown * lh + pad}px`
+        el.toggleAttribute('data-scroll', lines > MAX_LINES)
+        pill.dataset.lines = String(shown)
+    }, [])
+    useLayoutEffect(() => { fit() }, [value, fit])
+    useEffect(() => { writeDraft(value) }, [value])
+    // A new width (rotation, resize, a keyboard) can rewrap the text.
+    useEffect(() => {
+        const field = inputRef.current?.parentElement
+        if (!field || typeof ResizeObserver !== 'function') return undefined
+        let width = field.clientWidth
+        const ro = new ResizeObserver(() => {
+            if (field.clientWidth === width) return
+            width = field.clientWidth
+            fit()
+        })
+        ro.observe(field)
+        return () => ro.disconnect()
+    }, [fit])
+    // Enter sends and Shift+Enter breaks the line. Phone keyboards often
+    // report Enter only as the line break it inserts (keyCode 229), so the
+    // line break itself is caught too; a paste keeps its own newlines.
+    useEffect(() => {
+        const el = inputRef.current
+        if (!el) return undefined
+        const onBeforeInput = (event) => {
+            if (event.inputType !== 'insertLineBreak' && event.inputType !== 'insertParagraph') return
+            if (shiftEnterRef.current) { shiftEnterRef.current = false; return }
+            event.preventDefault()
+            if (event.isComposing || performance.now() - composeEndRef.current < COMPOSE_GRACE) return
+            el.form?.requestSubmit?.()
+        }
+        el.addEventListener('beforeinput', onBeforeInput)
+        return () => el.removeEventListener('beforeinput', onBeforeInput)
+    }, [])
+
     // The idle cycle: one timer, running only while the field is empty, not
     // focused, not hidden and motion is allowed. Each tick holds instead of
     // moving while the pill is hovered or the tab is hidden.
@@ -258,35 +369,67 @@ function FloatingAsk() {
         submitRef.current = now
         const question = pending
         setValue('')
-        const arrow = arrowRef.current
-        if (arrow && typeof arrow.animate === 'function' && !prefersReducedMotion()) {
-            arrow.animate(SEND_KEYFRAMES, { duration: DURATION.slow, easing: EASE_CSS })
+        if (!prefersReducedMotion()) {
+            // Restart cleanly if a previous send is still playing.
+            const play = (el, frames, options) => {
+                if (!el || typeof el.animate !== 'function') return
+                el.getAnimations().forEach((a) => a.cancel())
+                el.animate(frames, options)
+            }
+            play(arrowRef.current, SEND_KEYFRAMES, { duration: DURATION.slow, easing: EASE_CSS })
+            play(sendRef.current, PRESS_KEYFRAMES, { duration: DURATION.base, easing: EASE_CSS })
+            play(sweepRef.current, SWEEP_KEYFRAMES, { duration: DURATION.slow, easing: EASE_EXIT_CSS })
         }
+        returningRef.current = true
         // On touch, drop the keyboard first; the chat's own composer takes over,
         // and closing the chat must not pop this field's keyboard back up.
         if (!fine) inputRef.current?.blur()
         openChat(question || undefined)
     }
 
+    // The surface light follows the pointer along the pill (transform only,
+    // one write per frame).
+    const moveLight = (event) => {
+        if (event.pointerType === 'mouse' ? !fine : event.type !== 'pointerdown') return
+        const { clientX, currentTarget } = event
+        if (lightFrame.current) return
+        lightFrame.current = requestAnimationFrame(() => {
+            lightFrame.current = 0
+            const light = lightRef.current
+            if (!light) return
+            const x = clientX - currentTarget.getBoundingClientRect().left
+            light.style.transform = `translate3d(${Math.round(x)}px, 0, 0)`
+        })
+    }
+
     return (
         <div ref={rootRef} className="ask-float" data-hidden={hidden ? '' : undefined}>
             <form
                 className="ask-float__pill"
+                data-state={value.trim() ? 'filled' : 'empty'}
                 onSubmit={(event) => {
                     event.preventDefault()
                     ask()
                 }}
                 onPointerEnter={(event) => { if (event.pointerType === 'mouse') hoverRef.current = true }}
                 onPointerLeave={() => { hoverRef.current = false }}
+                onPointerMove={moveLight}
+                onPointerDown={moveLight}
             >
-                {/* The border beam (owner-approved): a soft highlight travelling the hairline. */}
-                <span className="ask-float__beam" aria-hidden="true" />
+                <span className="ask-float__surface" aria-hidden="true">
+                    <span ref={lightRef} className="ask-float__light" />
+                </span>
+                {/* The border beam (owner-approved, D-155): the travelling light, the
+                    focus outline and the submit sweep, all on the 1px ring. */}
+                <span className="ask-float__beam" aria-hidden="true">
+                    <span ref={sweepRef} className="ask-float__sweep" />
+                </span>
                 <MessageCircle className="ask-float__icon" size={18} strokeWidth={1.5} aria-hidden="true" />
                 <span className="ask-float__field">
-                    <input
+                    <textarea
                         ref={inputRef}
                         className="ask-float__input"
-                        type="text"
+                        rows={1}
                         name="question"
                         value={value}
                         onChange={(event) => setValue(event.target.value)}
@@ -298,9 +441,15 @@ function FloatingAsk() {
                         onTouchStart={prefetchChat}
                         onKeyDown={(event) => {
                             if (event.key === 'Escape') event.currentTarget.blur()
+                            if (event.key !== 'Enter') return
                             // Enter that commits an IME composition is not a send.
-                            if (event.key === 'Enter' && (event.nativeEvent.isComposing || event.keyCode === 229
-                                || performance.now() - composeEndRef.current < COMPOSE_GRACE)) event.preventDefault()
+                            if (event.nativeEvent.isComposing || event.keyCode === 229) return
+                            // Shift+Enter: a new line (the line break goes through).
+                            if (event.shiftKey) { shiftEnterRef.current = true; return }
+                            event.preventDefault()
+                            // Safari sends Enter right after an IME commit.
+                            if (performance.now() - composeEndRef.current < COMPOSE_GRACE) return
+                            event.currentTarget.form?.requestSubmit?.()
                         }}
                         placeholder={ASK_PLACEHOLDER}
                         aria-label="Ask anything about Gaurav"
@@ -309,12 +458,15 @@ function FloatingAsk() {
                         maxLength={500}
                         tabIndex={off ? -1 : undefined}
                     />
+                    {/* Measures the text for the field's height (D-157). */}
+                    <span ref={measureRef} className="ask-float__measure" aria-hidden="true" />
                     {/* The suggestion layer: never the field's value, never read out. */}
                     <span ref={hintRef} className="ask-float__hint" data-show={showHint ? '' : undefined} aria-hidden="true">
                         {hint}
                     </span>
                 </span>
                 <button
+                    ref={sendRef}
                     type="submit"
                     className="ask-float__send"
                     aria-label={pending && !value.trim() ? `Ask: ${pending}` : 'Ask'}

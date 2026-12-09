@@ -27,6 +27,7 @@ import LineMask from '../components/LineMask'
 import HeroName from '../components/home/HeroName'
 import HeroLive from '../components/home/HeroLive'
 import SupportLink from '../components/support/SupportLink'
+import NeuralField from '../components/home/NeuralField'
 import WorkPeek from '../components/home/WorkPeek'
 import HoverPreview from '../components/ui/HoverPreview'
 import { usePointerParallax } from '../hooks/usePointerParallax'
@@ -139,6 +140,7 @@ function Home() {
                         </p>
                         <HeroLive />
                         <SupportLink className="hero-support" note="Help me keep building and sharing." />
+                        <NeuralField heroRef={heroRef} />
                         <div className="home-hero__actions">
                             <Button to="/projects" arrow>View projects</Button>
                             <Button to="/services" variant="secondary">Book a service</Button>

@@ -45,6 +45,7 @@ import FilterDisclosure from '../components/FilterDisclosure'
 import LineMask from '../components/LineMask'
 import HoverPreview from '../components/ui/HoverPreview'
 import { Button, Input, RowArrow, TextLink } from '../components/ui'
+import AskAbout from '../components/chat/AskAbout'
 import './Projects.css'
 
 const SEO = staticSeo('/projects')
@@ -81,7 +82,7 @@ function ProjectRow({ project, compact, onEnter, onFocusRow, onBlurRow, onActiva
     const titleRef = useRef(null)
     const extra = project.techStack.length - STACK_SHOWN
     return (
-        <li>
+        <li className="pj-item">
             <Link
                 to={`/projects/${project.slug}`}
                 className={`pj-row row-live${compact ? ' pj-row--compact' : ''}`}
@@ -106,6 +107,8 @@ function ProjectRow({ project, compact, onEnter, onFocusRow, onBlurRow, onActiva
                 </span>
                 <RowArrow className="pj-row__arrow" />
             </Link>
+            {/* Beside the row, not inside its link (D-156). */}
+            <AskAbout path={`/projects/${project.slug}`} label={project.title} kind="project" variant="row" className="pj-item__ask" />
         </li>
     )
 }
@@ -218,7 +221,10 @@ function Projects() {
     const onBlurRow = useCallback(() => previewRef.current?.hide(), [])
 
     const onMove = useCallback((event) => {
-        if (event.pointerType === 'mouse') previewRef.current?.move(event.clientX, event.clientY)
+        if (event.pointerType !== 'mouse') return
+        // Over a row's "Ask" (D-156) the preview of the case study steps aside.
+        if (event.target.closest?.('.pj-item__ask')) previewRef.current?.hide()
+        else previewRef.current?.move(event.clientX, event.clientY)
     }, [])
 
     const onLeave = useCallback(() => previewRef.current?.hide(), [])

@@ -96,6 +96,26 @@ html.chat-open:has(.chat--out) .ask-float {
 }
 .chat__bar-actions { display: flex; gap: 8px; }
 
+/* What the chat is about (D-156): "About Kanoon-Mate · Clear" in place of the
+   note. The name keeps one line and ellipsises; Clear returns to the whole site. */
+.chat__context {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: rgb(var(--muted));
+  font: 400 13px/1 var(--font-sans);
+}
+.chat__context-label { flex: none; }
+.chat__context-name {
+  min-width: 0;
+  overflow: hidden;
+  color: rgb(var(--paper));
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chat__context-clear { flex: none; font-size: 13px; }
+
 .chat-text-btn {
   display: inline-flex;
   align-items: center;

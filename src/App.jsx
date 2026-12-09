@@ -285,12 +285,15 @@ function App() {
     }, [])
 
     // Chat: mounted on first open (the chunk was prefetched on intent).
-    const [chat, setChat] = useState({ mounted: false, open: false, question: '', opener: null })
+    const [chat, setChat] = useState({ mounted: false, open: false, question: '', context: null, opener: null, opened: 0 })
     useEffect(() => {
         const onOpen = (event) => setChat({
             mounted: true,
             open: true,
             question: event.detail?.question || '',
+            context: event.detail?.context || null,
+            // Each open is new: the chat re-reads its context even if it was already open.
+            opened: Date.now(),
             opener: document.activeElement instanceof HTMLElement ? document.activeElement : null,
         })
         window.addEventListener(OPEN_CHAT_EVENT, onOpen)
@@ -339,7 +342,7 @@ function App() {
                 ) : null}
                 {chat.mounted ? (
                     <Suspense fallback={null}>
-                        <ChatSurface open={chat.open} question={chat.question} onClose={closeChat} returnFocusTo={chat.opener} />
+                        <ChatSurface open={chat.open} question={chat.question} context={chat.context} opened={chat.opened} onClose={closeChat} returnFocusTo={chat.opener} />
                     </Suspense>
                 ) : null}
                 <NetworkStatusBanner />

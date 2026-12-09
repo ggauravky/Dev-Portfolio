@@ -568,21 +568,26 @@
     opacity var(--dur-fast) cubic-bezier(0.7, 0, 0.84, 0);
 }
 .ask-float__pill {
+  /* The field's line box (D-157): one line is 46px inside the 1px hairline. */
+  --ask-lh: 20px;
+  --ask-pad: 13px;
   position: relative;
   isolation: isolate;
   pointer-events: auto;
   display: flex;
-  align-items: center;
+  /* Growing upward, the mark and the send disc stay on the last line. */
+  align-items: flex-end;
   gap: 10px;
   width: min(100%, 440px);
-  height: 48px;
+  min-height: 48px;
   /* 1px right padding: the send button's 44px box then centres its 36px disc
      5px from the inner edge on the right, as it is above and below. */
   padding: 0 1px 0 16px;
   border: 1px solid rgb(var(--rule));
   border-radius: 24px; /* design-allow: the floating Ask pill (D-141) */
-  /* Depth without glow: a near-opaque raised surface, a 1px top light and a
-     1px bottom shade inside the hairline, then the low float shadow. */
+  /* Depth without glow: a raised surface, a 1px top light and a 1px bottom
+     shade inside the hairline, then the low float shadow (neutral, never
+     coloured). */
   background: rgb(var(--ink-raised) / 0.97);
   box-shadow:
     inset 0 1px 0 rgb(var(--paper) / 0.05),
@@ -592,9 +597,24 @@
   font: 400 15px/1 var(--font-sans);
   text-align: left;
   cursor: text;
-  transition: border-color var(--dur-base) var(--ease-out);
+  transition:
+    border-color var(--dur-hover-out) var(--ease-enter),
+    border-radius var(--dur-base) var(--ease-out);
 }
-/* The surface lifts a shade on hover and focus: an overlay's opacity, not a
+/* Two or three lines: the ends ease from a full round to a softer 20px, so
+   a taller pill does not turn into a capsule (D-157). */
+.ask-float__pill:is([data-lines='2'], [data-lines='3']) { border-radius: 20px; } /* design-allow: the floating Ask pill grown (D-157) */
+/* Controlled translucency (D-155, owner-approved for this pill only): where
+   the browser can blur what scrolls beneath, the surface lets a little of the
+   page through; elsewhere it stays near-opaque. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { /* design-allow: Ask pill translucency (D-155) */
+  .ask-float__pill {
+    background: rgb(var(--ink-raised) / 0.92);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1); /* design-allow: Ask pill translucency (D-155) */
+    backdrop-filter: blur(14px) saturate(1.1); /* design-allow: Ask pill translucency (D-155) */
+  }
+}
+/* Hover and focus lift the surface a shade: an overlay's opacity, not a
    repainted background. */
 .ask-float__pill::before {
   content: '';
@@ -605,18 +625,61 @@
   background: rgb(var(--paper) / 0.035);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--dur-base) var(--ease-out);
+  transition: opacity var(--dur-hover-out) var(--ease-enter);
+}
+/* The deeper float shadow for hover: a second, softer layer faded in, so the
+   shadow itself is never animated. */
+.ask-float__pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.28), 0 18px 44px rgb(0 0 0 / 0.42); /* design-allow: Ask pill hover depth, neutral (D-155) */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-hover-out) var(--ease-enter);
 }
 .ask-float[data-hidden] .ask-float__pill { pointer-events: none; }
-/* Focus is the hairline turning accent (the ⌘K precedent, D-024). */
-.ask-float__pill:focus-within { border-color: rgb(var(--accent)); outline: none; }
+.ask-float__pill:focus-within { outline: none; }
 .ask-float__pill:focus-within::before { opacity: 1; }
 
-/* The border beam (owner-approved, chat-pill motion): a soft lime-white
-   highlight travelling the whole rounded hairline, one lap every 6 s. The
-   ring is a mask over the 1px border; the highlight is a short strip moved
-   along the ring's own rounded rect with offset-distance (constant speed on
-   the straights and the ends, and 100% meets 0% with no jump). */
+/* Surface light (fine pointers, and under a finger while pressed): a soft
+   paper light inside the pill that follows the pointer along the pill. It is
+   moved with transform only (FloatingAsk writes its x), clipped to the pill. */
+.ask-float__surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ask-float__light {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 220px;
+  height: 220px;
+  margin: -110px 0 0 -110px;
+  background: radial-gradient(closest-side, rgb(var(--paper) / 0.06), rgb(var(--paper) / 0)); /* design-allow: Ask pill surface light (D-155) */
+  opacity: 0;
+  transform: translate3d(220px, 0, 0);
+  transition:
+    opacity var(--dur-hover-out) var(--ease-enter),
+    transform var(--dur-base) var(--ease-out);
+}
+/* Typing is calm: the light steps back while the field has words in it. */
+.ask-float__pill[data-state='filled'] .ask-float__light { opacity: 0 !important; }
+
+/* The border beam (D-155 refines the owner-approved beam). A 1px ring masked
+   to the hairline holds three layers:
+   - the travelling beam (::after): a lime tail fading in behind a lime-white
+     head, one lap every 7 s at constant speed (offset-distance along the
+     ring's own rounded rect, so corners take no longer and 100% meets 0%);
+   - the focus outline (::before): the whole ring in accent, faded in as the
+     beam fades out, so the moving light settles into a still outline;
+   - the submit sweep (.ask-float__sweep): one quick lap, played by script. */
 .ask-float__beam {
   position: absolute;
   inset: -1px;
@@ -625,64 +688,133 @@
   overflow: hidden;
   border-radius: inherit;
   pointer-events: none;
-  opacity: 0.55;
-  transition: opacity var(--dur-slow) var(--ease-out);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); /* design-allow: border-beam ring mask */
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); /* design-allow: border-beam ring mask */
 }
-.ask-float__beam::after {
+.ask-float__beam::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--accent) / 0.55);
+  opacity: 0;
+  transition: opacity var(--dur-hover-out) var(--ease-enter);
+}
+.ask-float__beam::after,
+.ask-float__sweep {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
-  width: 112px;
+  width: 132px;
   height: 24px;
   offset-path: rect(0 auto auto 0 round 24px);
+}
+.ask-float__pill:is([data-lines='2'], [data-lines='3']) .ask-float__beam::after,
+.ask-float__pill:is([data-lines='2'], [data-lines='3']) .ask-float__sweep {
+  offset-path: rect(0 auto auto 0 round 20px);
   offset-anchor: 100% 50%;
   offset-rotate: auto;
-  background: linear-gradient(90deg, transparent, rgb(var(--accent) / 0.35) 55%, rgb(var(--accent) / 0.8) 85%, rgb(var(--paper))); /* design-allow: border-beam highlight (owner-approved) */
-  animation: ask-beam 6s linear infinite;
+}
+.ask-float__beam::after {
+  /* Tail to head: nothing, a faint lime, a stronger lime, then a short
+     lime-white head 2px long. */
+  background: linear-gradient(90deg, rgb(var(--accent) / 0) 0%, rgb(var(--accent) / 0.16) 40%, rgb(var(--accent) / 0.62) 80%, color-mix(in srgb, rgb(var(--accent)) 45%, rgb(var(--paper))) 96%, rgb(var(--paper)) 100%); /* design-allow: border-beam highlight (owner-approved, D-155) */
+  opacity: 0.6;
+  animation: ask-beam 7s linear infinite;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+.ask-float__sweep {
+  width: 96px;
+  background: linear-gradient(90deg, rgb(var(--paper) / 0), rgb(var(--paper) / 0.5) 70%, rgb(var(--paper))); /* design-allow: Ask pill submit sweep (D-155) */
+  opacity: 0;
 }
 @keyframes ask-beam { /* design-allow: border-beam travel along its motion path (offset-distance) */
   from { offset-distance: 0%; }
   to { offset-distance: 100%; }
 }
-/* While focused the whole hairline is accent, so the beam steps aside. */
-.ask-float__pill:focus-within .ask-float__beam { opacity: 0; }
+/* Focus and typing: the beam fades and holds where it is, the ring settles
+   into a still accent outline. On blur the beam carries on from there. */
+.ask-float__pill:focus-within .ask-float__beam::before { opacity: 1; transition-duration: var(--dur-slow); }
+.ask-float__pill:focus-within .ask-float__beam::after { opacity: 0; animation-play-state: paused; }
+/* While one suggestion hands over to the next, the beam dims, so two things
+   never move brightly at once (D-151). */
+.ask-float__pill[data-hint-moving] .ask-float__beam::after { opacity: 0.32; }
 .ask-float[data-hidden] .ask-float__beam::after { animation-play-state: paused; }
 @supports not (offset-path: rect(0 auto auto 0 round 1px)) {
-  .ask-float__beam { display: none; }
+  .ask-float__beam::after,
+  .ask-float__sweep { display: none; }
 }
 
-/* The icon is still: the cycling suggestion is the pill's idle life now
-   (D-151), so its old idle tilt was retired to keep Home at three ambient
-   moments. It still lifts 1px on hover and focus. */
+/* The chat mark: still at rest (the cycling suggestion is the pill's idle
+   life, D-151). Hover tips it up a little; focus straightens it and turns it
+   accent, as the ring does. */
 .ask-float__icon {
   flex: none;
+  /* Centred on the last line: (46 - 18) / 2. */
+  margin-bottom: 14px;
   color: rgb(var(--paper));
-  transition: translate var(--dur-base) var(--ease-out);
+  transition:
+    translate var(--dur-hover-out) var(--ease-enter),
+    rotate var(--dur-hover-out) var(--ease-enter),
+    color var(--dur-hover-out) var(--ease-enter);
 }
-.ask-float__pill:focus-within .ask-float__icon { translate: 0 -1px; }
+.ask-float__pill:focus-within .ask-float__icon {
+  color: rgb(var(--accent));
+  translate: 0 -1px;
+  rotate: 0deg;
+  transition-duration: var(--dur-hover-in);
+  transition-timing-function: var(--ease-out);
+}
 
 /* The field and its suggestion layer share one box, so changing suggestions
-   can never change the pill's size. */
+   can never change the pill's size; only the visitor's own lines do. */
 .ask-float__field {
   position: relative;
   flex: 1;
+  align-self: stretch;
   min-width: 0;
-  height: 100%;
   overflow: hidden;
 }
+/* One to three lines (FloatingAsk sets the height from the measure below),
+   then it scrolls inside. The height eases between line counts. */
 .ask-float__input {
+  display: block;
   width: 100%;
   min-width: 0;
-  height: 100%;
+  height: calc(var(--ask-lh) + 2 * var(--ask-pad));
+  min-height: 0;
+  margin: 0;
+  padding: var(--ask-pad) 0;
   border: 0;
   background: transparent;
   color: rgb(var(--paper));
   font: inherit;
+  line-height: var(--ask-lh);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  resize: none;
+  overflow-y: hidden;
   outline: none;
+  caret-color: rgb(var(--accent));
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--rule)) transparent;
+  transition: height var(--dur-base) var(--ease-out);
+}
+.ask-float__input[data-scroll] { overflow-y: auto; }
+/* The text measure: the field's width, type and wrapping, never seen. */
+.ask-float__measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: var(--ask-pad) 0;
+  font: inherit;
+  line-height: var(--ask-lh);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  visibility: hidden;
+  pointer-events: none;
 }
 /* The native placeholder stays for assistive tech and no-JS reads; the
    suggestion layer draws the visible words. */
@@ -694,41 +826,42 @@
    read as a hint of what Enter would ask. */
 .ask-float__hint {
   position: absolute;
-  top: 50%;
+  top: var(--ask-pad);
   left: 0;
   right: 0;
   overflow: hidden;
   color: rgb(var(--muted));
-  line-height: 1.25;
+  line-height: var(--ask-lh);
   white-space: nowrap;
   text-overflow: ellipsis;
-  transform: translateY(-50%);
   pointer-events: none;
   visibility: hidden;
   transition: opacity var(--dur-base) var(--ease-out);
 }
 .ask-float__hint[data-show] { visibility: visible; }
 .ask-float__field:focus-within .ask-float__hint { opacity: 0.6; }
-/* While one suggestion hands over to the next, the beam dims so two things
-   never move brightly at once. */
-.ask-float__pill[data-hint-moving] .ask-float__beam { opacity: 0.3; }
 /* 16px on touch screens: below that iOS zooms the page when the field gets focus. */
 @media (hover: none), (pointer: coarse) {
+  .ask-float__pill { --ask-lh: 22px; --ask-pad: 12px; }
   .ask-float__input,
+  .ask-float__measure,
   .ask-float__hint { font-size: 16px; }
 }
 
-/* The one action: a small lime disc with an ink arrow. The button is the
-   site's 44px touch target (index.css gives every button min 44 × 44); the
-   visible disc is 36px, drawn centred inside it. Sizing the button itself to
-   36px let that global minimum stretch it to 44 × 44 with an 18px radius, so
-   it filled the 46px inner height (1px above and below) and sat 6px off the
-   right edge. Now the gap around the disc is 5px on all three sides. */
+/* The one action. The button is the site's 44px touch target (index.css gives
+   every button min 44 x 44); the visible disc is 36px, drawn centred inside
+   it, 5px from the pill's inner edge above, below and to the right.
+   Two discs share that spot (D-155):
+   - empty field: a quiet disc, a faint paper fill and hairline with a lime
+     arrow. It still asks the suggestion on screen, or opens the chat;
+   - words typed (ready to send): the lime disc with an ink arrow fades and
+     grows in over it, and the arrow stands 1px higher. */
 .ask-float__send {
   position: relative;
   isolation: isolate;
   display: inline-flex;
   flex: none;
+  margin-bottom: 1px; /* the last line: (46 - 44) / 2 */
   align-items: center;
   justify-content: center;
   width: 44px;
@@ -737,37 +870,101 @@
   border: 0;
   border-radius: 50%; /* design-allow: the Ask pill's send disc (D-141) */
   background: transparent;
-  color: rgb(var(--ink));
+  color: rgb(var(--accent));
   cursor: pointer;
-  transition: transform var(--dur-base) var(--ease-out);
+  transition:
+    transform var(--dur-release) var(--ease-enter),
+    color var(--dur-base) var(--ease-out);
 }
-.ask-float__send::before {
+.ask-float__send::before,
+.ask-float__send::after {
   content: '';
   position: absolute;
   inset: 4px;
-  z-index: -1;
   border-radius: 50%; /* design-allow: the Ask pill's send disc (D-141) */
-  background: rgb(var(--accent));
-  transition: background-color var(--dur-base) var(--ease-out);
+  pointer-events: none;
 }
-.ask-float__send svg { transition: transform var(--dur-base) var(--ease-out); }
+.ask-float__send::before {
+  z-index: -2;
+  background: rgb(var(--paper) / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(var(--paper) / 0.1); /* a hairline, not a shadow */
+  transition: background-color var(--dur-hover-out) var(--ease-enter);
+}
+.ask-float__send::after {
+  z-index: -1;
+  background: rgb(var(--accent));
+  opacity: 0;
+  transform: scale(0.72);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-slow) var(--ease-enter),
+    background-color var(--dur-hover-out) var(--ease-enter);
+}
+.ask-float__send svg {
+  transition: transform var(--dur-hover-out) var(--ease-enter);
+}
+.ask-float__pill[data-state='filled'] .ask-float__send { color: rgb(var(--ink)); }
+.ask-float__pill[data-state='filled'] .ask-float__send::after { opacity: 1; transform: scale(1); }
+.ask-float__pill[data-state='filled'] .ask-float__send svg { transform: translate3d(0, -1px, 0); }
+/* Press: compresses fast and the arrow pre-lifts; release springs back
+   slower (the base rule's --dur-release). Works for touch and mouse. */
 .ask-float__send:active {
   transform: scale(0.9);
-  transition-duration: var(--dur-fast);
+  transition-duration: var(--dur-press-in);
+  transition-timing-function: var(--ease-out);
+}
+.ask-float__send:active svg {
+  transform: translate3d(0, -3px, 0);
+  transition-duration: var(--dur-press-in);
 }
 .ask-float__send:focus-visible { outline: 2px solid rgb(var(--paper)); outline-offset: -2px; } /* hugs the disc: 2px outside it, inside the pill */
 
+/* Hover (fine pointers): in at --dur-hover-in with --ease-out, out over the
+   longer --dur-hover-out with the soft settle (base rules), so a quick pass
+   never snaps. */
 @media (hover: hover) and (pointer: fine) {
-  .ask-float__pill:hover { border-color: rgb(var(--paper) / 0.16); }
-  .ask-float__pill:focus-within:hover { border-color: rgb(var(--accent)); }
-  .ask-float__pill:hover::before { opacity: 1; }
-  .ask-float__pill:hover .ask-float__beam { opacity: 0.9; }
-  .ask-float__pill:focus-within:hover .ask-float__beam { opacity: 0; }
-  .ask-float__pill:hover .ask-float__icon { translate: 0 -1px; }
-  .ask-float__send:hover { transform: scale(1.05); }
-  .ask-float__send:hover::before { background: color-mix(in srgb, rgb(var(--accent)) 82%, rgb(var(--paper))); }
-  .ask-float__send:hover svg { transform: translate3d(0, -2px, 0); }
-  .ask-float__send:hover:active { transform: scale(0.9); }
+  .ask-float__pill:hover {
+    border-color: rgb(var(--paper) / 0.16);
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
+  .ask-float__pill:hover::before,
+  .ask-float__pill:hover::after,
+  .ask-float__pill:hover .ask-float__light {
+    opacity: 1;
+    transition-duration: var(--dur-hover-in), var(--dur-base);
+    transition-timing-function: var(--ease-out);
+  }
+  .ask-float__pill:hover .ask-float__beam::after { opacity: 0.95; }
+  .ask-float__pill:focus-within:hover .ask-float__beam::after { opacity: 0; }
+  .ask-float__pill[data-hint-moving]:hover .ask-float__beam::after { opacity: 0.5; }
+  .ask-float__pill:hover .ask-float__icon {
+    translate: 0 -1px;
+    rotate: -8deg;
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
+  .ask-float__pill:focus-within:hover .ask-float__icon { rotate: 0deg; }
+  .ask-float__send:hover {
+    transform: scale(1.06);
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
+  .ask-float__send:hover::before { background-color: rgb(var(--paper) / 0.1); transition-duration: var(--dur-hover-in); }
+  .ask-float__send:hover::after { background-color: color-mix(in srgb, rgb(var(--accent)) 84%, rgb(var(--paper))); }
+  .ask-float__send:hover svg { transform: translate3d(0, -2px, 0); transition-duration: var(--dur-hover-in); }
+  .ask-float__send:hover:active { transform: scale(0.9); transition-duration: var(--dur-press-in); }
+  .ask-float__send:hover:active svg { transform: translate3d(0, -3px, 0); }
+}
+
+/* Touch: no hover, so a press answers instead. The surface lifts and the
+   light gathers under the finger while it is down. */
+@media (hover: none) {
+  .ask-float__pill:active::before,
+  .ask-float__pill:active .ask-float__light {
+    opacity: 1;
+    transition-duration: var(--dur-press-in);
+  }
 }
 
 /* === Wide layout === */
@@ -796,8 +993,11 @@
   .ask-float *,
   .ask-float *::before,
   .ask-float *::after { transition: none !important; animation: none !important; }
-  /* No travelling beam: a parked highlight would read as a stray mark. */
-  .ask-float__beam { display: none; }
+  /* No travelling beam (a parked highlight would read as a stray mark), no
+     sweep, no moving light. The still focus outline stays. */
+  .ask-float__beam::after,
+  .ask-float__sweep,
+  .ask-float__surface { display: none; }
   .chrome-action:active,
   .chrome-burger:active { transform: none; }
 }

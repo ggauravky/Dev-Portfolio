@@ -106,6 +106,8 @@ function caseHeader(project) {
         + `<p class="case-kicker">${esc(caseKicker(project))}</p>`
         + `<h1 class="case-title">${esc(project.title)}</h1>`
         + `<p class="case-lede">${esc(projectSummary(project))}</p>`
+        // AskAbout (D-156), drawn before JS so nothing moves when it mounts.
+        + '<p class="case-ask"><button type="button" class="ask-about ask-about--inline"><svg class="ask-about__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span class="ask-about__label">Ask about this project</span></button></p>'
         + actions
         + `</div>${frontis}</header></main>`
 }
@@ -156,7 +158,9 @@ function articleHeader(blog) {
         + `<p class="page-rail ar-head__rail">${rail}</p>`
         + `<div class="page-main"><h1 class="ar-title">${esc(blog.title)}</h1>`
         + `<p class="pg-lede">${esc(blog.subtitle || blog.excerpt)}</p>`
-        + `<p class="ar-byline">${esc(blog.author)}</p></div></header>`
+        + `<p class="ar-byline">${esc(blog.author)}</p>`
+        + (blog.contentType === 'structured' && blog.status === 'published' ? '<p class="ar-ask"><button type="button" class="ask-about ask-about--inline"><svg class="ask-about__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span class="ask-about__label">Ask about this article</span></button></p>' : '')
+        + '</div></header>'
         + `${figure}</article></main>`
 }
 

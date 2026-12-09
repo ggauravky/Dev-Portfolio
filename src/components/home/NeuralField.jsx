@@ -214,14 +214,13 @@ function NeuralField({ heroRef }) {
         }
 
         // After the page settles: never competes with the first paint or LCP.
-        const idle = window.requestIdleCallback
-            ? window.requestIdleCallback(start, { timeout: 1500 })
-            : window.setTimeout(start, 600)
+        const ric = typeof window.requestIdleCallback === 'function'
+        const idle = ric ? window.requestIdleCallback(start, { timeout: 1500 }) : window.setTimeout(start, 600)
 
         return () => {
             alive = false
-            if (window.cancelIdleCallback) window.cancelIdleCallback(idle)
-            window.clearTimeout(idle)
+            if (ric) window.cancelIdleCallback(idle)
+            else window.clearTimeout(idle)
             cancelAnimationFrame(frame)
             ro?.disconnect()
             io?.disconnect()

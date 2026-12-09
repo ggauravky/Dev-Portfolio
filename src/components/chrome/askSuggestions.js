@@ -56,7 +56,17 @@ const BY_ROUTE = [
         },
     },
     {
-        match: (path) => path === '/services' || path.startsWith('/services/'),
+        // A service page: the page itself is the context (D-156), so "this
+        // service" is answered from that service's own record.
+        match: (path) => /^\/services\/[^/]+$/.test(path),
+        list: [
+            'What does this service include?', // page context: the service record
+            'What does this service cost?', // page context: the service record
+            'Which service fits my project?', // kb: services + hiring summaries (D-112)
+        ],
+    },
+    {
+        match: (path) => path === '/services',
         list: [
             'What is the cheapest service?', // structured: services cheapest
             'Which service fits my project?', // kb: services + hiring summaries (D-112)
@@ -88,7 +98,16 @@ const BY_ROUTE = [
         ],
     },
     {
-        match: (path) => path === '/blog' || path.startsWith('/blog/'),
+        // An article: answered from the article being read (D-156).
+        match: (path) => /^\/blog\/[^/]+$/.test(path),
+        list: [
+            'Summarize this article', // page context: the article's sections
+            'What are the key ideas here?', // page context
+            'What trade-offs does this article discuss?', // page context
+        ],
+    },
+    {
+        match: (path) => path === '/blog',
         list: [
             'How does he debug hard bugs?', // kb: q013 (supporting)
             'What is his specialization?', // faq q008 (alternate)

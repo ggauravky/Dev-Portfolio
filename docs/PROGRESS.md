@@ -3,6 +3,16 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Context-aware assistant, "Ask about this" and the growing pill (2026-12-09, D-156..D-157): built on `feat/interactive-enhancements`, uncommitted, awaiting the owner's review
+- Server: `lib/chat/pageContext.js` (page validation and fit), router/handler/evidence/store changes, `scripts/chat-context.test.mjs` (12 tests). Client: `chatContext.js`, `AskAbout.jsx`, the context in ChatSurface (bar, starters, `page` in `streamChat`), article and service hints, rows on Projects, case-study and article headers (also in `scripts/route-shells.js`; `vercel.json` CSP hash updated), and the textarea pill.
+- Checked with real model answers through the local harness (in-memory store): the IRCTC article ("Explain the load balancing architecture" grounded in it, with citations), switching from the article to a project and between projects without carry-over, and global questions on /about. Pill: 1–3 lines, scroll past 3, Shift+Enter and Enter, one send, reset. Mobile 375: icon-only row action, context bar, CLS 0 on a case study.
+- Gates: build (CSP and seo-check) pass, check:design pass, test:chat 183/183, test:blog pass, git diff --check clean.
+
+## Interactive enhancements and Ask pill craft (2026-12-09, D-151..D-155): built on `feat/interactive-enhancements`, uncommitted, awaiting the owner's review
+- Dynamic Ask placeholder (`askSuggestions.js`, FloatingAsk), global scroll progress (`ScrollProgress`), project preview captions and the Home tap peek (`WorkPeek`), the hero neural field (`NeuralField`, plus the shell placeholder in `index.html`), and the Ask pill's beam, states, surface light and send/return motion (TopChrome.css).
+- Checked at 1440, 1024, 768 (touch) and 375 (touch), and under reduced motion. The hidden tab pauses the beam. Production preview: CLS 0 on Home at 375 with 4× CPU.
+- Gates: build (CSP and seo-check) pass, check:design pass, test:chat 171/171, test:blog 15/15, git diff --check clean.
+
 ## Living UI: premium motion and micro-interactions (2026-12-08, D-148): built on `feat/living-ui`, uncommitted, awaiting the owner's review
 - Foundations: `INTERACT`/`AMBIENT` tokens (motion.js + index.css), `src/lib/ambient.js` (offscreen / hidden-tab pause), `LiveDot`, `RowArrow` + `sendArrow`, `.row-live`/`.row-underline`, asymmetric TextLink and Button states, `--danger` tokens, `createSpring2D.configure`.
 - Areas: hero parallax, breathing live dots, project/work/note/case-next/services/skills/blog rows, Journey milestones, reading bar, TOC tick, diagram dialog, Contact field and send states, Resume and back-to-top arrows, palette plate, toasts, skeleton wave, LazyImage settle (and a local error placeholder instead of via.placeholder.com). Ask pill surface 0.94 → 0.97 for legibility.
