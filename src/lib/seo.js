@@ -239,6 +239,12 @@ export const STATIC = {
         title: 'Contact — Gaurav Kumar Yadav',
         description: 'Contact Gaurav Kumar Yadav about internships, entry-level roles, freelance projects or collaborations. Python, AI/ML and web developer based in Lucknow, India.',
     },
+    '/recruiter': {
+        name: 'Recruiter view',
+        page: 'ProfilePage',
+        title: 'Recruiter view — Gaurav Kumar Yadav',
+        description: 'Recruiter view of Gaurav Kumar Yadav: full-stack and AI/ML developer, BCA at BBDU Lucknow. Experience, selected projects, skills, education and resume.',
+    },
     '/updates': {
         name: 'Updates',
         title: 'Updates and changelog — Gaurav Kumar Yadav',

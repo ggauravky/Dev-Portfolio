@@ -1,0 +1,1385 @@
+{
+  "/images/blogs/blog1.png": {
+    "hash": "9add35ecda2ac6ec39a5134756ad43b2b4ef9963",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "blog1-480.webp",
+      "blog1-480.avif",
+      "blog1-768.webp",
+      "blog1-768.avif",
+      "blog1-1200.webp",
+      "blog1-1200.avif",
+      "blog1-1200.png"
+    ]
+  },
+  "/images/blogs/blog2.png": {
+    "hash": "e3cb079dcbda167526735c851bb6a52498978503",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "blog2-480.webp",
+      "blog2-480.avif",
+      "blog2-768.webp",
+      "blog2-768.avif",
+      "blog2-1200.webp",
+      "blog2-1200.avif",
+      "blog2-1200.png"
+    ]
+  },
+  "/images/blogs/blog3.png": {
+    "hash": "7f303602253d45433bbb92ab35cf62562085743c",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "blog3-480.webp",
+      "blog3-480.avif",
+      "blog3-768.webp",
+      "blog3-768.avif",
+      "blog3-1200.webp",
+      "blog3-1200.avif",
+      "blog3-1200.png"
+    ]
+  },
+  "/images/blogs/blog4.png": {
+    "hash": "ac44893b9956846604f7c03854080d45dc0086fa",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "blog4-480.webp",
+      "blog4-480.avif",
+      "blog4-768.webp",
+      "blog4-768.avif",
+      "blog4-1200.webp",
+      "blog4-1200.avif",
+      "blog4-1200.png"
+    ]
+  },
+  "/images/blogs/blog5.png": {
+    "hash": "69c99607784605ded6a0444e6ebc8a28f2474f9e",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "blog5-480.webp",
+      "blog5-480.avif",
+      "blog5-768.webp",
+      "blog5-768.avif",
+      "blog5-1200.webp",
+      "blog5-1200.avif",
+      "blog5-1200.png"
+    ]
+  },
+  "/images/blogs/blog6.png": {
+    "hash": "449de52324eb9c08b2db92afc7f29758a4181299",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "blog6-480.webp",
+      "blog6-480.avif",
+      "blog6-768.webp",
+      "blog6-768.avif",
+      "blog6-1200.webp",
+      "blog6-1200.avif",
+      "blog6-1200.png"
+    ]
+  },
+  "/images/blogs/blog7.png": {
+    "hash": "363ec45f0850225bc54910bbf166b0dec5b88416",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "blog7-480.webp",
+      "blog7-480.avif",
+      "blog7-768.webp",
+      "blog7-768.avif",
+      "blog7-1200.webp",
+      "blog7-1200.avif",
+      "blog7-1200.png"
+    ]
+  },
+  "/images/blogs/build1.jpg": {
+    "hash": "7bd4ecffb22c8c0b8b6cfd91dc79062b1ee00a1e",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "build1-480.webp",
+      "build1-480.avif",
+      "build1-768.webp",
+      "build1-768.avif",
+      "build1-1200.webp",
+      "build1-1200.avif"
+    ]
+  },
+  "/images/blogs/build2.jpg": {
+    "hash": "e41f143fd70b278896d5d62500085d56d7f147be",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "build2-480.webp",
+      "build2-480.avif",
+      "build2-768.webp",
+      "build2-768.avif",
+      "build2-1200.webp",
+      "build2-1200.avif"
+    ]
+  },
+  "/images/blogs/build3.jpg": {
+    "hash": "807a628d1bfc4ff9e6f3819b2fa9b76921e497c1",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "build3-480.webp",
+      "build3-480.avif",
+      "build3-768.webp",
+      "build3-768.avif",
+      "build3-1200.webp",
+      "build3-1200.avif"
+    ]
+  },
+  "/images/blogs/build4.jpg": {
+    "hash": "fb1105ecb7f689ff32ef60873f8fa81ee46a2410",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "build4-480.webp",
+      "build4-480.avif",
+      "build4-768.webp",
+      "build4-768.avif",
+      "build4-1200.webp",
+      "build4-1200.avif"
+    ]
+  },
+  "/images/blogs/build5.jpg": {
+    "hash": "de32361ba5869ee85e69238ddecbd8f57052e1fd",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "build5-480.webp",
+      "build5-480.avif",
+      "build5-768.webp",
+      "build5-768.avif",
+      "build5-1200.webp",
+      "build5-1200.avif"
+    ]
+  },
+  "/images/blogs/build6.jpg": {
+    "hash": "23103f213d474ef9662dd30c85e9fb517a8dbdb2",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "build6-480.webp",
+      "build6-480.avif",
+      "build6-768.webp",
+      "build6-768.avif",
+      "build6-1200.webp",
+      "build6-1200.avif"
+    ]
+  },
+  "/images/blogs/cy1.jpg": {
+    "hash": "b490157323cb83b6be781e259f24d0d205477e02",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "cy1-480.webp",
+      "cy1-480.avif",
+      "cy1-768.webp",
+      "cy1-768.avif",
+      "cy1-1200.webp",
+      "cy1-1200.avif"
+    ]
+  },
+  "/images/blogs/cy2.jpg": {
+    "hash": "b2f60731f73421e18e32ee2164c9cc5120ffa300",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "cy2-480.webp",
+      "cy2-480.avif",
+      "cy2-768.webp",
+      "cy2-768.avif",
+      "cy2-1200.webp",
+      "cy2-1200.avif"
+    ]
+  },
+  "/images/blogs/cy3.jpg": {
+    "hash": "0c04e7f7b5dffce830bccb93efd93c81ca0ae6c7",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "cy3-480.webp",
+      "cy3-480.avif",
+      "cy3-768.webp",
+      "cy3-768.avif",
+      "cy3-1200.webp",
+      "cy3-1200.avif"
+    ]
+  },
+  "/images/blogs/cy4.jpg": {
+    "hash": "eeb8f0a93ae485a202642409eb61c0b0b6228601",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "cy4-480.webp",
+      "cy4-480.avif",
+      "cy4-768.webp",
+      "cy4-768.avif",
+      "cy4-1200.webp",
+      "cy4-1200.avif"
+    ]
+  },
+  "/images/blogs/irctc-tatkal/cover.jpg": {
+    "hash": "827f9867d72c9033c495dfbf4db203fe21672a7a",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "cover-480.webp",
+      "cover-480.avif",
+      "cover-768.webp",
+      "cover-768.avif",
+      "cover-1200.webp",
+      "cover-1200.avif",
+      "cover-1200.jpg"
+    ]
+  },
+  "/images/blogs/irctc-tatkal/itanium-server.jpg": {
+    "hash": "5f84468f50522cae74903b16e6b66c70f0a35d56",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "itanium-server-480.webp",
+      "itanium-server-480.avif",
+      "itanium-server-768.webp",
+      "itanium-server-768.avif",
+      "itanium-server-1200.webp",
+      "itanium-server-1200.avif"
+    ]
+  },
+  "/images/journey/Kalpathon2025.png": {
+    "hash": "21d625523d56559b675601772089527ac19a3be3",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "Kalpathon2025-480.webp",
+      "Kalpathon2025-480.avif",
+      "Kalpathon2025-768.webp",
+      "Kalpathon2025-768.avif",
+      "Kalpathon2025-1200.webp",
+      "Kalpathon2025-1200.avif"
+    ]
+  },
+  "/images/journey/MERNStackInternship.png": {
+    "hash": "d188672d7d12a24500dc745784f57f85385859e0",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "MERNStackInternship-480.webp",
+      "MERNStackInternship-480.avif",
+      "MERNStackInternship-768.webp",
+      "MERNStackInternship-768.avif",
+      "MERNStackInternship-1200.webp",
+      "MERNStackInternship-1200.avif"
+    ]
+  },
+  "/images/journey/andriod1.jpg": {
+    "hash": "26e2e42d7fa2045288227044e30194b6ce8bc6b9",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "andriod1-480.webp",
+      "andriod1-480.avif",
+      "andriod1-768.webp",
+      "andriod1-768.avif",
+      "andriod1-1200.webp",
+      "andriod1-1200.avif"
+    ]
+  },
+  "/images/journey/andriod2.jpg": {
+    "hash": "195751cf62b2e391133a90f6a9047dfab5deea4a",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "andriod2-480.webp",
+      "andriod2-480.avif",
+      "andriod2-768.webp",
+      "andriod2-768.avif",
+      "andriod2-1200.webp",
+      "andriod2-1200.avif"
+    ]
+  },
+  "/images/journey/andriod3.jpg": {
+    "hash": "6538307bd300c294c8c57f745d104e72deadd75d",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "andriod3-480.webp",
+      "andriod3-480.avif",
+      "andriod3-768.webp",
+      "andriod3-768.avif",
+      "andriod3-1200.webp",
+      "andriod3-1200.avif"
+    ]
+  },
+  "/images/journey/ashokshoft.png": {
+    "hash": "4b7922241cc512d95866e3bc800541414d6b9641",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "ashokshoft-480.webp",
+      "ashokshoft-480.avif"
+    ]
+  },
+  "/images/journey/bbdu.jpeg": {
+    "hash": "50bde68df85d99e29f74572120e374fa5a9735b3",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "bbdu-480.webp",
+      "bbdu-480.avif",
+      "bbdu-768.webp",
+      "bbdu-768.avif"
+    ]
+  },
+  "/images/journey/cert-data-sc.png": {
+    "hash": "8d346a9cb4cb746b916342e13c4de0a49e65320e",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "cert-data-sc-480.webp",
+      "cert-data-sc-480.avif",
+      "cert-data-sc-768.webp",
+      "cert-data-sc-768.avif",
+      "cert-data-sc-1200.webp",
+      "cert-data-sc-1200.avif"
+    ]
+  },
+  "/images/journey/certand.png": {
+    "hash": "7a9f29c64dd7b33f344cac8db251b0ea877b13f2",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "certand-480.webp",
+      "certand-480.avif",
+      "certand-768.webp",
+      "certand-768.avif",
+      "certand-1200.webp",
+      "certand-1200.avif"
+    ]
+  },
+  "/images/journey/contr1.png": {
+    "hash": "99d8ac2b9bc0e51e26ffb7b99ea39d4c968a50a4",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "contr1-480.webp",
+      "contr1-480.avif",
+      "contr1-768.webp",
+      "contr1-768.avif",
+      "contr1-1200.webp",
+      "contr1-1200.avif"
+    ]
+  },
+  "/images/journey/contr2.png": {
+    "hash": "824db5f91304244decd656f46261424f35482bc5",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "contr2-480.webp",
+      "contr2-480.avif",
+      "contr2-768.webp",
+      "contr2-768.avif",
+      "contr2-1200.webp",
+      "contr2-1200.avif"
+    ]
+  },
+  "/images/journey/contr3.png": {
+    "hash": "95f4e25fb04a4e35699c4b2599e6fd09538d1aa2",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "contr3-480.webp",
+      "contr3-480.avif",
+      "contr3-768.webp",
+      "contr3-768.avif",
+      "contr3-1200.webp",
+      "contr3-1200.avif"
+    ]
+  },
+  "/images/journey/contri.jpg": {
+    "hash": "3d68e5b71c69456e5a11f31d34f0617b6bd04d7b",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "contri-480.webp",
+      "contri-480.avif",
+      "contri-768.webp",
+      "contri-768.avif",
+      "contri-1200.webp",
+      "contri-1200.avif"
+    ]
+  },
+  "/images/journey/cwhmern.png": {
+    "hash": "a2d44e2ffe37ff6bd45893c20571406f8f91458a",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "cwhmern-480.webp",
+      "cwhmern-480.avif",
+      "cwhmern-768.webp",
+      "cwhmern-768.avif",
+      "cwhmern-1200.webp",
+      "cwhmern-1200.avif"
+    ]
+  },
+  "/images/journey/cwhpython.png": {
+    "hash": "3e3623b3d96b6dcb618a5c67e9594d0f322d8078",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "cwhpython-480.webp",
+      "cwhpython-480.avif",
+      "cwhpython-768.webp",
+      "cwhpython-768.avif",
+      "cwhpython-1200.webp",
+      "cwhpython-1200.avif"
+    ]
+  },
+  "/images/journey/hey1.jpg": {
+    "hash": "fb5e3149c23319705e4999d7204b37a7eca21557",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "hey1-480.webp",
+      "hey1-480.avif",
+      "hey1-768.webp",
+      "hey1-768.avif",
+      "hey1-1200.webp",
+      "hey1-1200.avif"
+    ]
+  },
+  "/images/journey/hey2.jpg": {
+    "hash": "910b397818dafde408597093496af3266bd3a29d",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "hey2-480.webp",
+      "hey2-480.avif",
+      "hey2-768.webp",
+      "hey2-768.avif",
+      "hey2-1200.webp",
+      "hey2-1200.avif"
+    ]
+  },
+  "/images/journey/iitmandiAI.jpg": {
+    "hash": "3a25ad932e3d421de1eac3d8e9a45c767e1f5bdd",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "iitmandiAI-480.webp",
+      "iitmandiAI-480.avif"
+    ]
+  },
+  "/images/journey/iitmassai-h.jpg": {
+    "hash": "45a0b3959ceb13415c5994302be78edf9484f4d1",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "iitmassai-h-480.webp",
+      "iitmassai-h-480.avif",
+      "iitmassai-h-768.webp",
+      "iitmassai-h-768.avif",
+      "iitmassai-h-1200.webp",
+      "iitmassai-h-1200.avif"
+    ]
+  },
+  "/images/journey/launchpad2026.png": {
+    "hash": "8fe9903abc17e06326923ec5331f240f42878dbb",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "launchpad2026-480.webp",
+      "launchpad2026-480.avif",
+      "launchpad2026-768.webp",
+      "launchpad2026-768.avif",
+      "launchpad2026-1200.webp",
+      "launchpad2026-1200.avif"
+    ]
+  },
+  "/images/journey/lenhack2.JPG": {
+    "hash": "14584289a2750a430b4a4e099409b57614745fc1",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "lenhack2-480.webp",
+      "lenhack2-480.avif",
+      "lenhack2-768.webp",
+      "lenhack2-768.avif",
+      "lenhack2-1200.webp",
+      "lenhack2-1200.avif"
+    ]
+  },
+  "/images/journey/lenhack3.JPG": {
+    "hash": "ea39a6b129e6ab4b0364543d7de88e4f16c5a11b",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "lenhack3-480.webp",
+      "lenhack3-480.avif",
+      "lenhack3-768.webp",
+      "lenhack3-768.avif",
+      "lenhack3-1200.webp",
+      "lenhack3-1200.avif"
+    ]
+  },
+  "/images/journey/lenhack4.JPG": {
+    "hash": "de0ae0a9b14d3e412d80abb9e492e9015ac065da",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "lenhack4-480.webp",
+      "lenhack4-480.avif",
+      "lenhack4-768.webp",
+      "lenhack4-768.avif",
+      "lenhack4-1200.webp",
+      "lenhack4-1200.avif"
+    ]
+  },
+  "/images/journey/lenhack5.JPG": {
+    "hash": "aefe706c62b2b41f9f5791b52cff8e4ec2262027",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "lenhack5-480.webp",
+      "lenhack5-480.avif",
+      "lenhack5-768.webp",
+      "lenhack5-768.avif",
+      "lenhack5-1200.webp",
+      "lenhack5-1200.avif"
+    ]
+  },
+  "/images/journey/lenhack6.JPG": {
+    "hash": "b014471cb375767a8a7585cfdb7757cbd12ee2f0",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "lenhack6-480.webp",
+      "lenhack6-480.avif",
+      "lenhack6-768.webp",
+      "lenhack6-768.avif",
+      "lenhack6-1200.webp",
+      "lenhack6-1200.avif"
+    ]
+  },
+  "/images/journey/lenhack7.JPG": {
+    "hash": "7910385b47ba076886f65b2c55db9d514b6fda2d",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "lenhack7-480.webp",
+      "lenhack7-480.avif",
+      "lenhack7-768.webp",
+      "lenhack7-768.avif",
+      "lenhack7-1200.webp",
+      "lenhack7-1200.avif"
+    ]
+  },
+  "/images/journey/lenhack8.JPG": {
+    "hash": "396cf3ed1f3196119a7700d41e55cf8bbcc5e873",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "lenhack8-480.webp",
+      "lenhack8-480.avif",
+      "lenhack8-768.webp",
+      "lenhack8-768.avif",
+      "lenhack8-1200.webp",
+      "lenhack8-1200.avif"
+    ]
+  },
+  "/images/journey/lorsamarth.png": {
+    "hash": "08d13778d9d766e52fc211d0d9003956d5fc8463",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "lorsamarth-480.webp",
+      "lorsamarth-480.avif"
+    ]
+  },
+  "/images/journey/love.png": {
+    "hash": "fea1ce2e6a8feb232b96407916cc5932ec876a91",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "love-480.webp",
+      "love-480.avif"
+    ]
+  },
+  "/images/journey/nerdhack1.png": {
+    "hash": "ab072b713c3eb7570983da0756f5dc4fa19e02c6",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "nerdhack1-480.webp",
+      "nerdhack1-480.avif",
+      "nerdhack1-768.webp",
+      "nerdhack1-768.avif",
+      "nerdhack1-1200.webp",
+      "nerdhack1-1200.avif"
+    ]
+  },
+  "/images/journey/nerdhack2.png": {
+    "hash": "abc979212804736eec781aacbb03405fd621dfe0",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "nerdhack2-480.webp",
+      "nerdhack2-480.avif"
+    ]
+  },
+  "/images/journey/nerdhack3.png": {
+    "hash": "3c6d607a351a0329a758815dcb008710fecf5524",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "nerdhack3-480.webp",
+      "nerdhack3-480.avif"
+    ]
+  },
+  "/images/journey/nerdhack4.jpeg": {
+    "hash": "5c1a925de50f551b4339173d6bcfd5888dba2a7a",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "nerdhack4-480.webp",
+      "nerdhack4-480.avif",
+      "nerdhack4-768.webp",
+      "nerdhack4-768.avif",
+      "nerdhack4-1200.webp",
+      "nerdhack4-1200.avif"
+    ]
+  },
+  "/images/journey/opens.png": {
+    "hash": "e98b5f68cceee84a8aa3354b6f3df47b4e1dd7b4",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "opens-480.webp",
+      "opens-480.avif",
+      "opens-768.webp",
+      "opens-768.avif"
+    ]
+  },
+  "/images/journey/paytmhack1.png": {
+    "hash": "42e4e6e55522c4243b030336507acbfd0417add6",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "paytmhack1-480.webp",
+      "paytmhack1-480.avif",
+      "paytmhack1-768.webp",
+      "paytmhack1-768.avif",
+      "paytmhack1-1200.webp",
+      "paytmhack1-1200.avif"
+    ]
+  },
+  "/images/journey/paytmhack2.png": {
+    "hash": "feb620b48c38edf82de0d746fb14fbe36e60d371",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "paytmhack2-480.webp",
+      "paytmhack2-480.avif"
+    ]
+  },
+  "/images/journey/paytmhack3.png": {
+    "hash": "aaed3c0b6e27b70231197588e6226cf4a10b313c",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "paytmhack3-480.webp",
+      "paytmhack3-480.avif"
+    ]
+  },
+  "/images/journey/qua1.jpg": {
+    "hash": "191c166db98647fc85e154d4932280a8695e359c",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "qua1-480.webp",
+      "qua1-480.avif",
+      "qua1-768.webp",
+      "qua1-768.avif",
+      "qua1-1200.webp",
+      "qua1-1200.avif"
+    ]
+  },
+  "/images/journey/qua2.jpg": {
+    "hash": "b4460b706e2e08e374d207c202b6241cf212078e",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "qua2-480.webp",
+      "qua2-480.avif",
+      "qua2-768.webp",
+      "qua2-768.avif",
+      "qua2-1200.webp",
+      "qua2-1200.avif"
+    ]
+  },
+  "/images/journey/ram1.jpeg": {
+    "hash": "98cc55870fd44a84ff4db940ef4a427bc32539c3",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "ram1-480.webp",
+      "ram1-480.avif",
+      "ram1-768.webp",
+      "ram1-768.avif",
+      "ram1-1200.webp",
+      "ram1-1200.avif"
+    ]
+  },
+  "/images/journey/ram2.jpeg": {
+    "hash": "f7ec821174599ed63820346bb3fd79f39df3710b",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "ram2-480.webp",
+      "ram2-480.avif",
+      "ram2-768.webp",
+      "ram2-768.avif",
+      "ram2-1200.webp",
+      "ram2-1200.avif"
+    ]
+  },
+  "/images/journey/ram3.jpeg": {
+    "hash": "fcbf9c0d5aa2bbc4e3caeb3faeda2322d3e9ffe0",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "ram3-480.webp",
+      "ram3-480.avif",
+      "ram3-768.webp",
+      "ram3-768.avif",
+      "ram3-1200.webp",
+      "ram3-1200.avif"
+    ]
+  },
+  "/images/journey/samarthallmember.jpeg": {
+    "hash": "8e74a16d81e1e0dd39e74524342675f9ed13f6e9",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "samarthallmember-480.webp",
+      "samarthallmember-480.avif",
+      "samarthallmember-768.webp",
+      "samarthallmember-768.avif",
+      "samarthallmember-1200.webp",
+      "samarthallmember-1200.avif"
+    ]
+  },
+  "/images/journey/samarthcert.jpeg": {
+    "hash": "62291eeed191e9fddf288962e8fa8477b15a342f",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "samarthcert-480.webp",
+      "samarthcert-480.avif",
+      "samarthcert-768.webp",
+      "samarthcert-768.avif",
+      "samarthcert-1200.webp",
+      "samarthcert-1200.avif"
+    ]
+  },
+  "/images/journey/samarthoffer.png": {
+    "hash": "8809007e4832fe55a26665e2c8eade86af9c1983",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "samarthoffer-480.webp",
+      "samarthoffer-480.avif"
+    ]
+  },
+  "/images/journey/samathimg1.png": {
+    "hash": "10a310114171d7499ac4e0a58cace0bfada42bf8",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "samathimg1-480.webp",
+      "samathimg1-480.avif",
+      "samathimg1-768.webp",
+      "samathimg1-768.avif",
+      "samathimg1-1200.webp",
+      "samathimg1-1200.avif"
+    ]
+  },
+  "/images/journey/techx1.jpg": {
+    "hash": "bc8606fa03b78331a85e684107ec4918f4f25dd9",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "techx1-480.webp",
+      "techx1-480.avif",
+      "techx1-768.webp",
+      "techx1-768.avif",
+      "techx1-1200.webp",
+      "techx1-1200.avif"
+    ]
+  },
+  "/images/journey/techx2.jpg": {
+    "hash": "9863843352d1ff2e605aec9f2f69a498ce2767b0",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "techx2-480.webp",
+      "techx2-480.avif",
+      "techx2-768.webp",
+      "techx2-768.avif",
+      "techx2-1200.webp",
+      "techx2-1200.avif"
+    ]
+  },
+  "/images/journey/techx3.jpg": {
+    "hash": "5131ed8fa5fd042befc12f51961c1b035fb0566f",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "techx3-480.webp",
+      "techx3-480.avif",
+      "techx3-768.webp",
+      "techx3-768.avif",
+      "techx3-1200.webp",
+      "techx3-1200.avif"
+    ]
+  },
+  "/images/journey/techx4.jpg": {
+    "hash": "7b14fdc7518e3d164b6121acf2121c67a02892c9",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "techx4-480.webp",
+      "techx4-480.avif",
+      "techx4-768.webp",
+      "techx4-768.avif",
+      "techx4-1200.webp",
+      "techx4-1200.avif"
+    ]
+  },
+  "/images/journey/techx5.jpg": {
+    "hash": "53ef77597996b647a3d969535cfa2b34e4978361",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "techx5-480.webp",
+      "techx5-480.avif",
+      "techx5-768.webp",
+      "techx5-768.avif",
+      "techx5-1200.webp",
+      "techx5-1200.avif"
+    ]
+  },
+  "/images/journey/techx6.jpg": {
+    "hash": "452c651e36c44233d4e3e76f8a7c478d5beb6eaa",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "techx6-480.webp",
+      "techx6-480.avif",
+      "techx6-768.webp",
+      "techx6-768.avif",
+      "techx6-1200.webp",
+      "techx6-1200.avif"
+    ]
+  },
+  "/images/journey/techx7.jpg": {
+    "hash": "6b3260577d61677debd76518a88f60c216ee8419",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "techx7-480.webp",
+      "techx7-480.avif",
+      "techx7-768.webp",
+      "techx7-768.avif",
+      "techx7-1200.webp",
+      "techx7-1200.avif"
+    ]
+  },
+  "/images/projects/admin.png": {
+    "hash": "51a908a69b7543d1d388f02fc3c3ecae6c143ba7",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "admin-480.webp",
+      "admin-480.avif",
+      "admin-768.webp",
+      "admin-768.avif",
+      "admin-1200.webp",
+      "admin-1200.avif",
+      "admin-1200.png"
+    ]
+  },
+  "/images/projects/aireelstp.png": {
+    "hash": "ddb70dbd913e22b7c27f27e3335c89c3ebaa8044",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "aireelstp-480.webp",
+      "aireelstp-480.avif",
+      "aireelstp-768.webp",
+      "aireelstp-768.avif",
+      "aireelstp-1200.webp",
+      "aireelstp-1200.avif",
+      "aireelstp-1200.png"
+    ]
+  },
+  "/images/projects/buildteam.png": {
+    "hash": "99627fec843fe37892df8fb7a78e513c6ba851b3",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "buildteam-480.webp",
+      "buildteam-480.avif",
+      "buildteam-768.webp",
+      "buildteam-768.avif",
+      "buildteam-1200.webp",
+      "buildteam-1200.avif",
+      "buildteam-1200.png"
+    ]
+  },
+  "/images/projects/calculator.png": {
+    "hash": "7931145f22fe419fada35cc5c4778752e7189156",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "calculator-480.webp",
+      "calculator-480.avif",
+      "calculator-768.webp",
+      "calculator-768.avif",
+      "calculator-1200.webp",
+      "calculator-1200.avif",
+      "calculator-1200.png"
+    ]
+  },
+  "/images/projects/captcha.png": {
+    "hash": "e0c9ca00bc960f055268cd2d9fc955c9b5043421",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "captcha-480.webp",
+      "captcha-480.avif",
+      "captcha-768.webp",
+      "captcha-768.avif",
+      "captcha-1200.webp",
+      "captcha-1200.avif",
+      "captcha-1200.png"
+    ]
+  },
+  "/images/projects/chatapp.png": {
+    "hash": "1e731f4bbcb7dd391525303b4c997ca39a80c0e7",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "chatapp-480.webp",
+      "chatapp-480.avif",
+      "chatapp-768.webp",
+      "chatapp-768.avif",
+      "chatapp-1200.webp",
+      "chatapp-1200.avif",
+      "chatapp-1200.png"
+    ]
+  },
+  "/images/projects/comming-soon.png": {
+    "hash": "1f71d2ed796f7b22d1c2a49ff66998552c892dff",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "comming-soon-480.webp",
+      "comming-soon-480.avif",
+      "comming-soon-768.webp",
+      "comming-soon-768.avif",
+      "comming-soon-1200.webp",
+      "comming-soon-1200.avif"
+    ]
+  },
+  "/images/projects/dishdash.png": {
+    "hash": "8f110e4042a4d830ed672e36c007ed0af4a822ad",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "dishdash-480.webp",
+      "dishdash-480.avif",
+      "dishdash-768.webp",
+      "dishdash-768.avif",
+      "dishdash-1200.webp",
+      "dishdash-1200.avif",
+      "dishdash-1200.png"
+    ]
+  },
+  "/images/projects/fire.png": {
+    "hash": "d0415ebd8261af572e752ce61d72b16f5be419c1",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "fire-480.webp",
+      "fire-480.avif",
+      "fire-768.webp",
+      "fire-768.avif",
+      "fire-1200.webp",
+      "fire-1200.avif",
+      "fire-1200.png"
+    ]
+  },
+  "/images/projects/flappy-bird.png": {
+    "hash": "df0098e128a8201fa8a2c256494a83fa72966773",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "flappy-bird-480.webp",
+      "flappy-bird-480.avif",
+      "flappy-bird-768.webp",
+      "flappy-bird-768.avif",
+      "flappy-bird-1200.webp",
+      "flappy-bird-1200.avif",
+      "flappy-bird-1200.png"
+    ]
+  },
+  "/images/projects/focus.png": {
+    "hash": "8ea78d6851a88751d2dcfb7100f744ad1602884c",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "focus-480.webp",
+      "focus-480.avif",
+      "focus-768.webp",
+      "focus-768.avif",
+      "focus-1200.webp",
+      "focus-1200.avif",
+      "focus-1200.png"
+    ]
+  },
+  "/images/projects/grocery-store.png": {
+    "hash": "b85f7d558c9167827f09e5126b22fcd4e629bff2",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "grocery-store-480.webp",
+      "grocery-store-480.avif",
+      "grocery-store-768.webp",
+      "grocery-store-768.avif",
+      "grocery-store-1200.webp",
+      "grocery-store-1200.avif",
+      "grocery-store-1200.png"
+    ]
+  },
+  "/images/projects/insight1.png": {
+    "hash": "4756f83ecef847d65051dc40324db6aa2a1e1398",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "insight1-480.webp",
+      "insight1-480.avif",
+      "insight1-768.webp",
+      "insight1-768.avif",
+      "insight1-1200.webp",
+      "insight1-1200.avif",
+      "insight1-1200.png"
+    ]
+  },
+  "/images/projects/insight2.png": {
+    "hash": "2536128f62a0b258cadbba91c1d4929a130ec14e",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "insight2-480.webp",
+      "insight2-480.avif",
+      "insight2-768.webp",
+      "insight2-768.avif",
+      "insight2-1200.webp",
+      "insight2-1200.avif"
+    ]
+  },
+  "/images/projects/insight3.png": {
+    "hash": "446f42f5dadfc5865a1a84855f1c91a98037e6f5",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "insight3-480.webp",
+      "insight3-480.avif",
+      "insight3-768.webp",
+      "insight3-768.avif",
+      "insight3-1200.webp",
+      "insight3-1200.avif"
+    ]
+  },
+  "/images/projects/insight4.png": {
+    "hash": "5acae829a72e692079e67736f6a9d21b20142720",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "insight4-480.webp",
+      "insight4-480.avif",
+      "insight4-768.webp",
+      "insight4-768.avif",
+      "insight4-1200.webp",
+      "insight4-1200.avif"
+    ]
+  },
+  "/images/projects/instax.png": {
+    "hash": "a581b7b793a5bd08c7bb217084d8631e729cf593",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "instax-480.webp",
+      "instax-480.avif",
+      "instax-768.webp",
+      "instax-768.avif",
+      "instax-1200.webp",
+      "instax-1200.avif",
+      "instax-1200.png"
+    ]
+  },
+  "/images/projects/kanoon1.png": {
+    "hash": "271bfc213f3797f0bf89f5061ee4533e7558ff58",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "kanoon1-480.webp",
+      "kanoon1-480.avif",
+      "kanoon1-768.webp",
+      "kanoon1-768.avif",
+      "kanoon1-1200.webp",
+      "kanoon1-1200.avif",
+      "kanoon1-1200.png"
+    ]
+  },
+  "/images/projects/kanoon2.png": {
+    "hash": "962f57fdab387f76397d11d9133d48536df637a3",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "kanoon2-480.webp",
+      "kanoon2-480.avif",
+      "kanoon2-768.webp",
+      "kanoon2-768.avif",
+      "kanoon2-1200.webp",
+      "kanoon2-1200.avif"
+    ]
+  },
+  "/images/projects/kanoon3.png": {
+    "hash": "2a6726a79d2dfdc978ebb3d52d70c517b3322755",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "kanoon3-480.webp",
+      "kanoon3-480.avif",
+      "kanoon3-768.webp",
+      "kanoon3-768.avif",
+      "kanoon3-1200.webp",
+      "kanoon3-1200.avif"
+    ]
+  },
+  "/images/projects/linkedin1.png": {
+    "hash": "0fc3bb12a94ec12ffca9c50848c2766bcae77442",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "linkedin1-480.webp",
+      "linkedin1-480.avif",
+      "linkedin1-768.webp",
+      "linkedin1-768.avif",
+      "linkedin1-1200.webp",
+      "linkedin1-1200.avif",
+      "linkedin1-1200.png"
+    ]
+  },
+  "/images/projects/linkedin2.png": {
+    "hash": "45cc5547fe9d2c499394c0877676611a2b0e8b52",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "linkedin2-480.webp",
+      "linkedin2-480.avif",
+      "linkedin2-768.webp",
+      "linkedin2-768.avif",
+      "linkedin2-1200.webp",
+      "linkedin2-1200.avif"
+    ]
+  },
+  "/images/projects/linkedin3.png": {
+    "hash": "f2fde9e503623ba53d75b12ca570c8edb59fbc16",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "linkedin3-480.webp",
+      "linkedin3-480.avif",
+      "linkedin3-768.webp",
+      "linkedin3-768.avif",
+      "linkedin3-1200.webp",
+      "linkedin3-1200.avif"
+    ]
+  },
+  "/images/projects/pdf-audio.png": {
+    "hash": "b15de23725817737dad9da6f27838222744ace78",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "pdf-audio-480.webp",
+      "pdf-audio-480.avif",
+      "pdf-audio-768.webp",
+      "pdf-audio-768.avif",
+      "pdf-audio-1200.webp",
+      "pdf-audio-1200.avif",
+      "pdf-audio-1200.png"
+    ]
+  },
+  "/images/projects/prod.png": {
+    "hash": "c8abe3878d48c315cdcbbaec5cedea9ba96c5c3c",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "prod-480.webp",
+      "prod-480.avif",
+      "prod-768.webp",
+      "prod-768.avif",
+      "prod-1200.webp",
+      "prod-1200.avif",
+      "prod-1200.png"
+    ]
+  },
+  "/images/projects/rag1.png": {
+    "hash": "51d26316fee7cb1893c60dced8c8e26e10efb6e2",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "rag1-480.webp",
+      "rag1-480.avif",
+      "rag1-768.webp",
+      "rag1-768.avif",
+      "rag1-1200.webp",
+      "rag1-1200.avif"
+    ]
+  },
+  "/images/projects/rag2.png": {
+    "hash": "3e3bc67363f78d7d944fd93841dd195faab9f965",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "rag2-480.webp",
+      "rag2-480.avif",
+      "rag2-768.webp",
+      "rag2-768.avif",
+      "rag2-1200.webp",
+      "rag2-1200.avif",
+      "rag2-1200.png"
+    ]
+  },
+  "/images/projects/shopease.png": {
+    "hash": "66ddcf3f2d13a19cfa83615a93775b65951f7ea6",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "shopease-480.webp",
+      "shopease-480.avif",
+      "shopease-768.webp",
+      "shopease-768.avif",
+      "shopease-1200.webp",
+      "shopease-1200.avif",
+      "shopease-1200.png"
+    ]
+  },
+  "/images/projects/smartmess.png": {
+    "hash": "d2992c22fb4cb0d2414baa3e6ae0fb7a342d5907",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "smartmess-480.webp",
+      "smartmess-480.avif",
+      "smartmess-768.webp",
+      "smartmess-768.avif",
+      "smartmess-1200.webp",
+      "smartmess-1200.avif",
+      "smartmess-1200.png"
+    ]
+  },
+  "/images/projects/spotify1.png": {
+    "hash": "c6861da4507b62579f96939a2b768720e80593b2",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "spotify1-480.webp",
+      "spotify1-480.avif",
+      "spotify1-768.webp",
+      "spotify1-768.avif",
+      "spotify1-1200.webp",
+      "spotify1-1200.avif"
+    ]
+  },
+  "/images/projects/spotify2.png": {
+    "hash": "abf770a5d2c335cce9881576344d2aa9ef1ccd6a",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "spotify2-480.webp",
+      "spotify2-480.avif",
+      "spotify2-768.webp",
+      "spotify2-768.avif",
+      "spotify2-1200.webp",
+      "spotify2-1200.avif"
+    ]
+  },
+  "/images/projects/spotify3.png": {
+    "hash": "af54df884d92d299cb1deb342f0c916e8937ec46",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "spotify3-480.webp",
+      "spotify3-480.avif",
+      "spotify3-768.webp",
+      "spotify3-768.avif",
+      "spotify3-1200.webp",
+      "spotify3-1200.avif",
+      "spotify3-1200.png"
+    ]
+  },
+  "/images/projects/todo-advanced.png": {
+    "hash": "6f7e3b509992043c329032b942d919f1b3a4b8c5",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "todo-advanced-480.webp",
+      "todo-advanced-480.avif",
+      "todo-advanced-768.webp",
+      "todo-advanced-768.avif",
+      "todo-advanced-1200.webp",
+      "todo-advanced-1200.avif",
+      "todo-advanced-1200.png"
+    ]
+  },
+  "/images/projects/truecert.png": {
+    "hash": "10b902ff60a4a178f053b5c7641cafb4effa603e",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "truecert-480.webp",
+      "truecert-480.avif",
+      "truecert-768.webp",
+      "truecert-768.avif",
+      "truecert-1200.webp",
+      "truecert-1200.avif",
+      "truecert-1200.png"
+    ]
+  },
+  "/images/projects/ziplink.png": {
+    "hash": "23239722449d8c7d47d40b30c1408d9a01f86330",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "ziplink-480.webp",
+      "ziplink-480.avif",
+      "ziplink-768.webp",
+      "ziplink-768.avif",
+      "ziplink-1200.webp",
+      "ziplink-1200.avif",
+      "ziplink-1200.png"
+    ]
+  }
+}

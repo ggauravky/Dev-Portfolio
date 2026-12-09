@@ -37,19 +37,9 @@ dist-ssr
 # Build stats
 build-stats/
 
-# Build-generated Journey image variants
-public/images/journey/*-480.png
-public/images/journey/*-480.jpg
-public/images/journey/*-480.webp
-public/images/journey/*-480.avif
-public/images/journey/*-768.png
-public/images/journey/*-768.jpg
-public/images/journey/*-768.webp
-public/images/journey/*-768.avif
-public/images/journey/*-1200.png
-public/images/journey/*-1200.jpg
-public/images/journey/*-1200.webp
-public/images/journey/*-1200.avif
+# Journey image variants are committed like every other variant (D-159):
+# scripts/generate-image-variants.js skips them by content hash, so a fresh
+# Vercel clone no longer re-encodes them on every build.
 
 # Documentation (optional - uncomment to hide)
 # DEPLOYMENT_GUIDE.md
@@ -75,3 +65,28 @@ launch-video/public/clips/
 
 # Medium exports (npm run export:medium): local, re-creatable output
 exports/
+
+# Media guard: raw photos and videos never go into this repo.
+# The site serves only the optimised images already in public/images
+# (they stay tracked); originals belong outside the repo.
+# Note: core.ignorecase is on, so *.jpg/*.png patterns are avoided here
+# on purpose — they would also hide the site's own images.
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.m4v
+*.heic
+*.heif
+*.raw
+*.dng
+*.cr2
+*.nef
+*.arw
+*.psd
+*.tif
+*.tiff
+# Scratch output and audit recordings
+tmp/
+docs/audit/**/*.mp4

@@ -1,0 +1,40 @@
+/*
+ * Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
+ * Source: https://github.com/ggauravky/Dev-Portfolio
+ */
+
+/* Site-wide scroll progress (D-152): a 2px accent line on the window's top
+   edge, above the chrome bar, below the safe-area inset on notched phones.
+   Transform only. Steps aside where the article bar (.ar-progress) already
+   shows reading position, so a page never has two progress lines. */
+.scroll-progress {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 110;
+  height: 2px;
+  pointer-events: none;
+}
+html:has(.ar-progress) .scroll-progress { display: none; }
+
+.scroll-progress__bar {
+  height: 100%;
+  background: rgb(var(--accent));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Compositor-driven where supported: the line is the root scroller's
+   position, so route changes, refreshes and growing pages need no script. */
+@supports (animation-timeline: scroll()) {
+  .scroll-progress__bar {
+    animation: scroll-progress-fill linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes scroll-progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

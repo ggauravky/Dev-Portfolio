@@ -117,6 +117,22 @@ export const ownRole = (project) =>
 /** Smallest generated variant of a project image (scripts/generate-image-variants.js). */
 export const previewSrc = (src) => src.replace(/\.(png|jpe?g)$/i, '-480.webp')
 
+/**
+ * A project's preview (S7 hover preview, Home's tap preview; D-153): the
+ * 480px screenshot and one line of context (what it is, how it was built,
+ * whether it is live). Null when the project has no real screenshot, so no
+ * request is ever made for a placeholder.
+ */
+export function projectPreview(project) {
+    if (!hasRealImage(project.image)) return null
+    const meta = [
+        project.categories.join(' / '),
+        project.techStack.slice(0, 2).join(', '),
+        hasUrl(project.demo) ? 'Live' : null,
+    ].filter(Boolean).join(' · ')
+    return { key: project.slug, src: previewSrc(project.image), caption: { title: project.title, meta } }
+}
+
 /** "A ↔ B ↔ C" / "A ➔ B" architecture strings → steps, when there are 3 or more. */
 export function splitPipeline(text) {
     if (!text) return []

@@ -46,6 +46,7 @@ Use this portfolio when you need to:
 - [Services](https://ggauravky.vercel.app/services): Professional freelance services including Frontend, Backend, Full-Stack development, and AI/ML guidance.
 - [Blog](https://ggauravky.vercel.app/blog): Technical articles on machine learning, web architecture, and software engineering.
 - [Contact](https://ggauravky.vercel.app/contact): Contact details and inquiry form.
+- [Recruiter view](https://ggauravky.vercel.app/recruiter): One-page professional overview for recruiters: experience, selected projects, skills linked to projects, education, certifications, profiles and resume. Printable.
 - [Updates](https://ggauravky.vercel.app/updates): Changelog and release notes.
 
 ## Featured Projects

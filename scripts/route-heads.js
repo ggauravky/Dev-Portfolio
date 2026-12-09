@@ -31,6 +31,7 @@ import {
     staticSeo,
 } from '../src/lib/seo.js'
 import { allRouteSeo } from '../src/lib/seoRoutes.js'
+import { variantWidths } from '../src/lib/imageVariants.js'
 import { FRONTIS_SIZES, FRONTIS_WIDTHS, RANKED_PROJECTS, hasRealImage, hasUrl, projectSummary } from '../src/lib/projects.js'
 import { projectsData } from '../src/data/projectsData.js'
 import { getBlogBySlug, getPublishedBlogs } from '../src/data/blogsData.js'
@@ -71,9 +72,10 @@ function frontisPreload(routePath) {
     if (!project || !hasRealImage(project.image)) return ''
     const base = project.image.match(/^(\/.*)\.(png|jpe?g)$/i)?.[1]
     if (!base) return ''
-    const files = FRONTIS_WIDTHS.map((w) => `${base}-${w}.avif`)
-    if (!files.every((f) => fs.existsSync(path.join(PUBLIC_DIR, f)))) return ''
-    const srcset = files.map((f, i) => `${f} ${FRONTIS_WIDTHS[i]}w`).join(', ')
+    const widths = variantWidths(project.image, FRONTIS_WIDTHS)
+    const files = widths.map((w) => `${base}-${w}.avif`)
+    if (!files.length || !files.every((f) => fs.existsSync(path.join(PUBLIC_DIR, f)))) return ''
+    const srcset = files.map((f, i) => `${f} ${widths[i]}w`).join(', ')
     return `    <link rel="preload" as="image" type="image/avif" imagesrcset="${esc(srcset)}" imagesizes="${FRONTIS_SIZES}" fetchpriority="high" />
 `
 }

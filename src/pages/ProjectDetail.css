@@ -56,6 +56,11 @@
   line-height: 1.55;
 }
 
+/* "Ask about this project" (D-156): under the lede, before the actions. */
+.case-ask {
+  margin-top: var(--space-2);
+}
+
 .case-actions {
   display: flex;
   flex-wrap: wrap;

@@ -19,12 +19,13 @@ const readJson = async (res) => {
     try { return await res.json() } catch { return null }
 }
 
-export async function streamChat({ sessionId, question, signal, onDelta, onDone, onLimit, onBusy, fetchImpl = fetch }) {
+export async function streamChat({ sessionId, question, page, signal, onDelta, onDone, onLimit, onBusy, fetchImpl = fetch }) {
     const res = await fetchImpl(CHAT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         // The visitor's time zone, for "what did we talk about today?".
-        body: JSON.stringify({ sessionId, question, tz: timeZone() }),
+        // `page`: only the path of what the chat is about (D-156); the server checks it.
+        body: JSON.stringify({ sessionId, question, tz: timeZone(), ...(page ? { page } : {}) }),
         // The anonymous visitor cookie is HttpOnly and same-origin (D-113).
         credentials: 'same-origin',
         signal,

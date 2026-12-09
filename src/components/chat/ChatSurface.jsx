@@ -12,11 +12,12 @@
 // shows intent. Motion moments: the wipe, the ask box's glide, the caret.
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { prefersReducedMotion } from '../../lib/motion'
 import { HOME_STARTERS } from './starters'
+import { contextFor, headingFor, startersFor } from './chatContext'
 import { fetchQuota, streamChat } from './chatStream'
 import { clearThread, fromServer, getSessionId, interrupted, newerQuota, onQuotaChange, readQuota, readThread, resetSession, writeQuota, writeThread } from './chatStore'
 import { answerPlainText, parseAnswer, parseInline, safeHref } from './answerFormat'
@@ -252,7 +253,7 @@ function SourceLink({ source, onNavigate }) {
 
 SourceLink.propTypes = { source: PropTypes.object.isRequired, onNavigate: PropTypes.func.isRequired }
 
-function Turn({ turn, onAsk, onRetry, onNavigate, isLast, locked }) {
+function Turn({ turn, onAsk, onRetry, onNavigate, isLast, locked, hideNext = false }) {
     const streaming = turn.status === 'streaming'
     const reveal = useSmoothText(turn.a || '', streaming)
     // Sources and follow-ups appear once the answer has finished showing.
@@ -282,7 +283,7 @@ function Turn({ turn, onAsk, onRetry, onNavigate, isLast, locked }) {
                     </p>
                 ) : null}
 
-                {isLast && settled && turn.followUps?.length ? (
+                {isLast && settled && !hideNext && turn.followUps?.length ? (
                     <div className="chat-next" role="group" aria-labelledby={`next-${turn.id}`}>
                         <p id={`next-${turn.id}`} className="chat-next__label">Ask next</p>
                         <ul className="chat-next__list">
@@ -308,6 +309,7 @@ Turn.propTypes = {
     onNavigate: PropTypes.func.isRequired,
     isLast: PropTypes.bool,
     locked: PropTypes.bool,
+    hideNext: PropTypes.bool,
 }
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -418,8 +420,19 @@ function useVisualViewport(ref, active) {
     }, [ref, active])
 }
 
-function ChatSurface({ open, question, onClose, returnFocusTo }) {
+function ChatSurface({ open, question, context = null, opened = 0, onClose, returnFocusTo }) {
     const [phase, setPhase] = useState(open ? 'in' : 'closed') // in | open | out | closed
+    // What the chat is about (D-156): the item "Ask about this" chose, else the
+    // project, article or service page the visitor is on; null for the whole
+    // site. Read again on every open, so it is never the previous page's.
+    // Only its path is sent with a question, and the server checks it.
+    const { pathname } = useLocation()
+    const [ctx, setCtx] = useState(() => context || contextFor(pathname))
+    const ctxRef = useRef(ctx)
+    ctxRef.current = ctx
+    useEffect(() => {
+        if (open) setCtx(context || contextFor(pathname))
+    }, [open, opened, context, pathname])
     const [thread, setThread] = useState(readThread)
     const [draft, setDraft] = useState('')
     const [inputError, setInputError] = useState('')
@@ -625,7 +638,8 @@ function ChatSurface({ open, question, onClose, returnFocusTo }) {
         stickRef.current = true
 
         const id = newId()
-        const turn = { id, q, a: '', status: 'streaming', sources: [], followUps: [] }
+        // `page`: what the turn was asked about (D-156), so a new context can offer its own questions.
+        const turn = { id, q, a: '', status: 'streaming', sources: [], followUps: [], page: ctxRef.current?.path || null }
         setThread((turns) => [...turns.filter((t) => t.id !== replaceId), turn])
         setAnnounce('')
 
@@ -638,6 +652,7 @@ function ChatSurface({ open, question, onClose, returnFocusTo }) {
             await streamChat({
                 sessionId: getSessionId(),
                 question: q,
+                page: ctxRef.current?.path,
                 signal: controller.signal,
                 onDelta: (text) => {
                     answer += text
@@ -746,6 +761,10 @@ function ChatSurface({ open, question, onClose, returnFocusTo }) {
     if (!visible) return null
 
     const lastId = thread[thread.length - 1]?.id
+    // Opened about something the thread has not asked about yet: its own
+    // questions take the place of the last answer's "Ask next" (D-156).
+    const lastTurn = thread[thread.length - 1]
+    const newContext = Boolean(ctx && lastTurn && lastTurn.status !== 'streaming' && lastTurn.page !== ctx.path)
     const sendLabel = streaming ? 'Stop answering' : 'Ask'
 
     const composer = (
@@ -769,7 +788,7 @@ function ChatSurface({ open, question, onClose, returnFocusTo }) {
                 autoComplete="off"
                 placeholder={locked
                     ? `You can ask again at ${timeFormat(new Date(lockedUntil).toISOString())}`
-                    : empty ? 'Ask about a project or skill' : 'Ask a follow-up…'}
+                    : empty ? (ctx ? `Ask about this ${ctx.kind}` : 'Ask about a project or skill') : 'Ask a follow-up…'}
                 disabled={locked}
                 maxLength={MAX_CHARS + 50}
                 aria-describedby={inputError ? 'chat-input-error' : undefined}
@@ -816,7 +835,17 @@ function ChatSurface({ open, question, onClose, returnFocusTo }) {
                 <p className="chat__mark">
                     <span className="chat__dot" aria-hidden="true" />
                     <span className="chat__mark-name">Ask</span>
-                    <span className="chat__mark-note">Answers from Gaurav’s own site and projects</span>
+                    {ctx ? (
+                        <span className="chat__context">
+                            <span className="chat__context-label">About</span>
+                            <span className="chat__context-name">{ctx.label}</span>
+                            <button type="button" className="chat-text-btn chat__context-clear" onClick={() => setCtx(null)} aria-label={`Ask about the whole site instead of ${ctx.label}`}>
+                                Clear
+                            </button>
+                        </span>
+                    ) : (
+                        <span className="chat__mark-note">Answers from Gaurav’s own site and projects</span>
+                    )}
                 </p>
                 <div className="chat__bar-actions">
                     {!empty ? (
@@ -833,11 +862,11 @@ function ChatSurface({ open, question, onClose, returnFocusTo }) {
                     {empty ? (
                         <section className="chat-home">
                             <h2 id="chat-title" ref={headingRef} tabIndex={-1} className="chat-home__title">
-                                What would you like to know about Gaurav’s work?
+                                {headingFor(ctx)}
                             </h2>
                             {composer}
                             <ul className="chat-suggest" aria-label="Suggested questions">
-                                {HOME_STARTERS.map((starter) => (
+                                {(ctx ? startersFor(ctx) : HOME_STARTERS).map((starter) => (
                                     <li key={starter}>
                                         <button type="button" className="chat-suggest__item" disabled={locked} onClick={() => askFromStart(starter)}>
                                             {starter}
@@ -863,9 +892,24 @@ function ChatSurface({ open, question, onClose, returnFocusTo }) {
                                         onRetry={retry}
                                         onNavigate={onNavigate}
                                         locked={locked}
+                                        hideNext={newContext}
                                     />
                                 ))}
                             </ol>
+                            {newContext ? (
+                                <div className="chat-next chat-next--context" role="group" aria-labelledby="chat-next-context">
+                                    <p id="chat-next-context" className="chat-next__label">About {ctx.label}</p>
+                                    <ul className="chat-next__list">
+                                        {startersFor(ctx).map((question) => (
+                                            <li key={question}>
+                                                <button type="button" className="chat-next__item" disabled={locked} onClick={() => ask(question)}>
+                                                    {question}
+                                                </button>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ) : null}
                         </>
                     )}
 
@@ -889,6 +933,8 @@ function ChatSurface({ open, question, onClose, returnFocusTo }) {
 ChatSurface.propTypes = {
     open: PropTypes.bool.isRequired,
     question: PropTypes.string,
+    context: PropTypes.shape({ path: PropTypes.string, label: PropTypes.string, kind: PropTypes.string }),
+    opened: PropTypes.number,
     onClose: PropTypes.func.isRequired,
     returnFocusTo: PropTypes.instanceOf(typeof HTMLElement === 'undefined' ? Object : HTMLElement),
 }

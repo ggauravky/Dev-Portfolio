@@ -39,6 +39,8 @@ export const ServiceDetail = lazyRoute(() => import('../pages/ServiceDetail'))
 export const Blog = lazyRoute(() => import('../pages/Blog'))
 export const BlogPost = lazyRoute(() => import('../pages/BlogPost'))
 export const Contact = lazyRoute(() => import('../pages/Contact'))
+// Recruiter view (D-158): its bar, index and introduction have a static shell.
+export const Recruiter = lazyRoute(() => import('../pages/Recruiter'))
 
 const SHELL_ROUTES = [
     [/^\/projects\/?$/, Projects],
@@ -49,6 +51,7 @@ const SHELL_ROUTES = [
     [/^\/services\/?$/, Services],
     [/^\/blog\/?$/, Blog],
     [/^\/contact\/?$/, Contact],
+    [/^\/recruiter\/?$/, Recruiter],
     [/^\/blog\/[^/]+\/?$/, BlogPost],
     [/^\/(services\/[^/]+|frontend-development|backend-development|full-stack-development|ai-data-science-guidance)\/?$/, ServiceDetail],
 ]

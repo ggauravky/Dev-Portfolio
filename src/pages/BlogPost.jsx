@@ -26,6 +26,7 @@ import ArticleTOC from '../components/blog/ArticleTOC'
 import StructuredArticleContent from '../components/blog/StructuredArticleContent'
 import ReadingProgress from '../components/blog/ReadingProgress'
 import { Button, TextLink } from '../components/ui'
+import AskAbout from '../components/chat/AskAbout'
 import { siteStatus } from '../data/siteStatus'
 import './BlogPost.css'
 // Page-only CSS ships with this chunk, not the global stylesheet (D-128).
@@ -33,6 +34,9 @@ import blogPostPageCss from './BlogPost.page.css?inline'
 import injectStyle from '../lib/injectStyle'
 
 injectStyle('blogpost-page-css', blogPostPageCss)
+
+/** The notes the assistant's index holds: published structured articles. */
+const askable = (blog) => blog.contentType === 'structured' && blog.status === 'published'
 
 function BlogPost() {
     const { slug } = useParams()
@@ -89,6 +93,8 @@ function BlogPost() {
                         <h1 className="ar-title">{blog.title}</h1>
                         <p className="pg-lede">{blog.subtitle || blog.excerpt}</p>
                         <p className="ar-byline">{blog.author}</p>
+                        {/* The assistant has read the published notes (D-156). */}
+                        {askable(blog) ? <p className="ar-ask"><AskAbout path={`/blog/${blog.slug}`} label={blog.title} kind="article" /></p> : null}
                     </div>
                 </header>
 

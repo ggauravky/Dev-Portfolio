@@ -6,6 +6,7 @@
 
 import { memo, useState, useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
+import { VARIANT_WIDTHS, variantSrcSet } from '../lib/imageVariants'
 import './LazyImage.css'
 
 const lazyImageCallbacks = new Map()
@@ -48,17 +49,13 @@ const observeLazyImage = (element, loadImage) => {
     }
 }
 
-const DEFAULT_RESPONSIVE_WIDTHS = [480, 768, 1200]
+const DEFAULT_RESPONSIVE_WIDTHS = VARIANT_WIDTHS
 
-const buildVariantSet = (src, responsive, format, responsiveWidths) => {
-    if (!responsive || !src?.startsWith('/')) return ''
-
-    const match = src.match(/^(.*)\.(png|jpg|jpeg)$/i)
-    if (!match) return ''
-
-    const base = match[1]
-    return responsiveWidths.map((width) => `${base}-${width}.${format} ${width}w`).join(', ')
-}
+// AVIF and WebP only, at the widths the image has (D-159). A browser with
+// neither loads the optimised original in <img src>.
+const buildVariantSet = (src, responsive, format, responsiveWidths) => (
+    responsive ? variantSrcSet(src, format, responsiveWidths) : ''
+)
 
 const FALLBACK_SRC = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%23161512" width="400" height="300"/%3E%3Crect x="0.5" y="0.5" width="399" height="299" fill="none" stroke="%232A2824"/%3E%3C/svg%3E'
 
@@ -87,11 +84,8 @@ function LazyImage({
 
     const effectiveFetchPriority = isEager ? 'high' : fetchPriority
 
-    const sourceExtension = src.match(/\.(png|jpg|jpeg)$/i)?.[1]?.toLowerCase()
-    const originalFormat = sourceExtension === 'jpeg' ? 'jpg' : sourceExtension
     const avifSrcSet = buildVariantSet(src, responsive, 'avif', responsiveWidths)
     const webpSrcSet = buildVariantSet(src, responsive, 'webp', responsiveWidths)
-    const originalSrcSet = originalFormat ? buildVariantSet(src, responsive, originalFormat, responsiveWidths) : ''
 
     useEffect(() => {
         const element = imageRef.current
@@ -152,7 +146,6 @@ function LazyImage({
             {isInView && !isFallback && webpSrcSet && <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />}
             <img
                 src={imageSrc}
-                srcSet={isInView && !isFallback && originalSrcSet ? originalSrcSet : undefined}
                 sizes={sizes}
                 alt={alt || ''}
                 className={`${className} ${isEager || (isLoaded && isInView) ? 'lazy-image-loaded' : 'lazy-image-loading'}`}

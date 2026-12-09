@@ -81,3 +81,42 @@
 
 .hover-preview__slot[data-kind='tile'] img { display: none; }
 .hover-preview__slot[data-kind='tile'] .hover-preview__tile { display: flex; }
+
+/* Context line (D-153): the project's name and what it is, under the frame,
+   continuing its hairline. It arrives a beat after the image and with it
+   leaves. Outside the frame, so the page transition morphs only the image. */
+.hover-preview__caption {
+  display: none;
+  gap: 2px;
+  width: 320px;
+  padding: var(--space-1) 12px;
+  border: 1px solid rgb(var(--rule));
+  border-top: 0;
+  background: rgb(var(--ink-raised));
+  opacity: 0;
+  transform: translate3d(0, -4px, 0);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+.hover-preview[data-caption='true'] .hover-preview__caption { display: grid; }
+.hover-preview[data-visible='true'] .hover-preview__caption {
+  opacity: 1;
+  transform: none;
+  transition-delay: 60ms;
+}
+.hover-preview[data-snap='true'] .hover-preview__caption { transition: none; }
+.hover-preview__title {
+  overflow: hidden;
+  color: rgb(var(--paper));
+  font: 500 14px/1.4 var(--font-sans);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.hover-preview__meta {
+  overflow: hidden;
+  color: rgb(var(--muted));
+  font: 400 12px/1.5 var(--font-mono);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

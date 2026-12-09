@@ -47,6 +47,14 @@ export const REVEAL_Y = 16
 export const INTERACT = { in: 320, out: 480, press: 120, release: 360 }
 
 /**
+ * Recruiter view (D-158), used only on /recruiter: the section-nav indicator
+ * slide, the project details open/close, the share/copy confirmation and the
+ * intro stagger. Mirrored in CSS on `.rv` only (src/pages/Recruiter.css):
+ * --dur-rv-indicator, --dur-rv-open, --dur-rv-close, --dur-rv-confirm.
+ */
+export const RECRUITER_MOTION = { indicator: 300, open: 400, close: 280, confirm: 300, confirmHold: 2400, stagger: 90 }
+
+/**
  * Ambient loops (D-148): the live-dot breath. CSS mirrors it as --dur-breath.
  * Every ambient loop carries [data-ambient] and pauses offscreen and in hidden
  * tabs (src/lib/ambient.js).

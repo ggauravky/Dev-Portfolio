@@ -230,6 +230,7 @@
 - Blog: https://ggauravky.vercel.app/blog
 - Updates: https://ggauravky.vercel.app/updates
 - Contact: https://ggauravky.vercel.app/contact
+- Recruiter view: https://ggauravky.vercel.app/recruiter
 - Support Jar: https://ggauravky.vercel.app/support
 - Privacy Policy: https://ggauravky.vercel.app/privacy
 - Terms of Service: https://ggauravky.vercel.app/terms

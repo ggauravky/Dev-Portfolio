@@ -560,3 +560,94 @@
   transition-duration: var(--dur-press-in);
   transition-timing-function: var(--ease-out);
 }
+
+/*
+ * "Ask about this" (D-156). A text action, not a button-shaped box: the chat
+ * mark and a label in muted text. Hover and focus brighten it, tip the mark up
+ * a little (the Ask pill's own hover, D-155) and draw the accent underline in
+ * from the left; it leaves to the right (the shared underline, D-148).
+ */
+
+.ask-about {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(var(--muted));
+  font: 400 15px/1.4 var(--font-sans);
+  cursor: pointer;
+  transition: color var(--dur-hover-out) var(--ease-enter);
+}
+
+.ask-about__icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  transition:
+    translate var(--dur-hover-out) var(--ease-enter),
+    rotate var(--dur-hover-out) var(--ease-enter);
+}
+
+.ask-about__label {
+  position: relative;
+}
+
+.ask-about__label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: rgb(var(--accent));
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--dur-hover-out) var(--ease-enter);
+}
+
+.ask-about:is(:hover, :focus-visible) {
+  color: rgb(var(--paper));
+  transition-duration: var(--dur-hover-in);
+  transition-timing-function: var(--ease-out);
+}
+
+.ask-about:is(:hover, :focus-visible) .ask-about__icon {
+  translate: 0 -1px;
+  rotate: -8deg;
+  transition-duration: var(--dur-hover-in);
+  transition-timing-function: var(--ease-out);
+}
+
+.ask-about:is(:hover, :focus-visible) .ask-about__label::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition-duration: var(--dur-hover-in);
+  transition-timing-function: var(--ease-out);
+}
+
+.ask-about:active .ask-about__icon {
+  translate: 0 0;
+  rotate: 0deg;
+  transition-duration: var(--dur-press-in);
+}
+
+/* The row action: mono, like the row's meta line. */
+.ask-about--row {
+  justify-content: flex-end;
+  min-width: 44px;
+  font: 400 13px/1 var(--font-mono);
+}
+.ask-about--row .ask-about__icon { width: 16px; height: 16px; }
+/* A phone row has no room for the word: the mark alone (named by aria-label). */
+@media (max-width: 767px) {
+  .ask-about--row .ask-about__label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-about,
+  .ask-about__icon,
+  .ask-about__label::after { transition: none; }
+  .ask-about:is(:hover, :focus-visible) .ask-about__icon { translate: none; rotate: none; }
+}

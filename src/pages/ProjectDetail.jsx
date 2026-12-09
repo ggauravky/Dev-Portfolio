@@ -42,6 +42,7 @@ import LineMask from '../components/LineMask'
 import Arch from '../components/Arch'
 import ReadingProgress from '../components/blog/ReadingProgress'
 import { Button, RowArrow, TextLink } from '../components/ui'
+import AskAbout from '../components/chat/AskAbout'
 import './ProjectDetail.css'
 
 const TOTAL = RANKED_PROJECTS.length
@@ -222,6 +223,8 @@ function ProjectDetail() {
                     <p className="case-kicker">{caseKicker(project)}</p>
                     <h1 className="case-title" data-vt-ready="">{project.title}</h1>
                     <p className="case-lede">{projectSummary(project)}</p>
+                    {/* Ask the assistant about this case study (D-156). */}
+                    <p className="case-ask"><AskAbout path={`/projects/${project.slug}`} label={project.title} kind="project" /></p>
                     {demo || source ? (
                         <div className="case-actions">
                             {demo ? <Button href={demo} external arrow="external">Live demo</Button> : null}

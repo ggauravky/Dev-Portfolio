@@ -36,6 +36,18 @@ export const STATIC_COMMANDS = [
         keywords: ['projects', 'view projects', 'browse projects', 'portfolio', 'work', 'demos', 'showcase', 'case studies'],
     },
     {
+        id: 'qa-recruiter',
+        title: 'Recruiter View',
+        category: CATEGORIES.QUICK_ACTIONS,
+        desc: 'A focused professional overview: experience, projects, skills, resume',
+        type: 'internal',
+        url: '/recruiter',
+        badge: 'Page',
+        priority: 99,
+        aliases: ['recruiter', 'hiring', 'hire', 'dossier', 'overview', 'profile', 'cv summary'],
+        keywords: ['recruiter view', 'recruiter', 'hiring manager', 'professional overview', 'experience', 'resume', 'fit', 'candidate'],
+    },
+    {
         id: 'qa-contact',
         title: 'Contact Gaurav',
         category: CATEGORIES.QUICK_ACTIONS,

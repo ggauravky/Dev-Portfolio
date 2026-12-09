@@ -15,6 +15,7 @@ import Footer from './components/Footer'
 import ErrorBoundary from './components/ErrorBoundary'
 import TopChrome from './components/chrome/TopChrome'
 import FloatingAsk from './components/chrome/FloatingAsk'
+import ScrollProgress from './components/chrome/ScrollProgress'
 import Cursor from './components/chrome/Cursor'
 import RouteEnter from './components/chrome/RouteEnter'
 import Router from './components/chrome/ViewTransitionRouter'
@@ -23,7 +24,7 @@ import NetworkStatusBanner from './components/NetworkStatusBanner'
 import { pingBackend } from './utils/backendPing'
 import { initializeAnalytics, trackPageView } from './utils/analytics'
 import { OPEN_CHAT_EVENT, loadChatSurface } from './components/chat/chatEvents'
-import { About, Blog, BlogPost, Contact, Journey, Projects, ProjectDetail, ServiceDetail, Services, Skills } from './lib/routeChunks'
+import { About, Blog, BlogPost, Contact, Journey, Projects, ProjectDetail, Recruiter, ServiceDetail, Services, Skills } from './lib/routeChunks'
 
 import Home from './pages/Home'
 
@@ -195,22 +196,26 @@ function AnalyticsRouteTracker() {
 // sign-in control stay usable; the boundary resets when the path changes.
 function AppLayout({ children }) {
     const { pathname } = useLocation()
+    // The Recruiter view (D-158) is a focused page: no Ask pill, so no room
+    // reserved for it either.
+    const focused = /^\/recruiter\/?$/.test(pathname)
 
     return (
         <div className="App">
             <a href="#main-content" className="skip-link">Skip to content</a>
             <TopChrome />
+            <ScrollProgress />
             <div
                 id="main-content"
                 tabIndex={-1}
-                style={{ paddingTop: 'var(--chrome-h)', paddingBottom: 'var(--dock-space)' }}
+                style={{ paddingTop: 'var(--chrome-h)', paddingBottom: focused ? 0 : 'var(--dock-space)' }}
             >
                 <ErrorBoundary key={pathname}>
                     {children}
                 </ErrorBoundary>
                 <Footer />
             </div>
-            <FloatingAsk />
+            {focused ? null : <FloatingAsk />}
         </div>
     )
 }
@@ -243,6 +248,7 @@ function AppRoutes() {
             <Route path="/full-stack-development"     element={<R><ServiceDetail forcedSlug="fullstack-development" /></R>} />
             <Route path="/ai-data-science-guidance"   element={<R><ServiceDetail forcedSlug="ai-data-guidance" /></R>} />
             <Route path="/contact"                    element={<R><Contact /></R>} />
+            <Route path="/recruiter"                  element={<R><Recruiter /></R>} />
             <Route path="/my-activity"               element={<R><ActivityTimeline /></R>} />
             <Route path="/my-supports"                element={<R><ActivityTimeline /></R>} />
             <Route path="/admin"                      element={<R><AdminRedirect /></R>} />
@@ -283,12 +289,15 @@ function App() {
     }, [])
 
     // Chat: mounted on first open (the chunk was prefetched on intent).
-    const [chat, setChat] = useState({ mounted: false, open: false, question: '', opener: null })
+    const [chat, setChat] = useState({ mounted: false, open: false, question: '', context: null, opener: null, opened: 0 })
     useEffect(() => {
         const onOpen = (event) => setChat({
             mounted: true,
             open: true,
             question: event.detail?.question || '',
+            context: event.detail?.context || null,
+            // Each open is new: the chat re-reads its context even if it was already open.
+            opened: Date.now(),
             opener: document.activeElement instanceof HTMLElement ? document.activeElement : null,
         })
         window.addEventListener(OPEN_CHAT_EVENT, onOpen)
@@ -337,7 +346,7 @@ function App() {
                 ) : null}
                 {chat.mounted ? (
                     <Suspense fallback={null}>
-                        <ChatSurface open={chat.open} question={chat.question} onClose={closeChat} returnFocusTo={chat.opener} />
+                        <ChatSurface open={chat.open} question={chat.question} context={chat.context} opened={chat.opened} onClose={closeChat} returnFocusTo={chat.opener} />
                     </Suspense>
                 ) : null}
                 <NetworkStatusBanner />

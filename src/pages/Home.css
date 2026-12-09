@@ -29,6 +29,100 @@
   min-width: 0;
 }
 
+/* Recruiter view entry (D-158): under the location and university in the
+   rail, wide screens only (narrow screens get the first drawer row). A
+   restrained lime tint and hairline at rest so it is findable; on hover a
+   faint band sweeps across, the plate lifts 2px and shades up, the briefcase
+   tips and the arrow leans on. Hover in and out use the same INTERACT pair,
+   so leaving is as smooth as arriving. No glow, no pulse. Owner request. */
+.hero-recruiter { display: none; }
+
+@media (min-width: 1024px) {
+  .hero-recruiter {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    margin-top: var(--space-3);
+    padding: 12px;
+    overflow: hidden;
+    border: 1px solid rgb(var(--accent) / 0.24);
+    border-radius: var(--radius-control);
+    background: rgb(var(--accent) / 0.05);
+    color: rgb(var(--paper));
+    text-decoration: none;
+    letter-spacing: 0;
+    transition:
+      transform var(--dur-hover-out) var(--ease-enter),
+      border-color var(--dur-hover-out) var(--ease-enter),
+      background-color var(--dur-hover-out) var(--ease-enter);
+  }
+  /* The sweep: a solid, faint band (no gradient) that crosses on hover and
+     retraces on leave, transform only. */
+  .hero-recruiter::after {
+    content: '';
+    position: absolute;
+    inset: -1px auto -1px 0;
+    width: 40%;
+    background: rgb(var(--paper) / 0.06);
+    transform: translate3d(-110%, 0, 0) skewX(-16deg);
+    pointer-events: none;
+    transition: transform 640ms var(--ease-enter);
+  }
+  .hero-recruiter__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: rgb(var(--paper));
+  }
+  .hero-recruiter__icon,
+  .hero-recruiter__arrow {
+    transition: transform var(--dur-hover-out) var(--ease-enter), color var(--dur-hover-out) var(--ease-enter);
+  }
+  .hero-recruiter__arrow { color: rgb(var(--accent)); }
+  .hero-recruiter__title {
+    font: 500 15px/1.2 var(--font-sans);
+  }
+  .hero-recruiter__desc {
+    color: rgb(var(--muted));
+    font: 400 12px/1.45 var(--font-mono);
+  }
+  .hero-recruiter:hover,
+  .hero-recruiter:focus-visible {
+    transform: translate3d(0, -2px, 0);
+    border-color: rgb(var(--accent) / 0.5);
+    background: rgb(var(--accent) / 0.09);
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
+  .hero-recruiter:hover::after,
+  .hero-recruiter:focus-visible::after { transform: translate3d(260%, 0, 0) skewX(-16deg); }
+  .hero-recruiter:hover .hero-recruiter__icon,
+  .hero-recruiter:focus-visible .hero-recruiter__icon {
+    transform: translate3d(0, -1px, 0) rotate(-6deg);
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
+  .hero-recruiter:hover .hero-recruiter__arrow,
+  .hero-recruiter:focus-visible .hero-recruiter__arrow {
+    transform: translate3d(3px, 0, 0);
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
+  .hero-recruiter:active {
+    transform: translate3d(0, 0, 0) scale(0.98);
+    transition-duration: var(--dur-press-in);
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .hero-recruiter,
+  .hero-recruiter::after,
+  .hero-recruiter__icon,
+  .hero-recruiter__arrow { transition: none; }
+  .hero-recruiter:hover::after,
+  .hero-recruiter:focus-visible::after { transform: translate3d(-110%, 0, 0) skewX(-16deg); }
+}
+
 /* S6 name. Static on first paint (LCP); HeroName locks letter slots after load. */
 .hero-name {
   margin: 0;
@@ -119,6 +213,25 @@
   margin-top: var(--space-3);
 }
 
+/* Neural field (NeuralField, D-154): a still dot grid that parts under a
+   pointer. Below 1024px a short band under the support line, dragged through
+   by a finger (horizontal drags; vertical ones still scroll). The box keeps its
+   height before the canvas is drawn, so nothing shifts when it arrives. */
+.hero-field {
+  position: relative;
+  height: 88px;
+  margin-top: var(--space-3);
+}
+.hero-field__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: pan-y;
+  transition: opacity var(--dur-enter) var(--ease-enter);
+}
+.hero-field[data-ready] .hero-field__canvas { opacity: 1; }
+
 .home-hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -153,6 +266,22 @@
     grid-column: 8 / span 5;
     grid-row: 2;
     align-self: start;
+  }
+  /* The field fills the empty top of the right column, above the panel. It
+     takes no height in the row (the canvas is absolutely placed and sized by
+     script) and never takes the pointer: the hero is its listening area. */
+  .hero-field {
+    grid-column: 8 / span 5;
+    grid-row: 1;
+    align-self: start;
+    height: 0;
+    margin-top: 0;
+  }
+  .hero-field__canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
   }
   /* The panel's last line sits on the baseline of "Yadav". */
   .hero-name,
@@ -344,6 +473,68 @@
 /* Underline, wash and arrow (hover and keyboard focus alike): the shared row
    motion in src/components/ui/ui.css (D-148). */
 
+/* Tap preview (touch screens, D-153): a quiet mono text button under the
+   row's body column, and the screenshot in a fixed 16:10 hairline frame. The
+   frame rises in and the image settles from 1.04, as the hover preview does. */
+.work-peek {
+  padding: 0 0 var(--space-2) calc(32px + var(--space-2));
+  margin-top: calc(-1 * var(--space-2));
+}
+.work-peek__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(var(--muted));
+  font: 400 13px/1.5 var(--font-mono);
+  cursor: pointer;
+  transition: color var(--dur-hover-out) var(--ease-enter);
+}
+.work-peek__toggle:active { color: rgb(var(--paper)); transition-duration: var(--dur-press-in); }
+.work-peek__mark {
+  display: inline-block;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.work-peek[data-open] .work-peek__toggle { color: rgb(var(--paper)); }
+.work-peek[data-open] .work-peek__mark { transform: rotate(45deg); }
+.work-peek__figure {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 480px;
+  margin: 0;
+  animation: enter-up var(--dur-enter) var(--ease-enter) both;
+}
+.work-peek__frame {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid rgb(var(--rule));
+  background: rgb(var(--ink-raised));
+}
+.work-peek__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  animation: work-peek-settle var(--dur-enter) var(--ease-enter) both;
+}
+@keyframes work-peek-settle {
+  from { transform: scale(1.04); }
+  to { transform: scale(1); }
+}
+.work-peek__meta {
+  color: rgb(var(--muted));
+  font: 400 12px/1.5 var(--font-mono);
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-peek__figure,
+  .work-peek__frame img { animation: none; }
+}
+
 @media (min-width: 1024px) {
   .work-row {
     grid-template-columns: 40px minmax(0, 1fr) minmax(0, 220px) 24px;
@@ -358,6 +549,7 @@
   }
 
   .work-row__arrow { grid-column: 4; }
+  .work-peek { padding-left: calc(40px + var(--space-3)); }
 }
 
 /* ── Skills: a plain list ─────────────────────────────────── */

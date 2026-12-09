@@ -105,6 +105,40 @@
   border-bottom: 1px solid rgb(var(--rule));
 }
 
+/* A row and its quiet "Ask" action (D-156): the action sits beside the row's
+   link, its middle on the title's first line. With a fine pointer it shows
+   while the row is hovered or anything in it has focus; on touch it is always
+   there. Its column is always reserved, so nothing moves when it appears. */
+.pj-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: var(--space-1);
+}
+
+.pj-item__ask {
+  min-height: 44px;
+  margin-top: calc(var(--space-3) - 5px);
+}
+
+.pj-item:has(.pj-row--compact) .pj-item__ask {
+  margin-top: calc(var(--space-2) - 8px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pj-item__ask {
+    opacity: 0;
+    transition:
+      opacity var(--dur-hover-out) var(--ease-enter),
+      color var(--dur-hover-out) var(--ease-enter);
+  }
+  .pj-item:is(:hover, :focus-within) .pj-item__ask {
+    opacity: 1;
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
+}
+
 .pj-row {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr) 24px;
@@ -122,7 +156,7 @@
 @media (hover: hover) and (pointer: fine) {
   .pj-row { transition: opacity var(--dur-hover-out) var(--ease-enter); }
   .pj-row:is(:hover, :focus-visible) { transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
-  .pj-body:has(.pj-row:hover, .pj-row:focus-visible) .pj-row:not(:hover, :focus-visible) { opacity: 0.45; }
+  .pj-body:has(.pj-item:hover, .pj-item:focus-within) .pj-item:not(:hover, :focus-within) .pj-row { opacity: 0.45; }
 }
 
 .pj-row__no {
