@@ -15,6 +15,7 @@ import Footer from './components/Footer'
 import ErrorBoundary from './components/ErrorBoundary'
 import TopChrome from './components/chrome/TopChrome'
 import FloatingAsk from './components/chrome/FloatingAsk'
+import ScrollProgress from './components/chrome/ScrollProgress'
 import Cursor from './components/chrome/Cursor'
 import RouteEnter from './components/chrome/RouteEnter'
 import Router from './components/chrome/ViewTransitionRouter'
@@ -200,6 +201,7 @@ function AppLayout({ children }) {
         <div className="App">
             <a href="#main-content" className="skip-link">Skip to content</a>
             <TopChrome />
+            <ScrollProgress />
             <div
                 id="main-content"
                 tabIndex={-1}

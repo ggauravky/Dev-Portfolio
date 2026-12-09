@@ -655,24 +655,27 @@
   .ask-float__beam { display: none; }
 }
 
-/* The icon breathes once every few seconds: a small tilt, then still. */
+/* The icon is still: the cycling suggestion is the pill's idle life now
+   (D-151), so its old idle tilt was retired to keep Home at three ambient
+   moments. It still lifts 1px on hover and focus. */
 .ask-float__icon {
   flex: none;
   color: rgb(var(--paper));
-  transform-origin: 50% 60%;
-  animation: ask-icon-idle 8s var(--ease-out) 2s infinite;
   transition: translate var(--dur-base) var(--ease-out);
-}
-@keyframes ask-icon-idle {
-  0%, 84%, 100% { transform: rotate(0deg); }
-  88% { transform: rotate(-9deg); }
-  92% { transform: rotate(5deg); }
-  96% { transform: rotate(-2deg); }
 }
 .ask-float__pill:focus-within .ask-float__icon { translate: 0 -1px; }
 
-.ask-float__input {
+/* The field and its suggestion layer share one box, so changing suggestions
+   can never change the pill's size. */
+.ask-float__field {
+  position: relative;
   flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.ask-float__input {
+  width: 100%;
   min-width: 0;
   height: 100%;
   border: 0;
@@ -681,15 +684,38 @@
   font: inherit;
   outline: none;
 }
-.ask-float__input::placeholder {
+/* The native placeholder stays for assistive tech and no-JS reads; the
+   suggestion layer draws the visible words. */
+.ask-float__input::placeholder { color: transparent; }
+
+/* The suggestion: muted (the field's own text is paper), never the value.
+   Shown only while the field is empty and no IME composition is open; hidden
+   the instant a character lands. Focused, it holds still at 60%, so the words
+   read as a hint of what Enter would ask. */
+.ask-float__hint {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  overflow: hidden;
   color: rgb(var(--muted));
-  opacity: 1;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transform: translateY(-50%);
+  pointer-events: none;
+  visibility: hidden;
   transition: opacity var(--dur-base) var(--ease-out);
 }
-.ask-float__input:focus::placeholder { opacity: 0.6; }
+.ask-float__hint[data-show] { visibility: visible; }
+.ask-float__field:focus-within .ask-float__hint { opacity: 0.6; }
+/* While one suggestion hands over to the next, the beam dims so two things
+   never move brightly at once. */
+.ask-float__pill[data-hint-moving] .ask-float__beam { opacity: 0.3; }
 /* 16px on touch screens: below that iOS zooms the page when the field gets focus. */
 @media (hover: none), (pointer: coarse) {
-  .ask-float__input { font-size: 16px; }
+  .ask-float__input,
+  .ask-float__hint { font-size: 16px; }
 }
 
 /* The one action: a small lime disc with an ink arrow. The button is the

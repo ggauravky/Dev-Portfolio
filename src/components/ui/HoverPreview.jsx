@@ -6,27 +6,31 @@
 // for a fine pointer. Decorative (aria-hidden), never takes the pointer,
 // transform and opacity only; rAF runs only while the spring settles.
 //
-// Content is `{ key, src, label }`. With no `src` (or a failed load) the frame
-// shows a quiet solid tile with the label, never a broken box.
+// Content is `{ key, src, label, caption? }`. With no `src` (or a failed
+// load) the frame shows a quiet solid tile with the label, never a broken box.
+// `caption` ({ title, meta }, D-153) adds a hairline-ruled line of context
+// under the frame: the project's name and what it is. It sits outside the
+// frame, so the shared-element page transition still morphs only the image.
 // - `crossfade`: a different row fades over the previous one (two stacked slots)
 //   instead of swapping the image in place.
 // - `snap`: no spring and no fades (reduced motion); the frame jumps.
 
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import PropTypes from 'prop-types'
-import { SPRING, createSpring2D } from '../../lib/motion'
+import { DURATION, EASE_CSS, SPRING, createSpring2D } from '../../lib/motion'
 import './HoverPreview.css'
 
 const W = 320
 const H = 200
 const GAP = 32
 const EDGE = 16
+const CAPTION_H = 64
 
 // Right of the pointer, or left of it near the right edge; clamped vertically.
-function place(cx, cy) {
+function place(cx, cy, h = H) {
     const right = cx + GAP + W <= window.innerWidth - EDGE
     const x = right ? cx + GAP : cx - GAP - W
-    const y = Math.min(Math.max(cy - H / 2, EDGE), window.innerHeight - H - EDGE)
+    const y = Math.min(Math.max(cy - H / 2, EDGE), window.innerHeight - h - EDGE)
     return [x, y]
 }
 
@@ -54,6 +58,8 @@ const HoverPreview = forwardRef(function HoverPreview({ crossfade = false, snap 
     const keyRef = useRef(null)
     const springRef = useRef(null)
     const visibleRef = useRef(false)
+    const captionRef = useRef(null)
+    const heightRef = useRef(H)
 
     useEffect(() => {
         const root = rootRef.current
@@ -67,6 +73,23 @@ const HoverPreview = forwardRef(function HoverPreview({ crossfade = false, snap 
         const moveTo = (x, y) => {
             if (visibleRef.current && !snap) springRef.current.set(x, y)
             else springRef.current.jump(x, y)
+        }
+        // The caption: replaced in place; a new project's words settle in
+        // with a short fade (WAAPI, nothing left on the element).
+        const setCaption = (caption) => {
+            const box = captionRef.current
+            const root = rootRef.current
+            if (!box || !root) return
+            root.dataset.caption = caption ? 'true' : 'false'
+            heightRef.current = caption ? H + CAPTION_H : H
+            if (!caption) return
+            const [title, meta] = box.children
+            if (title.textContent === caption.title) return
+            title.textContent = caption.title || ''
+            meta.textContent = caption.meta || ''
+            if (visibleRef.current && !snap && typeof box.animate === 'function') {
+                box.animate([{ opacity: 0.35, transform: 'translate3d(0, 3px, 0)' }, { opacity: 1, transform: 'none' }], { duration: DURATION.base, easing: EASE_CSS })
+            }
         }
         const setContent = (content) => {
             const slots = slotsRef.current
@@ -83,7 +106,8 @@ const HoverPreview = forwardRef(function HoverPreview({ crossfade = false, snap 
             /** Show `content` beside the pointer at (cx, cy). */
             show(content, cx, cy) {
                 setContent(content)
-                moveTo(...place(cx, cy))
+                setCaption(content.caption)
+                moveTo(...place(cx, cy, heightRef.current))
                 visibleRef.current = true
                 rootRef.current.dataset.visible = 'true'
             },
@@ -94,7 +118,7 @@ const HoverPreview = forwardRef(function HoverPreview({ crossfade = false, snap 
             },
             move(cx, cy) {
                 if (!visibleRef.current) return
-                moveTo(...place(cx, cy))
+                moveTo(...place(cx, cy, heightRef.current))
             },
             hide() {
                 visibleRef.current = false
@@ -125,6 +149,7 @@ const HoverPreview = forwardRef(function HoverPreview({ crossfade = false, snap 
             ref={rootRef}
             className="hover-preview"
             data-visible="false"
+            data-caption="false"
             data-crossfade={crossfade ? 'true' : undefined}
             data-snap={snap ? 'true' : undefined}
             aria-hidden="true"
@@ -132,6 +157,10 @@ const HoverPreview = forwardRef(function HoverPreview({ crossfade = false, snap 
             <div ref={frameRef} className="hover-preview__frame">
                 {slot(0)}
                 {crossfade ? slot(1) : null}
+            </div>
+            <div ref={captionRef} className="hover-preview__caption">
+                <span className="hover-preview__title" />
+                <span className="hover-preview__meta" />
             </div>
         </div>
     )

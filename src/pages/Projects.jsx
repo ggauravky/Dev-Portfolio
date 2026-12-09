@@ -24,10 +24,9 @@ import {
     PROJECTS_LEDE,
     RANKED_PROJECTS,
     RANK_BY_SLUG,
-    hasRealImage,
     isCaseStudy,
     pad2,
-    previewSrc,
+    projectPreview,
     projectSummary,
     titleParts,
     projectType,
@@ -58,8 +57,8 @@ const SORTS = [
 
 const STACK_SHOWN = 3
 
-/** The hover/focus preview for a row; null when it has no real screenshot. */
-const previewOf = (project) => (hasRealImage(project.image) ? { key: project.slug, src: previewSrc(project.image) } : null)
+/** The hover/focus preview for a row, with its context line; null when it has no real screenshot. */
+const previewOf = projectPreview
 
 const CATEGORY_COUNTS = Object.fromEntries(
     CATEGORIES.map((c) => [c, c === 'All' ? projectsData.length : projectsData.filter((p) => p.categories.includes(c)).length]),
@@ -348,7 +347,7 @@ function Projects() {
                 </div>
             </div>
 
-            {showPreview ? <HoverPreview ref={previewRef} /> : null}
+            {showPreview ? <HoverPreview ref={previewRef} crossfade /> : null}
         </main>
     )
 }

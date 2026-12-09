@@ -10,14 +10,15 @@
 // line-masked headings. Nothing else moves on its own; the hero live panel
 // (HeroLive, D-074) only changes text once a minute.
 
-import { useRef } from 'react'
+import { useCallback, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import { getFeaturedBlogs } from '../data/blogsData'
 import { projectsData } from '../data/projectsData'
-import { RANKED_PROJECTS, projectSummary, titleParts } from '../lib/projects'
+import { RANKED_PROJECTS, projectPreview, projectSummary, titleParts } from '../lib/projects'
+import { useFinePointer, useReducedMotion } from '../lib/motion'
 import { shortDateLabel } from '../lib/dates'
 import { journeyData } from '../data/journeyData'
 import { siteStatus } from '../data/siteStatus'
@@ -26,6 +27,8 @@ import LineMask from '../components/LineMask'
 import HeroName from '../components/home/HeroName'
 import HeroLive from '../components/home/HeroLive'
 import SupportLink from '../components/support/SupportLink'
+import WorkPeek from '../components/home/WorkPeek'
+import HoverPreview from '../components/ui/HoverPreview'
 import { usePointerParallax } from '../hooks/usePointerParallax'
 import { Button, RowArrow, TextLink } from '../components/ui'
 import './Home.css'
@@ -90,6 +93,31 @@ function Home() {
     const metaRef = useRef(null)
     // Depth, not light (D-148): the meta rail drifts a few px against the pointer.
     usePointerParallax(metaRef, heroRef, { max: 4 })
+
+    // Selected work previews (S7, D-153): the screenshot and its context line
+    // follow the pointer on a fine pointer, sit beside a keyboard-focused row,
+    // and become a tap-to-open preview on touch screens (WorkPeek).
+    const finePointer = useFinePointer()
+    const reducedMotion = useReducedMotion()
+    const showPreview = finePointer && !reducedMotion
+    const previewRef = useRef(null)
+    const onWorkEnter = useCallback((event, project) => {
+        if (event.pointerType !== 'mouse') return
+        const content = projectPreview(project)
+        if (content) previewRef.current?.show(content, event.clientX, event.clientY)
+        else previewRef.current?.hide()
+    }, [])
+    const onWorkFocus = useCallback((event, project) => {
+        if (!event.currentTarget.matches(':focus-visible')) return
+        const content = projectPreview(project)
+        const title = event.currentTarget.querySelector('.work-row__title')
+        if (content && title) previewRef.current?.showBeside(content, title)
+        else previewRef.current?.hide()
+    }, [])
+    const hidePreview = useCallback(() => previewRef.current?.hide(), [])
+    const onWorkMove = useCallback((event) => {
+        if (event.pointerType === 'mouse') previewRef.current?.move(event.clientX, event.clientY)
+    }, [])
     useSEO({
         ...SEO,
     })
@@ -166,10 +194,19 @@ function Home() {
                 title="Selected work"
                 footer={<TextLink to="/projects">All {projectsData.length} projects →</TextLink>}
             >
-                <ol className="work-index">
+                <ol className="work-index" {...(showPreview ? { onPointerMove: onWorkMove, onPointerLeave: hidePreview } : {})}>
                     {SELECTED_WORK.map((project, i) => (
                         <li key={project.id}>
-                            <Link to={`/projects/${project.slug}`} className="work-row row-live" data-cursor="View">
+                            <Link
+                                to={`/projects/${project.slug}`}
+                                className="work-row row-live"
+                                data-cursor="View"
+                                {...(showPreview ? {
+                                    onPointerEnter: (event) => onWorkEnter(event, project),
+                                    onFocus: (event) => onWorkFocus(event, project),
+                                    onBlur: hidePreview,
+                                } : {})}
+                            >
                                 <span className="work-row__no" aria-hidden="true">{pad(i + 1)}</span>
                                 <span className="work-row__body">
                                     <span className="work-row__title row-underline">{titleParts(project.title).map((part, k) => (part.keep ? <span key={k} className="nowrap">{part.text}</span> : part.text))}</span>
@@ -182,6 +219,7 @@ function Home() {
                                 </span>
                                 <RowArrow className="work-row__arrow" />
                             </Link>
+                            {finePointer ? null : <WorkPeek project={project} />}
                         </li>
                     ))}
                 </ol>
@@ -260,6 +298,7 @@ function Home() {
                     <TextLink href={`mailto:${siteStatus.email}`} className="home-contact__email" translate="no">{siteStatus.email}</TextLink>
                 </div>
             </Section>
+            {showPreview ? <HoverPreview ref={previewRef} crossfade /> : null}
         </main>
     )
 }
