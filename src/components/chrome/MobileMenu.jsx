@@ -4,7 +4,8 @@
 // S1, narrow screens (D-142): a drawer that slides in from the right under the
 // top bar (the bar, with Resume and the close button, stays visible). About
 // 68% of the width, capped for tablets. The eight sections are compact Geist
-// rows with Lucide icons; the current one carries the lime bar. Below a
+// rows with Lucide icons, led by the highlighted Recruiter view row (D-158);
+// the current one carries the lime bar. Below a
 // hairline: Search portfolio and the account.
 // Always mounted and hidden with visibility, so opening and closing are
 // transform/opacity transitions only: the backdrop fades, the drawer slides,
@@ -16,6 +17,8 @@ import { forwardRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import {
+    ArrowRight,
+    Briefcase,
     BriefcaseBusiness,
     FolderKanban,
     House,
@@ -56,12 +59,26 @@ const MobileMenu = forwardRef(function MobileMenu({ id, open, onClose }, firstLi
             <div className="mnav__panel">
                 <nav aria-label="Main">
                     <ul className="mnav__list">
+                        {/* Recruiter view (D-158): first and highlighted, the
+                            same height as the other rows. */}
+                        <li className="mnav__row" style={{ '--i': 0 }}>
+                            <Link
+                                ref={firstLinkRef}
+                                to="/recruiter"
+                                className="mnav__link mnav__link--recruiter"
+                                aria-current={pathname.replace(/\/+$/, '') === '/recruiter' ? 'page' : undefined}
+                                onClick={onClose}
+                            >
+                                <Briefcase size={18} strokeWidth={1.5} aria-hidden="true" />
+                                <span>Recruiter view</span>
+                                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" className="mnav__go" />
+                            </Link>
+                        </li>
                         {NAV_PAGES.map((page, index) => {
                             const Icon = ICONS[page.path]
                             return (
-                                <li key={page.path} className="mnav__row" style={{ '--i': index }}>
+                                <li key={page.path} className="mnav__row" style={{ '--i': index + 1 }}>
                                     <Link
-                                        ref={index === 0 ? firstLinkRef : undefined}
                                         to={page.path}
                                         className="mnav__link"
                                         aria-current={index === current ? 'page' : undefined}
@@ -75,7 +92,7 @@ const MobileMenu = forwardRef(function MobileMenu({ id, open, onClose }, firstLi
                         })}
                     </ul>
                 </nav>
-                <div className="mnav__tools mnav__row" style={{ '--i': NAV_PAGES.length }}>
+                <div className="mnav__tools mnav__row" style={{ '--i': NAV_PAGES.length + 1 }}>
                     <button
                         type="button"
                         className="mnav-tool"

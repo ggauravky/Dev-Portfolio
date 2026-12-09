@@ -47,6 +47,7 @@ const staticPages = [
   { path: "/booknow", priority: "0.8", changefreq: "weekly" },
   { path: "/blog", priority: "0.9", changefreq: "daily", lastmod: latestBlogDate },
   { path: "/contact", priority: "0.8", changefreq: "monthly" },
+  { path: "/recruiter", priority: "0.8", changefreq: "monthly" },
   { path: "/updates", priority: "0.6", changefreq: "weekly" },
   { path: "/support", priority: "0.6", changefreq: "monthly" },
   { path: "/privacy", priority: "0.3", changefreq: "yearly" },

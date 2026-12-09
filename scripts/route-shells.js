@@ -31,6 +31,11 @@ import { journeyData } from '../src/data/journeyData.js'
 import { servicesData } from '../src/data/servicesData.js'
 import { skillGroups } from '../src/data/skillsData.js'
 import { getPublicBlogs, getPublishedBlogArchive } from '../src/data/blogsData.js'
+import { siteStatus } from '../src/data/siteStatus.js'
+import { RECRUITER_SECTIONS } from '../src/data/recruiterData.js'
+import { RECRUITER_CONTACT, RECRUITER_INTRO } from '../src/lib/recruiter.js'
+import { variantSrcSet } from '../src/lib/imageVariants.js'
+import { rvIconHtml } from '../src/lib/recruiterIcons.js'
 
 const esc = (s) => String(s)
     .replace(/&/g, '&amp;')
@@ -61,19 +66,15 @@ const arch = (inner = '') => (
 // ProjectDetail.jsx (same sources, sizes and classes), so it paints before any
 // JS (it is the mobile LCP) and React's first commit swaps in identical,
 // already-cached markup.
-const variantSet = (src, format) => {
-    const base = src.match(/^(.*)\.(png|jpe?g)$/i)?.[1]
-    return base ? FRONTIS_WIDTHS.map((w) => `${base}-${w}.${format} ${w}w`).join(', ') : ''
-}
+const variantSet = (src, format) => variantSrcSet(src, format, FRONTIS_WIDTHS)
 function frontisPicture(project) {
     const src = project.image
     const ext = src.match(/\.(png|jpe?g)$/i)?.[1]?.toLowerCase()
     if (!ext || !src.startsWith('/')) return ''
-    const original = ext === 'jpeg' ? 'jpg' : ext
     return '<picture class="lazy-image-picture-wrapper">'
         + `<source type="image/avif" srcset="${esc(variantSet(src, 'avif'))}" sizes="${FRONTIS_SIZES}">`
         + `<source type="image/webp" srcset="${esc(variantSet(src, 'webp'))}" sizes="${FRONTIS_SIZES}">`
-        + `<img src="${esc(src)}" srcset="${esc(variantSet(src, original))}" sizes="${FRONTIS_SIZES}" alt=""`
+        + `<img src="${esc(src)}" sizes="${FRONTIS_SIZES}" alt=""`
         + ' class="case-frontis__img lazy-image-loaded" loading="eager" fetchpriority="high" decoding="async"'
         + ` width="480" height="600" style="--focus-x: ${esc(frontisFocus(project))}">`
         + '</picture>'
@@ -164,6 +165,60 @@ function articleHeader(blog) {
         + `${figure}</article></main>`
 }
 
+// src/pages/Recruiter.jsx (D-158): the bar, the section index and the
+// introduction, i.e. the whole first viewport, so React swaps in place.
+const textLink = (href, label, external) => `<a href="${esc(href)}" class="text-link"`
+    + (external ? ' target="_blank" rel="noopener noreferrer"' : '')
+    + `><span class="text-link__label">${esc(label)}`
+    + (external ? '<span aria-hidden="true">&nbsp;<span class="text-link__ext">↗</span></span>' : '')
+    + '</span></a>'
+
+function recruiterShell() {
+    const i = RECRUITER_INTRO
+    const pad = (n) => String(n).padStart(2, '0')
+    const bar = '<div class="rv-bar page-wrap">'
+        + `<a class="rv-back" href="/">${rvIconHtml('back')}<span>Back<span class="rv-back__more"> to portfolio</span></span></a>`
+        + '<p class="rv-bar__label">Recruiter view</p><div class="rv-bar__tools">'
+        + '<button type="button" class="rv-tool" data-state="idle" aria-label="Share profile link"><span class="rv-tool__swap">'
+        + `<span class="rv-tool__face rv-tool__face--idle">${rvIconHtml('share')}<span class="rv-tool__text">Share profile</span></span>`
+        + `<span class="rv-tool__face rv-tool__face--done" aria-hidden="true">${rvIconHtml('check')}<span class="rv-tool__text">Link ready</span></span>`
+        + '</span></button>'
+        + `<button type="button" class="rv-tool" aria-label="Print or save as PDF">${rvIconHtml('print')}<span class="rv-tool__text">Print / Save as PDF</span></button>`
+        + `<a class="rv-tool rv-tool--resume" href="${esc(siteStatus.resumeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)">${rvIconHtml('file')}<span>Resume</span></a>`
+        + '<span class="sr-only" role="status" aria-live="polite"></span></div></div>'
+    const nav = '<nav class="rv-nav" aria-label="Recruiter view sections"><div class="rv-nav__scroll"><div class="rv-nav__track"><ol class="rv-nav__list">'
+        + RECRUITER_SECTIONS.map((s, n) => `<li><a href="#${s.id}" class="rv-nav__link" data-section="${s.id}"${n === 0 ? ' aria-current="true"' : ''}>`
+            + `<span class="rv-nav__no">${pad(n + 1)}</span><span>${esc(s.label)}</span></a></li>`).join('')
+        + '</ol><span class="rv-nav__ind" aria-hidden="true"></span></div></div></nav>'
+    const fact = (dt, dd, wide) => `<div class="rv-fact${wide ? ' rv-fact--wide' : ''}"><dt>${esc(dt)}</dt>${dd}</div>`
+    const status = i.availability
+        ? fact('Availability', `<dd class="rv-fact__status">${i.availability.available ? '<span class="live-dot rv-dot" aria-hidden="true"></span>' : ''}${esc(i.availability.label)}</dd>`)
+        : ''
+    const intro = '<section id="rv-intro" class="rv-sec rv-intro" aria-labelledby="rv-intro-title"><div class="rv-intro__text">'
+        + '<p class="rv-kicker"><span aria-hidden="true">01</span> Introduction</p>'
+        + `<h1 id="rv-intro-title" class="rv-name" tabindex="-1">${esc(i.name)}</h1>`
+        + `<p class="rv-role">${esc(i.designation)}</p>`
+        + '<dl class="rv-facts">'
+        + fact('Location', `<dd>${esc(i.location)}</dd>`)
+        + status
+        + fact('Current role', `<dd>${esc(i.currentRole)}<span class="rv-fact__sub">${esc(i.currentSince)}</span></dd>`)
+        + fact('Education', `<dd>${esc(i.education)}<span class="rv-fact__sub">${esc(i.graduation)}</span></dd>`)
+        + fact('Preferred roles', `<dd>${esc(i.roles)}</dd>`, true)
+        + fact('Core stack', `<dd>${esc(i.coreStack)}</dd>`, true)
+        + '</dl><div class="rv-intro__links">'
+        + button(RECRUITER_CONTACT.resumeUrl, 'View resume', 'primary')
+        + textLink(`mailto:${RECRUITER_CONTACT.email}`, RECRUITER_CONTACT.email, false).replace('class="text-link"', 'class="text-link" translate="no"')
+        + textLink(siteStatus.links.github, 'GitHub', true)
+        + textLink(siteStatus.links.linkedin, 'LinkedIn', true)
+        + '</div></div><figure class="rv-portrait">'
+        + arch('<picture>'
+            + `<source type="image/webp" srcset="${esc(i.portrait.webp)}" sizes="(min-width: 1024px) 240px, 160px">`
+            + `<img src="${esc(i.portrait.src)}" alt="${esc(i.portrait.alt)}" width="640" height="800" decoding="async" fetchpriority="high">`
+            + '</picture>')
+        + '</figure></section>'
+    return `<main class="rv">${bar}<div class="rv-layout page-wrap">${nav}<div class="rv-body">${intro}</div></div></main>`
+}
+
 /** The inline script: picks the shell for this URL and paints it into #root. */
 function shellScript() {
     const shells = {
@@ -179,6 +234,7 @@ function shellScript() {
             ['/services', pageHeader(servicesHead(servicesData))],
             ...servicesData.map((service) => [service.path, pageHeader(serviceHead(service))]),
             ['/blog', blogIndex()],
+            ['/recruiter', recruiterShell()],
             ...getPublicBlogs().map((blog) => [`/blog/${blog.slug}`, articleHeader(blog)]),
         ]),
     }

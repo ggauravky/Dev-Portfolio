@@ -519,6 +519,27 @@
   transition-delay: calc(200ms + var(--i, 0) * var(--dock-stagger));
 }
 
+/* Recruiter view row (D-158): first, highlighted, the same 44px height and
+   single line as the others. A faint lime plate and hairline, the icon in
+   paper, an arrow that leans on under the finger. Not a featured card. */
+.mnav__link--recruiter {
+  margin-bottom: 6px;
+  border: 1px solid rgb(var(--accent) / 0.22);
+  background: rgb(var(--accent) / 0.05);
+  color: rgb(var(--paper));
+}
+.mnav__link--recruiter svg { color: rgb(var(--paper)); }
+.mnav__link--recruiter .mnav__go {
+  margin-left: auto;
+  color: rgb(var(--accent));
+}
+.mnav__link--recruiter:hover,
+.mnav__link--recruiter:focus-visible { background: rgb(var(--accent) / 0.09); }
+.mnav__link--recruiter:active { background: rgb(var(--accent) / 0.12); }
+.mnav__link--recruiter:active .mnav__go { transform: translate3d(3px, 0, 0); }
+.mnav__link--recruiter[aria-current='page'] { background: rgb(var(--accent) / 0.09); }
+.mnav__link--recruiter[aria-current='page']::before { display: none; }
+
 .mnav__tools {
   display: flex;
   flex-direction: column;

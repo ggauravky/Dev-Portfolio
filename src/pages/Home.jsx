@@ -29,6 +29,7 @@ import HeroLive from '../components/home/HeroLive'
 import SupportLink from '../components/support/SupportLink'
 import NeuralField from '../components/home/NeuralField'
 import WorkPeek from '../components/home/WorkPeek'
+import RvIcon from '../components/recruiter/RvIcon'
 import HoverPreview from '../components/ui/HoverPreview'
 import { usePointerParallax } from '../hooks/usePointerParallax'
 import { Button, RowArrow, TextLink } from '../components/ui'
@@ -131,6 +132,16 @@ function Home() {
                     <p ref={metaRef} className="page-rail home-hero__meta">
                         <span>Lucknow, India</span>
                         <span>BCA, BBD University</span>
+                        {/* Recruiter view entry (D-158), wide screens only; the
+                            static shell in index.html paints the same markup. */}
+                        <Link to="/recruiter" className="hero-recruiter">
+                            <span className="hero-recruiter__top">
+                                <RvIcon name="briefcase" size={16} className="hero-recruiter__icon" />
+                                <RvIcon name="arrow" size={14} className="hero-recruiter__arrow" />
+                            </span>
+                            <span className="hero-recruiter__title">Recruiter view</span>
+                            <span className="hero-recruiter__desc">A focused professional overview.</span>
+                        </Link>
                     </p>
 
                     <div className="home-hero__main">

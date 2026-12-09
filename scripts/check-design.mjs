@@ -109,6 +109,13 @@ const FINISHED = [
   'src/pages/Contact.jsx',
   'src/pages/Contact.css',
   'src/pages/NotFound.jsx',
+  // D-158 — Recruiter view
+  'src/pages/Recruiter.jsx',
+  'src/pages/Recruiter.css',
+  'src/components/recruiter/RvIcon.jsx',
+  'src/lib/recruiter.js',
+  'src/lib/recruiterIcons.js',
+  'src/data/recruiterData.js',
 ];
 
 const RULES = [

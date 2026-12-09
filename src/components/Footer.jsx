@@ -172,6 +172,15 @@ function Footer() {
                                         </button>
                                     )}
                                 </li>
+                            </ul>
+                        </section>
+                        {/* Professional links (D-158): the Recruiter view and the resume. */}
+                        <section aria-labelledby="footer-hiring" className="colophon__account">
+                            <h3 id="footer-hiring" className="footer-heading">Hiring</h3>
+                            <ul>
+                                <li>
+                                    <TextLink to="/recruiter" tone="muted" className="footer-link">Recruiter view</TextLink>
+                                </li>
                                 <li>
                                     <TextLink href={siteStatus.resumeUrl} external tone="muted" className="footer-link" aria-label="Resume (PDF, opens in a new tab)">
                                         Resume

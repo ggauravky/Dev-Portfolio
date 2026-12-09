@@ -29,6 +29,100 @@
   min-width: 0;
 }
 
+/* Recruiter view entry (D-158): under the location and university in the
+   rail, wide screens only (narrow screens get the first drawer row). A
+   restrained lime tint and hairline at rest so it is findable; on hover a
+   faint band sweeps across, the plate lifts 2px and shades up, the briefcase
+   tips and the arrow leans on. Hover in and out use the same INTERACT pair,
+   so leaving is as smooth as arriving. No glow, no pulse. Owner request. */
+.hero-recruiter { display: none; }
+
+@media (min-width: 1024px) {
+  .hero-recruiter {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    margin-top: var(--space-3);
+    padding: 12px;
+    overflow: hidden;
+    border: 1px solid rgb(var(--accent) / 0.24);
+    border-radius: var(--radius-control);
+    background: rgb(var(--accent) / 0.05);
+    color: rgb(var(--paper));
+    text-decoration: none;
+    letter-spacing: 0;
+    transition:
+      transform var(--dur-hover-out) var(--ease-enter),
+      border-color var(--dur-hover-out) var(--ease-enter),
+      background-color var(--dur-hover-out) var(--ease-enter);
+  }
+  /* The sweep: a solid, faint band (no gradient) that crosses on hover and
+     retraces on leave, transform only. */
+  .hero-recruiter::after {
+    content: '';
+    position: absolute;
+    inset: -1px auto -1px 0;
+    width: 40%;
+    background: rgb(var(--paper) / 0.06);
+    transform: translate3d(-110%, 0, 0) skewX(-16deg);
+    pointer-events: none;
+    transition: transform 640ms var(--ease-enter);
+  }
+  .hero-recruiter__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: rgb(var(--paper));
+  }
+  .hero-recruiter__icon,
+  .hero-recruiter__arrow {
+    transition: transform var(--dur-hover-out) var(--ease-enter), color var(--dur-hover-out) var(--ease-enter);
+  }
+  .hero-recruiter__arrow { color: rgb(var(--accent)); }
+  .hero-recruiter__title {
+    font: 500 15px/1.2 var(--font-sans);
+  }
+  .hero-recruiter__desc {
+    color: rgb(var(--muted));
+    font: 400 12px/1.45 var(--font-mono);
+  }
+  .hero-recruiter:hover,
+  .hero-recruiter:focus-visible {
+    transform: translate3d(0, -2px, 0);
+    border-color: rgb(var(--accent) / 0.5);
+    background: rgb(var(--accent) / 0.09);
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
+  .hero-recruiter:hover::after,
+  .hero-recruiter:focus-visible::after { transform: translate3d(260%, 0, 0) skewX(-16deg); }
+  .hero-recruiter:hover .hero-recruiter__icon,
+  .hero-recruiter:focus-visible .hero-recruiter__icon {
+    transform: translate3d(0, -1px, 0) rotate(-6deg);
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
+  .hero-recruiter:hover .hero-recruiter__arrow,
+  .hero-recruiter:focus-visible .hero-recruiter__arrow {
+    transform: translate3d(3px, 0, 0);
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
+  .hero-recruiter:active {
+    transform: translate3d(0, 0, 0) scale(0.98);
+    transition-duration: var(--dur-press-in);
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .hero-recruiter,
+  .hero-recruiter::after,
+  .hero-recruiter__icon,
+  .hero-recruiter__arrow { transition: none; }
+  .hero-recruiter:hover::after,
+  .hero-recruiter:focus-visible::after { transform: translate3d(-110%, 0, 0) skewX(-16deg); }
+}
+
 /* S6 name. Static on first paint (LCP); HeroName locks letter slots after load. */
 .hero-name {
   margin: 0;

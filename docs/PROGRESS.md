@@ -3,6 +3,19 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Recruiter view content refinement (2026-12-09, D-160): on `feat/interactive-enhancements`, uncommitted, awaiting the owner's review
+- `src/data/recruiterData.js`: InstaX leads six selected projects, `PROJECT_FOCUS` lines, experience entries carry a group and plainer summaries, nine skill groups. `src/lib/recruiter.js`: `RECRUITER_EXPERIENCE_GROUPS`, group-level skill evidence, new summary, `coreStack`. `Recruiter.jsx` / `.css`: grouped experience, inline skill lists, focus-first project heads. `scripts/route-shells.js`: Core stack fact.
+- Not backed by repo evidence, listed on the owner's word: Shadcn/UI, Cloudflare Workers, AI agents.
+- InstaX GitHub and live demo return 200. Checked in the browser at 1280 and 375 (no horizontal overflow; project details open).
+
+## Recruiter view (2026-12-09, D-158): built on `feat/interactive-enhancements`, uncommitted, awaiting the owner's review
+- New: `src/pages/Recruiter.jsx` + `.css`, `src/lib/recruiter.js` (reads the existing data), `src/data/recruiterData.js` (selection and order only), `src/lib/recruiterIcons.js` + `src/components/recruiter/RvIcon.jsx` (one icon source for React and the shell), `public/images/recruiter/portrait-{320,640}.webp|640.jpg` (from `public/images/profile.jpg`, 10–45 KB).
+- Route wiring: `App.jsx` (route; no Ask pill or dock space on `/recruiter`), `routeChunks.js` (shell route), `seo.js` STATIC, `vercel.json` rewrite and refreshed CSP hashes, `scripts/route-shells.js` (bar, index and intro shell), `generate-sitemap.js`, `llms.txt`, `llms-full.txt`, `.well-known/llms.txt`.
+- Entry points: home hero rail (`Home.jsx`, `Home.css`, and the same markup in `index.html`), first drawer row (`MobileMenu.jsx`, `TopChrome.css`), ⌘K (`commandRegistry.js`), footer "Hiring" group (`Footer.jsx`).
+- Checked in the browser at 375, 768, 1024, 1280 and 1440: no horizontal overflow; CLS 0 on a direct load of `/recruiter` (after making the name one line from 768px), home unchanged (0.0029); index indicator follows scroll; details open and close; drawer row 44px like the others and focused first; print rules emulated (white page, chrome and controls hidden, details expanded, link addresses printed) and a headless Chrome PDF: 11 pages, 0.8 MB.
+- Gates: `npm run build` (CSP, seo-check 48 URLs) pass, `check:design` (and `--all`) 0, `test:blog` 15/15, `test:chat` 183/183, `test:seo:rendered` 48 routes OK, `git diff --check` clean.
+- Share: copy-link verified on desktop (button confirmation and the polite status). Not verified: native share on a real phone and a real printer dialog (print checked by emulation and a headless PDF only).
+
 ## Context-aware assistant, "Ask about this" and the growing pill (2026-12-09, D-156..D-157): built on `feat/interactive-enhancements`, uncommitted, awaiting the owner's review
 - Server: `lib/chat/pageContext.js` (page validation and fit), router/handler/evidence/store changes, `scripts/chat-context.test.mjs` (12 tests). Client: `chatContext.js`, `AskAbout.jsx`, the context in ChatSurface (bar, starters, `page` in `streamChat`), article and service hints, rows on Projects, case-study and article headers (also in `scripts/route-shells.js`; `vercel.json` CSP hash updated), and the textarea pill.
 - Checked with real model answers through the local harness (in-memory store): the IRCTC article ("Explain the load balancing architecture" grounded in it, with citations), switching from the article to a project and between projects without carry-over, and global questions on /about. Pill: 1–3 lines, scroll past 3, Shift+Enter and Enter, one send, reset. Mobile 375: icon-only row action, context bar, CLS 0 on a case study.
