@@ -9,10 +9,17 @@ const UMAMI_SCRIPT_SELECTOR = 'script[data-analytics-provider="umami"]'
 const PAGEVIEW_DEDUPE_WINDOW_MS = 1200
 const TRACKED_EVENT_KEYS_STORAGE = 'analytics:tracked-event-keys'
 const ANALYTICS_LOG_PREFIX = '[Analytics]'
-const ANALYTICS_DEBUG_ENABLED = String(import.meta.env.VITE_ANALYTICS_DEBUG || 'true').toLowerCase() !== 'false'
+// Diagnostics only in development (D-173): production consoles stay quiet.
+const ANALYTICS_DEBUG_ENABLED = Boolean(import.meta.env.DEV) && String(import.meta.env.VITE_ANALYTICS_DEBUG || 'true').toLowerCase() !== 'false'
+// How long a page waits for the script before giving up on analytics.
+const SCRIPT_WAIT_MS = 8000
 const UMAMI_SEND_ENDPOINT = UMAMI_HOST_URL ? `${UMAMI_HOST_URL}/api/send` : '/api/send'
 
 let scriptLoadPromise = null
+// Analytics is optional (D-173): a script that fails to load (a content
+// blocker, offline, a network error) is tried once per page load and then left
+// alone. No retries per route, no console output, no effect on the site.
+let unavailable = false
 let missingConfigWarned = false
 let lastPageViewKey = ''
 let lastPageViewAt = 0
@@ -218,17 +225,31 @@ const ensureUmamiReady = async () => {
         return true
     }
 
+    if (unavailable) {
+        return false
+    }
+
     if (!scriptLoadPromise) {
         scriptLoadPromise = new Promise((resolve) => {
+            let settled = false
             const finish = (isReady) => {
+                if (settled) return
+                settled = true
+                clearTimeout(timer)
                 resolve(Boolean(isReady))
             }
+            // A script that neither loads nor errors (a stalled request) can't hold the page's tracking calls.
+            const timer = setTimeout(() => finish(hasTrackApi()), SCRIPT_WAIT_MS)
 
             const existingScript = document.querySelector(UMAMI_SCRIPT_SELECTOR)
             if (existingScript) {
                 if (hasTrackApi() || existingScript.dataset.loaded === 'true') {
                     logScriptLoaded('existing')
                     finish(true)
+                    return
+                }
+                if (existingScript.dataset.failed === 'true') {
+                    finish(false)
                     return
                 }
 
@@ -253,13 +274,16 @@ const ensureUmamiReady = async () => {
                 logScriptLoaded('network')
                 finish(true)
             }
-            script.onerror = () => finish(false)
+            script.onerror = () => {
+                script.dataset.failed = 'true'
+                script.remove()
+                finish(false)
+            }
             document.head.appendChild(script)
         }).then((isReady) => {
-            if (!isReady) {
-                scriptLoadPromise = null
-            }
-
+            // Once per page load: a blocked or failed script is not requested
+            // again on every route change (it used to be, one console error each).
+            if (!isReady) unavailable = true
             return isReady
         })
     }

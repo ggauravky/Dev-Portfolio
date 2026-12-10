@@ -114,7 +114,13 @@ test('article: "Summarize this article" summarises the article, not the previous
 
 test('project: "What technologies are used here?" is about the project page', async () => {
     const b = browser()
-    await b.ask('What technologies are used here?', KANOON)
+    // V4 (D-170): the stack is an exact fact, answered from the page's own record, no model.
+    const r = await b.ask('What technologies are used here?', KANOON)
+    assert.equal(b.sent.length, 0)
+    assert.match(r.text, /\*\*Kanoon-Mate\*\* is built with /)
+    assert.equal(r.done.sources[0].url, KANOON)
+    // A content question about the page still goes to the model with the page as subject.
+    await b.ask('How does the backend handle documents here?', KANOON)
     assert.match(b.last(), /entity="Kanoon-Mate/)
     assert.match(b.last(), /The visitor is reading the project "Kanoon-Mate/)
 })

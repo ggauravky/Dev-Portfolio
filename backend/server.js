@@ -90,8 +90,10 @@ app.set("trust proxy", 1);
 // Apply general rate limiting to all routes
 app.use(generalRateLimiter);
 
-// Health check route
+// Health check route. Also the site's one warm-up request per visit (D-173):
+// it touches no database, auth or third party, and is never cached.
 app.get("/health", (req, res) => {
+  res.set("Cache-Control", "no-store");
   res.status(200).json({
     success: true,
     status: "ok",

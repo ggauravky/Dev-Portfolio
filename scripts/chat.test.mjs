@@ -958,7 +958,8 @@ test('handler: "tell me more" and pronoun follow-ups carry the previous turn', a
     })
     const { handler } = handlerWith({ fetchImpl })
     const session = '0a1b2c3d-5a4d-4e6f-9b7a-1c2d3e4f5a6b'
-    for (const q of ['How does Kanoon-Mate work under the hood?', 'tell me more', 'what stack did it use?']) {
+    // ("what stack did it use?" is an exact fact since V4, D-170: no model call.)
+    for (const q of ['How does Kanoon-Mate work under the hood?', 'tell me more', 'how does its OCR pipeline work?']) {
         await handler(request({ sessionId: session, question: q }), fakeRes())
     }
     const user = (i) => bodies[i].messages.find((m) => m.role === 'user').content

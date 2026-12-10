@@ -33,16 +33,21 @@ export function contextFor(pathname, label = '') {
     return { path, kind, label: name || path.split('/').pop().replace(/-/g, ' ') }
 }
 
-/** Questions to start with, about the thing itself (answered from its own records). */
+/**
+ * Questions to start with, about the thing itself. Each is answered from its
+ * own records (V4, D-172): the exact ones (author, sources, figures, team,
+ * stack, price) in code on the server, the rest by the model from the page's
+ * own evidence. A figure or team the page doesn't have gets a plain "none".
+ */
 export function startersFor(context) {
     if (!context) return []
     if (context.kind === 'article') {
-        return ['Summarize this article', 'What are the key ideas here?', 'What trade-offs does this article discuss?', 'How would this design scale further?']
+        return ['Summarize this article', 'Explain Figure 1', 'What sources does it cite?', 'Who wrote this article?']
     }
     if (context.kind === 'service') {
         return ['What does this service include?', 'What does this service cost?', 'How long does this service take?', 'Is this service right for my project?']
     }
-    return ['Explain this project', 'What technologies are used here?', 'How does this project work under the hood?', 'What challenges came up building it?']
+    return ['Explain this project', 'Who worked on this project?', 'What technologies are used here?', 'How does this project work under the hood?']
 }
 
 /** The start screen's heading for a context. */

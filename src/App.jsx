@@ -21,7 +21,7 @@ import RouteEnter from './components/chrome/RouteEnter'
 import Router from './components/chrome/ViewTransitionRouter'
 import { revealInstantFor } from './lib/revealGate'
 import NetworkStatusBanner from './components/NetworkStatusBanner'
-import { pingBackend } from './utils/backendPing'
+import { scheduleBackendWarmup } from './lib/backendWarmup'
 import { initializeAnalytics, trackPageView } from './utils/analytics'
 import { OPEN_CHAT_EVENT, loadChatSurface } from './components/chat/chatEvents'
 import { About, Blog, BlogPost, Contact, Journey, Projects, ProjectDetail, Recruiter, ServiceDetail, Services, Skills } from './lib/routeChunks'
@@ -159,25 +159,12 @@ function ScrollManager() {
     return null
 }
 
-// D-123: wake the Render backend only on routes that call it, at idle time,
-// so a cold instance (6–11 s) never sits on the first-paint path elsewhere.
-const BACKEND_ROUTES = /^\/(contact|booknow|support|payment-success|my-activity|my-supports|blog\/?$)/
+// D-173 (replaces D-123's route-only ping): one silent, deduplicated wake-up of
+// the Render backend per visit, on any page, after load at idle time, so a
+// cold instance (6–11 s) is starting before the visitor reaches a page that
+// needs it, and never sits on the first-paint path (src/lib/backendWarmup.js).
 function BackendWarmup() {
-    const { pathname } = useLocation()
-    const warmedRef = useRef(false)
-
-    useEffect(() => {
-        if (warmedRef.current || !BACKEND_ROUTES.test(pathname)) return undefined
-        warmedRef.current = true
-        const ping = () => { void pingBackend() }
-        if ('requestIdleCallback' in window) {
-            const id = window.requestIdleCallback(ping, { timeout: 2000 })
-            return () => window.cancelIdleCallback(id)
-        }
-        const timer = window.setTimeout(ping, 1000)
-        return () => window.clearTimeout(timer)
-    }, [pathname])
-
+    useEffect(() => scheduleBackendWarmup(), [])
     return null
 }
 

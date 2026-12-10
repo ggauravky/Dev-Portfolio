@@ -128,11 +128,9 @@ idle(() => {
 function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return
 
+    // No success log in production (D-173): only a real failure is reported.
     navigator.serviceWorker
         .register('/sw.js', { scope: '/', updateViaCache: 'none' })
-        .then((registration) => {
-            console.info('[PWA] Service worker registered with scope:', registration.scope)
-        })
         .catch((error) => {
             console.error('[PWA] Service worker registration failed:', error)
         })

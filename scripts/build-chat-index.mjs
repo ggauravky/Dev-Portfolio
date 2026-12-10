@@ -23,6 +23,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { buildCorpus, corpusVersion, faqKeysOf, loadSiteData } from '../lib/chat/corpus.js'
 import { validateKnowledgeBase } from '../lib/chat/knowledge.js'
+import { validateRecords } from '../lib/chat/records.js'
 import { embedDocuments } from '../lib/chat/providers.js'
 import { EMBED_DIM, EMBED_MODEL } from '../lib/chat/config.js'
 import { encodeVector } from '../lib/chat/retrieve.js'
@@ -56,6 +57,12 @@ const faqKeys = faqKeysOf(chunks)
 // counts and filters silently wrong, so it fails instead.
 if (!records?.projects?.length || records.projects.some((p) => !p.group || !p.name || !Array.isArray(p.tags))) {
     console.error('[chat:index] structured project records are missing or malformed.')
+    process.exit(1)
+}
+// Exact answers (V4, D-170): team lists, article metadata, figures, prices.
+const recordProblems = validateRecords(records)
+if (recordProblems.length) {
+    console.error(`[chat:index] structured records have ${recordProblems.length} problem(s):\n  ${recordProblems.slice(0, 20).join('\n  ')}`)
     process.exit(1)
 }
 

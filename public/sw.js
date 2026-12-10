@@ -58,10 +58,8 @@ self.addEventListener('activate', (event) => {
         return Promise.all(
           cacheNames
             .filter((name) => name !== CACHE_NAME)
-            .map((staleName) => {
-              console.log('[SW] Deleting old cache:', staleName);
-              return caches.delete(staleName);
-            })
+            // Routine housekeeping: not logged (D-173).
+            .map((staleName) => caches.delete(staleName))
         );
       })
       .then(() => self.clients.claim())
@@ -100,8 +98,8 @@ self.addEventListener('fetch', (event) => {
         .then((networkResponse) => {
           return networkResponse;
         })
-        .catch(async (error) => {
-          console.warn('[SW] Navigation network fetch failed, serving offline page:', error);
+        // Offline is an expected state, not an error: the offline page says so (D-173).
+        .catch(async () => {
           const cachedOffline = await caches.match('/offline.html');
           if (cachedOffline) {
             return cachedOffline;

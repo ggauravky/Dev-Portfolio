@@ -51,7 +51,8 @@ const BY_ROUTE = [
         list: (title) => {
             const name = projectName(title)
             if (!name) return ['Which projects are live?']
-            const own = name.length > 22 ? [`What is ${name}?`] : [`What is ${name}?`, `How does ${name} work?`]
+            // "Who built X?" is answered exactly from the project's team record (D-170).
+            const own = name.length > 22 ? [`What is ${name}?`] : [`What is ${name}?`, `How does ${name} work?`, `Who built ${name}?`]
             return [...own, 'Which projects are live?']
         },
     },
@@ -101,9 +102,9 @@ const BY_ROUTE = [
         // An article: answered from the article being read (D-156).
         match: (path) => /^\/blog\/[^/]+$/.test(path),
         list: [
-            'Summarize this article', // page context: the article's sections
-            'What are the key ideas here?', // page context
-            'What trade-offs does this article discuss?', // page context
+            'Summarize this article', // page context: the article's sections, in order (D-170)
+            'Who wrote this article?', // exact: the article record (lib/chat/facts.js)
+            'What sources does it cite?', // exact: the article's references
         ],
     },
     {
