@@ -17,3 +17,7 @@
   transform: scaleX(0);
   transform-origin: left center;
 }
+
+/* Read to the end (D-168): the full line fades out; it returns on scroll up. */
+.ar-progress { transition: opacity var(--dur-hover-out) var(--ease-enter); }
+.ar-progress[data-done] { opacity: 0; transition-delay: 400ms; }

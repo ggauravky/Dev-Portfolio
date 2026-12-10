@@ -44,9 +44,10 @@ import Reveal from '../components/Reveal'
 import FilterDisclosure from '../components/FilterDisclosure'
 import LineMask from '../components/LineMask'
 import HoverPreview from '../components/ui/HoverPreview'
-import { Button, Input, RowArrow, TextLink } from '../components/ui'
+import { AnimatedNumber, Button, Input, RowArrow, TextLink } from '../components/ui'
 import AskAbout from '../components/chat/AskAbout'
 import './Projects.css'
+import { SearchX } from 'lucide-react'
 
 const SEO = staticSeo('/projects')
 
@@ -250,9 +251,10 @@ function Projects() {
     const filtered = category !== 'All' || q !== ''
     const activeSummary = [category === 'All' ? '' : category, q ? `“${query.trim()}”` : ''].filter(Boolean).join(', ')
     const where = category === 'All' ? '' : ` in ${category}`
+    // The count rolls when a filter changes (D-168); the words stay put.
     const status = visible.length === projectsData.length
-        ? `${visible.length} projects`
-        : `${visible.length} of ${projectsData.length} projects${where}`
+        ? <><AnimatedNumber value={visible.length} /> projects</>
+        : <><AnimatedNumber value={visible.length} /> of {projectsData.length} projects{where}</>
 
     return (
         <main className="pj">
@@ -328,6 +330,7 @@ function Projects() {
 
                     {visible.length === 0 ? (
                         <div className="pj-empty">
+                            <SearchX className="empty-mark" size={24} strokeWidth={1.5} aria-hidden="true" />
                             <p className="pj-empty__title">
                                 {q ? <>Nothing matches &ldquo;{query.trim()}&rdquo;{where}.</> : <>No projects{where} yet.</>}
                             </p>

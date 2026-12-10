@@ -104,6 +104,13 @@
   --edge-sunk: inset 0 1px 2px rgb(0 0 0 / 0.45);
   /* A key: light on top, a dark skirt underneath. */
   --edge-key: inset 0 1px 0 rgb(var(--paper) / 0.06), inset 0 -1px 0 rgb(0 0 0 / 0.5);
+
+  /* Living UI V3 (D-168), mirrors NUMBER / TRACE / KEY in src/lib/motion.js. */
+  --dur-number: 560ms;
+  --dur-trace-in: 520ms;
+  --dur-trace-out: 360ms;
+  --dur-key: 120ms;
+  --dur-check: 420ms;
 }
 
 /* Wide (D-141 breakpoint): the desktop bar is 8px taller, for the fuller

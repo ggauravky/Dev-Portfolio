@@ -3,6 +3,12 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Living UI V3 (2026-12-11, D-168): on `main`, uncommitted, awaiting the owner's review
+- Primitives: `src/lib/numberTween.js`, `src/components/ui/{AnimatedNumber,CheckDraw}.jsx`, `src/components/blog/ArticleEnd.jsx`, `useMagnetic` `target`, `Button` `trace`, `TextLink` `magnetic`; tokens in `motion.js`/`index.css`.
+- Also: X link in the palette corrected to `x.com/xgauravky`; `lib/chat/corpus-index.json` re-embedded for that one chunk.
+- Checked in headless Chrome at 1280/390: count roll and interruption, trace hover, magnetic offset, palette keycaps and plate, figure numbers, lightbox caption and close, article end, Recruiter anchor label, field check draw, reduced motion (instant), empty states. Lighthouse not re-run.
+- Gates: build (CSP + SEO), check:design, test:blog, test:chat, test:eggs, test:spring, `node --test scripts/number-tween.test.mjs`, `git diff --check`.
+
 ## Optical depth pass (2026-12-11, D-167): on `main`, uncommitted, awaiting the owner's review
 - Compared against D-166 (`11761ca`) on a second dev server: button rest/hover/press, fields, toast, palette, chat, drawer, header hover, at 1280 and 390.
 - Touched: `index.css` (control/plate/edge tokens, shadow tiers), `ui.css`, `CommandPalette.css`, `ChatSurface.css`, `TopChrome.css`, `Footer.css`, `App.jsx` (toast surface and position).

@@ -25,6 +25,8 @@ import './Blog.css'
 // Page-only CSS ships with this chunk, not the global stylesheet (D-128).
 import blogPageCss from './Blog.page.css?inline'
 import injectStyle from '../lib/injectStyle'
+import AnimatedNumber from '../components/ui/AnimatedNumber'
+import { SearchX } from 'lucide-react'
 
 injectStyle('blog-page-css', blogPageCss)
 
@@ -160,7 +162,7 @@ function Blog() {
                         className="bl-search"
                     />
                     <p className="jr-count" role="status">
-                        {filtered.length} {filtered.length === 1 ? 'note' : 'notes'}
+                        <AnimatedNumber value={filtered.length} /> {filtered.length === 1 ? 'note' : 'notes'}
                     </p>
                 </div>
             </section>
@@ -186,6 +188,7 @@ function Blog() {
                     </ol>
                 ) : (
                     <div className="bl-empty">
+                        <SearchX className="empty-mark" size={24} strokeWidth={1.5} aria-hidden="true" />
                         <p>No notes match that search.</p>
                         <Button variant="secondary" onClick={() => setParams(new URLSearchParams(), { replace: true })}>Clear filters</Button>
                     </div>

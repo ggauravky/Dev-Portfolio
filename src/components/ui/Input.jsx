@@ -4,6 +4,7 @@
 import { forwardRef, useEffect, useId, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
 import './ui.css'
+import CheckDraw from './CheckDraw'
 
 /**
  * Fields (DESIGN.md "Inputs"): a floating label, an animated focus line, inline
@@ -86,11 +87,7 @@ function Field({ id, label, hint, error, success, multiline, floated, shake, err
                 {children}
                 {label ? <label htmlFor={id} className="field__label">{label}</label> : null}
                 <span className="field__line" aria-hidden="true" />
-                {success ? (
-                    <svg className="field__status" viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                ) : null}
+                {success ? <CheckDraw className="field__status" /> : null}
             </div>
             {hint && !error ? <p id={`${id}-hint`} className="field__hint">{hint}</p> : null}
             {error ? <p id={`${id}-error`} className="field__error" role={errorRole || undefined}>{error}</p> : null}

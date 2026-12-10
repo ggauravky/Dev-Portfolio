@@ -14,6 +14,7 @@
         "test:blog": "node --test scripts/blog-data.test.mjs",
         "test:eggs": "node --test scripts/easter-eggs.test.mjs",
         "test:spring": "node --test scripts/spring.test.mjs",
+        "test:number": "node --test scripts/number-tween.test.mjs",
         "test:github": "node --test scripts/github-activity.test.mjs",
         "check:design": "node scripts/check-design.mjs",
         "chat:index": "node scripts/build-chat-index.mjs",

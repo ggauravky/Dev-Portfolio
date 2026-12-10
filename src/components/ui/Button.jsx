@@ -45,6 +45,7 @@ const Button = forwardRef(function Button(
         loading = false,
         disabled = false,
         magnetic = true,
+        trace = false,
         className = '',
         children,
         onClick,
@@ -80,7 +81,7 @@ const Button = forwardRef(function Button(
 
     const externalArrow = arrow === 'external' || (arrow && external)
     const arrowGlyph = externalArrow ? '↗' : '→'
-    const classes = `btn btn--${variant} ${className}`.trim()
+    const classes = `btn btn--${variant} ${trace ? 'btn--trace' : ''} ${className}`.replace(/\s+/g, ' ').trim()
     const content = (
         <>
             <span className="btn__label">
@@ -92,6 +93,7 @@ const Button = forwardRef(function Button(
                 {!icon && arrow ? <span className={`btn__arrow ${externalArrow ? 'btn__arrow--external' : ''}`} aria-hidden="true">{arrowGlyph}</span> : null}
             </span>
             {loading ? <span className="btn__spinner" aria-hidden="true" /> : null}
+            {trace ? <span className="btn__trace" aria-hidden="true"><span className="btn__trace-v" /></span> : null}
         </>
     )
 
@@ -150,6 +152,8 @@ Button.propTypes = {
     loading: PropTypes.bool,
     disabled: PropTypes.bool,
     magnetic: PropTypes.bool,
+    /** D-168: the drawn edge, for the few CTAs that matter most. */
+    trace: PropTypes.bool,
     className: PropTypes.string,
     children: PropTypes.node,
     onClick: PropTypes.func,

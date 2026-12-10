@@ -157,6 +157,12 @@ html.chat-open:has(.chat--out) .ask-float {
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
   scroll-padding-bottom: 144px; /* keyboard focus never lands under the ask box */
+  /* D-168: a quiet thumb that comes forward under the pointer. */
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--rule)) transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .chat__scroll:hover { scrollbar-color: rgb(var(--muted) / 0.7) transparent; }
 }
 .chat__col {
   width: min(100%, 728px);

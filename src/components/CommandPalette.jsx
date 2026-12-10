@@ -4,7 +4,7 @@
 // by typing or by a category filter. Dark-only, so no theme action (D-028).
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
-import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import { Command } from 'cmdk'
@@ -27,6 +27,7 @@ import { useFocusTrap } from '../hooks/useFocusTrap'
 import { siteStatus } from '../data/siteStatus'
 import { DURATION } from '../lib/motion'
 import { CHAT_ENABLED, openChat } from './chat/chatEvents'
+import AnimatedNumber from './ui/AnimatedNumber'
 
 // ---------------------------------------------------------------------------
 // CONSTANTS
@@ -164,7 +165,7 @@ function CommandItem({ cmd, onSelect, titleSegments }) {
                 <span className="palette-item__title">
                     {titleSegments ? <HighlightedTitle segments={titleSegments} /> : cmd.title}
                 </span>
-                {detail && <span className="palette-item__desc">{detail}</span>}
+                {detail && <span className="palette-item__desc" title={typeof detail === 'string' ? detail : undefined}>{detail}</span>}
             </span>
             {cmd.badge && <span className="palette-item__badge">{cmd.badge}</span>}
             {/* Shown on the selected row only: what Enter will do. */}
@@ -206,9 +207,48 @@ Group.propTypes = {
 // ---------------------------------------------------------------------------
 // FILTER TABS — scroll sideways on narrow screens
 // ---------------------------------------------------------------------------
+// One plate slides to the selected filter (D-168): transform only, sized by
+// scaleX from a 64px base, placed without motion the first time and after a
+// resize, gliding on the spring when the selection changes.
+const FILTER_PLATE_BASE = 64
+
 function FilterTabs({ activeFilter, onFilterChange }) {
+    const rowRef = useRef(null)
+    const plateRef = useRef(null)
+    const glide = useRef(false)
+
+    const place = useCallback((animate) => {
+        const row = rowRef.current
+        const plate = plateRef.current
+        const on = row?.querySelector('[aria-pressed="true"]')
+        if (!plate || !on) return
+        if (animate) plate.setAttribute('data-glide', '')
+        else plate.removeAttribute('data-glide')
+        plate.style.transform = `translate3d(${on.offsetLeft}px, 0, 0) scaleX(${on.offsetWidth / FILTER_PLATE_BASE})`
+        plate.setAttribute('data-on', '')
+    }, [])
+
+    useLayoutEffect(() => {
+        place(glide.current)
+        glide.current = true
+    }, [activeFilter, place])
+
+    // Fonts arriving or the panel resizing re-place it without motion. The
+    // observer's first, immediate callback is skipped.
+    useEffect(() => {
+        if (typeof ResizeObserver === 'undefined' || !rowRef.current) return undefined
+        let first = true
+        const observer = new ResizeObserver(() => {
+            if (first) { first = false; return }
+            place(false)
+        })
+        observer.observe(rowRef.current)
+        return () => observer.disconnect()
+    }, [place])
+
     return (
-        <div className="palette-filters" role="group" aria-label="Filter results">
+        <div ref={rowRef} className="palette-filters" role="group" aria-label="Filter results">
+            <span ref={plateRef} className="palette-filters__plate" aria-hidden="true" />
             {FILTER_TABS.map((tab) => (
                 <button
                     key={tab.id}
@@ -252,7 +292,7 @@ function IdleState({ recents, onQuerySelect, onClearRecents, onRemoveRecent, onS
                             <li key={item.ts || item.query} className="palette-recent">
                                 <button type="button" className="palette-row" onClick={() => onQuerySelect(item.query)}>
                                     <Clock size={16} strokeWidth={1.5} aria-hidden="true" />
-                                    <span className="palette-row__text">{item.query}</span>
+                                    <span className="palette-row__text" title={item.query}>{item.query}</span>
                                 </button>
                                 <button
                                     type="button"
@@ -471,6 +511,30 @@ export default function CommandPalette({ isOpen, onClose }) {
 
     // ⌘/Ctrl+K is handled in App.jsx, so it works before this lazy chunk loads.
 
+    // The legend's keys go down while their key is held (D-168): ↑ ↓ ↵ in the
+    // footer press like real keys. Event-driven; nothing runs between presses.
+    useEffect(() => {
+        const root = rootRef.current
+        if (!isOpen || !root) return undefined
+        const keyOf = (event) => ({ ArrowUp: 'up', ArrowDown: 'down', Enter: 'enter' })[event.key]
+        const press = (event, down) => {
+            const key = keyOf(event)
+            if (!key) return
+            root.querySelectorAll(`.palette-footer [data-key="${key}"]`).forEach((kbd) => kbd.classList.toggle('is-down', down))
+        }
+        const onDown = (event) => press(event, true)
+        const onUp = (event) => press(event, false)
+        const release = () => root.querySelectorAll('.palette-kbd.is-down').forEach((kbd) => kbd.classList.remove('is-down'))
+        document.addEventListener('keydown', onDown)
+        document.addEventListener('keyup', onUp)
+        window.addEventListener('blur', release)
+        return () => {
+            document.removeEventListener('keydown', onDown)
+            document.removeEventListener('keyup', onUp)
+            window.removeEventListener('blur', release)
+        }
+    }, [isOpen])
+
     // Handle selection
     const handleSelectCommand = useCallback((cmd) => {
         // Show a confirmation, then close; a clipboard failure just closes.
@@ -607,12 +671,12 @@ export default function CommandPalette({ isOpen, onClose }) {
 
                     <div className={`palette-footer${isSearching || isBrowsing ? ' palette-footer--count' : ''}`}>
                         <span className="palette-footer__keys">
-                            <span><kbd className="palette-kbd">↑</kbd><kbd className="palette-kbd">↓</kbd> Navigate</span>
-                            <span><kbd className="palette-kbd">↵</kbd> Open</span>
+                            <span><kbd className="palette-kbd" data-key="up">↑</kbd><kbd className="palette-kbd" data-key="down">↓</kbd> Navigate</span>
+                            <span><kbd className="palette-kbd" data-key="enter">↵</kbd> Open</span>
                             <span><kbd className="palette-kbd">Esc</kbd> Close</span>
                         </span>
                         <span aria-live="polite">
-                            {isSearching || isBrowsing ? `${count} result${count !== 1 ? 's' : ''}` : ''}
+                            {isSearching || isBrowsing ? <><AnimatedNumber value={count} /> result{count !== 1 ? 's' : ''}</> : ''}
                         </span>
                     </div>
                 </Command>

@@ -304,23 +304,51 @@
   .editorial-image-trigger:hover > span { color: var(--article-text); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
   .editorial-image-trigger:hover > img { transform: scale(1.015); }
 }
-.editorial-image-dialog > button {
+.editorial-image-close {
   position: absolute;
+  z-index: 1;
   top: var(--space-1);
   right: var(--space-1);
-  display: grid;
-  place-items: center;
-  width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
   height: 44px;
-  border: 1px solid var(--article-border);
+  padding: 0 12px;
+  border: 1px solid rgb(var(--rule-control));
   border-radius: var(--radius-control);
   background: var(--article-bg);
+  box-shadow: var(--edge-light);
   color: var(--article-text);
+  font: 400 13px/1 var(--font-sans);
   cursor: pointer;
+  transition: border-color var(--dur-hover-out) var(--ease-enter), scale var(--dur-spring) var(--ease-spring);
 }
-.editorial-image-dialog > button:focus-visible {
+.editorial-image-close:hover { border-color: rgb(var(--muted)); transition-duration: var(--dur-hover-in), var(--dur-spring); transition-timing-function: var(--ease-out), var(--ease-spring); }
+.editorial-image-close:active { scale: 0.96; box-shadow: var(--edge-sunk); transition-duration: var(--dur-press-in); }
+.editorial-image-close:focus-visible {
   outline: 2px solid var(--article-accent);
   outline-offset: 2px;
+}
+/* Pointer devices: "Close" and the Esc key. Touch: an X. (D-168) */
+.editorial-image-close__label { display: inline-flex; align-items: center; gap: 8px; }
+.editorial-image-close__kbd {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid rgb(var(--rule-control));
+  border-radius: var(--radius-control);
+  background: rgb(var(--paper) / 0.03);
+  box-shadow: var(--edge-key);
+  color: rgb(var(--muted));
+  font: 400 11px/1 var(--font-mono);
+}
+.editorial-image-close__icon { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .editorial-image-close { padding: 0; width: 44px; }
+  .editorial-image-close__label { display: none; }
+  .editorial-image-close__icon { display: block; }
 }
 /* The global `* { margin: 0 }` reset removes the UA `margin: auto` that
    centres a modal <dialog>; restore it so the expanded diagram sits mid-screen. */
@@ -370,7 +398,32 @@
 @starting-style {
   .editorial-image-dialog[open]::backdrop { opacity: 0; }
 }
-.editorial-image-dialog img { display: block; max-width: 100%; max-height: 90vh; }
+.editorial-image-dialog__figure { margin: 0; }
+.editorial-image-dialog img { display: block; max-width: 100%; max-height: 84vh; margin-inline: auto; }
+/* The caption follows the image a beat behind it (D-163 overlap, D-168). */
+.editorial-image-dialog__caption {
+  padding: 12px var(--space-2) 16px;
+  border-top: 1px solid var(--article-border);
+  color: var(--article-muted);
+  font: 400 13px/var(--leading-body) var(--font-mono);
+  opacity: 0;
+  transform: translate3d(0, 4px, 0);
+  transition: opacity var(--dur-page-out) var(--ease-exit), transform var(--dur-page-out) var(--ease-exit);
+}
+.editorial-image-dialog[open] .editorial-image-dialog__caption {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--dur-hover-in) var(--ease-out) 120ms, transform var(--dur-enter) var(--ease-enter) 120ms;
+}
+@starting-style {
+  .editorial-image-dialog[open] .editorial-image-dialog__caption { opacity: 0; transform: translate3d(0, 4px, 0); }
+}
+
+/* Load (D-168): a lazy image fades in over its frame's surface once decoded.
+   The priority cover never carries data-loaded, so it paints at once. */
+.article-diagram,
+.ar-cover__img { transition: opacity var(--dur-reveal, 680ms) var(--ease-enter); }
+img[data-loaded='false'] { opacity: 0; }
 .editorial-image-fallback {
   display: grid;
   place-items: center;

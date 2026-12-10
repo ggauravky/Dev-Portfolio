@@ -101,6 +101,54 @@
 .btn--primary:focus-visible { border-color: rgb(var(--accent)); }
 .btn--primary:focus-visible .btn__roll::after { transform: scaleX(1); }
 
+/* Border tracing (D-168), opt-in `trace` on the few CTAs that matter most.
+   The resting outline moves into an inset shadow (same 1px, same place), so a
+   1px paper line can be drawn exactly over it: top left→right and bottom
+   right→left, then the sides close the loop. Hover-out retracts every edge at
+   once, the way it came. Focus shows it drawn at once; lime stays with the
+   focus ring and the label underline, never the trace. transform only. */
+.btn--trace {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px rgb(var(--accent-muted)), var(--edge-light);
+}
+.btn.btn--trace:is(:hover, :focus-visible):not(:disabled):not([aria-disabled='true']) { border-color: transparent; }
+.btn.btn--trace:active:not(:disabled):not([aria-disabled='true']) { box-shadow: inset 0 0 0 1px rgb(var(--accent-muted)), var(--edge-sunk); }
+.btn__trace,
+.btn__trace-v {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.btn__trace::before,
+.btn__trace::after,
+.btn__trace-v::before,
+.btn__trace-v::after {
+  content: '';
+  position: absolute;
+  background: rgb(var(--paper) / 0.6);
+  transition: transform var(--dur-trace-out) var(--ease-enter);
+}
+.btn__trace::before,
+.btn__trace::after { left: 2px; right: 2px; height: 1px; transform: scaleX(0); }
+.btn__trace::before { top: 0; transform-origin: right center; }
+.btn__trace::after { bottom: 0; transform-origin: left center; }
+.btn__trace-v::before,
+.btn__trace-v::after { top: 2px; bottom: 2px; width: 1px; transform: scaleY(0); }
+.btn__trace-v::before { right: 0; transform-origin: center bottom; }
+.btn__trace-v::after { left: 0; transform-origin: center top; }
+@media (hover: hover) and (pointer: fine) {
+  .btn--trace:hover:not(:disabled):not([aria-disabled='true']) .btn__trace::before { transform: none; transform-origin: left center; }
+  .btn--trace:hover:not(:disabled):not([aria-disabled='true']) .btn__trace::after { transform: none; transform-origin: right center; }
+  .btn--trace:hover:not(:disabled):not([aria-disabled='true']) .btn__trace-v::before { transform: none; transform-origin: center top; }
+  .btn--trace:hover:not(:disabled):not([aria-disabled='true']) .btn__trace-v::after { transform: none; transform-origin: center bottom; }
+  .btn--trace:hover .btn__trace::before,
+  .btn--trace:hover .btn__trace::after { transition: transform calc(var(--dur-trace-in) * 0.6) var(--ease-out); }
+  .btn--trace:hover .btn__trace-v::before,
+  .btn--trace:hover .btn__trace-v::after { transition: transform calc(var(--dur-trace-in) * 0.5) var(--ease-out) calc(var(--dur-trace-in) * 0.4); }
+}
+.btn--trace:focus-visible :is(.btn__trace, .btn__trace-v)::before,
+.btn--trace:focus-visible :is(.btn__trace, .btn__trace-v)::after { transform: none; transition-duration: 0s; }
+
 /* Secondary: the firmer control hairline (not the divider rule) and a 2%
    paper surface, so it is a quieter sibling of the primary, not a ghost. */
 .btn--secondary { border-color: rgb(var(--rule-control)); background-color: rgb(var(--paper) / 0.02); color: rgb(var(--paper)); box-shadow: var(--edge-light); }
@@ -236,6 +284,20 @@
   transform: scaleX(0);
   transform-origin: right center;
   transition: transform var(--dur-hover-out) var(--ease-enter);
+}
+
+/* Magnetic text links (D-168): the label rides the spring (inline `translate`);
+   the arrow travels half again as far, so it leads, and nudges forward on
+   hover with the anticipating curve, like the button arrows. */
+.text-link__arrow {
+  display: inline-block;
+  translate: calc(var(--mag-x, 0px) * 0.5) calc(var(--mag-y, 0px) * 0.5);
+  transition: transform var(--dur-hover-out) var(--ease-enter);
+}
+.text-link:is(:hover, :focus-visible) .text-link__arrow {
+  transform: translate3d(3px, 0, 0);
+  transition-duration: var(--dur-hover-in);
+  transition-timing-function: var(--ease-anticipate);
 }
 
 /* The external mark slides up-right a touch while the line draws. */
@@ -454,8 +516,34 @@
   width: 16px;
   height: 16px;
   color: rgb(var(--paper));
-  animation: field-check-in var(--dur-hover-in) var(--ease-out) both;
 }
+
+/* AnimatedNumber (D-168): figures of one width, so digits roll in place. */
+.anum { font-variant-numeric: tabular-nums; }
+
+/* No-results mark (D-168): the palette's SearchX, muted, on the same 24px
+   line on every list that can be filtered to nothing. It settles in with
+   the message (transform/opacity, reduced motion: at once). */
+.empty-mark {
+  display: block;
+  margin-bottom: 12px;
+  color: rgb(var(--muted));
+  animation: empty-mark-in var(--dur-hover-in) var(--ease-out) both;
+}
+@keyframes empty-mark-in { from { opacity: 0; transform: translate3d(0, 4px, 0) rotate(-6deg); } }
+
+/* CheckDraw (D-168): the one success mark. The stroke draws left to right
+   when it turns on; the global reduced-motion rule lands it drawn at once. */
+.check-draw { flex: none; overflow: visible; }
+.check-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--dur-hover-out) var(--ease-enter);
+}
+.check-draw.is-on path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--dur-check) var(--ease-enter) 60ms; }
+/* Mounted already on (a field turning valid): draw from nothing. Browsers
+   without @starting-style show it drawn. */
+@starting-style { .check-draw.is-on path { stroke-dashoffset: 1; } }
 
 /* Messages and the valid check arrive (D-148): a short rise and fade. */
 @keyframes field-check-in {

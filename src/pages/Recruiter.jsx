@@ -468,7 +468,7 @@ function SectionAnchor({ id, title }) {
     return (
         <button type="button" className="rv-anchor" data-state={state} onClick={copy} aria-label={`Copy link to the ${title} section`}>
             <SwapIcon name="link" size={16} />
-            <span className="rv-anchor__tip" aria-hidden="true">{state === 'error' ? "Couldn't copy" : 'Link copied'}</span>
+            <span className="rv-anchor__tip" aria-hidden="true">{state === 'error' ? "Couldn't copy" : state === 'done' ? 'Link copied' : 'Copy link'}</span>
             <span className="sr-only" role="status" aria-live="polite">{announce}</span>
         </button>
     )

@@ -22,6 +22,7 @@ import LazyImage from '../components/LazyImage'
 import ArticleContent from '../components/blog/ArticleContent'
 import EditorialImage from '../components/blog/EditorialImage'
 import ArticleShare from '../components/blog/ArticleShare'
+import ArticleEnd from '../components/blog/ArticleEnd'
 import ArticleTOC from '../components/blog/ArticleTOC'
 import StructuredArticleContent from '../components/blog/StructuredArticleContent'
 import ReadingProgress from '../components/blog/ReadingProgress'
@@ -130,6 +131,8 @@ function BlogPost() {
                         ) : (
                             <ArticleContent content={blog.content} onHeadingsChange={setHeadings} />
                         )}
+
+                        <ArticleEnd />
 
                         {showSupport ? (
                             <SupportButton slug={blog.slug} title={blog.title} content={blog.content} />

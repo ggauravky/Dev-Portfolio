@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import PropTypes from 'prop-types'
 import { Link2 } from 'lucide-react'
+import CheckDraw from '../ui/CheckDraw'
 
 function ArticleShare({ title }) {
   const [copyLabel, setCopyLabel] = useState('Copy link')
@@ -41,7 +42,7 @@ function ArticleShare({ title }) {
         <span>LinkedIn</span>
       </a>
       <button type="button" onClick={copyLink}>
-        <Link2 size={16} strokeWidth={1.5} aria-hidden="true" />
+        {copyLabel === 'Copied' ? <CheckDraw /> : <Link2 size={16} strokeWidth={1.5} aria-hidden="true" />}
         <span aria-live="polite">{copyLabel}</span>
       </button>
     </div>

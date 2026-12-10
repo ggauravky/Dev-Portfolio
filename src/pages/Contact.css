@@ -102,29 +102,8 @@
 }
 .ct-icon:not([data-state='idle']) .ct-icon__arrow { opacity: 0; }
 
-/* The check draws in left to right: a translate-only wipe (outer slides in,
-   inner counter-slides, so the mark itself stays put). */
-.ct-icon__check {
-  display: block;
-  width: 16px;
-  height: 16px;
-  overflow: hidden;
-}
-
-.ct-icon__wipe,
-.ct-icon__wipe svg {
-  display: block;
-  transition: transform var(--dur-slow) var(--ease-enter);
-}
-
-.ct-icon__wipe {
-  overflow: hidden; /* clips the mark until the wipe slides in */
-  transform: translateX(-100%);
-}
-.ct-icon__wipe svg { transform: translateX(100%); }
-
-.ct-icon[data-state='sent'] .ct-icon__wipe,
-.ct-icon[data-state='sent'] .ct-icon__wipe svg { transform: translateX(0); }
+/* Sent: the shared check draws its stroke in (CheckDraw, D-168). */
+.ct-icon__check { display: block; }
 
 .ct-kbd {
   color: rgb(var(--muted));

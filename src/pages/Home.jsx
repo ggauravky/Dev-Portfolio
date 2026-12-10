@@ -153,7 +153,7 @@ function Home() {
                         <SupportLink className="hero-support" note="Help me keep building and sharing." />
                         <NeuralField heroRef={heroRef} />
                         <div className="home-hero__actions">
-                            <Button to="/projects" arrow>View projects</Button>
+                            <Button to="/projects" arrow trace>View projects</Button>
                             <Button to="/services" variant="secondary">Book a service</Button>
                         </div>
                     </div>
@@ -165,7 +165,7 @@ function Home() {
                 id="about"
                 index={1}
                 title="About"
-                footer={<TextLink to="/about">More about me →</TextLink>}
+                footer={<TextLink magnetic to="/about">More about me →</TextLink>}
             >
                 <div className="home-prose">
                     <p>
@@ -205,7 +205,7 @@ function Home() {
                 id="work"
                 index={2}
                 title="Selected work"
-                footer={<TextLink to="/projects">All {projectsData.length} projects →</TextLink>}
+                footer={<TextLink magnetic to="/projects">All {projectsData.length} projects →</TextLink>}
             >
                 <ol className="work-index" {...(showPreview ? { onPointerMove: onWorkMove, onPointerLeave: hidePreview } : {})}>
                     {SELECTED_WORK.map((project, i) => (
@@ -243,7 +243,7 @@ function Home() {
                 id="skills"
                 index={3}
                 title="Skills"
-                footer={<TextLink to="/skills">All skills →</TextLink>}
+                footer={<TextLink magnetic to="/skills">All skills →</TextLink>}
             >
                 <dl className="skills-list">
                     {SKILLS.map(({ group, items }) => (
@@ -261,7 +261,7 @@ function Home() {
                     id="notebook"
                     index={4}
                     title="Notebook"
-                    footer={<TextLink to="/blog">All engineering notes →</TextLink>}
+                    footer={<TextLink magnetic to="/blog">All engineering notes →</TextLink>}
                 >
                     <ul className="note-list">
                         {NOTEBOOK.map((post) => (
@@ -285,7 +285,7 @@ function Home() {
                 id="journey"
                 index={JOURNEY_INDEX}
                 title="Journey"
-                footer={<TextLink to="/journey">Full journey →</TextLink>}
+                footer={<TextLink magnetic to="/journey">Full journey →</TextLink>}
             >
                 <p className="home-intro">
                     Internships, workshops, hackathons, community events and certifications, newest first.

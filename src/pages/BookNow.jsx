@@ -201,7 +201,7 @@ function BookNow() {
                     </div>
                     <Textarea label="Project brief" name="projectBrief" value={form.projectBrief} onChange={handleChange} maxLength={1200} placeholder="Goals, current situation, and what you need help with..." />
                     <div className="pg-actions">
-                        <Button type="submit" disabled={isSubmitting || isLoading} loading={isSubmitting}>
+                        <Button type="submit" trace disabled={isSubmitting || isLoading} loading={isSubmitting}>
                             {checkoutLabel}
                         </Button>
                     </div>

@@ -10,11 +10,13 @@
 // hero, D-094), copy-email with a toast, a big wordmark and
 // back-to-top. It is also where signed-out visitors find "Sign in" (D-002).
 
+import { useRef } from 'react'
 import RowArrow, { sendArrow } from './ui/RowArrow'
 import LiveDot from './ui/LiveDot'
 import PropTypes from 'prop-types'
 import toast from 'react-hot-toast'
 import useAuth from '../hooks/useAuth'
+import { useMagnetic } from '../hooks/useMagnetic'
 import TextLink from './ui/TextLink'
 import { siteStatus, isAvailable } from '../data/siteStatus'
 import { timeFormat, formatGitHubStat, useLucknowTime, useGitHubActivity } from '../lib/liveStatus'
@@ -99,6 +101,10 @@ function Footer() {
     const github = formatGitHubStat(useGitHubActivity())
     const available = isAvailable()
     const building = siteStatus.currentlyBuilding
+    // Back to top leans toward the pointer; the button's hit box stays put (D-168).
+    const topRef = useRef(null)
+    const topLabelRef = useRef(null)
+    useMagnetic(topRef, { max: 3, strength: 0.15, target: topLabelRef })
 
     return (
         <footer className="colophon" aria-labelledby="colophon-title">
@@ -207,8 +213,8 @@ function Footer() {
                             . Set in Fraunces, Geist and Geist Mono.
                         </p>
                     </div>
-                    <button type="button" onClick={backToTop} className="footer-link text-link text-link--muted">
-                        <span className="text-link__label">Back to top <RowArrow dir="n" glyph="↑" /></span>
+                    <button ref={topRef} type="button" onClick={backToTop} className="footer-link text-link text-link--muted">
+                        <span ref={topLabelRef} className="text-link__label">Back to top <RowArrow dir="n" glyph="↑" /></span>
                     </button>
                 </div>
             </div>

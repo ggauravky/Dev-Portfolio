@@ -47,6 +47,19 @@ export const REVEAL_Y = 16
 export const INTERACT = { in: 320, out: 480, press: 120, release: 360 }
 
 /**
+ * Living UI V3 (D-168), event-driven only:
+ * - NUMBER: a count that changes (palette results, filtered lists) rolls to
+ *   its new value and decelerates; interruptible (src/lib/numberTween.js).
+ * - TRACE: the drawn edge on the few traced CTAs (.trace in ui.css), drawn
+ *   on hover-in, retracted the other way on hover-out.
+ * - KEY: how long a keycap stays down when its shortcut fires.
+ * CSS mirrors: --dur-number, --dur-trace-in, --dur-trace-out, --dur-key.
+ */
+export const NUMBER = { duration: 560 }
+export const TRACE = { in: 520, out: 360 }
+export const KEY = { down: 120 }
+
+/**
  * Recruiter view (D-158), used only on /recruiter: the section-nav indicator
  * slide, the project details open/close, the share/copy confirmation and the
  * intro stagger. Mirrored in CSS on `.rv` only (src/pages/Recruiter.css):

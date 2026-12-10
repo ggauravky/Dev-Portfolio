@@ -14,19 +14,26 @@ const createSubheadingId = (sectionId, text, index) => {
   return `${sectionId}-${slug || `detail-${index + 1}`}`
 }
 
-function ArticleFigure({ image }) {
+// Figures are numbered in reading order (D-168); the expanded view repeats
+// the number and caption, so a diagram keeps its context when enlarged.
+function ArticleFigure({ image, number }) {
+  const label = number ? `Figure ${number}` : ''
+  const dialogCaption = [label, image.caption].filter(Boolean).join('. ')
   return (
     <figure className="article-figure">
       {image.scroll ? (
         // Focusable so keyboard users can scroll a diagram wider than the screen.
         <div className="article-figure__scroll" tabIndex={0} role="region" aria-label="Scrollable diagram">
-          <EditorialImage image={image} className="article-diagram" zoomable />
+          <EditorialImage image={image} caption={dialogCaption} className="article-diagram" zoomable />
         </div>
       ) : (
-        <EditorialImage image={image} className="article-diagram" zoomable />
+        <EditorialImage image={image} caption={dialogCaption} className="article-diagram" zoomable />
       )}
       <figcaption>
-        <span>{image.caption}</span>
+        <span>
+          {label ? <span className="article-figure__num">{label}</span> : null}
+          {image.caption}
+        </span>
         <span className="article-image-credit">
           Source: <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">{image.credit}</a>
           {image.usageRights === 'unverified' ? ' · Usage rights unverified' : ''}
@@ -46,6 +53,7 @@ ArticleFigure.propTypes = {
     usageRights: PropTypes.string,
     scroll: PropTypes.bool,
   }).isRequired,
+  number: PropTypes.number,
 }
 
 function StructuredArticleContent({ article, onHeadingsChange }) {
@@ -53,6 +61,17 @@ function StructuredArticleContent({ article, onHeadingsChange }) {
     () => new Map(article.images.map((image) => [image.id, image])),
     [article.images],
   )
+
+  const figureNumbers = useMemo(() => {
+    const numbers = new Map()
+    article.sections.forEach((section) => {
+      section.blocks.forEach((block) => {
+        if (block.type !== 'image' || block.imageId === article.coverImageId) return
+        if (imagesById.has(block.imageId) && !numbers.has(block.imageId)) numbers.set(block.imageId, numbers.size + 1)
+      })
+    })
+    return numbers
+  }, [article.sections, article.coverImageId, imagesById])
 
   const subheadingIds = useMemo(() => {
     const ids = new Map()
@@ -125,7 +144,7 @@ function StructuredArticleContent({ article, onHeadingsChange }) {
       case 'image': {
         if (block.imageId === article.coverImageId) return null
         const image = imagesById.get(block.imageId)
-        return image ? <ArticleFigure key={key} image={image} /> : null
+        return image ? <ArticleFigure key={key} image={image} number={figureNumbers.get(block.imageId)} /> : null
       }
       default:
         return null

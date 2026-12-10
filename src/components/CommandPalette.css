@@ -171,9 +171,26 @@
 
 .palette-filter:hover { color: rgb(var(--paper)); background: var(--plate-row); }
 .palette-filter:active { background: var(--plate-press); transition-duration: var(--dur-press-in); }
-/* The selected segment is a raised tab: its plate catches the same top-edge
-   light as the boxed buttons (D-167). */
-.palette-filter[aria-pressed='true'] { color: rgb(var(--paper)); background: var(--plate-selected); box-shadow: var(--edge-light); }
+/* The selected segment is a raised tab (D-167) drawn by one plate that slides
+   between segments (D-168, FilterTabs): the same shade and top-edge light. */
+.palette-filters { position: relative; }
+.palette-filter { position: relative; z-index: 1; }
+.palette-filter[aria-pressed='true'] { color: rgb(var(--paper)); background: transparent; }
+.palette-filters__plate {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 64px;
+  height: 32px;
+  border-radius: var(--radius-control);
+  background: var(--plate-selected);
+  box-shadow: var(--edge-light);
+  opacity: 0;
+  transform-origin: left center;
+  pointer-events: none;
+}
+.palette-filters__plate[data-on] { opacity: 1; }
+.palette-filters__plate[data-glide] { transition: transform var(--dur-spring) var(--ease-spring); }
 .palette-filter:focus-visible { outline-offset: -2px; }
 
 /* --- Results ------------------------------------------------------------- */
@@ -194,6 +211,11 @@
   background: rgb(var(--rule)) padding-box;
 }
 .palette-list::-webkit-scrollbar-track { background: transparent; }
+/* D-168: the thumb comes forward while the list is under the pointer. */
+@media (hover: hover) and (pointer: fine) {
+  .palette-list:hover { scrollbar-color: rgb(var(--muted) / 0.7) transparent; }
+  .palette-list:hover::-webkit-scrollbar-thumb { background-color: rgb(var(--muted) / 0.7); }
+}
 
 .palette-group [cmdk-group-heading] {
   padding: 12px 12px 4px;
@@ -433,11 +455,22 @@
   font: 400 11px/1 var(--font-mono);
 }
 
+/* A key held down (D-168): it sinks 1px, loses its top light and takes the
+   short inner shade, then springs back up on release. */
+.palette-kbd { transition: translate var(--dur-spring) var(--ease-spring); }
+.palette-kbd.is-down {
+  translate: 0 1px;
+  box-shadow: var(--edge-sunk);
+  transition-duration: var(--dur-key);
+  transition-timing-function: var(--ease-out);
+}
+
 /* --- Touch and small screens --------------------------------------------- */
 
 /* No hardware keyboard: a close icon instead of the Esc key, no key legend. */
 @media (hover: none), (pointer: coarse) {
   .palette-filter { height: 44px; }
+  .palette-filters__plate { height: 44px; }
   .palette-suggestion { min-height: 44px; }
   .palette-close__kbd { display: none; }
   .palette-close__icon { display: block; }

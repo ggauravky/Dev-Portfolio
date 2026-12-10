@@ -94,6 +94,22 @@
   font: 400 13px/var(--leading-body) var(--font-mono);
 }
 
+/* End of the text (D-168, ArticleEnd): a quiet "End" closing the last
+   paragraph (the next section brings its own rule); the check draws once
+   when the reader arrives. */
+.ar-finish {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: var(--space-3) 0 0;
+  color: var(--article-muted);
+  font: 400 13px/1 var(--font-mono);
+}
+.ar-finish .check-draw { color: var(--article-text); }
+
+/* Figure number (D-168): the caption's lead, in the text colour. */
+.article-figure__num { color: var(--article-text); margin-right: 1ch; }
+
 .ar-caption a,
 .article-image-credit a {
   color: inherit;

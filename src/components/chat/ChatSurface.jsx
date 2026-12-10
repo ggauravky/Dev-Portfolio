@@ -858,7 +858,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
                     {ctx ? (
                         <span className="chat__context">
                             <span className="chat__context-label">About</span>
-                            <span className="chat__context-name">{ctx.label}</span>
+                            <span className="chat__context-name" title={ctx.label}>{ctx.label}</span>
                             <button type="button" className="chat-text-btn chat__context-clear" onClick={() => setCtx(null)} aria-label={`Ask about the whole site instead of ${ctx.label}`}>
                                 Clear
                             </button>

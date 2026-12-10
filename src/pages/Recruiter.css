@@ -530,8 +530,18 @@
   transition: opacity var(--rv-confirm) var(--rv-ease), transform var(--rv-confirm) var(--rv-ease);
 }
 .rv-anchor:is([data-state='done'], [data-state='error']) .rv-anchor__tip { opacity: 1; transform: translate3d(0, -50%, 0); }
-@media (hover: none) {
+/* D-168: the icon says what it does. On hover or keyboard focus the same tip
+   reads "Copy link" (muted), sliding out of the icon and back into it; after
+   the press it turns into the confirmation in place. Absolutely positioned,
+   so nothing around it moves. Touch screens keep the icon and its label. */
+@media (hover: hover) and (pointer: fine) {
+  .rv-anchor:hover .rv-anchor__tip { opacity: 1; transform: translate3d(0, -50%, 0); color: rgb(var(--muted)); }
+}
+.rv-anchor:focus-visible .rv-anchor__tip { opacity: 1; transform: translate3d(0, -50%, 0); color: rgb(var(--muted)); }
+.rv-anchor:is([data-state='done'], [data-state='error']) .rv-anchor__tip { color: rgb(var(--paper)); }
+@media (hover: none), (pointer: coarse) {
   .rv-anchor { width: 44px; height: 44px; opacity: 0.7; transform: none; }
+  .rv-anchor:not([data-state='done'], [data-state='error']) .rv-anchor__tip { display: none; }
 }
 /* Narrow: the confirmation sits above the icon, so a long heading never
    pushes it past the screen edge. */
@@ -1187,7 +1197,7 @@
 .rv-evidence__close .rv-icon { transform: rotate(45deg); }
 .rv-evidence__close:hover { color: rgb(var(--paper)); background-color: rgb(var(--paper) / 0.05); }
 .rv-evidence__close:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: -2px; }
-@media (pointer: coarse) { .rv-evidence__close { width: 40px; height: 40px; } }
+@media (pointer: coarse) { .rv-evidence__close { width: 44px; height: 44px; margin-right: -12px; } }
 .rv-evidence__list { margin: 0; padding: 0; list-style: none; }
 .rv-evidence__list li + li .rv-evidence__item { border-top: 1px solid rgb(var(--rule) / 0.45); }
 .rv-evidence__item {

@@ -529,7 +529,7 @@ export const STATIC_COMMANDS = [
         category: CATEGORIES.SOCIAL,
         desc: 'Tech commentary, web dev updates & building in public',
         type: 'external',
-        url: 'https://x.com/ggauravky',
+        url: 'https://x.com/xgauravky',
         badge: 'External ↗',
         priority: 68,
         aliases: ['twitter', 'tweets', 'thread', 'twitter profile'],

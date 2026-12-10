@@ -30,6 +30,7 @@ import { useFinePointer } from '../lib/motion'
 // Page-only CSS ships with this chunk, not the global stylesheet (D-128).
 import contactCss from './Contact.css?inline'
 import injectStyle from '../lib/injectStyle'
+import CheckDraw from '../components/ui/CheckDraw'
 
 injectStyle('contact-css', contactCss)
 
@@ -82,13 +83,7 @@ function SubmitIcon({ status }) {
             <span className="ct-icon__arrow">→</span>
             {status === 'sending' ? <span className="btn__spinner" /> : null}
             {status === 'failed' ? <span className="ct-icon__alert">!</span> : null}
-            <span className="ct-icon__check">
-                <span className="ct-icon__wipe">
-                    <svg viewBox="0 0 16 16" width="16" height="16">
-                        <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                </span>
-            </span>
+            <CheckDraw on={status === 'sent'} className="ct-icon__check" />
         </span>
     )
 }
@@ -262,6 +257,7 @@ function ContactForm() {
                 <Button
                     type="submit"
                     className="ct-submit"
+                    trace
                     data-state={status}
                     aria-keyshortcuts="Meta+Enter Control+Enter"
                     icon={<SubmitIcon status={status} />}

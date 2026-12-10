@@ -34,7 +34,11 @@ function ReadingProgress({ targetRef }) {
         }
         const draw = (value) => {
             const bar = barRef.current
-            if (bar) bar.style.transform = `scaleX(${value.toFixed(4)})`
+            if (!bar) return
+            bar.style.transform = `scaleX(${value.toFixed(4)})`
+            // D-168: read to the end, the full line steps back; scrolling up
+            // brings it back.
+            bar.parentElement?.toggleAttribute('data-done', value >= 0.999)
         }
         const step = (now) => {
             frame = 0
