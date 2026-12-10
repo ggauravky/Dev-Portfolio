@@ -50,7 +50,7 @@ function run(params, dtMs, target = [400, -250], maxFrames = 2000) {
     return { pos, peak, frames, settled: !raf.pending }
 }
 
-for (const [name, dtMs] of [['60 fps', 1000 / 60], ['30 fps (dt = 0.032)', 32], ['throttled tab (1 s frames)', 1000]]) {
+for (const [name, dtMs] of [['60 fps', 1000 / 60], ['30 fps (dt = 0.032)', 32], ['throttled tab (1 s frames, dt clamped)', 1000]]) {
     test(`cursor spring converges at ${name}`, () => {
         const r = run(CURSOR, dtMs)
         assert.ok(r.settled, `loop should stop itself (ran ${r.frames} frames)`)
@@ -85,8 +85,41 @@ test('60 fps keeps one integration step per frame (feel unchanged)', () => {
     const seen = []
     const spring = createSpring2D((sx) => seen.push(sx), CURSOR)
     spring.set(100, 0)
-    for (let i = 0; i < 6; i++) raf.tick() // first frame has dt = 0 → 1/60 fallback
+    for (let i = 0; i < 5; i++) raf.tick() // first frame has dt = 0 → 1/60 fallback
     for (let i = 0; i < 5; i++) assert.ok(Math.abs(seen[i] - expected[i]) < 1e-9, `frame ${i}: ${seen[i]} vs ${expected[i]}`)
+})
+
+test('a much stiffer spring set via configure() still converges at dt = 0.032', () => {
+    const raf = mockRaf(32)
+    let pos = null
+    const spring = createSpring2D((x, y) => (pos = [x, y]), SPRING.soft)
+    spring.configure({ stiffness: 4000, damping: 90, mass: 0.4 })
+    spring.set(300, 300)
+    let frames = 0
+    while (raf.pending && frames++ < 2000) raf.tick()
+    assert.ok(!raf.pending, 'loop should stop itself')
+    assert.deepEqual(pos, [300, 300])
+})
+
+test('non-finite targets are ignored instead of looping forever', () => {
+    const raf = mockRaf(16)
+    let pos = null
+    const spring = createSpring2D((x, y) => (pos = [x, y]), CURSOR)
+    spring.jump(10, 20)
+    spring.set(NaN, 5)
+    spring.set(Infinity, -Infinity)
+    spring.jump(NaN, NaN)
+    assert.ok(!raf.pending, 'no loop started')
+    assert.deepEqual(pos, [10, 20])
+})
+
+test('a clock that steps backwards does not break the spring', () => {
+    const raf = mockRaf(-5)
+    let pos = null
+    const spring = createSpring2D((x, y) => (pos = [x, y]), CURSOR)
+    spring.set(50, 50)
+    for (let i = 0; i < 3; i++) raf.tick()
+    assert.ok(pos.every(Number.isFinite))
 })
 
 test('jump, stop and configure keep working', () => {

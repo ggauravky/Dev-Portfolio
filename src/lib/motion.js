@@ -205,18 +205,31 @@ export const useReducedMotion = () => useMediaQuery(REDUCED_QUERY)
 /** Live "mouse or trackpad" (hover + fine pointer). */
 export const useFinePointer = () => useMediaQuery(FINE_QUERY)
 
-/**
- * A tiny 2D spring integrator for pointer-driven transforms (magnetic buttons,
- * cursor). Framer-free, so components on every page don't pull framer-motion in.
- * `onUpdate(x, y)` runs inside rAF; the loop stops itself once settled.
- */
 // Longest single integration step (a hair over 1/60 s so rAF jitter at 60 fps
 // stays one step), and the offset from target treated as a blow-up.
 const SPRING_MAX_STEP = 1 / 56
 const SPRING_MAX_OFFSET = 1e5
 
+/**
+ * Longest stable step for these physics. Semi-implicit Euler on a damped spring
+ * is stable while k·h²/m + 2·c·h/m < 4; keep 10% inside that edge. Stiff springs
+ * (the cursor's 900/56/0.6 → ~1/60 s) get shorter steps, soft ones keep 1/56.
+ */
+function maxStepFor({ stiffness: k, damping: c, mass: m }) {
+    const edge = (-c + Math.sqrt(c * c + 4 * k * m)) / k
+    return Number.isFinite(edge) && edge > 0 ? Math.min(SPRING_MAX_STEP, 0.9 * edge) : SPRING_MAX_STEP
+}
+
+/**
+ * A tiny 2D spring integrator for pointer-driven transforms (magnetic buttons,
+ * cursor). Framer-free, so components on every page don't pull framer-motion in.
+ * `onUpdate(x, y)` runs inside rAF; the loop stops itself once settled.
+ * Slow frames are split into stable sub-steps, so a throttled tab or 30 Hz rAF
+ * can't make it diverge.
+ */
 export function createSpring2D(onUpdate, params = SPRING.magnetic) {
     let { stiffness, damping, mass } = params
+    let maxStep = maxStepFor(params)
     let x = 0
     let y = 0
     let vx = 0
@@ -227,13 +240,13 @@ export function createSpring2D(onUpdate, params = SPRING.magnetic) {
     let last = 0
 
     const step = (now) => {
-        const dt = Math.min(0.032, (now - (last || now)) / 1000) || 1 / 60
+        const dt = Math.max(0, Math.min(0.032, (now - (last || now)) / 1000)) || 1 / 60
         last = now
         // Semi-implicit Euler is only stable for small steps with stiff springs
         // (the cursor's 900/56/0.6 diverges at dt = 0.032). Split slow frames
-        // into sub-steps no longer than ~1/60 s; a normal 60 fps frame stays a
-        // single step, so the feel there is unchanged.
-        const n = Math.ceil(dt / SPRING_MAX_STEP)
+        // into stable sub-steps; a normal 60 fps frame stays a single step, so
+        // the feel there is unchanged.
+        const n = Math.max(1, Math.ceil(dt / maxStep))
         const h = dt / n
         for (let i = 0; i < n; i++) {
             const ax = (-stiffness * (x - tx) - damping * vx) / mass
@@ -263,6 +276,8 @@ export function createSpring2D(onUpdate, params = SPRING.magnetic) {
 
     return {
         set(nx, ny) {
+            // A NaN/Infinity target (e.g. a zero-size rect) would never settle.
+            if (!Number.isFinite(nx) || !Number.isFinite(ny)) return
             tx = nx
             ty = ny
             if (!frame) {
@@ -271,6 +286,7 @@ export function createSpring2D(onUpdate, params = SPRING.magnetic) {
             }
         },
         jump(nx, ny) {
+            if (!Number.isFinite(nx) || !Number.isFinite(ny)) return
             x = tx = nx
             y = ty = ny
             vx = vy = 0
@@ -283,6 +299,7 @@ export function createSpring2D(onUpdate, params = SPRING.magnetic) {
         /** Swap the spring's physics mid-flight (e.g. a softer release, D-148). */
         configure(next) {
             ({ stiffness, damping, mass } = next)
+            maxStep = maxStepFor(next)
         },
     }
 }
