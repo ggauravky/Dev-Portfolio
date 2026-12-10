@@ -1,30 +1,57 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// The words behind the hidden notes (D-164). Loaded only when a secret is found,
-// never at boot. Public by nature: no private memories, places or details here.
+// The words behind the hidden notes (D-164, D-165). Loaded only when a secret is
+// found, never at boot. Public by nature: no private memories, places or details.
+//
+// Two different letters on purpose:
+// - the chat one is a confession that slipped into the professional part of
+//   the site: spontaneous, close, a little surprised at itself;
+// - the 404 one is a place to come back to on a hard day: slower, softer,
+//   mostly about her, not about us.
 
-/** The chat reply to the exact code. Plain text in the chat's answer format. */
+/** The chat letter: shown when the exact code is asked. */
+export const CHAT_LETTER = {
+    greeting: 'Hey, my favourite human 🫶🏻',
+    paragraphs: [
+        'Of all the things you could have asked in here, you asked the one question that makes the rest of this website feel a little less important.',
+        'You know how I disappear for hours building things, fixing bugs and planning whatever comes next? Somewhere in the middle of all those busy days and late nights, you quietly became my favourite part of it all.',
+        'With you, I don’t have to have everything figured out. I get to just be Gaurav. I never want to lose that feeling.',
+        'On the days that feel too heavy, please remember you don’t have to carry them on your own. I’m here, for the good days, the hard ones, and all the lovely ordinary ones in between.',
+        'And I’m proud of you. Even on the days you aren’t proud of yourself.',
+        'If you ever forget how much you mean to me, come back and ask again. This little corner will remind you. 🌷',
+    ],
+    finale: 'I love you, Khushi. A little more than yesterday, and a little less than tomorrow.',
+    closing: 'Always yours,',
+    name: 'Gaurav',
+}
+
+/** The same letter as plain text: the server's answer and the screen-reader announcement. */
 export const CHAT_NOTE = [
-    'Khushi,',
-    'You found the one question this assistant was never trained to answer. Everything else here is about projects, stacks and deadlines. This part is only about you.',
-    'Thank you for building things with me, for your patience on the days I disappear into a screen, and for making the hard days feel lighter just by being in them.',
-    'I don’t always say it as well as I should, so I hid it here, where only you would think to look.',
-    'I love you.',
-    '— Gaurav',
+    CHAT_LETTER.greeting,
+    ...CHAT_LETTER.paragraphs,
+    CHAT_LETTER.finale,
+    `${CHAT_LETTER.closing}\n${CHAT_LETTER.name} ♡`,
 ].join('\n\n')
 
-/** The 404 popup. */
+/** The 404 letter: a small place to come back to. */
 export const FOUND_NOTE = {
-    eyebrow: 'An undocumented feature',
-    title: '200 — Love found.',
-    subtitle: 'Perhaps you weren’t lost after all.',
+    eyebrow: 'Some things aren’t meant to be found by everyone.',
+    title: '200 — Home found.',
+    subtitle: 'Funny how getting lost sometimes leads you exactly where you belong.',
     paragraphs: [
-        'Most people who end up here were looking for something that isn’t there: a moved page, a broken link, a typo.',
-        'You are the opposite. I wasn’t looking for anything when I found you, and you turned out to be the page I had been missing all along.',
-        'So this corner of the site doesn’t lead anywhere else. It is only here to say thank you, for staying, for believing in me, and for making every ordinary day feel like the right address.',
+        { text: 'The rest of this website is about who I’m becoming. This little corner is about the person who makes me happy to be who I already am.' },
+        { text: 'You, Khushi. 🌷', accent: true },
+        { text: 'If you’ve ended up here after a long day: drop your shoulders, drink some water, and be a little gentler with yourself than the day was.' },
+        { text: 'You don’t have to be perfect. You don’t have to do something extraordinary every single day. You don’t even have to have it all figured out.' },
+        { text: 'I love every ordinary version of you. The tired one, the sleepy one, the overthinking one, the one who laughs at her own jokes, and the one who sometimes needs to hear it just once more.' },
+        { text: 'Of everything I’ve ever built, I hope the thing we’re building together turns out to be my favourite.' },
+        { text: 'No deadlines. No version numbers. Just us, growing a little every day. 🫂' },
     ],
-    signature: '— Gaurav',
+    finale: 'You are loved. On every kind of day.',
+    closing: 'Your',
+    name: 'Gaurav',
+    footnote: 'This page will be here whenever you need it.',
 }
 
 /** The console card for unlock("…"). */

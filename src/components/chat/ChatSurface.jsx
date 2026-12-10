@@ -11,7 +11,7 @@
 // chips, then "Ask next". Lazy chunk: nothing here loads until the visitor
 // shows intent. Motion moments: the wipe, the ask box's glide, the caret.
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
@@ -22,6 +22,9 @@ import { fetchQuota, streamChat } from './chatStream'
 import { clearThread, fromServer, getSessionId, interrupted, newerQuota, onQuotaChange, readQuota, readThread, resetSession, writeQuota, writeThread } from './chatStore'
 import { answerPlainText, parseAnswer, parseInline, safeHref } from './answerFormat'
 import { isSecretCode } from '../../lib/easterEggs/secret'
+
+// The hidden letter (D-165) loads with its words and styles only when asked for.
+const SecretLetter = lazy(() => import('./SecretLetter'))
 // cssCodeSplit is off (D-046), so a plain import would put this CSS in the one
 // render-blocking stylesheet on every page. It ships with this lazy chunk instead.
 import chatCss from './ChatSurface.css?inline'
@@ -256,8 +259,7 @@ SourceLink.propTypes = { source: PropTypes.object.isRequired, onNavigate: PropTy
 
 function Turn({ turn, onAsk, onRetry, onNavigate, isLast, locked, hideNext = false }) {
     const streaming = turn.status === 'streaming'
-    // `reveal`: a local note (D-164) that arrives whole but is still revealed.
-    const reveal = useSmoothText(turn.a || '', streaming || turn.reveal === true)
+    const reveal = useSmoothText(turn.a || '', streaming)
     // Sources and follow-ups appear once the answer has finished showing.
     const settled = turn.status === 'done' && reveal.done
     return (
@@ -645,7 +647,9 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
         // The hidden note (D-164): answered here, before any request, quota or storage.
         if (isSecretCode(q)) {
             const { CHAT_NOTE } = await import('../../lib/easterEggs/notes.js')
-            setSecretTurn({ id: newId(), q, a: CHAT_NOTE, status: 'done', reveal: true, sources: [], followUps: [] })
+            // The letter scrolls its own start into view; don't pin to the bottom.
+            stickRef.current = false
+            setSecretTurn({ id: newId(), q })
             setAnnounce(CHAT_NOTE)
             if (!touchFirst) requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }))
             return
@@ -912,16 +916,9 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
                                     />
                                 ))}
                                 {secretTurn ? (
-                                    <Turn
-                                        key={secretTurn.id}
-                                        turn={secretTurn}
-                                        isLast={false}
-                                        onAsk={ask}
-                                        onRetry={retry}
-                                        onNavigate={onNavigate}
-                                        locked={locked}
-                                        hideNext
-                                    />
+                                    <Suspense fallback={null}>
+                                        <SecretLetter key={secretTurn.id} question={secretTurn.q} />
+                                    </Suspense>
                                 ) : null}
                             </ol>
                             {newContext ? (
