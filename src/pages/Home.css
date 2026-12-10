@@ -470,6 +470,10 @@
   font-size: 20px;
   line-height: 2;
 }
+/* Stacked rows: the arrow sits on the title's first line, as on /projects. */
+@media (max-width: 1023px) {
+  .work-row__arrow { align-self: start; line-height: calc(var(--text-h3) * 1.2); }
+}
 /* Underline, wash and arrow (hover and keyboard focus alike): the shared row
    motion in src/components/ui/ui.css (D-148). */
 
@@ -496,7 +500,9 @@
 .work-peek__toggle:active { color: rgb(var(--paper)); transition-duration: var(--dur-press-in); }
 .work-peek__mark {
   display: inline-block;
-  transition: transform var(--dur-base) var(--ease-out);
+  /* The plus turns into a cross on the shared spring, like every other
+     disclosure plus (D-163). */
+  transition: transform var(--dur-spring) var(--ease-spring);
 }
 .work-peek[data-open] .work-peek__toggle { color: rgb(var(--paper)); }
 .work-peek[data-open] .work-peek__mark { transform: rotate(45deg); }

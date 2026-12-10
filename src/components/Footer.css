@@ -84,27 +84,50 @@
 
 .colophon__dot.is-live { background: rgb(var(--accent)); }
 
+/* Narrow: the address takes its own line(s), breaking only before the "@"
+   (a <wbr> in Footer.jsx; mid-word only if a part alone is too wide), and Copy sits under it with a clear 8px gap.
+   Wide: one line, Copy beside it, its 44px box kept out of the row height. */
 .colophon__email {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--space-2);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
 }
 
 .colophon__copy {
   min-height: 44px;
   padding-inline: 12px;
-  margin-block: -10px;
   border: 1px solid rgb(var(--rule));
   border-radius: var(--radius-control);
   color: rgb(var(--paper));
   font: 500 13px/1 var(--font-sans);
-  transition: border-color var(--dur-fast) var(--ease-out);
+  /* D-148 timing: slow way back at rest, quick way in on hover/press. */
+  transition:
+    border-color var(--dur-hover-out) var(--ease-enter),
+    scale var(--dur-spring) var(--ease-spring);
+}
+
+@media (min-width: 640px) {
+  .colophon__email {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-2);
+  }
+  .colophon__copy { margin-block: -10px; }
 }
 
 .colophon__copy:hover,
-.colophon__copy:focus-visible { border-color: rgb(var(--muted)); }
-.colophon__copy:active { transform: scale(.97); }
+.colophon__copy:focus-visible {
+  border-color: rgb(var(--muted));
+  transition-duration: var(--dur-hover-in), var(--dur-spring);
+  transition-timing-function: var(--ease-out), var(--ease-spring);
+}
+.colophon__copy:active {
+  scale: 0.97;
+  transition-duration: var(--dur-press-in);
+  transition-timing-function: var(--ease-out);
+}
 
 .footer-heading {
   margin-bottom: var(--space-1);

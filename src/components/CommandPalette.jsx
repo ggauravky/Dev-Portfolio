@@ -15,10 +15,10 @@ import injectStyle from '../lib/injectStyle'
 
 injectStyle('command-palette-css', paletteCss)
 import {
-    Search, X, Check, Clock, SearchX, CornerDownLeft, ArrowUpRight,
+    Search, X, CircleX, Check, Clock, SearchX, CornerDownLeft, ArrowUpRight,
     House, UserRound, FolderKanban, Route, Layers, BriefcaseBusiness, NotebookPen,
     Mail, Phone, CalendarCheck, LifeBuoy, History, Scale, ShieldCheck, ReceiptText,
-    FileText, MessagesSquare, Copy, Link2, AtSign, Code2,
+    FileText, MessagesSquare, Copy, Link2, AtSign, Code2, Briefcase,
 } from 'lucide-react'
 import { getAllCommands, CATEGORIES } from '../data/commandRegistry'
 import { searchCommands } from '../utils/searchEngine'
@@ -102,6 +102,7 @@ const PAGE_ICON = {
     '/terms': Scale,
     '/privacy': ShieldCheck,
     '/refund': ReceiptText,
+    '/recruiter': Briefcase, // the drawer's recruiter row uses the same mark
 }
 
 const CATEGORY_ICON = {
@@ -557,7 +558,7 @@ export default function CommandPalette({ isOpen, onClose }) {
                         <ToastBadge message={toastMessage} />
                         {search && !toastMessage && (
                             <button type="button" onClick={() => setSearch('')} className="palette-icon-button" aria-label="Clear search">
-                                <X size={16} strokeWidth={1.5} aria-hidden="true" />
+                                <CircleX size={16} strokeWidth={1.5} aria-hidden="true" />
                             </button>
                         )}
                         {/* Pointer devices see the Esc key; touch gets a close button. */}

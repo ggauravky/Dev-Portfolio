@@ -212,6 +212,13 @@
 
 .pj-row--compact .pj-row__arrow { line-height: 1.5; }
 
+/* Stacked rows: the arrow sits on the title's first line (one line box of the
+   h3), level with the Ask mark beside it, instead of floating mid-row. */
+@media (max-width: 1023px) {
+  .pj-row__arrow { align-self: start; line-height: calc(var(--text-h3) * 1.2); }
+  .pj-row--compact .pj-row__arrow { line-height: 27px; } /* 20px × 1.35 */
+}
+
 
 /* Desktop: the index takes cols 3–12. Case-study rows keep a stacked meta
    column; compact rows become a real index: no. | title | type | category |

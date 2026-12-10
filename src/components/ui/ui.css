@@ -592,8 +592,8 @@
 
 .ask-about__icon {
   flex: none;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   transition:
     translate var(--dur-hover-out) var(--ease-enter),
     rotate var(--dur-hover-out) var(--ease-enter);

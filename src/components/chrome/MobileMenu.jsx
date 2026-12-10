@@ -75,7 +75,7 @@ const MobileMenu = forwardRef(function MobileMenu({ id, open, onClose }, firstLi
                                     className="mnav__link mnav__link--recruiter mnav__link--rv-back"
                                     onClick={onClose}
                                 >
-                                    <span className="mnav__rv-icon" aria-hidden="true"><ArrowLeft size={16} strokeWidth={1.6} /></span>
+                                    <span className="mnav__rv-icon" aria-hidden="true"><ArrowLeft size={16} strokeWidth={1.5} /></span>
                                     <span>Back to portfolio</span>
                                 </Link>
                             ) : (
@@ -86,7 +86,7 @@ const MobileMenu = forwardRef(function MobileMenu({ id, open, onClose }, firstLi
                                     className="mnav__link mnav__link--recruiter"
                                     onClick={onClose}
                                 >
-                                    <span className="mnav__rv-icon" aria-hidden="true"><Briefcase size={16} strokeWidth={1.6} /></span>
+                                    <span className="mnav__rv-icon" aria-hidden="true"><Briefcase size={16} strokeWidth={1.5} /></span>
                                     <span>Recruiter view</span>
                                     <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" className="mnav__go" />
                                 </Link>

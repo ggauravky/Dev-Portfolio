@@ -41,7 +41,7 @@ function ArticleShare({ title }) {
         <span>LinkedIn</span>
       </a>
       <button type="button" onClick={copyLink}>
-        <Link2 size={16} aria-hidden="true" />
+        <Link2 size={16} strokeWidth={1.5} aria-hidden="true" />
         <span aria-live="polite">{copyLabel}</span>
       </button>
     </div>

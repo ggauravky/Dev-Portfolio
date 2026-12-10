@@ -85,7 +85,7 @@ function SubmitIcon({ status }) {
             <span className="ct-icon__check">
                 <span className="ct-icon__wipe">
                     <svg viewBox="0 0 16 16" width="16" height="16">
-                        <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                 </span>
             </span>

@@ -559,10 +559,10 @@ details[open] > summary .pg-toggle::after { transform: rotate(0deg); }
   flex: none;
   border-radius: var(--radius-control);
   color: rgb(var(--muted));
-  transition: color var(--dur-fast) var(--ease-out);
+  transition: color var(--dur-hover-out) var(--ease-enter);
 }
 .net-banner__close:hover,
-.net-banner__close:focus-visible { color: rgb(var(--paper)); }
+.net-banner__close:focus-visible { color: rgb(var(--paper)); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
 @keyframes net-banner-in {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }

@@ -32,12 +32,12 @@ function EditorialImage({ image, className = '', priority = false, zoomable = fa
     <>
       <button type="button" className="editorial-image-trigger" onClick={openDialog} aria-label={`Expand diagram: ${image.alt}`}>
         {imageElement}
-        <span aria-hidden="true"><Maximize2 size={16} /> Expand</span>
+        <span aria-hidden="true"><Maximize2 size={16} strokeWidth={1.5} /> Expand</span>
       </button>
       <dialog ref={dialogRef} className="editorial-image-dialog" onClick={(event) => {
         if (event.target === dialogRef.current) closeDialog()
       }}>
-        <button type="button" onClick={closeDialog} aria-label="Close expanded diagram"><X size={20} /></button>
+        <button type="button" onClick={closeDialog} aria-label="Close expanded diagram"><X size={20} strokeWidth={1.5} /></button>
         <img src={image.src} alt={image.alt} />
       </dialog>
     </>

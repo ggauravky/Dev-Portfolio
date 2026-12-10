@@ -182,6 +182,12 @@ body::after {
   }
 }
 
+/* === WRAPPING === headings break into even lines; running text avoids a
+   one-word last line. Both only choose where lines break (no size changes),
+   and browsers without text-wrap ignore them. Components may still override. */
+:where(h1, h2, h3, h4) { text-wrap: balance; }
+:where(p, li, dd, figcaption, blockquote) { text-wrap: pretty; }
+
 /* === FOCUS === one ring everywhere: accent, 2px, offset 2 */
 :focus-visible {
   outline: 2px solid rgb(var(--accent));
@@ -217,8 +223,9 @@ body::after {
   :root { --leading-body: 1.7; }
 }
 
-/* Better mobile font scaling */
-@media (max-width: 768px) {
+/* Better mobile font scaling. 767px, like the leading switch above, so a 768px
+   tablet gets one consistent body setting (16px / 1.6), not 15px at 1.6. */
+@media (max-width: 767px) {
   body {
     font-size: 15px;
   }

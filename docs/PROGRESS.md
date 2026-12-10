@@ -3,6 +3,11 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Pixel refinement pass (2026-12-11, D-166): on `main`, uncommitted, awaiting the owner's review
+- Every page captured at 1280 and 390 against the committed baseline (same dev build, fonts loaded); computed sizes, radii, strokes and tap areas compared per control.
+- Touched: `Footer.jsx/.css` (email break + Copy), `index.css` (text-wrap, 767px body switch), `ui.css` (ask-about mark 16px), `ChatSurface.css` (row/chip/send states, tap bands), `CommandPalette.jsx` (recruiter icon, circled clear), `Projects.css` + `Home.css` (stacked-row arrow, peek plus spring), `Journey.page.css`, `activity.css`, `page.css`, `Recruiter.css` (44px touch), stroke widths in `ArticleShare`, `EditorialImage`, `NetworkStatusBanner`, `MobileMenu`, `AskAbout`, `Contact`.
+- Gates: build (CSP + SEO), check:design, test:blog, test:chat, test:eggs, `git diff --check`.
+
 ## Motion V2 (2026-12-10, D-163): on `main`, uncommitted, awaiting the owner's review
 - Tokens: `SPRING_CSS`/`--ease-spring`, `--dur-spring`, `ANTICIPATE_CSS`/`--ease-anticipate`, `MOUNT_STAGGER` (`src/lib/motion.js`, `src/index.css`).
 - Touched: `Reveal.jsx` (on-screen rows choreographed after in-app navigation), `NeuralField.jsx` (layer depth, batched resting dots), `ui.css` (button press spring, arrow anticipation and overlap), `page.css` (segment underline spring), `TopChrome.css` (dock mark spring, burger X), `CommandPalette.css` (contents follow the panel), `ProjectDetail.css` + `Recruiter.css` (scroll-driven parallax, spring index mark and plus).

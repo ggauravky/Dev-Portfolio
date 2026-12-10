@@ -126,9 +126,10 @@ html.chat-open:has(.chat--out) .ask-float {
   font: 400 14px/1 var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
+  transition: color var(--dur-hover-out) var(--ease-enter);
 }
 .chat-text-btn:hover,
-.chat-text-btn:focus-visible { color: rgb(var(--paper)); }
+.chat-text-btn:focus-visible { color: rgb(var(--paper)); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
 
 .chat-kbd {
   padding: 2px 4px;
@@ -192,13 +193,14 @@ html.chat-open:has(.chat--out) .ask-float {
   font: 400 15px / 1.45 var(--font-sans);
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  /* D-148 pair: the slow, soft way back at rest; the quick way in on hover. */
+  transition: background-color var(--dur-hover-out) var(--ease-enter), color var(--dur-hover-out) var(--ease-enter);
 }
-.chat-suggest__item::after { content: '→'; color: rgb(var(--muted)); transition: transform var(--dur-fast) var(--ease-out); }
+.chat-suggest__item::after { content: '→'; color: rgb(var(--muted)); transition: transform var(--dur-hover-out) var(--ease-enter), color var(--dur-hover-out) var(--ease-enter); }
 .chat-suggest__item:hover,
-.chat-suggest__item:focus-visible { background: rgb(var(--ink-raised)); color: rgb(var(--paper)); }
+.chat-suggest__item:focus-visible { background: rgb(var(--ink-raised)); color: rgb(var(--paper)); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
 .chat-suggest__item:hover::after,
-.chat-suggest__item:focus-visible::after { transform: translate3d(4px, 0, 0); }
+.chat-suggest__item:focus-visible::after { color: rgb(var(--paper)); transform: translate3d(4px, 0, 0); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-anticipate); }
 .chat-home__note {
   max-width: 52ch;
   margin: 32px 0 0;
@@ -326,10 +328,18 @@ html.chat-open:has(.chat--out) .ask-float {
   color: rgb(var(--paper) / 0.86);
   font: 400 13px/1 var(--font-sans);
   text-decoration: none;
-  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition: border-color var(--dur-hover-out) var(--ease-enter), color var(--dur-hover-out) var(--ease-enter);
 }
 .chat-sources .chat-link:hover,
-.chat-sources .chat-link:focus-visible { border-color: rgb(var(--muted) / 0.7); color: rgb(var(--paper)); }
+.chat-sources .chat-link:focus-visible { border-color: rgb(var(--muted) / 0.7); color: rgb(var(--paper)); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
+/* Touch: the chips and Copy keep their 32px look but take a 44px tap area
+   (an invisible band above and below), like every other control. */
+@media (pointer: coarse) {
+  .chat-sources .chat-link,
+  .chat-copy { position: relative; }
+  .chat-sources .chat-link::after,
+  .chat-copy::after { content: ''; position: absolute; inset: -6px 0; }
+}
 .chat-sources span { color: rgb(var(--muted)); font-size: 13px; }
 .chat-copy { flex: 0 0 auto; min-height: 32px; margin: 0 -8px 0 0; font-size: 13px; }
 
@@ -347,10 +357,10 @@ html.chat-open:has(.chat--out) .ask-float {
   font: 400 15px / 1.45 var(--font-sans);
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-hover-out) var(--ease-enter), color var(--dur-hover-out) var(--ease-enter);
 }
 .chat-next__item:hover,
-.chat-next__item:focus-visible { background: rgb(var(--ink-raised)); color: rgb(var(--paper)); }
+.chat-next__item:focus-visible { background: rgb(var(--ink-raised)); color: rgb(var(--paper)); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
 
 /* === The ask box: a 4px control like every input (unslop audit X-2, supersedes D-104's pill) === */
 .chat__composer {
@@ -415,8 +425,18 @@ html.chat-open:has(.chat--out) .ask-float {
   background: rgb(var(--paper));
   color: rgb(var(--ink));
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition:
+    background-color var(--dur-hover-out) var(--ease-enter),
+    color var(--dur-hover-out) var(--ease-enter),
+    scale var(--dur-spring) var(--ease-spring);
 }
+/* Hover lifts the paper fill to white (the Monograph primary's hover); a press
+   compresses like .btn and springs back on release (D-163). */
+@media (hover: hover) and (pointer: fine) {
+  .chat__send:hover:not(:disabled):not(.is-stop) { background: rgb(255 255 255); transition-duration: var(--dur-hover-in), var(--dur-hover-in), var(--dur-spring); transition-timing-function: var(--ease-out), var(--ease-out), var(--ease-spring); }
+  .chat__send.is-stop:hover { background: rgb(var(--paper) / 0.2); }
+}
+.chat__send:active:not(:disabled) { scale: 0.94; transition-duration: var(--dur-press-in); transition-timing-function: var(--ease-out); }
 .chat__send:disabled { background: rgb(var(--rule)); color: rgb(var(--muted)); cursor: not-allowed; }
 .chat__send.is-stop { background: rgb(var(--paper) / 0.14); color: rgb(var(--paper)); }
 

@@ -127,7 +127,7 @@
 
 @media (pointer: coarse) {
   .rv-btn { min-height: 44px; }
-  .rv-btn--sm { min-height: 40px; }
+  .rv-btn--sm { min-height: 44px; } /* 44px touch target, like every other control */
 }
 
 /* .rv-link: an editorial text link. The underline draws in from the left on
@@ -531,7 +531,7 @@
 }
 .rv-anchor:is([data-state='done'], [data-state='error']) .rv-anchor__tip { opacity: 1; transform: translate3d(0, -50%, 0); }
 @media (hover: none) {
-  .rv-anchor { width: 40px; height: 40px; opacity: 0.7; transform: none; }
+  .rv-anchor { width: 44px; height: 44px; opacity: 0.7; transform: none; }
 }
 /* Narrow: the confirmation sits above the icon, so a long heading never
    pushes it past the screen edge. */

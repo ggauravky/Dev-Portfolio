@@ -57,6 +57,11 @@ LinkList.propTypes = {
     links: PropTypes.arrayOf(PropTypes.shape({ name: PropTypes.string, path: PropTypes.string })).isRequired,
 }
 
+// The address may break only before the "@" (a <wbr>), never mid-domain.
+const emailAt = siteStatus.email.indexOf('@')
+const emailLocal = emailAt > 0 ? siteStatus.email.slice(0, emailAt) : siteStatus.email
+const emailDomain = emailAt > 0 ? siteStatus.email.slice(emailAt) : ''
+
 const copyEmail = async () => {
     try {
         await navigator.clipboard.writeText(siteStatus.email)
@@ -136,7 +141,7 @@ function Footer() {
                         <div>
                             <dt>Email</dt>
                             <dd className="colophon__email">
-                                <TextLink href={`mailto:${siteStatus.email}`} translate="no">{siteStatus.email}</TextLink>
+                                <TextLink href={`mailto:${siteStatus.email}`} translate="no">{emailLocal}<wbr />{emailDomain}</TextLink>
                                 <button type="button" className="colophon__copy" onClick={copyEmail} data-cursor="Copy" aria-label="Copy email address">
                                     Copy
                                 </button>

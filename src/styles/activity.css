@@ -119,10 +119,12 @@
   background: rgb(var(--accent));
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform var(--dur-base) var(--ease-out);
+  /* The segment underline (D-163): the old one retracts fast, the new one
+     draws on the spring. */
+  transition: transform var(--dur-fast) var(--ease-exit);
 }
 .ac-tab[aria-selected='true'] { color: rgb(var(--paper)); }
-.ac-tab[aria-selected='true'] .ac-tab__text::after { transform: scaleX(1); }
+.ac-tab[aria-selected='true'] .ac-tab__text::after { transform: scaleX(1); transition: transform var(--dur-spring) var(--ease-spring); }
 .ac-tab__count {
   color: rgb(var(--muted));
   font: 400 12px/1 var(--font-mono);

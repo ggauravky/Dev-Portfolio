@@ -27,7 +27,7 @@ function AskAbout({ path, label, kind = 'project', variant = 'inline', className
             onFocus={prefetchChat}
             onClick={() => openChat(undefined, { context: { path, label, kind } })}
         >
-            <MessageCircle className="ask-about__icon" size={row ? 16 : 15} strokeWidth={1.5} aria-hidden="true" />
+            <MessageCircle className="ask-about__icon" size={16} strokeWidth={1.5} aria-hidden="true" />
             <span className="ask-about__label">{row ? 'Ask' : `Ask about this ${NOUN[kind] || 'page'}`}</span>
         </button>
     )

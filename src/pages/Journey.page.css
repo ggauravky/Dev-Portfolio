@@ -225,17 +225,29 @@
   height: 1px;
   background: rgb(var(--accent));
   transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--dur-base) var(--ease-out);
+  /* The shared underline (D-148): draws in from the left quickly, leaves to
+     the right slowly, like .row-underline on the other index rows. */
+  transform-origin: right center;
+  transition: transform var(--dur-hover-out) var(--ease-enter);
 }
 
 @media (hover: hover) {
-  .jr-entry__toggle:hover .jr-entry__title::after { transform: scaleX(1); }
+  .jr-entry__toggle:hover .jr-entry__title::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
   .jr-entry__toggle:hover .pg-toggle::before,
   .jr-entry__toggle:hover .pg-toggle::after { background: rgb(var(--paper)); }
 }
 
-.jr-entry__toggle:focus-visible .jr-entry__title::after { transform: scaleX(1); }
+.jr-entry__toggle:focus-visible .jr-entry__title::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition-duration: var(--dur-hover-in);
+  transition-timing-function: var(--ease-out);
+}
 
 /* The shared plus turns into a minus (page.css), driven by aria-expanded. */
 
@@ -246,7 +258,12 @@
 
 @media (hover: hover) and (pointer: fine) {
   .jr-entry__date,
-  .jr-entry__toggle { transition: opacity var(--dur-base) var(--ease-out); }
+  .jr-entry__toggle { transition: opacity var(--dur-hover-out) var(--ease-enter); }
+  /* The step-back follows the Projects rows: quick in, slow back. */
+  .jr-timeline:has(.jr-entry__toggle:hover, .jr-entry__toggle:focus-visible) :is(.jr-entry__date, .jr-entry__toggle) {
+    transition-duration: var(--dur-hover-in);
+    transition-timing-function: var(--ease-out);
+  }
   .jr-timeline:has(.jr-entry__toggle:hover, .jr-entry__toggle:focus-visible)
     .jr-entry:not(:has(.jr-entry__toggle:hover, .jr-entry__toggle:focus-visible))
     :is(.jr-entry__date, .jr-entry__toggle) { opacity: 0.45; }

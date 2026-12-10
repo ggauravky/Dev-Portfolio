@@ -117,7 +117,7 @@ export default function NetworkStatusBanner() {
                     className="net-banner__close"
                     aria-label="Dismiss notification"
                 >
-                    <X className="w-4 h-4" aria-hidden="true" />
+                    <X className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 </button>
             )}
         </aside>
