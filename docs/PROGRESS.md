@@ -3,6 +3,14 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Chatbot Intelligence V4 (2026-12-11, D-170..D-174): on `main`, uncommitted, awaiting the owner's review
+- New: `lib/chat/facts.js` (exact facts, subject resolution, follow-ups), `src/lib/backendWarmup.js`, `scripts/chat-v4.test.mjs`, `scripts/backend-warmup.test.mjs` (`npm run test:warmup`). Removed: `src/utils/backendPing.js`.
+- Touched: `lib/chat/{records,corpus,evidence,router,handler,retrieve,config}.js`, `lib/chat/corpus-index.json` (7 chunks re-embedded, version 6cf8c9655b7f3aed), `scripts/build-chat-index.mjs` (record validation), `src/components/chat/chatContext.js`, `src/components/chrome/askSuggestions.js`, `src/App.jsx`, `src/main.jsx`, `src/utils/analytics.js`, `public/sw.js`, `backend/server.js` (`/health` no-store).
+- Coverage: every on-site project (26) team/stack/status, every published article (3) author/sources/every figure, every service (4) price/deliverables (prices match the checkout amounts), the owner's 10-turn conversation, typos, Hinglish, mixed questions, stale context, isolation, injection, provider failure. Live run with real Groq/Gemini: `side-session-notes/…/chat-v4-live-conversation.txt`.
+- Measured: production `/health` cold 27.0 s, warm 0.49 s; exact facts 6–16 ms with 0 API calls vs model answers 1.2–9.7 s with 2 calls (embedding + generation).
+- Not done (owner's call): `VITE_UMAMI_SCRIPT_URL` in Vercel points at cloud.umami.is (blocked by content blockers; switching to the first-party proxy would sidestep them). Not deployed; the backend `/health` header ships with the next Render deploy.
+- Gates: build (CSP + SEO), check:design, test:blog, test:chat (197), test:eggs, test:spring, test:number, test:warmup, backend `npm test` (198), `git diff --check`.
+
 ## Living UI V3 (2026-12-11, D-168): on `main`, uncommitted, awaiting the owner's review
 - Primitives: `src/lib/numberTween.js`, `src/components/ui/{AnimatedNumber,CheckDraw}.jsx`, `src/components/blog/ArticleEnd.jsx`, `useMagnetic` `target`, `Button` `trace`, `TextLink` `magnetic`; tokens in `motion.js`/`index.css`.
 - Also: X link in the palette corrected to `x.com/xgauravky`; `lib/chat/corpus-index.json` re-embedded for that one chunk.
