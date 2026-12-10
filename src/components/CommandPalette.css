@@ -118,8 +118,18 @@
   height: 44px;
   border-radius: var(--radius-control);
   color: rgb(var(--muted));
+  transition: color var(--dur-hover-out) var(--ease-enter), background-color var(--dur-hover-out) var(--ease-enter), scale var(--dur-spring) var(--ease-spring);
 }
-.palette-close:hover { color: rgb(var(--paper)); }
+/* D-167: the small icon controls share one plate language: hover plate,
+   a firmer plate and a slight give under the press, spring back on release. */
+.palette-close:hover,
+.palette-icon-button:hover { color: rgb(var(--paper)); background: var(--plate); transition-duration: var(--dur-hover-in), var(--dur-hover-in), var(--dur-spring); transition-timing-function: var(--ease-out), var(--ease-out), var(--ease-spring); }
+.palette-close:active,
+.palette-icon-button:active { background: var(--plate-press); scale: 0.94; transition-duration: var(--dur-press-in); transition-timing-function: var(--ease-out); }
+.palette-close:focus-visible,
+.palette-icon-button:focus-visible { outline-offset: -2px; }
+/* Esc inside the close button: the key brightens with its button. */
+.palette-close:hover .palette-kbd { border-color: rgb(var(--muted) / 0.6); }
 .palette-close__icon { display: none; }
 
 .palette-toast {
@@ -159,8 +169,11 @@
   transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
-.palette-filter:hover { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.04); }
-.palette-filter[aria-pressed='true'] { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.08); }
+.palette-filter:hover { color: rgb(var(--paper)); background: var(--plate-row); }
+.palette-filter:active { background: var(--plate-press); transition-duration: var(--dur-press-in); }
+/* The selected segment is a raised tab: its plate catches the same top-edge
+   light as the boxed buttons (D-167). */
+.palette-filter[aria-pressed='true'] { color: rgb(var(--paper)); background: var(--plate-selected); box-shadow: var(--edge-light); }
 .palette-filter:focus-visible { outline-offset: -2px; }
 
 /* --- Results ------------------------------------------------------------- */
@@ -267,8 +280,10 @@
   justify-content: center;
   width: 24px;
   height: 24px;
-  border: 1px solid rgb(var(--rule));
+  border: 1px solid rgb(var(--rule-control));
   border-radius: var(--radius-control);
+  background: rgb(var(--paper) / 0.03);
+  box-shadow: var(--edge-key); /* a key: light on top, a dark skirt (D-167) */
   color: rgb(var(--paper));
   opacity: 0;
   transform: translate3d(-4px, 0, 0);
@@ -317,7 +332,8 @@
   text-align: left;
   transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
-.palette-row:hover { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.04); }
+.palette-row:hover { color: rgb(var(--paper)); background: var(--plate-row); }
+.palette-row:active { background: var(--plate-press); transition-duration: var(--dur-press-in); }
 .palette-row:focus-visible { outline-offset: -2px; }
 .palette-row__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -330,8 +346,8 @@
   height: 44px;
   border-radius: var(--radius-control);
   color: rgb(var(--muted));
+  transition: color var(--dur-hover-out) var(--ease-enter), background-color var(--dur-hover-out) var(--ease-enter), scale var(--dur-spring) var(--ease-spring);
 }
-.palette-icon-button:hover { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.06); }
 
 .palette-text-button {
   display: inline-flex;
@@ -340,8 +356,9 @@
   padding: 0 8px;
   color: rgb(var(--muted));
   font: 400 13px/1 var(--font-sans);
+  transition: color var(--dur-hover-out) var(--ease-enter);
 }
-.palette-text-button:hover { color: rgb(var(--paper)); }
+.palette-text-button:hover { color: rgb(var(--paper)); transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
 
 /* --- Empty state --------------------------------------------------------- */
 
@@ -370,13 +387,15 @@
   align-items: center;
   min-height: 36px;
   padding: 0 12px;
-  border: 1px solid rgb(var(--rule));
+  border: 1px solid rgb(var(--rule-control));
   border-radius: var(--radius-control);
+  box-shadow: var(--edge-light);
   color: rgb(var(--paper));
   font: 400 13px/1 var(--font-sans);
   transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
-.palette-suggestion:hover { border-color: rgb(var(--muted)); background: rgb(var(--paper) / 0.04); }
+.palette-suggestion:hover { border-color: rgb(var(--muted)); background: var(--plate-row); }
+.palette-suggestion:active { background: var(--plate-press); box-shadow: var(--edge-sunk); transition-duration: var(--dur-press-in); }
 
 .palette-empty__clear { margin-top: 8px; text-decoration: underline; text-decoration-color: rgb(var(--rule)); text-underline-offset: 4px; }
 
@@ -405,9 +424,11 @@
   justify-content: center;
   min-width: 20px;
   height: 20px;
-  padding: 0 4px;
-  border: 1px solid rgb(var(--rule));
+  padding: 0 5px;
+  border: 1px solid rgb(var(--rule-control));
   border-radius: var(--radius-control);
+  background: rgb(var(--paper) / 0.03);
+  box-shadow: var(--edge-key); /* a key: light on top, a dark skirt (D-167) */
   color: rgb(var(--paper));
   font: 400 11px/1 var(--font-mono);
 }
@@ -417,6 +438,7 @@
 /* No hardware keyboard: a close icon instead of the Esc key, no key legend. */
 @media (hover: none), (pointer: coarse) {
   .palette-filter { height: 44px; }
+  .palette-suggestion { min-height: 44px; }
   .palette-close__kbd { display: none; }
   .palette-close__icon { display: block; }
   .palette-footer__keys { display: none; }

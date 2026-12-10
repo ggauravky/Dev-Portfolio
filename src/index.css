@@ -76,11 +76,34 @@
   --chrome-h: var(--bar-h);
   --dock-space: calc(80px + env(safe-area-inset-bottom, 0px));
 
-  /* Shadow tokens: dialogs, and (D-141) floating controls */
-  --shadow-dialog: 0 16px 48px rgb(0 0 0 / 0.5);
-  /* Floating controls over moving content (the Ask pill, D-141): low and soft. */
-  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+  /* Shadow tokens, two tiers only (D-167). Neutral black, never coloured, never
+     on resting page controls. Each has a tight contact layer, so a layer sits
+     on the page instead of hovering in fog, and a 1px light on its top edge
+     (the edge of a raised sheet catching light).
+     Float: things that ride over content (Ask pill, drawer, toasts, menus). */
+  --shadow-float:
+    inset 0 1px 0 rgb(var(--paper) / 0.05),
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 8px 24px rgb(0 0 0 / 0.35);
+  /* Dialog: things that take over the page (palette, account menu, lightbox). */
+  --shadow-dialog:
+    inset 0 1px 0 rgb(var(--paper) / 0.06),
+    0 1px 2px rgb(0 0 0 / 0.45),
+    0 10px 20px -6px rgb(0 0 0 / 0.4),
+    0 28px 64px -12px rgb(0 0 0 / 0.6);
 
+  /* Control surfaces and edges (D-167). Light, not lift: a control is told
+     apart from structure by a firmer hairline and a top-edge light; a press
+     sinks it (the light goes, a short inner shade comes). */
+  --rule-control: 54 51 45;  /* #36332D control edges: firmer than the --rule dividers, quieter than --muted */
+  --plate-row: rgb(var(--paper) / 0.04);      /* hover wash on full-width rows and list items */
+  --plate: rgb(var(--paper) / 0.06);          /* hover plate on compact controls */
+  --plate-selected: rgb(var(--paper) / 0.08); /* the selected segment / item */
+  --plate-press: rgb(var(--paper) / 0.1);     /* under a finger or a held click */
+  --edge-light: inset 0 1px 0 rgb(var(--paper) / 0.05);
+  --edge-sunk: inset 0 1px 2px rgb(0 0 0 / 0.45);
+  /* A key: light on top, a dark skirt underneath. */
+  --edge-key: inset 0 1px 0 rgb(var(--paper) / 0.06), inset 0 -1px 0 rgb(0 0 0 / 0.5);
 }
 
 /* Wide (D-141 breakpoint): the desktop bar is 8px taller, for the fuller

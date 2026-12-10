@@ -57,6 +57,9 @@
 
 .btn:active:not(:disabled):not([aria-disabled='true']) {
   scale: 0.96;
+  /* D-167: the press sinks: the top light goes, a short inner shade comes.
+     Swapped, not animated (box-shadow is not a compositor property). */
+  box-shadow: var(--edge-sunk);
   transition:
     scale var(--dur-press-in) var(--ease-out),
     border-color var(--dur-hover-in) var(--ease-out),
@@ -78,7 +81,9 @@
    (DESIGN.md "Where lime is / isn't allowed"). Hover/focus: the outline turns
    full accent and the label underline draws. Lime is never the only signal:
    the wipe, text-roll, arrow nudge and focus ring change too. */
-.btn--primary { border-color: rgb(var(--accent-muted)); color: rgb(var(--paper)); }
+/* D-167: boxed buttons carry a 1px light on the top edge at rest, so they
+   read as objects on the page rather than outlines drawn on it. */
+.btn--primary { border-color: rgb(var(--accent-muted)); color: rgb(var(--paper)); box-shadow: var(--edge-light); }
 .btn--primary::before { background: rgb(var(--paper) / 0.08); }
 .btn--primary .btn__roll::after {
   content: '';
@@ -96,7 +101,9 @@
 .btn--primary:focus-visible { border-color: rgb(var(--accent)); }
 .btn--primary:focus-visible .btn__roll::after { transform: scaleX(1); }
 
-.btn--secondary { border-color: rgb(var(--rule)); color: rgb(var(--paper)); }
+/* Secondary: the firmer control hairline (not the divider rule) and a 2%
+   paper surface, so it is a quieter sibling of the primary, not a ghost. */
+.btn--secondary { border-color: rgb(var(--rule-control)); background-color: rgb(var(--paper) / 0.02); color: rgb(var(--paper)); box-shadow: var(--edge-light); }
 .btn--secondary::before { background: rgb(var(--paper) / 0.08); }
 
 .btn--ghost { color: rgb(var(--muted)); }
@@ -158,6 +165,7 @@
   color: rgb(var(--paper));
 }
 .btn--link::before { content: none; }
+.btn.btn--link:active:not(:disabled):not([aria-disabled='true']) { box-shadow: none; } /* text, not a box: nothing to sink */
 .btn--link .btn__roll::after {
   content: '';
   position: absolute;
@@ -365,9 +373,12 @@
   width: 100%;
   height: 56px;
   padding: 24px 40px 8px 16px; /* on the 8 scale (unslop audit X-7) */
-  border: 1px solid rgb(var(--rule));
+  border: 1px solid rgb(var(--rule-control));
   border-radius: var(--radius-control);
+  /* D-167: a field is a well, not a button: it sits a hair below the page
+     (a short shade under its top edge), where buttons carry light on top. */
   background: rgb(var(--ink));
+  box-shadow: var(--edge-sunk);
   color: rgb(var(--paper));
   font: 400 15px/1.5 var(--font-sans);
   transition: border-color var(--dur-hover-out) var(--ease-enter);

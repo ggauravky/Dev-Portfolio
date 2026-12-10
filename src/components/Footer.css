@@ -97,8 +97,10 @@
 .colophon__copy {
   min-height: 44px;
   padding-inline: 12px;
-  border: 1px solid rgb(var(--rule));
+  border: 1px solid rgb(var(--rule-control));
   border-radius: var(--radius-control);
+  background-color: rgb(var(--paper) / 0.02);
+  box-shadow: var(--edge-light); /* the secondary button's surface (D-167) */
   color: rgb(var(--paper));
   font: 500 13px/1 var(--font-sans);
   /* D-148 timing: slow way back at rest, quick way in on hover/press. */
@@ -125,6 +127,7 @@
 }
 .colophon__copy:active {
   scale: 0.97;
+  box-shadow: var(--edge-sunk);
   transition-duration: var(--dur-press-in);
   transition-timing-function: var(--ease-out);
 }

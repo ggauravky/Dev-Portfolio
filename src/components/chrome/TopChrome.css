@@ -168,10 +168,15 @@
 
 .chrome-kbd {
   transition: color var(--dur-hover) var(--ease-hover), border-color var(--dur-hover) var(--ease-hover);
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
   margin-left: 4px;
-  padding: 3px 6px;
-  border: 1px solid rgb(var(--rule));
+  padding: 0 5px;
+  border: 1px solid rgb(var(--rule-control));
   border-radius: var(--radius-control);
+  background: rgb(var(--paper) / 0.03);
+  box-shadow: var(--edge-key); /* a key: light on top, a dark skirt (D-167) */
   color: rgb(var(--muted));
   font: 400 11px/1 var(--font-mono);
   letter-spacing: 0;
@@ -276,7 +281,9 @@
   top: calc(100% + 8px);
   right: 0;
   width: 256px;
-  padding: var(--space-1) 0;
+  /* D-167: items sit 4px inside the 8px-radius sheet with their own 4px
+     radius (concentric corners), as the palette's results do. */
+  padding: 4px;
   border: 1px solid rgb(var(--rule));
   border-radius: var(--radius-dialog);
   background: rgb(var(--ink-raised));
@@ -288,7 +295,8 @@
   from { opacity: 0; transform: translate3d(0, -4px, 0) scale(0.98); }
 }
 .chrome-account__who {
-  padding: 4px var(--space-2) 12px;
+  margin: 0 -4px 4px; /* the divider still runs edge to edge */
+  padding: 8px var(--space-2) 12px;
   border-bottom: 1px solid rgb(var(--rule));
 }
 
@@ -297,16 +305,17 @@
   align-items: center;
   width: 100%;
   min-height: 44px;
-  padding: 0 var(--space-2);
+  padding: 0 12px; /* + the sheet's 4px = text on the same 16px line as the header */
+  border-radius: var(--radius-control);
   color: rgb(var(--muted));
   font: 400 15px/1 var(--font-sans);
   text-align: left;
   text-decoration: none;
   transition: color var(--dur-hover) var(--ease-hover), background-color var(--dur-hover) var(--ease-hover);
 }
-.chrome-menu-item:active { background: rgb(var(--paper) / 0.08); transition-duration: 90ms; }
+.chrome-menu-item:active { background: var(--plate-press); transition-duration: 90ms; }
 .chrome-menu-item:hover,
-.chrome-menu-item:focus-visible { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.04); }
+.chrome-menu-item:focus-visible { color: rgb(var(--paper)); background: var(--plate-row); }
 
 /* === The section pill (wide) === */
 .nav-pill__list {
@@ -487,13 +496,13 @@
 }
 /* Tap: a firmer shade and the icon gives slightly, at once (no delay to feel). */
 .mnav__link:active,
-.mnav-tool:active { background: rgb(var(--paper) / 0.08); transition-duration: 60ms; }
+.mnav-tool:active { background: var(--plate-press); transition-duration: 60ms; }
 .mnav__link:active svg,
 .mnav-tool:active svg { transform: scale(0.92); transition-duration: 90ms; }
 .mnav__link:hover,
 .mnav__link:focus-visible,
 .mnav-tool:hover,
-.mnav-tool:focus-visible { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.04); }
+.mnav-tool:focus-visible { color: rgb(var(--paper)); background: var(--plate-row); }
 .mnav__link:hover svg,
 .mnav__link:focus-visible svg,
 .mnav-tool:hover svg,
@@ -502,7 +511,9 @@
 .mnav-tool:focus-visible { outline-offset: -2px; }
 
 /* Current page: paper text and the lime bar on the leading edge. */
-.mnav__link[aria-current='page'] { color: rgb(var(--paper)); background: rgb(var(--paper) / 0.04); }
+/* D-167: the current row is a step above a hovered one (a firmer plate with
+   the top-edge light), so "you are here" never reads as "you are pointing here". */
+.mnav__link[aria-current='page'] { color: rgb(var(--paper)); background: var(--plate); box-shadow: var(--edge-light); }
 .mnav__link[aria-current='page'] svg { color: rgb(var(--paper)); }
 .mnav__link[aria-current='page']::before {
   content: '';

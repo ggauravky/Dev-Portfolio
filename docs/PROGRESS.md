@@ -3,6 +3,12 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Optical depth pass (2026-12-11, D-167): on `main`, uncommitted, awaiting the owner's review
+- Compared against D-166 (`11761ca`) on a second dev server: button rest/hover/press, fields, toast, palette, chat, drawer, header hover, at 1280 and 390.
+- Touched: `index.css` (control/plate/edge tokens, shadow tiers), `ui.css`, `CommandPalette.css`, `ChatSurface.css`, `TopChrome.css`, `Footer.css`, `App.jsx` (toast surface and position).
+- Not touched: image framing, the activity heatmap, the hidden letters.
+- Gates: build (CSP + SEO), check:design, test:blog, test:chat, test:eggs, `git diff --check`.
+
 ## Pixel refinement pass (2026-12-11, D-166): on `main`, uncommitted, awaiting the owner's review
 - Every page captured at 1280 and 390 against the committed baseline (same dev build, fonts loaded); computed sizes, radii, strokes and tap areas compared per control.
 - Touched: `Footer.jsx/.css` (email break + Copy), `index.css` (text-wrap, 767px body switch), `ui.css` (ask-about mark 16px), `ChatSurface.css` (row/chip/send states, tap bands), `CommandPalette.jsx` (recruiter icon, circled clear), `Projects.css` + `Home.css` (stacked-row arrow, peek plus spring), `Journey.page.css`, `activity.css`, `page.css`, `Recruiter.css` (44px touch), stroke widths in `ArticleShare`, `EditorialImage`, `NetworkStatusBanner`, `MobileMenu`, `AskAbout`, `Contact`.

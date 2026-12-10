@@ -365,15 +365,18 @@ function App() {
                 <Toaster
                     position="top-center"
                     reverseOrder={false}
+                    // D-167: toasts settle just under the bar, never over the navigation.
+                    containerStyle={{ top: 'calc(var(--chrome-h) + env(safe-area-inset-top, 0px) + 8px)' }}
                     toastOptions={{
                         duration: 4000,
-                        // v2 tokens: ink-raised surface, rule hairline, no shadow
+                        // v2 tokens: ink-raised surface, a firmer hairline and the
+                        // float shadow, so a toast sits over moving content (D-167)
                         style: {
                             background: 'rgb(var(--ink-raised))',
                             color: 'rgb(var(--paper))',
-                            border: '1px solid rgb(var(--rule))',
+                            border: '1px solid rgb(var(--rule-control))',
                             borderRadius: 'var(--radius-dialog)',
-                            boxShadow: 'none',
+                            boxShadow: 'var(--shadow-float)',
                             padding: '16px',
                             fontSize: '14px',
                             fontWeight: '500',
