@@ -110,32 +110,60 @@
    while the row is hovered or anything in it has focus; on touch it is always
    there. Its column is always reserved, so nothing moves when it appears. */
 .pj-item {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
-  column-gap: var(--space-1);
+  column-gap: var(--space-2);
 }
 
+/* D-169: one wash for the whole row, Ask included (the link's own wash would
+   stop short of it), shown while anything in the row is hovered or focused. */
+.pj-item > .pj-row::before { content: none; }
+.pj-item::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(var(--space-1) * -1);
+  z-index: -1;
+  border-radius: var(--radius-control);
+  background: rgb(var(--paper) / 0.03);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-hover-out) var(--ease-enter);
+}
+.pj-item:has(:focus-visible)::before { opacity: 1; transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .pj-item:hover::before { opacity: 1; transition-duration: var(--dur-hover-in); transition-timing-function: var(--ease-out); }
+}
+
+/* Stacked rows: Ask sits on the title's first line, level with the arrow
+   (one h3 line box: --text-h3 × 1.2; compact: 27px). */
 .pj-item__ask {
-  min-height: 44px;
-  margin-top: calc(var(--space-3) - 5px);
+  margin-top: calc(var(--space-3) + var(--text-h3) * 0.6 - 18px);
 }
-
 .pj-item:has(.pj-row--compact) .pj-item__ask {
-  margin-top: calc(var(--space-2) - 8px);
+  margin-top: calc(var(--space-2) + 13.5px - 18px);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .pj-item__ask {
     opacity: 0;
+    translate: -4px 0;
     transition:
       opacity var(--dur-hover-out) var(--ease-enter),
-      color var(--dur-hover-out) var(--ease-enter);
+      translate var(--dur-hover-out) var(--ease-enter),
+      color var(--dur-hover-out) var(--ease-enter),
+      border-color var(--dur-hover-out) var(--ease-enter),
+      background-color var(--dur-hover-out) var(--ease-enter),
+      scale var(--dur-spring) var(--ease-spring);
   }
+  /* It arrives with the row: fades in and settles 4px towards its place. */
   .pj-item:is(:hover, :focus-within) .pj-item__ask {
     opacity: 1;
-    transition-duration: var(--dur-hover-in);
-    transition-timing-function: var(--ease-out);
+    translate: 0 0;
+    transition-duration: var(--dur-hover-in), var(--dur-hover-in), var(--dur-hover-in), var(--dur-hover-in), var(--dur-hover-in), var(--dur-spring);
+    transition-timing-function: var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-spring);
   }
 }
 
@@ -242,6 +270,10 @@
   }
 
   .pj-row__arrow { grid-column: 4; }
+
+  /* Case-study rows centre their arrow, so Ask is centred too; compact rows
+     keep both on the title line (D-169). */
+  .pj-item:not(:has(.pj-row--compact)) .pj-item__ask { align-self: center; margin-top: 0; }
 
   .pj-row--compact {
     grid-template-columns: 40px minmax(0, 1fr) 56px 144px 240px 24px;
