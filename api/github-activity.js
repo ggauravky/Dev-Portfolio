@@ -2,7 +2,8 @@
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
 // GET /api/github-activity — last-year GitHub contribution count for the hero
-// live panel and the footer colophon (D-094).
+// live panel and the footer colophon (D-094), plus the last 26 weeks of daily
+// counts for the footer heatmap (D-175).
 //
 // The Vercel CDN is the persisted last-known-good value: a success is cached for
 // 30 minutes (s-maxage) and then served stale while one background request
@@ -27,14 +28,37 @@ export const CACHE_FAIL = 'no-store'
 // Warm-instance memory for conditional requests to the no-auth upstream.
 let jogruberMemo = null // { etag, days, total }
 
-/** Reduce a list of { date, count } days to the one value the site shows. */
+/** Daily counts the footer heatmap draws: the last 26 weeks, ending on `asOf`. */
+export const HEATMAP_DAYS = 182
+const DAY_MS = 86_400_000
+const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10)
+
+/**
+ * Consecutive daily counts ending on `asOf`, oldest first, at most HEATMAP_DAYS
+ * long and never reaching back before the first day the upstream returned. A
+ * day the upstream skipped inside that span is a day without contributions.
+ */
+export function recentDays(past, asOf) {
+    const byDate = new Map(past.map((d) => [d.date, d.count]))
+    const end = Date.parse(`${asOf}T00:00:00Z`)
+    const first = Date.parse(`${past[0].date}T00:00:00Z`)
+    const start = Math.max(first, end - (HEATMAP_DAYS - 1) * DAY_MS)
+    const out = []
+    for (let t = start; t <= end; t += DAY_MS) out.push(byDate.get(isoDay(t)) ?? 0)
+    return out
+}
+
+/** Reduce a list of { date, count } days to the values the site shows. */
 export function summarise(days, total, today = new Date().toISOString().slice(0, 10)) {
     if (!Array.isArray(days) || days.length === 0) throw new Error('no contribution days')
-    const past = days.filter((d) => d && ISO_DAY.test(d.date) && Number.isInteger(d.count) && d.count >= 0 && d.date <= today)
+    const past = days
+        .filter((d) => d && ISO_DAY.test(d.date) && Number.isInteger(d.count) && d.count >= 0 && d.date <= today)
+        .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
     if (past.length === 0) throw new Error('no valid past days')
     const count = Number.isInteger(total) && total >= 0 ? total : past.reduce((sum, d) => sum + d.count, 0)
     const last = [...past].reverse().find((d) => d.count > 0)
-    return { count, asOf: past[past.length - 1].date, lastActive: last ? last.date : null }
+    const asOf = past[past.length - 1].date
+    return { count, asOf, lastActive: last ? last.date : null, days: recentDays(past, asOf) }
 }
 
 async function fromGraphQL(token, fetchImpl) {
@@ -84,8 +108,8 @@ export async function loadActivity({ token = process.env.GITHUB_TOKEN, fetchImpl
 }
 
 /** Weak ETag over the value (not the timestamp), so an unchanged count is a 304. */
-function etagFor({ count, asOf, lastActive }) {
-    const key = `${count}|${asOf}|${lastActive}`
+function etagFor({ count, asOf, lastActive, days = [] }) {
+    const key = `${count}|${asOf}|${lastActive}|${days.join(',')}`
     let h = 0
     for (let i = 0; i < key.length; i += 1) h = (h * 31 + key.charCodeAt(i)) | 0
     return `W/"gh-${(h >>> 0).toString(36)}"`

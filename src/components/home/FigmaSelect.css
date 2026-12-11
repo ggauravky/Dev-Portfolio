@@ -1,0 +1,160 @@
+/*
+ * Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
+ * Source: https://github.com/ggauravky/Dev-Portfolio
+ */
+
+/* Home About: Figma-style selection (D-175).
+   The Figma blue is a logged exception to the lime-only accent (D-175): it
+   appears only in this layer, only while a word is selected, and never as
+   text colour on the page. The label uses ink text on the blue (6.5:1). */
+.fsel {
+  --fsel-blue: 13 153 255; /* #0D99FF, Figma's selection blue */
+  position: relative;
+}
+
+/* Short targets never wrap, so the box is one clean rectangle; longer
+   names may wrap and get a box per line. Nothing changes on hover. */
+.sel--nowrap { white-space: nowrap; }
+
+.fsel-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.fsel-layer[data-on] { opacity: 1; }
+
+.fsel-edge,
+.fsel-handle,
+.fsel-size,
+.fsel-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  transition: transform var(--dur-base) var(--ease-out);
+  will-change: transform;
+}
+
+/* 1px lines, 100px long, scaled to the box's length (EDGE in the JSX): the
+   box glides on the compositor. */
+.fsel-edge { background: rgb(var(--fsel-blue)); }
+.fsel-edge--h { width: 100px; height: 1px; }
+.fsel-edge--v { width: 1px; height: 100px; }
+
+/* Square handles centred on the corners: ink fill, blue hairline. */
+.fsel-handle > span {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgb(var(--fsel-blue));
+  background: rgb(var(--ink));
+}
+
+.fsel-size {
+  white-space: nowrap;
+}
+.fsel-size > span {
+  display: block;
+  padding: 2px 4px;
+  border-radius: 2px; /* design-allow: Figma dimension label (D-175) */
+  background: rgb(var(--fsel-blue));
+  color: rgb(var(--ink));
+  font: 500 11px/1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* The other lines of a wrapped phrase: an outline only. */
+.fsel-ghost {
+  border: 1px solid rgb(var(--fsel-blue) / 0.55);
+}
+
+/* First placement and re-measures jump; only moves between targets glide. */
+.fsel-layer[data-jump] > *,
+.fsel-layer[data-still] > * { transition: none; }
+
+/* ── Hint: handwritten, draws once, steps aside while a word is selected ── */
+@font-face {
+  font-family: 'Hint Hand';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  /* Caveat (OFL), subset to the hint's letters only: 5 KB. */
+  src: url('/fonts/hint-hand.woff2') format('woff2');
+}
+
+.fsel-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  visibility: hidden;
+  color: rgb(var(--muted));
+  transition: opacity 240ms var(--ease-out);
+}
+.fsel-hint[data-in] { visibility: visible; }
+/* Hidden while a word is selected, back when the selection clears. */
+.fsel-hint[data-muted] { opacity: 0; }
+
+.fsel-hint__arrow {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.fsel-hint__arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.fsel-hint__text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font: 500 21px/1 'Hint Hand', var(--font-serif);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* Draws once: the curve, then the head, then the words. */
+.fsel-hint[data-in] [data-hint-path] {
+  animation: fsel-draw 640ms var(--ease-enter, cubic-bezier(.16, 1, .3, 1)) 200ms forwards;
+}
+.fsel-hint[data-in] [data-hint-head] {
+  animation: fsel-draw 220ms var(--ease-out) 780ms forwards;
+}
+.fsel-hint[data-in] .fsel-hint__text {
+  animation: fsel-fade 460ms var(--ease-out) 820ms forwards;
+}
+
+.fsel-hint[data-out] {
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
+  visibility: hidden;
+}
+
+@keyframes fsel-draw { to { stroke-dashoffset: 0; } } /* design-allow: hint arrow stroke draw (D-175) */
+@keyframes fsel-fade { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fsel-hint[data-in] [data-hint-path],
+  .fsel-hint[data-in] [data-hint-head],
+  .fsel-hint[data-in] .fsel-hint__text { animation: none; stroke-dashoffset: 0; opacity: 1; }
+  .fsel-hint[data-out] { transition: none; }
+}
+
+/* Windows High Contrast: keep the box visible in system colours. */
+@media (forced-colors: active) {
+  .fsel-edge, .fsel-size > span { background: Highlight; }
+  .fsel-handle > span, .fsel-ghost { border-color: Highlight; }
+  .fsel-size > span { color: HighlightText; }
+}

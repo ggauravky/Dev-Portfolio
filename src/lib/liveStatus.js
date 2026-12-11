@@ -61,12 +61,26 @@ let current = null
 let started = false
 let lastAttempt = 0
 const listeners = new Set()
+// How the latest refresh went, for surfaces that say so (D-175):
+// 'pending' until one finishes, then 'ok' or 'failed'.
+let refreshState = 'pending'
+const stateListeners = new Set()
+const setRefreshState = (next) => {
+    if (next === refreshState) return
+    refreshState = next
+    stateListeners.forEach((fn) => fn(next))
+}
 
 function refreshNow() {
     if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) return
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        setRefreshState('failed')
+        return
+    }
     lastAttempt = Date.now()
-    refreshActivity(current).then((next) => {
+    let failed = false
+    refreshActivity(current, { onError: () => { failed = true } }).then((next) => {
+        setRefreshState(failed ? 'failed' : 'ok')
         if (next === current) return
         current = next
         listeners.forEach((fn) => fn(current))
@@ -101,4 +115,15 @@ export function useGitHubActivity() {
         return () => { listeners.delete(setValue) }
     }, []) // eslint-disable-line react-hooks/exhaustive-deps
     return value
+}
+
+/** 'pending' | 'ok' | 'failed': how the latest background refresh went. */
+export function useGitHubRefreshState() {
+    const [state, setState] = useState(refreshState)
+    useEffect(() => {
+        stateListeners.add(setState)
+        if (state !== refreshState) setState(refreshState)
+        return () => { stateListeners.delete(setState) }
+    }, []) // eslint-disable-line react-hooks/exhaustive-deps
+    return state
 }

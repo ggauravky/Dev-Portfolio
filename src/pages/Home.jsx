@@ -29,6 +29,7 @@ import HeroLive from '../components/home/HeroLive'
 import SupportLink from '../components/support/SupportLink'
 import NeuralField from '../components/home/NeuralField'
 import WorkPeek from '../components/home/WorkPeek'
+import FigmaSelect, { Sel } from '../components/home/FigmaSelect'
 import RvIcon from '../components/recruiter/RvIcon'
 import HoverPreview from '../components/ui/HoverPreview'
 import { usePointerParallax } from '../hooks/usePointerParallax'
@@ -167,12 +168,13 @@ function Home() {
                 title="About"
                 footer={<TextLink magnetic to="/about">More about me →</TextLink>}
             >
+                <FigmaSelect>
                 <div className="home-prose">
                     <p>
-                        I&apos;m a BCA student at BBD University (BBDU), Lucknow, working towards AI/ML and web development by solving real problems with practical, user-first software.
+                        I&apos;m a <Sel>BCA student</Sel> at <Sel>BBD University</Sel> (BBDU), Lucknow, working towards <Sel>AI/ML</Sel> and <Sel>web development</Sel> by solving real problems with practical, user-first software.
                     </p>
                     <p>
-                        I build beginner machine learning projects, data science foundations and production web interfaces with React, Node.js and the MERN stack, with Python on the ML side.
+                        I build beginner <Sel>machine learning</Sel> projects, <Sel>data science</Sel> foundations and production web interfaces with <Sel>React</Sel>, <Sel>Node.js</Sel> and the <Sel>MERN stack</Sel>, with <Sel>Python</Sel> on the ML side.
                     </p>
                 </div>
                 <dl className="home-facts">
@@ -184,7 +186,7 @@ function Home() {
                                     {CURRENT_ROLES.map((role) => (
                                         <li key={role.id} className="home-now">
                                             <span className="home-now__dot" aria-hidden="true" />
-                                            <span>{role.title}, {role.organization}</span>
+                                            <span>{role.title}, <Sel wrap>{role.organization}</Sel></span>
                                         </li>
                                     ))}
                                 </ul>
@@ -193,11 +195,12 @@ function Home() {
                     ) : null}
                     <dt>Profiles</dt>
                     <dd className="home-facts__links">
-                        <TextLink href={siteStatus.links.github} external>GitHub</TextLink>
-                        <TextLink href="https://leetcode.com/u/gauravky/" external>LeetCode</TextLink>
-                        <TextLink href={siteStatus.links.linkedin} external>LinkedIn</TextLink>
+                        <TextLink href={siteStatus.links.github} external data-sel="">GitHub</TextLink>
+                        <TextLink href={siteStatus.links.leetcode} external data-sel="">LeetCode</TextLink>
+                        <TextLink href={siteStatus.links.linkedin} external data-sel="">LinkedIn</TextLink>
                     </dd>
                 </dl>
+                </FigmaSelect>
             </Section>
 
             {/* Contents */}

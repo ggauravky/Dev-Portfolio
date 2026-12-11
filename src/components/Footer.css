@@ -6,8 +6,19 @@
  * Source: https://github.com/ggauravky/Dev-Portfolio
  */
 
-/* S4 colophon footer. Same 12-column grid and margin logic as the pages. */
+/* S4 — the closing chapter (D-175, responsive composition D-177).
+   Three compositions, not one design shrunk:
+   - phones (< 640): the title shares its line with the disc; everything else
+     runs full width; Explore reads as a three-column index; the live row
+     stacks; © and Back to top share the closing line.
+   - tablets (640–1023): the disc sits beside the whole invitation; the index
+     is one row of three; GitHub and Lucknow time sit side by side.
+   - desktop (>= 1024): the 12-column page grid, index left, live right.
+   The Ask pill stays fixed; the footer keeps its room (--dock-space) under
+   the last line, so it never covers the final content. */
 .colophon {
+  --fpad: var(--space-2);
+  --fgap: var(--space-4);
   border-top: 1px solid rgb(var(--rule));
   background: rgb(var(--ink));
   color: rgb(var(--muted));
@@ -16,202 +27,423 @@
 .colophon__wrap {
   max-width: 1200px;
   margin-inline: auto;
-  padding: var(--space-6) var(--space-2) var(--space-4);
-  /* The page's last lines clear the always-visible Ask pill (D-144). */
-  padding-bottom: calc(var(--space-4) + var(--dock-space));
+  padding: var(--space-5) var(--fpad) var(--space-3);
+}
+#main-content[data-dock] .colophon__wrap {
+  padding-bottom: calc(var(--space-3) + var(--dock-space));
 }
 
-.colophon__grid {
+/* ── 1. The invitation ───────────────────────────────────────── */
+.cta {
   display: grid;
-  gap: var(--space-5);
-}
-
-.colophon__facts {
-  display: grid;
-  gap: 0;
-  border-top: 1px solid rgb(var(--rule));
-}
-
-.colophon__facts > div {
-  display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'title disc'
+    'status status'
+    'invite invite'
+    'email email';
+  column-gap: var(--space-2);
   align-items: start;
-  gap: var(--space-2);
-  padding-block: 12px;
-  border-bottom: 1px solid rgb(var(--rule));
+}
+/* Its children take part in the grid directly. */
+.cta__text { display: contents; }
+.cta__title { grid-area: title; }
+.cta__status { grid-area: status; }
+.cta__invite { grid-area: invite; }
+.cta__email { grid-area: email; }
+.cta__disc { grid-area: disc; }
+
+.cta__title {
+  color: rgb(var(--paper));
+  font-family: var(--font-serif);
+  /* 32px on the smallest phones, 72px from ~1360px. */
+  font-size: clamp(2rem, 1.1rem + 4.2vw, 4.5rem);
+  font-weight: 350;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-.colophon__facts dt {
-  font: 400 13px/1.7 var(--font-mono);
-}
-
-.colophon__facts dd {
-  margin: 0;
+.cta__status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
   color: rgb(var(--paper));
   font-size: 15px;
-  line-height: 1.55;
-  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
-.colophon__facts time {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Reserves two lines on narrow screens, one on wide ones (no shift on load). */
-.colophon__gh-stat {
-  display: block;
-  min-height: calc(2 * 1.55em);
-}
-
-@media (min-width: 640px) {
-  .colophon__gh-stat { min-height: 1.55em; }
-}
-
-.colophon__status {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-
-.colophon__dot {
+/* Sits on the first line's centre even when the label wraps. */
+.cta__dot {
   width: 8px;
   height: 8px;
   flex: none;
+  margin-top: calc((1.5em - 8px) / 2);
   border-radius: 50%; /* design-allow: status dot */
   background: rgb(var(--muted));
 }
+.cta__dot.is-live { background: rgb(var(--accent)); }
 
-.colophon__dot.is-live { background: rgb(var(--accent)); }
-
-/* Narrow: the address takes its own line(s), breaking only before the "@"
-   (a <wbr> in Footer.jsx; mid-word only if a part alone is too wide), and Copy sits under it with a clear 8px gap.
-   Wide: one line, Copy beside it, its 44px box kept out of the row height. */
-.colophon__email {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-1);
+.cta__invite {
+  max-width: 46ch;
+  margin-top: var(--space-1);
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
-.colophon__copy {
+/* The address breaks only before the "@" (a <wbr>); Copy follows it. */
+.cta__email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-2);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.cta__email > .text-link {
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+/* Copy: the secondary button's surface (D-167) at 32px, a 44px tap band.
+   Two faces share one box, so "Copied" never changes its width. */
+.cta__copy {
+  position: relative;
+  display: inline-grid;
+  height: 32px;
+  min-height: 0;
   padding-inline: 12px;
   border: 1px solid rgb(var(--rule-control));
   border-radius: var(--radius-control);
   background-color: rgb(var(--paper) / 0.02);
-  box-shadow: var(--edge-light); /* the secondary button's surface (D-167) */
+  box-shadow: var(--edge-light);
   color: rgb(var(--paper));
   font: 500 13px/1 var(--font-sans);
-  /* D-148 timing: slow way back at rest, quick way in on hover/press. */
   transition:
     border-color var(--dur-hover-out) var(--ease-enter),
     scale var(--dur-spring) var(--ease-spring);
 }
-
-@media (min-width: 640px) {
-  .colophon__email {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 var(--space-2);
-  }
-  .colophon__copy { margin-block: -10px; }
+.cta__copy::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
 }
+.cta__copy-face {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: opacity var(--dur-fast) var(--ease-out), translate var(--dur-base) var(--ease-out);
+}
+.cta__copy-face--done { opacity: 0; translate: 0 4px; }
+.cta__copy[data-copied] .cta__copy-face:not(.cta__copy-face--done) { opacity: 0; translate: 0 -4px; }
+.cta__copy[data-copied] .cta__copy-face--done { opacity: 1; translate: 0 0; }
 
-.colophon__copy:hover,
-.colophon__copy:focus-visible {
+.cta__copy:hover,
+.cta__copy:focus-visible {
   border-color: rgb(var(--muted));
   transition-duration: var(--dur-hover-in), var(--dur-spring);
   transition-timing-function: var(--ease-out), var(--ease-spring);
 }
-.colophon__copy:active {
+.cta__copy:active {
   scale: 0.97;
   box-shadow: var(--edge-sunk);
   transition-duration: var(--dur-press-in);
   transition-timing-function: var(--ease-out);
 }
 
+/* The contact disc: the one lime fill in the footer (D-175). Magnetic pull
+   on the inner face (fine pointers), the arrow leans out on hover. */
+.cta__disc {
+  --disc: 64px;
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  height: var(--disc);
+  border-radius: 50%; /* design-allow: contact disc (D-175) */
+  color: rgb(var(--accent-contrast-text));
+}
+.cta__disc-inner {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: rgb(var(--accent));
+  box-shadow: var(--edge-light);
+  transition: scale var(--dur-spring) var(--ease-spring);
+}
+.cta__disc-arrow {
+  transition: translate var(--dur-hover-out) var(--ease-enter);
+}
+.cta__disc:hover .cta__disc-arrow,
+.cta__disc:focus-visible .cta__disc-arrow {
+  translate: 3px -3px;
+  transition-duration: var(--dur-hover-in);
+  transition-timing-function: var(--ease-anticipate, var(--ease-out));
+}
+.cta__disc:active .cta__disc-inner {
+  scale: 0.94;
+  transition-duration: var(--dur-press-in);
+  transition-timing-function: var(--ease-out);
+}
+.cta__disc:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 4px;
+}
+
+/* ── 2. Index and live ───────────────────────────────────────── */
+.colophon__body {
+  display: grid;
+  gap: var(--fgap);
+  margin-top: var(--fgap);
+  padding-top: var(--space-3);
+  border-top: 1px solid rgb(var(--rule));
+}
+
+/* Phones: Explore across the full width as a three-column index, then
+   Elsewhere and Information side by side. */
+.colophon__nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-2);
+}
+.fcol--explore { grid-column: 1 / -1; }
+.fcol--explore ul {
+  display: grid;
+  /* Sized to the words, spread across the width, so "Engineering Notes"
+     keeps one line wherever it fits. */
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  column-gap: var(--space-1);
+}
+@media (max-width: 359.98px) {
+  .cta__disc { --disc: 56px; }
+}
+@media (min-width: 360px) {
+  .fcol--explore ul { column-gap: var(--space-2); }
+}
+
 .footer-heading {
-  margin-bottom: var(--space-1);
+  margin-bottom: 4px;
   color: rgb(var(--paper));
   font: 500 14px/1.5 var(--font-sans);
 }
 
-/* Each footer link is a full 44px row, so it is an easy touch target. */
+/* A full 44px row on touch; tighter where there is a fine pointer. */
 .footer-link {
   display: inline-flex;
   align-items: center;
+  min-width: 44px;
   min-height: 44px;
   font-size: 15px;
   line-height: 1.2;
   text-align: left;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) and (pointer: fine) {
+  .colophon .footer-link { min-height: 32px; }
 }
 
-/* Nine pages in two short columns. */
-.footer-pages ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--space-3);
-}
-
-.colophon__account { margin-top: var(--space-3); }
-
-/* The big wordmark (S2 name as type). */
-.colophon__mark {
-  margin-top: var(--space-6);
-  color: rgb(var(--paper));
-  font-family: var(--font-serif);
-  font-size: clamp(2.75rem, 10.2vw, 8.25rem);
-  font-weight: 300;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-}
-
-.colophon__base {
+/* GitHub pulse */
+.pulse__head {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-  padding-top: var(--space-3);
-  border-top: 1px solid rgb(var(--rule));
-  font-size: var(--text-small);
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-1);
+  font-size: 15px;
+  line-height: 1.5;
 }
-
-.colophon__base p + p { margin-top: 4px; }
-
-@media (min-width: 640px) {
-  .colophon__wrap { padding-inline: var(--space-3); }
-}
-
-@media (min-width: 768px) {
-  .colophon__base {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-}
-
-@media (min-width: 1024px) {
-  .colophon__wrap { padding: var(--space-7) var(--space-4) calc(var(--space-4) + var(--dock-space)); }
-
-  .colophon__grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--space-3);
-  }
-
-  .colophon__facts { grid-column: 1 / span 6; }
-  .colophon__col { grid-column: span 2; }
-  .colophon__col--pages { grid-column: 8 / span 3; }
-
-  .colophon__mark { white-space: nowrap; }
-}
-
-/* P6 touch targets: page links and the fact links (GitHub, email) are
-   at least 44×44 even when the word is short. */
-.footer-link { min-width: 44px; }
-.colophon__facts dd > .text-link {
+.pulse__head .text-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  margin-block: -10px;
+}
+.pulse__count { color: rgb(var(--muted)); font-variant-numeric: tabular-nums; }
+
+.pulse__frame {
+  position: relative;
+  max-width: var(--map-max, 360px);
+  margin-top: var(--space-1);
+}
+.pulse__map {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  gap: 2px;
+}
+.pulse__cell {
+  aspect-ratio: 1;
+  background: rgb(var(--paper) / 0.06);
+}
+.pulse__map[data-real] .pulse__cell[data-l='1'] { background: rgb(var(--paper) / 0.22); }
+.pulse__map[data-real] .pulse__cell[data-l='2'] { background: rgb(var(--paper) / 0.4); }
+.pulse__map[data-real] .pulse__cell[data-l='3'] { background: rgb(var(--paper) / 0.62); }
+.pulse__map[data-real] .pulse__cell[data-l='4'] { background: rgb(var(--paper) / 0.88); }
+.pulse__map:not([data-real]) .pulse__cell { background: rgb(var(--paper) / 0.04); }
+
+.pulse__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgb(var(--muted));
+  font-size: 13px;
+  text-align: center;
+}
+
+.pulse__meta {
+  position: relative;
+  min-height: calc(2 * 1.5em);
+  margin-top: var(--space-1);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.pulse__readout {
+  position: absolute;
+  inset: 0;
+  color: rgb(var(--paper));
+  opacity: 0;
+}
+.pulse__meta[data-reading] .pulse__meta-text { opacity: 0; }
+.pulse__meta[data-reading] .pulse__readout { opacity: 1; }
+
+/* Lucknow clock */
+.fclock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-1);
+  margin-top: var(--space-3);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.fclock__icon { flex: none; }
+.fclock time {
+  color: rgb(var(--paper));
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.fclock__tz { font-family: var(--font-mono); font-size: 12px; }
+
+/* ── 3. Signature and colophon line ──────────────────────────── */
+.colophon__end {
+  margin-top: var(--fgap);
+  padding-top: var(--space-3);
+  border-top: 1px solid rgb(var(--rule));
+}
+
+/* Name as type (S2): a first name, a softer middle name and a weighted
+   surname, set tight. Wraps by word only; each word rises out of its own
+   line once. 40px on phones, 96px on wide screens. */
+.sig {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.22em;
+  color: rgb(var(--paper));
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 1.2rem + 6.6vw, 6rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.sig__line {
+  display: block;
+  overflow: hidden;
+  /* Room for the bowls so the line mask never clips them. */
+  padding-block: 0.04em 0.08em;
+}
+.sig__word { display: block; white-space: nowrap; }
+.sig__line:nth-child(2) { color: rgb(var(--muted)); }
+.sig__line:nth-child(3) { font-weight: 480; }
+
+/* Phones: © and Back to top share the closing line; the credit runs under. */
+.colophon__base {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'rights top'
+    'credit credit';
+  column-gap: var(--space-2);
+  align-items: start;
+  margin-top: var(--space-3);
+  font-size: var(--text-small);
+  line-height: 1.55;
+}
+.colophon__rights { grid-area: rights; padding-top: 11px; }
+.colophon__credit { grid-area: credit; margin-top: 4px; text-wrap: pretty; }
+.colophon__top { grid-area: top; justify-self: end; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .colophon__rights { padding-top: 5px; }
+}
+
+/* ── Tablets ─────────────────────────────────────────────────── */
+@media (min-width: 640px) {
+  .colophon { --fpad: var(--space-3); --map-max: 480px; }
+
+  /* The disc stands beside the whole invitation. */
+  .cta {
+    grid-template-areas:
+      'title disc'
+      'status disc'
+      'invite disc'
+      'email disc';
+    column-gap: var(--space-4);
+  }
+  .cta__disc { --disc: 88px; align-self: center; }
+
+  .colophon__nav { grid-template-columns: 2fr 1fr 1fr; }
+  .fcol--explore { grid-column: auto; }
+  .fcol--explore ul { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: normal; }
+
+  /* GitHub on the left, Lucknow time on the right, tops aligned. */
+  .colophon__live {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-4);
+    align-items: start;
+  }
+  .colophon__live .fclock { margin-top: 0; }
+  .pulse__meta { min-height: 1.5em; }
+
+  /* Credit under ©, Back to top at the right on the last line. */
+  .colophon__base {
+    grid-template-areas:
+      'rights top'
+      'credit top';
+  }
+  .colophon__rights { padding-top: 0; }
+  .colophon__top { align-self: last baseline; }
+}
+
+/* ── Desktop ─────────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .colophon { --fpad: var(--space-4); --fgap: var(--space-5); --map-max: 360px; }
+  .colophon__wrap { padding-top: var(--space-6); }
+  .cta__disc { --disc: 112px; margin-right: var(--space-4); }
+
+  .colophon__body {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-3);
+  }
+  .colophon__nav { grid-column: 1 / span 8; }
+  /* The live column stacks again: GitHub, then the time. */
+  .colophon__live { grid-column: 9 / span 4; display: block; }
+  .colophon__live .fclock { margin-top: var(--space-3); }
+  .pulse__meta { min-height: calc(2 * 1.5em); }
+  .pulse__map { gap: 3px; }
+}
+
+@media (forced-colors: active) {
+  .cta__disc-inner { border: 1px solid ButtonText; }
+  .pulse__cell { border: 1px solid CanvasText; }
 }

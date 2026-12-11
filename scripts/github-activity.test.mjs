@@ -4,7 +4,7 @@
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import handler, { summarise, loadActivity, CACHE_OK, CACHE_FAIL } from '../api/github-activity.js'
+import handler, { summarise, HEATMAP_DAYS, loadActivity, CACHE_OK, CACHE_FAIL } from '../api/github-activity.js'
 import { readLastKnownGood, refreshActivity, isValidActivity, newerOf } from '../src/lib/githubActivity.js'
 import { formatGitHubStat } from '../src/lib/liveStatus.js'
 import seed from '../src/data/githubActivitySeed.js'
@@ -33,9 +33,31 @@ const fakeRes = () => {
 // ── Server ──────────────────────────────────────────────────────────────────
 test('summarise: count from total, last active day, ignores future days', () => {
     const s = summarise([...days, { date: '2099-01-01', count: 9 }], 1999, '2026-11-14')
-    assert.deepEqual(s, { count: 1999, asOf: '2026-11-14', lastActive: '2026-11-14' })
+    assert.deepEqual(s, { count: 1999, asOf: '2026-11-14', lastActive: '2026-11-14', days: [12, 0, 3] })
     assert.equal(summarise(days, undefined, '2026-11-14').count, 15)
     assert.throws(() => summarise([], 5))
+})
+
+test('summarise: heatmap days are consecutive, oldest first, at most 26 weeks', () => {
+    // Out of order, with a skipped day (counted as none).
+    const gappy = [{ date: '2026-11-14', count: 3 }, { date: '2026-11-11', count: 5 }, { date: '2026-11-13', count: 1 }]
+    assert.deepEqual(summarise(gappy, 9, '2026-11-14').days, [5, 0, 1, 3])
+    const year = Array.from({ length: 365 }, (_, i) => ({
+        date: new Date(Date.UTC(2025, 10, 15) + i * 86_400_000).toISOString().slice(0, 10),
+        count: i % 3,
+    }))
+    const s = summarise(year, 100, '2026-12-31')
+    assert.equal(s.days.length, HEATMAP_DAYS)
+    assert.equal(s.days.at(-1), 364 % 3)
+})
+
+test('client: days are optional, validated and kept with the value', () => {
+    const base = { count: 1, asOf: '2026-11-14', lastActive: null, updatedAt: '2026-11-14T00:00:00Z' }
+    assert.equal(isValidActivity(base), true)
+    assert.equal(isValidActivity({ ...base, days: [0, 2, 5] }), true)
+    assert.equal(isValidActivity({ ...base, days: [0, -1] }), false)
+    assert.equal(isValidActivity({ ...base, days: [] }), false)
+    assert.equal(isValidActivity({ ...base, days: 'x' }), false)
 })
 
 for (const [label, fetchImpl] of [

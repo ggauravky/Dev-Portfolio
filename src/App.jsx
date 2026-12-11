@@ -188,7 +188,8 @@ function AnalyticsRouteTracker() {
 // One persistent shell on every route (D-139, D-141): the fixed top bar (name,
 // section pill or menu, search, Resume, account), the footer, and the floating
 // Ask pill at the bottom centre, which stays put (D-144).
-// --chrome-h pads the top; --dock-space reserves room for the Ask pill.
+// --chrome-h pads the top; [data-dock] marks pages with the fixed Ask pill,
+// whose room (--dock-space) the footer keeps under its last line (D-177).
 // A page that throws is caught inside the shell, so the navigation and the
 // sign-in control stay usable; the boundary resets when the path changes.
 function AppLayout({ children }) {
@@ -205,7 +206,8 @@ function AppLayout({ children }) {
             <div
                 id="main-content"
                 tabIndex={-1}
-                style={{ paddingTop: 'var(--chrome-h)', paddingBottom: focused ? 0 : 'var(--dock-space)' }}
+                style={{ paddingTop: 'var(--chrome-h)' }}
+                data-dock={focused ? undefined : ''}
             >
                 <ErrorBoundary key={pathname}>
                     {children}

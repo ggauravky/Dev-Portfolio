@@ -3,6 +3,14 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## About selection + closing-chapter footer (2026-12-12, D-175): on `main`, uncommitted, awaiting the owner's review
+- New: `src/components/home/FigmaSelect.{jsx,css}`, `src/components/footer/{FooterClock,GitHubPulse}.jsx`, `public/fonts/hint-hand.woff2` (+ `OFL-caveat.txt`). Rewritten: `Footer.{jsx,css}`. Touched: Home About markup (`Home.jsx`), `siteStatus.links` (+ leetcode, codechef), `api/github-activity.js` (+ `days`), `src/lib/{githubActivity,liveStatus}.js`, `TopChrome.css` (Ask pill parking), `App.jsx` (`data-dock`), `scripts/github-activity.test.mjs`.
+- Verified in Chrome (DevTools MCP) at 320/375/768/1024/1440/1920: selection geometry exact (0px) after hover, scroll and resize; wrapped phrase (OSCI at 320) boxes the tapped fragment; keyboard focus on profile links; touch tap selects and tap elsewhere clears; reduced motion (no entrance, hint shown static); GitHub failure state (dev has no `/api`) and success with real data injected as the stored copy; Copy writes the address and shows Copied; every footer link; back to top; disc → /contact; pill sits 16px above the footer at every scroll position; no horizontal overflow.
+- Not verified: the production `/api/github-activity` with `days` (needs a deploy); Safari/Firefox (no scroll timelines in Firefox: the pill stays fixed there, as before).
+- D-177: Ask pill fixed on every scroll position again (parking removed); footer recomposed for phones, tablets and desktop; verified at 320/375/430/768/1024/1440/1920 (pill 16px from the bottom at all scroll positions, 40px clear of the last footer line, no horizontal overflow).
+- D-176: the hint now hides only while a word is selected and returns after (verified over 5 consecutive hover cycles, 0 opacity on every frame between words).
+- Known: if the chat is opened while the pill is parked mid-screen, the panel still grows from the pill's home spot (chat CSS untouched).
+
 ## Chatbot Intelligence V4 (2026-12-11, D-170..D-174): on `main`, uncommitted, awaiting the owner's review
 - New: `lib/chat/facts.js` (exact facts, subject resolution, follow-ups), `src/lib/backendWarmup.js`, `scripts/chat-v4.test.mjs`, `scripts/backend-warmup.test.mjs` (`npm run test:warmup`). Removed: `src/utils/backendPing.js`.
 - Touched: `lib/chat/{records,corpus,evidence,router,handler,retrieve,config}.js`, `lib/chat/corpus-index.json` (7 chunks re-embedded, version 6cf8c9655b7f3aed), `scripts/build-chat-index.mjs` (record validation), `src/components/chat/chatContext.js`, `src/components/chrome/askSuggestions.js`, `src/App.jsx`, `src/main.jsx`, `src/utils/analytics.js`, `public/sw.js`, `backend/server.js` (`/health` no-store).

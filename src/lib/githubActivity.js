@@ -16,6 +16,13 @@ export const REFRESH_MS = 15 * 60 * 1000
 const STORAGE_KEY = 'gh_activity_lkg_v1'
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
 
+const MAX_DAYS = 371
+
+/** Daily counts for the footer heatmap (D-175): oldest first, ending on `asOf`. */
+export const isValidDays = (days) => Array.isArray(days)
+    && days.length > 0 && days.length <= MAX_DAYS
+    && days.every((n) => Number.isInteger(n) && n >= 0)
+
 /** True only for a value every surface can print without "NaN"/"undefined". */
 export function isValidActivity(value) {
     return Boolean(value)
@@ -23,9 +30,12 @@ export function isValidActivity(value) {
         && typeof value.asOf === 'string' && ISO_DAY.test(value.asOf)
         && (value.lastActive === null || (typeof value.lastActive === 'string' && ISO_DAY.test(value.lastActive)))
         && typeof value.updatedAt === 'string' && Number.isFinite(Date.parse(value.updatedAt))
+        && (value.days === undefined || isValidDays(value.days))
 }
 
-const pick = ({ count, asOf, lastActive, updatedAt, source }) => ({ count, asOf, lastActive, updatedAt, source })
+const pick = ({ count, asOf, lastActive, updatedAt, source, days }) => (
+    days === undefined ? { count, asOf, lastActive, updatedAt, source } : { count, asOf, lastActive, updatedAt, source, days }
+)
 
 /** The valid value with the later `updatedAt`, or null when neither is valid. */
 export function newerOf(a, b) {
@@ -52,9 +62,10 @@ export function readLastKnownGood({ storage = globalThis.localStorage, fallback 
 
 /**
  * One background refresh. Resolves to the value to keep: the fresh one on
- * success, otherwise `current` unchanged. Never rejects.
+ * success, otherwise `current` unchanged. Never rejects; `onError` hears a
+ * failure so a surface can say so (D-175).
  */
-export async function refreshActivity(current, { fetchImpl = globalThis.fetch, storage = globalThis.localStorage, endpoint = ENDPOINT } = {}) {
+export async function refreshActivity(current, { fetchImpl = globalThis.fetch, storage = globalThis.localStorage, endpoint = ENDPOINT, onError } = {}) {
     try {
         const res = await fetchImpl(endpoint, { headers: { Accept: 'application/json' } })
         if (res.status === 304) return current
@@ -69,6 +80,7 @@ export async function refreshActivity(current, { fetchImpl = globalThis.fetch, s
         return kept
     } catch (error) {
         console.warn('[github-activity] refresh failed, keeping last-known-good:', error?.message || error)
+        onError?.(error)
         return current
     }
 }
