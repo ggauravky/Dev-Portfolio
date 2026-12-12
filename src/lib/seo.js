@@ -97,9 +97,6 @@ export const PERSON = {
     // university is an affiliation, not alumniOf, and the degree is no credential.
     // Add alumniOf and a degree credential only once the degree is awarded.
     affiliation: BBDU,
-    // Current role (journeyData 'ashoksoft-fullstack-intern-2026', Aug 2026 – present).
-    // Remove when that entry ends.
-    worksFor: { '@type': 'Organization', name: 'Ashoksoft Technologies' },
     // Completed programme (journeyData 'iitmandi-ai-minor-2025', March 2025).
     hasCredential: {
         '@type': 'EducationalOccupationalCredential',
@@ -203,7 +200,7 @@ export const STATIC = {
         name: 'About',
         page: 'ProfilePage',
         title: 'About — Gaurav Kumar Yadav',
-        description: 'Gaurav Kumar Yadav is a BCA student at BBD University, Lucknow, specialising in AI and Data Science and working as a FullStack Intern at Ashoksoft Technologies.',
+        description: 'Gaurav Kumar Yadav is a BCA student at BBD University, Lucknow, specialising in AI and Data Science, who completed a full-stack internship at Ashoksoft Technologies.',
     },
     '/projects': {
         name: 'Projects',

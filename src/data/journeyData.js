@@ -649,13 +649,13 @@ export const journeyData = [
     title: 'FullStack Developer Intern',
     organization: 'Ashoksoft Technologies',
     date: '2026-08-01',
-    dateLabel: 'August 2026 - Present',
+    dateLabel: 'August 2026 - November 2026',
     location: 'Remote',
-    duration: 'Ongoing',
+    duration: '3 Months',
     category: 'Internships',
     mode: 'Remote',
-    status: 'In Progress',
-    description: 'Currently working as a FullStack Developer Intern at Ashoksoft Technologies, gaining hands-on experience with real-world web development, backend systems, APIs, databases, debugging, and practical software-development workflows.',
+    status: 'Completed',
+    description: 'Completed a three-month remote internship as a FullStack Developer Intern at Ashoksoft Technologies, gaining hands-on experience with real-world web development, backend systems, APIs, databases, debugging, and practical software-development workflows.',
     whatILearned: [
       'Working with real-world full-stack application workflows',
       'Building and integrating frontend and backend functionality',
@@ -678,8 +678,9 @@ export const journeyData = [
     coverImage: '/images/journey/ashokshoft.png',
     images: ['/images/journey/ashokshoft.png'],
     objectives: 'Gain hands-on experience with real-world full-stack development and professional software workflows.',
-    outcomes: 'Currently developing practical experience across frontend, backend, API, database, debugging, and Git workflows.',
+    outcomes: 'Completed the internship with practical experience across frontend, backend, API, database, debugging, and Git workflows, and received a completion certificate (issued 17 November 2026).',
     technologies: ['JavaScript', 'React', 'Node.js', 'Express.js', 'REST APIs', 'Git'],
+    certificateUrl: '/images/about/ashok_completion_cert.webp',
     relatedBlogSlug: ''
   },
   {

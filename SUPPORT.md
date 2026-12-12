@@ -24,7 +24,7 @@ For technical consulting, custom full-stack web application development, 1-on-1 
 | Channel | Link / Address | Purpose |
 | :--- | :--- | :--- |
 | **Official Website** | [ggauravky.vercel.app](https://ggauravky.vercel.app/) | Interactive Portfolio & Service Booking |
-| **Email** | `kumar.gaurav.yadav2007@gmail.com` | Business & Direct Communication |
+| **Email** | `gaurav.ky.work@gmail.com` | Business & Direct Communication |
 | **LinkedIn** | [linkedin.com/in/gauravky](https://www.linkedin.com/in/gauravky/) | Professional Networking |
 | **Instagram** | [@the_gau_rav](https://www.instagram.com/the_gau_rav/) | Social Updates |
 | **Service Booking** | [ggauravky.vercel.app/booknow](https://ggauravky.vercel.app/booknow) | Authenticated Razorpay checkout and booking details |

@@ -548,8 +548,8 @@ function Intro() {
             <div className="rv-intro__body">
                 <dl ref={factsRef} className="rv-facts">
                     <div className="rv-fact">
-                        <dt>Current role</dt>
-                        <dd>{i.currentRole}<span className="rv-fact__sub">{i.currentSince}</span></dd>
+                        <dt>Latest role</dt>
+                        <dd>{i.latestRole}<span className="rv-fact__sub">{i.latestPeriod}</span></dd>
                     </div>
                     <div className="rv-fact">
                         <dt>Education</dt>

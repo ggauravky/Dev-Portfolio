@@ -5,7 +5,7 @@
 // it (the sitemap script regex-parses `slug:`). Presentation only: nothing here
 // adds a fact; it orders, groups and splits the existing strings.
 
-import { projectsData, projectCategories } from '../data/projectsData'
+import { projectsData, projectCategories } from '../data/projectsData.js'
 import { isLiveLink } from './seo.js'
 
 /** The owner's case-study ranking (confirmed 2026-11-12, D-049). */

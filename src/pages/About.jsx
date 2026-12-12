@@ -16,8 +16,9 @@ import PageHead from '../components/page/PageHead'
 import { STATIC_HEADS } from '../lib/pageHeads'
 import PageSection from '../components/page/PageSection'
 import { Button, TextLink } from '../components/ui'
-import { siteStatus } from '../data/siteStatus'
-import { FOCUS, NOW, STEPS } from '../data/aboutData'
+import { siteStatus, isAvailable } from '../data/siteStatus'
+import { FOCUS, NOW, OPEN_TO, STEPS } from '../data/aboutData'
+import DocumentList from '../components/about/DocumentList'
 // Page-only CSS ships with this chunk, not the global stylesheet (D-128).
 import aboutCss from './About.css?inline'
 import injectStyle from '../lib/injectStyle'
@@ -48,6 +49,7 @@ function NowRow({ item }) {
                         </TextLink>
                     ) : null}
                 </p>
+                <DocumentList documents={item.documents} label={`${item.org} documents`} />
             </div>
         </li>
     )
@@ -62,6 +64,7 @@ NowRow.propTypes = {
         status: PropTypes.string.isRequired,
         current: PropTypes.bool,
         certificate: PropTypes.string,
+        documents: PropTypes.array,
     }).isRequired,
 }
 
@@ -73,10 +76,12 @@ function About() {
     return (
         <main className="pg about">
             <PageHead head={STATIC_HEADS['/about']}>
-                <p className="about-now pg-now">
-                    <span className="pg-dot" aria-hidden="true" />
-                    <span>Now: full-stack intern at Ashoksoft Technologies</span>
-                </p>
+                {siteStatus.availability ? (
+                    <p className="about-now pg-now">
+                        {isAvailable() ? <span className="pg-dot" aria-hidden="true" /> : null}
+                        <span>{siteStatus.availability.label}</span>
+                    </p>
+                ) : null}
                 <div className="pg-actions">
                     <Button href={siteStatus.resumeUrl} external arrow="external">Resume</Button>
                     <TextLink to="/journey">The full journey</TextLink>
@@ -127,7 +132,7 @@ function About() {
             </PageSection>
 
             <PageSection id="contact" index={5} title="Work together">
-                <p className="about-close">Open to software engineering and AI/ML roles, open-source work and collaborations.</p>
+                <p className="about-close">Open to software engineering and AI/ML work: {OPEN_TO.map((o) => o.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
                 <div className="pg-actions">
                     <Button to="/contact" arrow>Contact</Button>
                     <TextLink href={siteStatus.resumeUrl} external>Resume</TextLink>

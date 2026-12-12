@@ -294,7 +294,7 @@ function Contact() {
                     name: 'How can I contact Gaurav Kumar Yadav?',
                     acceptedAnswer: {
                         '@type': 'Answer',
-                        text: 'You can contact Gaurav Kumar Yadav via email at kumar.gaurav.yadav2007@gmail.com, on WhatsApp at +91 8542036499, through the contact form at https://ggauravky.vercel.app/contact, or on LinkedIn at https://www.linkedin.com/in/gauravky/.'
+                        text: 'You can contact Gaurav Kumar Yadav via email at gaurav.ky.work@gmail.com, on WhatsApp at +91 8542036499, through the contact form at https://ggauravky.vercel.app/contact, or on LinkedIn at https://www.linkedin.com/in/gauravky/.'
                     }
                 },
                 {
@@ -310,7 +310,7 @@ function Contact() {
                     name: 'What is the fastest way to reach Gaurav Kumar Yadav?',
                     acceptedAnswer: {
                         '@type': 'Answer',
-                        text: 'WhatsApp (+91 8542036499) is the fastest channel for a quick response. For professional queries, email at kumar.gaurav.yadav2007@gmail.com or LinkedIn are recommended.'
+                        text: 'WhatsApp (+91 8542036499) is the fastest channel for a quick response. For professional queries, email at gaurav.ky.work@gmail.com or LinkedIn are recommended.'
                     }
                 },
                 {

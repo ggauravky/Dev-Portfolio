@@ -7,10 +7,11 @@
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import LegalPage, { LegalSection } from '../components/page/LegalPage'
+import { siteStatus } from '../data/siteStatus'
 
 const SEO = staticSeo('/privacy')
 
-const EMAIL = 'kumar.gaurav.yadav2007@gmail.com'
+const EMAIL = siteStatus.email
 
 const Ext = ({ href }) => (
     <a href={href} target="_blank" rel="noopener noreferrer">Privacy Policy</a>

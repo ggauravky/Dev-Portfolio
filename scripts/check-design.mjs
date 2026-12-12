@@ -65,7 +65,16 @@ const FINISHED = [
   'src/pages/Home.jsx',
   'src/pages/Home.css',
   'src/components/Arch.jsx',
-  'src/components/home/HeroName.jsx',
+  // D-179 — Home hero ("Curiosity, compiled." + atlas)
+  'src/components/home/hero/HomeHero.jsx',
+  'src/components/home/hero/HomeHero.css',
+  'src/components/home/hero/AxisHeadline.jsx',
+  'src/components/home/hero/PenNote.jsx',
+  'src/components/ui/CopyEmail.jsx',
+  'src/components/about/DocumentList.jsx',
+  'src/components/home/hero/Atlas.jsx',
+  'src/components/home/hero/Atlas.css',
+  'src/lib/atlas.js',
   'src/main.jsx',
   'src/boot.jsx',
   // P4 — Projects index + case studies

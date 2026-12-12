@@ -71,10 +71,12 @@
 
   /* Fixed chrome (S1, D-141): one 56px bar on every width, and the floating
      Ask pill at the bottom (48px + 16px margins), so --dock-space reserves room
-     for it at the end of the page. */
+     for it at the end of the page. The pill measures itself (floatInsets.js,
+     D-178) into --float-bottom; the fixed value stands until JS runs and on
+     pages without the pill. */
   --bar-h: 56px;
   --chrome-h: var(--bar-h);
-  --dock-space: calc(80px + env(safe-area-inset-bottom, 0px));
+  --dock-space: var(--float-bottom, calc(80px + env(safe-area-inset-bottom, 0px)));
 
   /* Shadow tokens, two tiers only (D-167). Neutral black, never coloured, never
      on resting page controls. Each has a tight contact layer, so a layer sits
@@ -188,8 +190,6 @@ body::after {
      switched off outright. Nothing is hidden: content is instant and whole. */
   [data-reveal],
   main :is(.pg-row, .pj-row, .work-row, .note-row, .journey-row, .jr-entry),
-  .hero-live,
-  .hero-support,
   .support-link__heart,
   .ac-pulse,
   .pg-skel__bar,
@@ -203,9 +203,7 @@ body::after {
   }
 
   [data-reveal],
-  .line-mask__line,
-  .hero-live,
-  .hero-support {
+  .line-mask__line {
     opacity: 1 !important;
     transform: none !important;
     translate: none !important;
@@ -416,19 +414,19 @@ html[data-doc-hidden] [data-ambient] *::after {
    they paint at full opacity on the first frame and only rise (enter-rise has
    no opacity keyframe). Fading them from 0 would drop the shell's copy as an
    LCP candidate and push LCP to React's copy, ~2 s later on a slow phone.
-   Rail → h1 → lede → live block → actions, ≈1 s in all. */
+   Pages: rail → h1 → lede. Home (D-179): mast and eyebrow → h1 → identity →
+   lede → actions, ≈1 s in all. */
 @media (prefers-reduced-motion: no-preference) {
-  .intro :is(#home-shell, #route-shell) :is(.home-hero__meta, .pg-head__rail, .hero-live, .hero-support, .home-hero__actions) {
+  .intro :is(#home-shell, #route-shell) :is(.hh__mast, .hh__eyebrow, .pg-head__rail, .hh__identity, .hh__actions) {
     animation: enter-up var(--dur-enter) var(--ease-enter) both;
   }
-  .intro :is(#home-shell, #route-shell) :is(.hero-name, .pg-h1, .home-hero__lede, .pg-lede) {
+  .intro :is(#home-shell, #route-shell) :is(.hh-title, .pg-h1, .hh__lede, .pg-lede) {
     animation: enter-rise var(--dur-enter) var(--ease-enter) both;
   }
-  .intro :is(#home-shell, #route-shell) :is(.hero-name, .pg-h1) { animation-delay: var(--stagger-tight); }
-  .intro :is(#home-shell, #route-shell) :is(.home-hero__lede, .pg-lede) { animation-delay: calc(var(--stagger-tight) + var(--stagger)); }
-  .intro #home-shell .hero-live { animation-delay: calc(var(--stagger-tight) + 2 * var(--stagger)); }
-  .intro #home-shell .hero-support { animation-delay: calc(var(--stagger-tight) + 2.5 * var(--stagger)); }
-  .intro #home-shell .home-hero__actions { animation-delay: calc(var(--stagger-tight) + 3 * var(--stagger)); }
+  .intro :is(#home-shell, #route-shell) :is(.hh-title, .pg-h1) { animation-delay: var(--stagger-tight); }
+  .intro #home-shell .hh__identity { animation-delay: calc(var(--stagger-tight) + var(--stagger)); }
+  .intro :is(#home-shell, #route-shell) :is(.hh__lede, .pg-lede) { animation-delay: calc(var(--stagger-tight) + var(--stagger)); }
+  .intro #home-shell .hh__actions { animation-delay: calc(var(--stagger-tight) + 2 * var(--stagger)); }
 }
 @keyframes enter-up {
   from { opacity: 0; transform: translate3d(0, var(--enter-y), 0); }

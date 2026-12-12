@@ -37,6 +37,27 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* "compiled." only (home hero): Fraunces Italic (OFL) pinned SOFT 0 / WONK 0
+   like the upright cut, opsz + wght kept, subset to c o m p i l e d . , — 6 KB. */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/fraunces-italic-sub.woff2') format('woff2');
+  unicode-range: U+002C-002E, U+0063-0065, U+0069, U+006C-006D, U+006F-0070;
+}
+
+/* Handwritten notes (About hint, hero pen notes): Caveat (OFL) at weight 500,
+   lowercase and . , ' ’ / - ? ! only — 5.6 KB, fetched only when a note shows. */
+@font-face {
+  font-family: 'Hint Hand';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/hint-hand.woff2') format('woff2');
+}
+
 @font-face {
   font-family: 'Geist Mono';
   font-style: normal;

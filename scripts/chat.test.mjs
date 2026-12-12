@@ -628,7 +628,7 @@ test('contact: profiles come from the site; a platform he does not list is said 
     const ig = contactReply(index.profiles, 'instagram')
     assert.ok(ig.startsWith('Gaurav’s Instagram: [@ggauravky](https://instagram.com/ggauravky)'), ig.slice(0, 80))
     assert.ok(ig.includes('**Phone / WhatsApp**: [+91 82357 73177](tel:+918235773177)'))
-    assert.ok(ig.includes('[kumar.gaurav.yadav2007@gmail.com](mailto:kumar.gaurav.yadav2007@gmail.com)'))
+    assert.ok(ig.includes('[gaurav.ky.work@gmail.com](mailto:gaurav.ky.work@gmail.com)'))
     assert.ok(ig.includes('(/contact)'))
     assert.ok(contactReply(index.profiles, 'facebook').startsWith('Gaurav doesn’t list a Facebook account on the site'))
     const blocks = parseAnswer(ig)

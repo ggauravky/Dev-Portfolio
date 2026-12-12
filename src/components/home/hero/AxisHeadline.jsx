@@ -1,8 +1,9 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// S6 — the hero name responds to the cursor through Fraunces' weight axis
-// (D-031, the one exception to transform/opacity-only motion).
+// S6 — the home headline ("Curiosity, compiled.") responds to the cursor
+// through Fraunces' weight axis (D-031, the one exception to transform/opacity-
+// only motion; moved from the name to the headline in D-179).
 // - Paints statically: it is the LCP element and is never animated in.
 // - Fine pointers only, never under reduced motion, armed after load + idle.
 // - Letters only get *lighter* near the cursor, inside slots locked to their
@@ -11,10 +12,10 @@
 
 import { Fragment, useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
-import { hasFinePointer, prefersReducedMotion } from '../../lib/motion'
+import { hasFinePointer, prefersReducedMotion } from '../../../lib/motion'
 
-const REST = 460
-const LIGHTEST = 180
+const REST = 400
+const LIGHTEST = 200
 const RADIUS = 240 // px of influence around the pointer
 const EASE = 0.2
 
@@ -23,13 +24,13 @@ const whenIdle = (fn) => {
     return window.setTimeout(fn, 600)
 }
 
-function useWeightAxis(rootRef) {
+export function useWeightAxis(rootRef) {
     useEffect(() => {
         const root = rootRef.current
         if (!root || !hasFinePointer() || prefersReducedMotion()) return undefined
 
         const area = root.closest('section') || root
-        const letters = Array.from(root.querySelectorAll('.hero-name__ch'))
+        const letters = Array.from(root.querySelectorAll('.axis-ch'))
         const cur = letters.map(() => REST)
         const target = letters.map(() => REST)
         const shown = letters.map(() => REST)
@@ -141,37 +142,49 @@ function useWeightAxis(rootRef) {
 }
 
 /**
- * The hero name: one copy of the text, split into per-letter slots for S6.
- * The h1's aria-label gives assistive tech the whole name (letters in spans can
- * be read one by one), while its text stays the name once for crawlers: no
- * hidden duplicate, so the heading is not "Gaurav Kumar YadavGaurav Kumar Yadav".
+ * The headline: one copy of the text, split into per-letter slots for S6.
+ * `lines` are rendered as block lines; a line marked `italic` uses the Fraunces
+ * Italic subset. The h1's aria-label gives assistive tech the whole sentence
+ * (letters in spans can be read one by one), while its text stays the sentence
+ * once for crawlers.
  */
-function HeroName({ id, name }) {
+function AxisHeadline({ id, lines, className = '' }) {
     const ref = useRef(null)
     useWeightAxis(ref)
-    const words = name.split(' ')
+    const label = lines.map((line) => line.text).join(' ')
 
     return (
-        <h1 id={id} className="hero-name" aria-label={name}>
-            <span ref={ref} className="hero-name__visual" translate="no">
-                {words.map((word, w) => (
-                    <Fragment key={word}>
-                        <span className="hero-name__word">
-                            {Array.from(word).map((ch, i) => (
-                                <span key={`${ch}-${i}`} className="hero-name__ch">{ch}</span>
-                            ))}
-                        </span>
-                        {w < words.length - 1 ? ' ' : null}
-                    </Fragment>
+        <h1 id={id} className={`axis-head ${className}`.trim()} aria-label={label}>
+            <span ref={ref} className="axis-head__visual">
+                {lines.map((line) => (
+                    <span key={line.text} className={`axis-line${line.italic ? ' axis-line--italic' : ''}${line.className ? ` ${line.className}` : ''}`}>
+                        {line.text.split(' ').map((word, w, words) => (
+                            <Fragment key={`${word}-${w}`}>
+                                <span className="axis-word">
+                                    {Array.from(word).map((ch, i) => (
+                                        <span key={`${ch}-${i}`} className="axis-ch">{ch}</span>
+                                    ))}
+                                </span>
+                                {w < words.length - 1 ? ' ' : null}
+                            </Fragment>
+                        ))}
+                        {line.after || null}
+                    </span>
                 ))}
             </span>
         </h1>
     )
 }
 
-HeroName.propTypes = {
+AxisHeadline.propTypes = {
     id: PropTypes.string,
-    name: PropTypes.string.isRequired,
+    className: PropTypes.string,
+    lines: PropTypes.arrayOf(PropTypes.shape({
+        text: PropTypes.string.isRequired,
+        italic: PropTypes.bool,
+        className: PropTypes.string,
+        after: PropTypes.node,
+    })).isRequired,
 }
 
-export default HeroName
+export default AxisHeadline

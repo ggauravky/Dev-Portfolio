@@ -79,14 +79,7 @@
 .fsel-layer[data-still] > * { transition: none; }
 
 /* ── Hint: handwritten, draws once, steps aside while a word is selected ── */
-@font-face {
-  font-family: 'Hint Hand';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  /* Caveat (OFL), subset to the hint's letters only: 5 KB. */
-  src: url('/fonts/hint-hand.woff2') format('woff2');
-}
+/* 'Hint Hand' is declared once in src/styles/fonts.css (shared with the hero pen notes). */
 
 .fsel-hint {
   position: absolute;
@@ -95,11 +88,13 @@
   pointer-events: none;
   visibility: hidden;
   color: rgb(var(--muted));
-  transition: opacity 240ms var(--ease-out);
+  /* Same rhythm as the hero's pen notes (D-180): back slowly after a short
+     wait, so moving word to word never flickers; away at once. */
+  transition: opacity 360ms var(--ease-out) 320ms;
 }
 .fsel-hint[data-in] { visibility: visible; }
-/* Hidden while a word is selected, back when the selection clears. */
-.fsel-hint[data-muted] { opacity: 0; }
+/* Hidden while a word is selected, back when the selection clears, every time. */
+.fsel-hint[data-muted] { opacity: 0; transition: opacity 160ms var(--ease-out) 0ms; }
 
 .fsel-hint__arrow {
   position: absolute;

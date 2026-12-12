@@ -12,6 +12,7 @@
         "preview": "vite preview",
         "sitemap": "node scripts/generate-sitemap.js",
         "test:blog": "node --test scripts/blog-data.test.mjs",
+        "test:atlas": "node --test scripts/atlas.test.mjs",
         "test:eggs": "node --test scripts/easter-eggs.test.mjs",
         "test:spring": "node --test scripts/spring.test.mjs",
         "test:number": "node --test scripts/number-tween.test.mjs",

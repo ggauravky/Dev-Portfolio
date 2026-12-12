@@ -35,6 +35,7 @@ import { ArrowUp, MessageCircle } from 'lucide-react'
 import { CHAT_ENABLED, openChat, prefetchChat } from '../chat/chatEvents'
 import { DURATION, EASE_CSS, EASE_ENTER_CSS, EASE_EXIT_CSS, MOTION, prefersReducedMotion } from '../../lib/motion'
 import { useAmbient } from '../../lib/ambient'
+import { refreshFloats, registerFloat } from '../../lib/floatInsets'
 
 import { ASK_PLACEHOLDER, isQuestion, suggestionsFor } from './askSuggestions'
 
@@ -211,6 +212,24 @@ function FloatingAsk() {
             document.removeEventListener('focusout', onFocusOut)
         }
     }, [])
+
+    // Its room at the end of every page follows its real resting size (D-178):
+    // the one-line pill (its min-height), never the grown field; while it is
+    // hidden or riding the keyboard the last reservation stands.
+    useEffect(() => {
+        const root = rootRef.current
+        if (!CHAT_ENABLED || !root) return undefined
+        return registerFloat(root, {
+            edge: 'bottom',
+            gap: 16,
+            resting: (el) => {
+                const pill = el.querySelector('.ask-float__pill')
+                return parseFloat(getComputedStyle(pill || el).minHeight) || el.offsetHeight
+            },
+            held: (el) => el.hasAttribute('data-hidden') || el.hasAttribute('data-kb'),
+        })
+    }, [])
+    useEffect(() => { if (!hidden) refreshFloats() }, [hidden])
 
     // Phones: while the field has focus, lift the pill by the part of the
     // layout viewport the keyboard covers (0 when the browser resizes instead).

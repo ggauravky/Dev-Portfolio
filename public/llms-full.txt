@@ -7,13 +7,14 @@
 - Full Name: Gaurav Kumar Yadav
 - Alternate Names: Gaurav Kumar, ggauravky, Gaurav BBDU, Gaurav Kumar Yadav BBDU
 - Professional Title: AI/ML and Full Stack Developer
-- Current Role: Full-stack Developer Intern at Ashoksoft Technologies (August 2026 to present, remote)
+- Experience: Full-stack Developer Intern at Ashoksoft Technologies (August 2026 to November 2026, remote, completed)
+- Availability: Open to internships, roles and freelance work
 - Degree / Institution: BCA Student at BBD University (BBDU), Lucknow, Uttar Pradesh, India (in progress, expected March 2027)
 - Credential: Minor in Artificial Intelligence — IIT Mandi × NSDC × Masai School (completed March 2025)
 - Portfolio Website: https://ggauravky.vercel.app
 - GitHub: https://github.com/ggauravky
 - LinkedIn: https://www.linkedin.com/in/gauravky/
-- Email: kumar.gaurav.yadav2007@gmail.com
+- Email: gaurav.ky.work@gmail.com
 - Primary Focus: Machine Learning, Artificial Intelligence, MERN Stack Web Development, Python Engineering
 - Origin Token: ggauravky-4f9e-orig-portfolio-2026
 

@@ -13,7 +13,7 @@ export const siteStatus = {
      * Availability shown as the dock's status dot and in the footer.
      * Fill in P3, e.g. { available: true, label: '…owner's words…' }.
      */
-    availability: { available: true, label: 'Open for internships & freelance' }, // owner, P3
+    availability: { available: true, label: 'Open to internships, roles & freelance work' }, // owner, P3
 
     /**
      * "Currently building" line for the footer colophon.
@@ -22,7 +22,7 @@ export const siteStatus = {
     currentlyBuilding: null, // ⚠ PLACEHOLDER — owner skipped in P3; hidden everywhere
 
     // Existing facts (from the contact page, ⌘K registry and footer).
-    email: 'kumar.gaurav.yadav2007@gmail.com',
+    email: 'gaurav.ky.work@gmail.com',
     resumeUrl: '/resume.pdf',
     links: {
         github: 'https://github.com/ggauravky',

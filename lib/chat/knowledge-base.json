@@ -2,7 +2,7 @@
   "metadata": {
     "document_type": "public_portfolio_chatbot_knowledge_base",
     "schema_version": "2.0.0",
-    "generated_on": "2026-11-20",
+    "generated_on": "2026-12-12",
     "owner": "Gaurav Kumar Yadav",
     "purpose": "RAG/grounded chatbot knowledge base: identity, detailed case studies, history, future intentions, public GitHub inventory, FAQs and source provenance.",
     "language": "en",
@@ -64,8 +64,9 @@
     },
     "current_roles": [
       "Final-year Bachelor of Computer Applications student",
-      "Full Stack Developer Intern at AshokSoft Technologies",
-      "Software builder interested in AI, ML and data science"
+      "Former Full Stack Developer Intern at AshokSoft Technologies (completed, August to November 2026)",
+      "Software builder interested in AI, ML and data science",
+      "Open to internships, full-time roles, freelance work and collaborations"
     ],
     "professional_headline": "Full-Stack Developer | React, Next.js, Node.js, TypeScript, Python | AI/ML, Generative AI & RAG",
     "short_bio": "Gaurav Kumar Yadav is a final-year BCA student in Lucknow and a full-stack developer working on practical web products and AI/ML applications. He builds across frontend, APIs, databases, security, deployment and RAG, and values consistent practice, useful products and public proof of work.",
@@ -130,7 +131,7 @@
     "codechef": "https://www.codechef.com/users/ggauravky",
     "geeksforgeeks": "https://www.geeksforgeeks.org/profile/gauravky",
     "contact_page": "https://ggauravky.vercel.app/contact",
-    "public_email": "kumar.gaurav.yadav2007@gmail.com"
+    "public_email": "gaurav.ky.work@gmail.com"
   },
   "education": [
     {
@@ -186,9 +187,9 @@
       "organization": "AshokSoft Technologies",
       "role": "Full Stack Developer Intern",
       "start": "2026-08",
-      "end": null,
-      "status": "current_as_of_snapshot",
-      "location": "Lucknow / remote collaboration",
+      "end": "2026-11",
+      "status": "completed",
+      "location": "Remote",
       "areas": [
         "Full-stack web engineering",
         "React and Node.js development",
@@ -197,11 +198,16 @@
         "Backend services and secure API practices",
         "Testing and deployment"
       ],
-      "public_safe_summary": "Contributes to web-platform and learning-product development, including frontend/backend improvements and production-minded authentication, reliability and user experience.",
+      "public_safe_summary": "Completed a three-month remote internship as a Full Stack Developer Intern: frontend and backend improvements on web-platform and learning-product work, with production-minded authentication, reliability and user experience. He received a completion certificate issued 17 November 2026. He is no longer interning there.",
       "disclosure_note": "Do not discuss private repository source code, exact internal assessments, confidential architecture, credentials or company-sensitive roadmaps.",
       "evidence": [
         "https://github.com/ggauravky",
         "https://ggauravky.vercel.app/about"
+      ],
+      "duration": "3 months (offer letter dated 17 August 2026; completion certificate issued 17 November 2026)",
+      "documents": [
+        "Internship offer letter (17 August 2026)",
+        "Internship completion certificate (issued 17 November 2026), shown on the About page"
       ]
     },
     {
@@ -4207,27 +4213,32 @@
         "Gaurav internship",
         "Work experience"
       ],
-      "answer": "He has described experience as a Full Stack Developer Intern at AshokSoft Technologies and an earlier MERN stack internship at Codec Technologies. His public portfolio and GitHub provide evidence of the engineering areas he works in; a recruiter should confirm current appointment details directly.",
+      "answer": "He completed a three-month remote Full Stack Developer internship at AshokSoft Technologies (August to November 2026, completion certificate issued 17 November 2026) and earlier did a MERN stack internship at Codec Technologies. That internship has ended; for current openings see the availability answer and the Contact page.",
       "category": "experience",
       "priority": "high",
       "confidence": "grounded",
       "sources": [
         "https://github.com/ggauravky/Dev-Portfolio"
       ],
-      "last_reviewed": "2026-11-20"
+      "last_reviewed": "2026-12-12"
     },
     {
       "id": "q007",
-      "question": "Is Gaurav currently an intern at AshokSoft?",
-      "alternate_phrasings": [],
-      "answer": "As of the 20 November 2026 snapshot, Gaurav had described himself as a Full Stack Developer Intern at AshokSoft Technologies in Lucknow. Employment status can change, so contact him for current status.",
+      "question": "Is Gaurav still an intern at AshokSoft?",
+      "alternate_phrasings": [
+        "Has Gaurav completed his internship?",
+        "Where is Gaurav currently working?",
+        "Is Gaurav currently working at AshokSoft?",
+        "Did Gaurav finish the AshokSoft internship?"
+      ],
+      "answer": "No. Gaurav completed his Full Stack Developer internship at AshokSoft Technologies: a three-month remote internship from August to November 2026, with a completion certificate issued 17 November 2026. He is not currently working there and is open to internships, full-time roles, freelance work and collaborations. Contact: gaurav.ky.work@gmail.com or https://ggauravky.vercel.app/contact.",
       "category": "experience",
       "priority": "high",
       "confidence": "user_reported",
       "sources": [
         "user-reported prior development conversations"
       ],
-      "last_reviewed": "2026-11-20"
+      "last_reviewed": "2026-12-12"
     },
     {
       "id": "q008",
@@ -4335,16 +4346,19 @@
       "question": "Is he available for internships or work?",
       "alternate_phrasings": [
         "Can I hire him?",
-        "Is Gaurav open to work?"
+        "Is Gaurav open to work?",
+        "Is Gaurav available for full-time opportunities?",
+        "Is Gaurav available for freelance work?",
+        "Is Gaurav open to internships?"
       ],
-      "answer": "Earlier public portfolio information listed internships, entry-level roles, freelance work and collaboration as areas of interest. Because availability changes, the safest next step is to contact him via https://ggauravky.vercel.app/contact or LinkedIn rather than assume a current opening.",
+      "answer": "Gaurav is open to internships, full-time roles, freelance work and professional collaborations. Reach him at gaurav.ky.work@gmail.com, through https://ggauravky.vercel.app/contact, or on LinkedIn at https://www.linkedin.com/in/gauravky/.",
       "category": "opportunities",
       "priority": "high",
       "confidence": "grounded",
       "sources": [
         "https://github.com/ggauravky/Dev-Portfolio/blob/main/data/portfolioData.json"
       ],
-      "last_reviewed": "2026-11-20"
+      "last_reviewed": "2026-12-12"
     },
     {
       "id": "q016",
@@ -4353,14 +4367,14 @@
         "Contact details",
         "Email address"
       ],
-      "answer": "Visit https://ggauravky.vercel.app/contact, connect at https://www.linkedin.com/in/gauravky/, or email the publicly listed address kumar.gaurav.yadav2007@gmail.com.",
+      "answer": "Email gaurav.ky.work@gmail.com, use the contact form at https://ggauravky.vercel.app/contact, or connect at https://www.linkedin.com/in/gauravky/.",
       "category": "contact",
       "priority": "high",
       "confidence": "grounded",
       "sources": [
         "https://github.com/ggauravky/Dev-Portfolio"
       ],
-      "last_reviewed": "2026-11-20"
+      "last_reviewed": "2026-12-12"
     },
     {
       "id": "q017",
@@ -4977,7 +4991,10 @@
     {
       "id": "q061",
       "question": "What is Gaurav's open-source role?",
-      "alternate_phrasings": [],
+      "alternate_phrasings": [
+        "Was Gaurav involved with Open Source Connect India?",
+        "OSCI"
+      ],
       "answer": "He described being appointed Uttar Pradesh State Lead for Open Source Connect India in September 2026. This is user-reported history and current office-holding should be reconfirmed.",
       "category": "community",
       "priority": "medium",
@@ -4985,7 +5002,7 @@
       "sources": [
         "user-reported prior development conversations"
       ],
-      "last_reviewed": "2026-11-20"
+      "last_reviewed": "2026-12-12"
     },
     {
       "id": "q062",
@@ -5096,6 +5113,22 @@
         "https://github.com/ggauravky/Dev-Portfolio-Admin-Panel",
         "https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel"
       ]
+    },
+    {
+      "id": "q070",
+      "category": "experience",
+      "priority": "high",
+      "confidence": "grounded",
+      "sources": [
+        "https://ggauravky.vercel.app/about"
+      ],
+      "last_reviewed": "2026-12-12",
+      "question": "What was Gaurav's role at AshokSoft?",
+      "alternate_phrasings": [
+        "What did Gaurav do at Ashoksoft Technologies?",
+        "Ashoksoft internship role"
+      ],
+      "answer": "He was a Full Stack Developer Intern (remote) at AshokSoft Technologies from August to November 2026, working on frontend and backend features, APIs, databases, debugging and Git-based workflows. The internship is completed; the offer letter and completion certificate are on the About page."
     }
   ],
   "chatbot_policy": {
@@ -7995,28 +8028,32 @@
         "Gaurav internship",
         "Work experience"
       ],
-      "text": "Question: Where has Gaurav worked? Alternate questions: Gaurav internship Work experience Answer: He has described experience as a Full Stack Developer Intern at AshokSoft Technologies and an earlier MERN stack internship at Codec Technologies. His public portfolio and GitHub provide evidence of the engineering areas he works in; a recruiter should confirm current appointment details directly.",
+      "text": "Question: Where has Gaurav worked? Alternate questions: Gaurav internship Work experience Answer: He completed a three-month remote Full Stack Developer internship at AshokSoft Technologies (August to November 2026, completion certificate issued 17 November 2026) and earlier did a MERN stack internship at Codec Technologies. That internship has ended; for current openings see the availability answer and the Contact page.",
       "status": "grounded",
       "source_urls": [
         "https://github.com/ggauravky/Dev-Portfolio"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-12"
     },
     {
       "id": "faq:q007",
       "kind": "faq",
       "faq_id": "q007",
-      "title": "Is Gaurav currently an intern at AshokSoft?",
+      "title": "Is Gaurav still an intern at AshokSoft?",
       "keywords": [
         "experience",
-        "Is Gaurav currently an intern at AshokSoft?"
+        "Is Gaurav still an intern at AshokSoft?",
+        "Has Gaurav completed his internship?",
+        "Where is Gaurav currently working?",
+        "Is Gaurav currently working at AshokSoft?",
+        "Did Gaurav finish the AshokSoft internship?"
       ],
-      "text": "Question: Is Gaurav currently an intern at AshokSoft? Alternate questions:  Answer: As of the 20 November 2026 snapshot, Gaurav had described himself as a Full Stack Developer Intern at AshokSoft Technologies in Lucknow. Employment status can change, so contact him for current status.",
+      "text": "Question: Is Gaurav still an intern at AshokSoft? Alternate questions: Has Gaurav completed his internship? Where is Gaurav currently working? Is Gaurav currently working at AshokSoft? Did Gaurav finish the AshokSoft internship? Answer: No. Gaurav completed his Full Stack Developer internship at AshokSoft Technologies: a three-month remote internship from August to November 2026, with a completion certificate issued 17 November 2026. He is not currently working there and is open to internships, full-time roles, freelance work and collaborations. Contact: gaurav.ky.work@gmail.com or https://ggauravky.vercel.app/contact.",
       "status": "user_reported",
       "source_urls": [
         "user-reported prior development conversations"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-12"
     },
     {
       "id": "faq:q008",
@@ -8147,14 +8184,17 @@
         "opportunities",
         "Is he available for internships or work?",
         "Can I hire him?",
-        "Is Gaurav open to work?"
+        "Is Gaurav open to work?",
+        "Is Gaurav available for full-time opportunities?",
+        "Is Gaurav available for freelance work?",
+        "Is Gaurav open to internships?"
       ],
-      "text": "Question: Is he available for internships or work? Alternate questions: Can I hire him? Is Gaurav open to work? Answer: Earlier public portfolio information listed internships, entry-level roles, freelance work and collaboration as areas of interest. Because availability changes, the safest next step is to contact him via https://ggauravky.vercel.app/contact or LinkedIn rather than assume a current opening.",
+      "text": "Question: Is he available for internships or work? Alternate questions: Can I hire him? Is Gaurav open to work? Is Gaurav available for full-time opportunities? Is Gaurav available for freelance work? Is Gaurav open to internships? Answer: Gaurav is open to internships, full-time roles, freelance work and professional collaborations. Reach him at gaurav.ky.work@gmail.com, through https://ggauravky.vercel.app/contact, or on LinkedIn at https://www.linkedin.com/in/gauravky/.",
       "status": "grounded",
       "source_urls": [
         "https://github.com/ggauravky/Dev-Portfolio/blob/main/data/portfolioData.json"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-12"
     },
     {
       "id": "faq:q016",
@@ -8167,12 +8207,12 @@
         "Contact details",
         "Email address"
       ],
-      "text": "Question: How do I contact Gaurav? Alternate questions: Contact details Email address Answer: Visit https://ggauravky.vercel.app/contact, connect at https://www.linkedin.com/in/gauravky/, or email the publicly listed address kumar.gaurav.yadav2007@gmail.com.",
+      "text": "Question: How do I contact Gaurav? Alternate questions: Contact details Email address Answer: Email gaurav.ky.work@gmail.com, use the contact form at https://ggauravky.vercel.app/contact, or connect at https://www.linkedin.com/in/gauravky/.",
       "status": "grounded",
       "source_urls": [
         "https://github.com/ggauravky/Dev-Portfolio"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-12"
     },
     {
       "id": "faq:q017",
@@ -8914,14 +8954,16 @@
       "title": "What is Gaurav's open-source role?",
       "keywords": [
         "community",
-        "What is Gaurav's open-source role?"
+        "What is Gaurav's open-source role?",
+        "Was Gaurav involved with Open Source Connect India?",
+        "OSCI"
       ],
-      "text": "Question: What is Gaurav's open-source role? Alternate questions:  Answer: He described being appointed Uttar Pradesh State Lead for Open Source Connect India in September 2026. This is user-reported history and current office-holding should be reconfirmed.",
+      "text": "Question: What is Gaurav's open-source role? Alternate questions: Was Gaurav involved with Open Source Connect India? OSCI Answer: He described being appointed Uttar Pradesh State Lead for Open Source Connect India in September 2026. This is user-reported history and current office-holding should be reconfirmed.",
       "status": "user_reported",
       "source_urls": [
         "user-reported prior development conversations"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-12"
     },
     {
       "id": "faq:q062",
@@ -9150,6 +9192,24 @@
       "status": "mixed_implemented_and_planned",
       "source_urls": [],
       "updated_as_of": "2026-11-20"
+    },
+    {
+      "id": "faq:q070",
+      "kind": "faq",
+      "faq_id": "q070",
+      "title": "What was Gaurav's role at AshokSoft?",
+      "keywords": [
+        "experience",
+        "What was Gaurav's role at AshokSoft?",
+        "What did Gaurav do at Ashoksoft Technologies?",
+        "Ashoksoft internship role"
+      ],
+      "text": "Question: What was Gaurav's role at AshokSoft? Alternate questions: What did Gaurav do at Ashoksoft Technologies? Ashoksoft internship role Answer: He was a Full Stack Developer Intern (remote) at AshokSoft Technologies from August to November 2026, working on frontend and backend features, APIs, databases, debugging and Git-based workflows. The internship is completed; the offer letter and completion certificate are on the About page.",
+      "status": "grounded",
+      "source_urls": [
+        "https://ggauravky.vercel.app/about"
+      ],
+      "updated_as_of": "2026-12-12"
     }
   ],
   "sources": [
@@ -9302,7 +9362,7 @@
     "headline": "Full-Stack Web Developer",
     "summary": "Full-stack developer specialising in MERN and Next.js applications with React, TypeScript/JavaScript, Node.js, Express.js, MongoDB and PostgreSQL; internship experience building end-to-end web features and REST APIs.",
     "experience": [
-      "Full Stack Intern, Ashoksoft Technologies, remote, Aug 2026 to present (a 4-month remote internship): full-stack features, API integrations, testing and debugging.",
+      "Full Stack Intern, Ashoksoft Technologies, remote, Aug 2026 to Nov 2026 (three-month remote internship, completed): full-stack features, API integrations, testing and debugging.",
       "MERN Stack Developer Intern, Codec Technologies India, hybrid, Jul 2025 to Sep 2025: reports shipping React/Node/Express/MongoDB feature modules that reduced manual data entry by 30%, and building and testing 10+ REST APIs."
     ],
     "skills": {

@@ -78,3 +78,128 @@
   font-size: 20px;
   line-height: 1.5;
 }
+
+/* Documents on an experience row (D-180): real thumbnails, hairline list, View
+   opens an in-page dialog, Download saves the file. No cards: a ruled list. */
+.docs {
+  display: grid;
+  gap: 0;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgb(var(--rule));
+}
+
+.doc {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-areas: "thumb body" "thumb actions";
+  column-gap: var(--space-2);
+  row-gap: var(--space-1);
+  align-items: center;
+  padding-block: var(--space-2);
+  border-bottom: 1px solid rgb(var(--rule));
+}
+
+.doc__thumb {
+  grid-area: thumb;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 72px;
+  overflow: hidden;
+  border: 1px solid rgb(var(--rule-control));
+  border-radius: var(--radius-control);
+  background: rgb(var(--ink-raised));
+}
+.doc__thumb img { width: 100%; height: 100%; object-fit: contain; }
+.doc__thumb--plate {
+  color: rgb(var(--muted));
+  font: 400 10px/1 var(--font-mono);
+}
+
+.doc__body { grid-area: body; display: grid; gap: 2px; min-width: 0; }
+.doc__kind { color: rgb(var(--muted)); font: 400 12px/1.4 var(--font-mono); }
+.doc__title { color: rgb(var(--paper)); font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
+.doc__detail { color: rgb(var(--muted)); font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+
+.doc__actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+.doc__action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: rgb(var(--paper));
+  font: 400 14px/1 var(--font-mono);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--rule));
+  text-underline-offset: 4px;
+  transition: color var(--dur-fast) var(--ease-out), text-decoration-color var(--dur-fast) var(--ease-out);
+}
+.doc__action--quiet { color: rgb(var(--muted)); }
+@media (hover: hover) and (pointer: fine) {
+  .doc__action:hover { color: rgb(var(--accent)); text-decoration-color: currentColor; }
+}
+.doc__action:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 2px; }
+
+@media (min-width: 640px) {
+  .doc {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    grid-template-areas: "thumb body actions";
+  }
+}
+
+.doc-dialog {
+  margin: auto;
+  width: min(96vw, 960px);
+  max-height: 92dvh;
+  padding: 0;
+  overflow: hidden;
+  color: rgb(var(--paper));
+  border: 1px solid rgb(var(--rule));
+  border-radius: var(--radius-dialog);
+  background: rgb(var(--ink-raised));
+  box-shadow: var(--shadow-dialog);
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out),
+    overlay var(--dur-fast) allow-discrete, display var(--dur-fast) allow-discrete;
+}
+.doc-dialog[open] { display: flex; flex-direction: column; opacity: 1; transform: none; }
+@starting-style { .doc-dialog[open] { opacity: 0; transform: translate3d(0, 8px, 0); } }
+.doc-dialog::backdrop { background: rgb(0 0 0 / 0.8); }
+
+.doc-dialog__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border-bottom: 1px solid rgb(var(--rule));
+}
+.doc-dialog__title { margin: 0; font: 400 14px/1.4 var(--font-mono); color: rgb(var(--muted)); min-width: 0; overflow-wrap: anywhere; }
+.doc-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  color: rgb(var(--paper));
+  font: 400 13px/1 var(--font-mono);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+.doc-dialog__close kbd { font: inherit; color: rgb(var(--muted)); }
+.doc-dialog__close:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: -2px; }
+@media (hover: none), (pointer: coarse) { .doc-dialog__close-label { display: none; } }
+
+.doc-dialog__frame { overflow: auto; overscroll-behavior: contain; padding: var(--space-2); }
+.doc-dialog__frame img { display: block; width: 100%; height: auto; margin: 0 auto; max-width: 100%; }
+.doc-dialog__missing { color: rgb(var(--muted)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-dialog, .doc-dialog[open] { transition: none; transform: none; }
+}

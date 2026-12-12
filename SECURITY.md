@@ -22,7 +22,7 @@ If you discover a security vulnerability, please follow responsible disclosure g
 
 1. **Do NOT open a public GitHub issue** for security vulnerabilities.
 2. Email your findings directly to the lead maintainer:
-   - **Email**: `kumar.gaurav.yadav2007@gmail.com`
+   - **Email**: `gaurav.ky.work@gmail.com`
    - **Subject**: `[SECURITY VULNERABILITY] Dev-Portfolio`
 3. Provide detailed steps to reproduce the issue, proof of concept (PoC), and potential impact.
 

@@ -36,7 +36,7 @@ const pick = (ids, map) => ids.map((id) => {
 })
 
 const bca = byJourneyId.get('bbdu-bca-2024')
-const current = byJourneyId.get('ashoksoft-fullstack-intern-2026')
+const latest = byJourneyId.get('ashoksoft-fullstack-intern-2026')
 
 /** Introduction facts; every value is quoted from the data files. */
 export const RECRUITER_INTRO = {
@@ -45,8 +45,9 @@ export const RECRUITER_INTRO = {
     designation: 'Full-stack and AI/ML developer',
     location: 'Lucknow, Uttar Pradesh, India',
     availability: siteStatus.availability,
-    currentRole: `${current.title}, ${current.organization}`,
-    currentSince: 'Since August 2026',
+    // Completed (journeyData: August – November 2026); kept as the latest role.
+    latestRole: `${latest.title}, ${latest.organization}`,
+    latestPeriod: 'August – November 2026, completed',
     education: `BCA, ${bca.organization}`,
     // Journey says March 2027, the resume September 2027; the year is common to both.
     graduation: 'Expected graduation 2027',
@@ -65,7 +66,7 @@ const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
 
 /** Summary, from the About page facts, the journey and the project data. */
 export const RECRUITER_SUMMARY = [
-    'Full-stack and AI/ML developer in the final year of a BCA at Babu Banarasi Das University, Lucknow, and currently a full-stack developer intern at Ashoksoft Technologies. He builds complete web products: React and Next.js interfaces, Node.js and Express APIs, and data models in PostgreSQL with Prisma and in MongoDB.',
+    'Full-stack and AI/ML developer in the final year of a BCA at Babu Banarasi Das University, Lucknow, and he recently completed a full-stack developer internship at Ashoksoft Technologies. He builds complete web products: React and Next.js interfaces, Node.js and Express APIs, and data models in PostgreSQL with Prisma and in MongoDB.',
     'On the AI side he works in Python on retrieval-augmented generation, speech-to-text, OCR and machine-learning workflows, alongside a minor in AI and Data Science with IIT Mandi and Masai. Most of the projects below put a model to work inside a complete application, from the data layer and APIs to deployment.',
     `Beyond the code, he is the Uttar Pradesh State Lead for Open Source Connect India and has taken part in ${WORDS[RECRUITER_ACHIEVEMENTS.length] || RECRUITER_ACHIEVEMENTS.length} hackathons and startup events.`,
 ]

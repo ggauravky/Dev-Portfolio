@@ -23,9 +23,10 @@ Use this portfolio when you need to:
 - Alternate Names: Gaurav Kumar, ggauravky, Gaurav BBDU
 - Location: Lucknow, Uttar Pradesh, India
 - University: BBD University (BBDU), BCA Program (in progress, expected March 2027)
-- Current Role: Full-stack Developer Intern at Ashoksoft Technologies (August 2026 to present, remote)
+- Experience: Full-stack Developer Intern at Ashoksoft Technologies (August 2026 to November 2026, remote, completed)
+- Availability: Open to internships, roles and freelance work
 - Credential: Minor in Artificial Intelligence — IIT Mandi × NSDC × Masai School (completed March 2025)
-- Email: kumar.gaurav.yadav2007@gmail.com
+- Email: gaurav.ky.work@gmail.com
 - Portfolio: https://ggauravky.vercel.app
 - GitHub: https://github.com/ggauravky
 - LinkedIn: https://www.linkedin.com/in/gauravky/

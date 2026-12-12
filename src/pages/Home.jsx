@@ -6,9 +6,8 @@
 
 // Home (P3, direction A — Monograph). Each section is a different "page" of the
 // book: title page, essay, contents, list, notebook, timeline, colophon.
-// Motion moments: (1) S6 hero-name weight axis, (2) section reveals with
-// line-masked headings. Nothing else moves on its own; the hero live panel
-// (HeroLive, D-074) only changes text once a minute.
+// Motion moments: the hero's own (HomeHero.jsx, D-179) and the section reveals
+// with line-masked headings below it.
 
 import { useCallback, useRef } from 'react'
 import { Link } from 'react-router-dom'
@@ -21,24 +20,19 @@ import { RANKED_PROJECTS, projectPreview, projectSummary, titleParts } from '../
 import { useFinePointer, useReducedMotion } from '../lib/motion'
 import { shortDateLabel } from '../lib/dates'
 import { journeyData } from '../data/journeyData'
-import { siteStatus } from '../data/siteStatus'
+import { siteStatus, isAvailable } from '../data/siteStatus'
+import { OPEN_TO } from '../data/aboutData'
 import Reveal from '../components/Reveal'
 import LineMask from '../components/LineMask'
-import HeroName from '../components/home/HeroName'
-import HeroLive from '../components/home/HeroLive'
-import SupportLink from '../components/support/SupportLink'
-import NeuralField from '../components/home/NeuralField'
 import WorkPeek from '../components/home/WorkPeek'
 import FigmaSelect, { Sel } from '../components/home/FigmaSelect'
-import RvIcon from '../components/recruiter/RvIcon'
+import HomeHero from '../components/home/hero/HomeHero'
 import HoverPreview from '../components/ui/HoverPreview'
-import { usePointerParallax } from '../hooks/usePointerParallax'
-import { Button, RowArrow, TextLink } from '../components/ui'
+import { Button, CopyEmail, LiveDot, RowArrow, TextLink } from '../components/ui'
 import './Home.css'
 
 const SEO = staticSeo('/')
 
-const NAME = 'Gaurav Kumar Yadav'
 const SELECTED_WORK_LIMIT = 6
 
 // Module-level: the data is static, so compute once.
@@ -47,7 +41,6 @@ const SELECTED_WORK = RANKED_PROJECTS.slice(0, SELECTED_WORK_LIMIT)
 const NOTEBOOK = getFeaturedBlogs()
 const JOURNEY_BY_DATE = [...journeyData].sort((a, b) => new Date(b.date) - new Date(a.date))
 const LATEST_JOURNEY = JOURNEY_BY_DATE.slice(0, 3)
-const CURRENT_ROLES = JOURNEY_BY_DATE.filter((item) => /present/i.test(item.dateLabel))
 
 // The Notebook section is optional, so the sections after it shift up by one.
 const HAS_NOTEBOOK = NOTEBOOK.length > 0
@@ -92,11 +85,6 @@ Section.propTypes = {
 }
 
 function Home() {
-    const heroRef = useRef(null)
-    const metaRef = useRef(null)
-    // Depth, not light (D-148): the meta rail drifts a few px against the pointer.
-    usePointerParallax(metaRef, heroRef, { max: 4 })
-
     // Selected work previews (S7, D-153): the screenshot and its context line
     // follow the pointer on a fine pointer, sit beside a keyboard-focused row,
     // and become a tap-to-open preview on touch screens (WorkPeek).
@@ -127,39 +115,8 @@ function Home() {
 
     return (
         <main className="home">
-            {/* Title page */}
-            <section ref={heroRef} className="home-hero" aria-labelledby="home-title">
-                <div className="page-wrap page-grid">
-                    <p ref={metaRef} className="page-rail home-hero__meta">
-                        <span>Lucknow, India</span>
-                        <span>BCA, BBD University</span>
-                        {/* Recruiter view entry (D-158), wide screens only; the
-                            static shell in index.html paints the same markup. */}
-                        <Link to="/recruiter" className="hero-recruiter">
-                            <span className="hero-recruiter__top">
-                                <RvIcon name="briefcase" size={16} className="hero-recruiter__icon" />
-                                <RvIcon name="arrow" size={14} className="hero-recruiter__arrow" />
-                            </span>
-                            <span className="hero-recruiter__title">Recruiter view</span>
-                            <span className="hero-recruiter__desc">A focused professional overview.</span>
-                        </Link>
-                    </p>
-
-                    <div className="home-hero__main">
-                        <HeroName id="home-title" name={NAME} />
-                        <p className="home-hero__lede">
-                            Gaurav Kumar Yadav is an AI/ML and full stack developer. I build machine learning projects and web products with Python, React and Node.js.
-                        </p>
-                        <HeroLive />
-                        <SupportLink className="hero-support" note="Help me keep building and sharing." />
-                        <NeuralField heroRef={heroRef} />
-                        <div className="home-hero__actions">
-                            <Button to="/projects" arrow trace>View projects</Button>
-                            <Button to="/services" variant="secondary">Book a service</Button>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            {/* Title page: "Curiosity, compiled." + the atlas (D-179) */}
+            <HomeHero />
 
             {/* Essay */}
             <Section
@@ -178,21 +135,19 @@ function Home() {
                     </p>
                 </div>
                 <dl className="home-facts">
-                    {CURRENT_ROLES.length ? (
+                    {siteStatus.availability ? (
                         <>
-                            <dt>Now</dt>
+                            <dt>Open to</dt>
                             <dd>
-                                <ul>
-                                    {CURRENT_ROLES.map((role) => (
-                                        <li key={role.id} className="home-now">
-                                            <span className="home-now__dot" aria-hidden="true" />
-                                            <span>{role.title}, <Sel wrap>{role.organization}</Sel></span>
-                                        </li>
-                                    ))}
-                                </ul>
+                                <p className="home-now">
+                                    {isAvailable() ? <LiveDot className="home-now__dot" /> : null}
+                                    <span>{OPEN_TO.join(' · ')}</span>
+                                </p>
                             </dd>
                         </>
                     ) : null}
+                    <dt>Email</dt>
+                    <dd><CopyEmail /></dd>
                     <dt>Profiles</dt>
                     <dd className="home-facts__links">
                         <TextLink href={siteStatus.links.github} external data-sel="">GitHub</TextLink>

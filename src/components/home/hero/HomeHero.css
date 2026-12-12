@@ -1,0 +1,463 @@
+/* Home hero, "Curiosity, compiled." (D-179, refined D-180). Colour hierarchy:
+   lime = the one expressive word ("compiled."), live and current (the
+   availability dot, the selected doorway's tick, hover, focus); paper = content;
+   graphite = notes and metadata; three quiet collection hues tell the worlds
+   apart (arch line, kicker, thumbnail edge), never text blocks or fills.
+   Spacing on the 8px scale. */
+
+.hh {
+  /* Collection hues (D-180): ≥ 8:1 on ink, used as lines and small labels. */
+  --hue-ai: 150 170 255;    /* #96AAFF periwinkle: intelligence */
+  --hue-full: 242 166 104;  /* #F2A668 clay amber: software */
+  --hue-notes: 216 192 146; /* #D8C092 sand: writing */
+  position: relative;
+  padding-block: var(--space-3) var(--space-5);
+}
+
+.hh__wrap {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--space-2);
+}
+
+/* ── Mast: place, Lucknow time, availability ─────────────────────────── */
+.hh__mast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px var(--space-3);
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgb(var(--rule));
+  font: 400 12px/1.4 var(--font-mono);
+  color: rgb(var(--muted));
+}
+.hh__mast-time { display: none; font-variant-numeric: tabular-nums; }
+.hh__mast-place { min-width: 0; }
+.hh__mast-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(var(--paper) / 0.86);
+}
+
+/* ── Grid ─────────────────────────────────────────────────────────────── */
+.hh__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-6);
+  padding-block: var(--space-4) var(--space-5);
+}
+.hh__intro { min-width: 0; padding-bottom: var(--space-3); }
+
+.hh__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 400 12px/1.4 var(--font-mono);
+  color: rgb(var(--muted));
+}
+.hh__eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: rgb(var(--muted) / 0.6);
+}
+
+/* ── Headline (S6 axis letters, Fraunces + Fraunces Italic subset) ──────── */
+.hh-title {
+  position: relative;
+  margin: var(--space-3) 0 var(--space-1);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(56px, 17vw, 88px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: rgb(var(--paper));
+  font-optical-sizing: auto;
+}
+.axis-head__visual { display: block; }
+.axis-line {
+  position: relative;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+}
+.axis-line--two {
+  margin-left: 0.4em;
+  padding-bottom: 0.1em;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  /* The one expressive lime word (owner, D-180): the headline's verb is the
+     page's "live" moment. Everything else on the page stays off lime. */
+  color: rgb(var(--accent));
+}
+.axis-word { white-space: nowrap; }
+.axis-ch { display: inline-block; }
+
+/* The drawn underline under "compiled.": the same lime ink, thinner and
+   quieter than the word, as if pressed less hard. */
+.hh-underline {
+  position: absolute;
+  left: 3%;
+  bottom: -0.04em;
+  width: 94%;
+  height: 0.16em;
+  overflow: visible;
+  color: rgb(var(--accent) / 0.62);
+}
+
+/* ── Pen notes (shared vocabulary; PenNote.jsx) ───────────────────────── */
+.pen-note {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: rgb(var(--muted));
+  font: 500 19px/1.1 'Hint Hand', var(--font-serif);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  visibility: hidden;
+  /* Returns slowly after a short wait, so moving between related targets never
+     flickers; leaves at once. Opacity only: no layout shift. */
+  transition: opacity 360ms var(--ease-out) 320ms;
+}
+[data-pen] .pen-note { visibility: visible; }
+.pen-note[data-muted] { opacity: 0; transition: opacity 160ms var(--ease-out) 0ms; }
+
+/* Step aside while the thing a note points at is being inspected (D-180).
+   Keyboard focus everywhere; hover only where hover is real (touch browsers
+   keep :hover stuck after a tap, so there the JS mute handles the atlas). */
+.hh__name-row:has(.hh__name:focus-visible) .hh-note--me,
+.hh__roles:has(.hh-role:focus-visible) .hh-note--see,
+.hh__shortcut:has(.hh__recruiter:focus-visible) .hh-note--route,
+.atlas:has(.atlas__doors :focus-visible) .atlas__hint {
+  opacity: 0;
+  transition: opacity 160ms var(--ease-out) 0ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hh__intro:has(.hh-title:hover) .hh-note--compile,
+  .hh__name-row:has(.hh__name:hover) .hh-note--me,
+  .hh__roles:has(.hh-role:hover) .hh-note--see,
+  .hh__shortcut:has(.hh__recruiter:hover) .hh-note--route,
+  .atlas:has(.atlas__doors :hover, .atlas__bridge-node:hover) .atlas__hint {
+    opacity: 0;
+    transition: opacity 160ms var(--ease-out) 0ms;
+  }
+}
+
+.pen-copy--coarse { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .pen-copy--fine { display: none; }
+  .pen-copy--coarse { display: inline; }
+}
+
+.pen-stroke,
+.hh-underline {
+  flex: none;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pen-note--up-left .pen-stroke { width: 68px; height: 28px; }
+.pen-note--loop-up .pen-stroke { width: 76px; height: 34px; }
+.pen-note--reach-up .pen-stroke { width: 46px; height: 30px; }
+.pen-note--curl-left .pen-stroke { width: 34px; height: 20px; }
+.pen-note--hook-up .pen-stroke { width: 30px; height: 22px; }
+.pen-note--dip-down .pen-stroke { width: 42px; height: 30px; }
+
+/* Draw once: stroke, then its arrowhead, then the words settle in. The
+   stroke-dash draw is the documented exception to transform/opacity-only
+   motion (D-175 precedent, D-179). */
+.pen-stroke path,
+.hh-underline path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.pen-note__text { opacity: 0; transform: translateY(4px); }
+
+[data-pen] .pen-stroke path:first-child { animation: pen-draw 520ms var(--ease-out) var(--pen-delay, 0ms) forwards; }
+[data-pen] .pen-stroke path:nth-child(2) { animation: pen-draw 200ms var(--ease-out) calc(var(--pen-delay, 0ms) + 440ms) forwards; }
+[data-pen] .pen-note__text { animation: pen-ink 420ms var(--ease-out) calc(var(--pen-delay, 0ms) + 160ms) forwards; }
+[data-pen] .hh-underline path:first-child { animation: pen-draw 720ms var(--ease-out) 200ms forwards; }
+[data-pen] .hh-underline path:nth-child(2) { animation: pen-draw 240ms var(--ease-out) 860ms forwards; }
+
+@keyframes pen-draw { to { stroke-dashoffset: 0; } } /* design-allow: pen note, underline and doorway-loop stroke draw (D-179) */
+@keyframes pen-ink { to { opacity: 1; transform: none; } }
+
+/* Note placements */
+.hh-note--compile {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+  margin: -4px 0 var(--space-3) 18%;
+  transform: rotate(-2deg);
+}
+.hh-note--compile .pen-note__text { padding-top: 14px; }
+/* "see what I build.": under the roles, reaching up to "Full-stack developer". */
+.hh__roles { position: relative; }
+.hh-note--see {
+  position: absolute;
+  top: calc(100% - 8px);
+  left: 56px;
+  align-items: flex-start;
+  transform: rotate(-2deg);
+  font-size: 18px;
+}
+.hh-note--see .pen-note__text { padding-top: 16px; }
+.hh-note--me { transform: translateY(-2px) rotate(-4deg); font-size: 18px; }
+.hh-note--route {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 36%;
+  transform: rotate(-3deg);
+  font-size: 18px;
+}
+
+/* ── Identity ────────────────────────────────────────────────────────── */
+.hh__identity {
+  margin-bottom: var(--space-5);
+  padding-left: var(--space-2);
+  border-left: 1px solid rgb(var(--rule));
+}
+.hh__label {
+  margin-bottom: 4px;
+  font: 400 12px/1.4 var(--font-mono);
+  color: rgb(var(--muted));
+}
+.hh__name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.hh__name {
+  position: relative;
+  font: 400 26px/1.2 var(--font-serif);
+  letter-spacing: -0.02em;
+  color: rgb(var(--paper));
+}
+.hh__name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: rgb(var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.hh__name:hover::after,
+.hh__name:focus-visible::after { transform: scaleX(1); }
+
+.hh__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+.hh-role {
+  display: inline-flex;
+  align-items: flex-end;
+  min-height: 44px;
+  padding-bottom: 6px;
+  font: 400 13px/1.4 var(--font-mono);
+  color: rgb(var(--muted));
+}
+.hh-role::after {
+  content: '→';
+  margin-left: 6px;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+/* Each role carries its world's hue in a short tick, the same hue as its
+   doorway, so the two read as one thing. */
+.hh-role::before {
+  content: '';
+  flex: none;
+  align-self: flex-end;
+  width: 7px;
+  height: 7px;
+  margin: 0 10px 6px 1px;
+  border: 1px solid rgb(var(--hue, var(--muted)));
+  transform: rotate(45deg);
+}
+.hh-role--full { --hue: var(--hue-full); }
+.hh-role--ai { --hue: var(--hue-ai); }
+
+/* ── Lede ────────────────────────────────────────────────────────────── */
+.hh__lede {
+  max-width: 36ch;
+  margin-bottom: var(--space-4);
+  font: 400 18px/1.6 var(--font-sans);
+  color: rgb(var(--paper) / 0.86);
+}
+.hh-phrase,
+.hh-role {
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: rgb(var(--muted) / 0.55);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.hh-phrase { color: rgb(var(--paper)); }
+.hh-phrase:hover,
+.hh-phrase:focus-visible,
+.hh-role:hover,
+.hh-role:focus-visible {
+  color: rgb(var(--paper));
+  text-decoration-style: solid;
+  text-decoration-color: rgb(var(--accent));
+}
+.hh-role:hover::after,
+.hh-role:focus-visible::after { transform: translateX(3px); }
+
+/* ── Actions ─────────────────────────────────────────────────────────── */
+.hh__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+.hh__shortcut { position: relative; display: inline-flex; }
+
+/* Primary CTA, hero edition (D-180): the kit's accent outline at rest (owner
+   rule: an outline, never a lime fill), taller, with its arrow in its own
+   ruled cell. Hover/focus: the wipe fills paper, the label turns ink, the
+   arrow cell turns lime and the arrow moves on. Press sinks (kit). */
+.hh-cta.btn {
+  height: 56px;
+  padding: 0 0 0 var(--space-3);
+  gap: 0;
+  font-size: 16px;
+}
+.hh-cta .btn__label { gap: 0; height: 100%; }
+.hh-cta .btn__roll { margin-right: var(--space-3); }
+.hh-cta .btn__arrow {
+  display: inline-grid;
+  place-items: center;
+  align-self: stretch;
+  width: 54px;
+  margin: 0;
+  border-left: 1px solid rgb(var(--accent-muted));
+  transition: background-color var(--dur-hover-out) var(--ease-out), color var(--dur-hover-out) var(--ease-out), border-color var(--dur-hover-out) var(--ease-out);
+}
+.hh-cta.btn::before { background: rgb(var(--paper)); }
+.hh-cta.btn:is(:hover, :focus-visible) { color: rgb(var(--ink)); }
+.hh-cta.btn:is(:hover, :focus-visible) .btn__arrow {
+  background: rgb(var(--accent));
+  color: rgb(var(--accent-contrast-text));
+  border-color: rgb(var(--accent));
+  transition-duration: var(--dur-hover-in);
+}
+.hh-cta.btn:is(:hover, :focus-visible) .btn__roll::after { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .hh-cta.btn:hover:not(:focus-visible) { color: rgb(var(--paper)); }
+  .hh-cta.btn:hover:not(:focus-visible) .btn__arrow { background: none; color: inherit; border-color: rgb(var(--accent-muted)); }
+}
+
+/* ── Strip: what a recruiter needs, no interaction required ──────────── */
+.hh__strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid rgb(var(--rule));
+}
+.hh__strip dt {
+  margin-bottom: 4px;
+  font: 400 12px/1.4 var(--font-mono);
+  color: rgb(var(--muted));
+}
+.hh__strip dd {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font: 400 14px/1.5 var(--font-sans);
+  color: rgb(var(--paper) / 0.86);
+  overflow-wrap: anywhere;
+}
+.hh__strip dd.hh__links { flex-direction: row; flex-wrap: wrap; gap: 4px var(--space-2); }
+.hh__strip-sub { font: 400 12px/1.5 var(--font-mono); color: rgb(var(--muted)); }
+
+/* ── Phones ──────────────────────────────────────────────────────────── */
+@media (max-width: 479px) {
+  .hh { padding-top: var(--space-2); }
+  .hh__mast-lead { display: none; }
+  .hh__mast { gap: 4px 12px; font-size: 11px; }
+  .hh__grid { padding-top: var(--space-3); }
+  .hh-title { margin-top: var(--space-2); }
+  .hh__name-row { flex-wrap: nowrap; gap: 8px; }
+  .hh__name { font-size: 22px; white-space: nowrap; }
+  .hh-note--me { font-size: 15px; }
+  .hh-note--me .pen-stroke { width: 26px; height: 15px; }
+  .hh__lede { font-size: 17px; margin-bottom: var(--space-3); }
+  .hh-note--route { display: none; }
+  .hh-note--see { display: none; }
+  .hh__identity { margin-bottom: var(--space-3); }
+  .hh-note--compile { margin-left: 8%; font-size: 17px; }
+  .hh-note--compile .pen-stroke { width: 58px; height: 26px; }
+  .hh-note--compile .pen-note__text { padding-top: 10px; }
+  .hh-cta.btn { height: 52px; padding-left: var(--space-2); font-size: 15px; }
+  .hh-cta .btn__roll { margin-right: var(--space-2); }
+  .hh-cta .btn__arrow { width: 46px; }
+  .hh__actions { gap: var(--space-2); }
+  .hh__roles { column-gap: var(--space-2); }
+}
+@media (max-width: 359px) {
+  .hh-note--me { display: none; }
+}
+
+/* ── Tablet ──────────────────────────────────────────────────────────── */
+@media (min-width: 480px) {
+  .hh__mast-time { display: inline; }
+  .hh__strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 768px) {
+  .hh__wrap { padding-inline: var(--space-3); }
+  .hh-title { font-size: clamp(80px, 12vw, 112px); }
+  .hh__lede { font-size: 19px; }
+  .hh-note--compile { margin-left: 30%; }
+}
+
+/* ── Desktop: intro | atlas ──────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .hh__wrap { padding-inline: var(--space-4); }
+  .hh__grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    column-gap: clamp(40px, 5vw, 96px);
+    align-items: start;
+    padding-block: var(--space-5);
+  }
+  .hh-title { font-size: min(clamp(72px, 7.4vw, 128px), 15vh); }
+  .hh__lede { font-size: clamp(17px, 1.3vw, 19px); }
+  .hh-note--compile { margin-left: 26%; }
+  .hh__strip { grid-template-columns: 0.8fr 1.4fr 1.2fr 1fr; }
+}
+
+/* Short laptops (≤ 800px tall): keep the action row clear of the Ask pill. */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .hh__grid { padding-block: var(--space-3); }
+  .hh-title { font-size: min(clamp(64px, 7vw, 112px), 12.5vh); margin: var(--space-2) 0 var(--space-3); }
+  .hh-note--compile { display: none; }
+  .hh-note--route { display: none; }
+  .hh__identity { margin-bottom: var(--space-4); }
+  .hh__lede { margin-bottom: var(--space-3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pen-stroke path,
+  .hh-underline path { stroke-dashoffset: 0; animation: none !important; }
+  .door__ring path { stroke-dashoffset: 0; animation: none !important; }
+  .pen-note__text { opacity: 1; transform: none; animation: none !important; }
+  .pen-note,
+  .pen-note[data-muted],
+  .hh__name::after,
+  .hh-role::after,
+  .hh-cta .btn__arrow { transition: none; }
+}

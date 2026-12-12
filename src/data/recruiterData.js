@@ -63,7 +63,7 @@ export const RECRUITER_EXPERIENCE = [
         id: 'ashoksoft-fullstack-intern-2026',
         group: 'work',
         title: 'Full-stack Developer Intern',
-        summary: 'Builds and debugs features across the frontend, backend APIs and database in a working product team, using Git-based workflows.',
+        summary: 'Three-month remote internship, completed: built and debugged features across the frontend, backend APIs and database in a working product team, using Git-based workflows.',
     },
     {
         id: 'samarth-internship-2026',
