@@ -21,7 +21,7 @@
     "author": "Gaurav Kumar Yadav",
     "license": "MIT",
     "dependencies": {
-        "@sentry/node": "^11.0.0",
+        "@sentry/node": "^11.23.0",
         "cloudinary": "^2.9.0",
         "cookie-parser": "^1.4.7",
         "cors": "^2.8.5",
