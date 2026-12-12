@@ -3,6 +3,16 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## UI stabilization, landing performance, responsive refinement (2026-12-12, D-181): on `main`, uncommitted, awaiting the owner's review
+- Boot: `src/lib/shellGate.js` (new) gates the mount on finite shell animations + fonts only; `src/main.jsx`, `src/boot.jsx` download in parallel and mark `boot:gate`/`boot:loaded`/`boot:render`.
+- Atlas in the static shell: `scripts/atlas-shell.js` (Vite plugin, dev + build), `src/components/home/hero/atlasShell.jsx`, `<!-- atlas-shell -->` in `index.html`; thumbnails `public/images/atlas/*.webp` from `scripts/atlas-thumbs.mjs` (in `npm run build`).
+- Measured (local `vite preview`, Chrome, 1440×900): unthrottled LCP 2,656 → 340 ms, atlas in DOM at 122 ms (was 1.76–2.38 s), atlas image bytes ~131–170 → ~33 KB; Slow 4G + 4× CPU, cache bypassed: atlas visible 7,206 → 708 ms, LCP 8,136 → 2,052 ms, app mount unchanged (~7.2 s, JS-download bound); CLS 0.004 both. Single local runs, not field data.
+- CopyEmail everywhere (hero, Home About, footer, Contact, Recruiter); glyph-centre offset −11.6/−9.3 px → ≤ 0.5 px at every placement; wraps deliberately at 320.
+- About hint: `src/lib/hintGeometry.js`; 0 intersections with heading or text in-browser at 390/720/1440 and in a 4,000-layout property test.
+- Beam: SVG dash trail prototyped and profiled, rejected on cost (see D-181); no chatbot change.
+- Tests: `npm run test:ui` (shell gate, hint geometry, CopyEmail contract, float insets: 22 pass), `test:atlas` (thumbnails), `test:blog`, `test:chat`, `check:design`, `npm run build` (CSP + SEO), `test:seo:rendered` (48 routes) all pass. Viewport probe (no overflow) at 320/375/390/430/768/1024/1280×720/1440/1920, 844×390 landscape, 720×450 (200% zoom).
+- Open: Home loads `blogsData` (142 KB raw / 34 KB brotli) with full article bodies; a summary-only selector would cut it (not done here).
+
 ## Hero refinement, profile sync, Ashoksoft documents (2026-12-12, D-180): on `main`, uncommitted, awaiting the owner's review
 - Hero: lime "compiled.", collection hues, reference pen notes with hide-and-return, thumbnails in doors and rows, InstaX restored, new CTA, strip shows completed experience and CopyEmail. Home About: "Open to" + email copy replace the "Now" list (which duplicated OSCI).
 - Profile: Ashoksoft marked completed everywhere (journey, About, recruiter, SEO, index.html shell, llms files, chat KB); email migrated to `gaurav.ky.work@gmail.com` for public contact; CSP hashes regenerated.

@@ -16,14 +16,13 @@
 // < 400 ms and off under reduced motion, like every draw here.
 
 import { useEffect, useRef, useState } from 'react'
-import toast from 'react-hot-toast'
 import PropTypes from 'prop-types'
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import PageHead from '../components/page/PageHead'
 import { STATIC_HEADS } from '../lib/pageHeads'
 import PageSection from '../components/page/PageSection'
-import { Button, Input, Textarea, TextLink } from '../components/ui'
+import { Button, CopyEmail, Input, Textarea, TextLink } from '../components/ui'
 import { siteStatus } from '../data/siteStatus'
 import { validateEmail, validateRequired } from '../lib/validate'
 import { useFinePointer } from '../lib/motion'
@@ -325,27 +324,12 @@ function Contact() {
         }
     })
 
-    const [copied, setCopied] = useState(false)
-    const copyEmail = async () => {
-        try {
-            await navigator.clipboard.writeText(siteStatus.email)
-            setCopied(true)
-            toast.success('Email copied.')
-            setTimeout(() => setCopied(false), 2000)
-        } catch {
-            toast.error('Couldn’t copy. Select the address instead.')
-        }
-    }
-
     return (
         <main className="pg contact">
             <PageHead head={STATIC_HEADS['/contact']}>
-                <p className="ct-email">
-                    <TextLink href={`mailto:${siteStatus.email}`} translate="no">{siteStatus.email}</TextLink>
-                    <Button variant="link" onClick={copyEmail}>
-                        <span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span>
-                    </Button>
-                </p>
+                <div className="ct-email">
+                    <CopyEmail label="Copy email" />
+                </div>
             </PageHead>
 
             <PageSection id="message" index={1} title="Send a message">

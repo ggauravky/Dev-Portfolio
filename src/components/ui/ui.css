@@ -789,66 +789,88 @@
   .ask-about:is(:hover, :focus-visible) .ask-about__icon { translate: none; rotate: none; }
 }
 
-/* CopyEmail (D-180): mailto link + a fixed-size copy button. The three labels
-   share one grid cell, so "Copied" never moves anything. */
+/* CopyEmail (D-180, contract D-181): the one email + copy control, used by the
+   hero strip, Home's About, the footer, Contact and the recruiter view.
+   Alignment: a centred flex row in which the link box and the button share
+   one height (--copy-h), so the address's glyph box and the button are centred
+   on the same band at any font size. (Baseline alignment, the old cause of the
+   offset, is never used.) Wrapping: when the pair does not fit, the button
+   moves under the address (row-gap), it never shrinks; the address itself
+   breaks only before the "@" (a <wbr>), and mid-word only as a last resort.
+   The button's three faces share one grid cell, so its width never changes. */
 .copy-email {
-  display: inline-flex;
-  flex-wrap: nowrap;
-  align-items: baseline;
-  gap: var(--space-2);
+  --copy-h: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) 12px;
   min-width: 0;
   max-width: 100%;
 }
-.copy-email__link {
-  min-width: 0;
-  color: rgb(var(--paper));
+/* Structure (two classes, so a page's own link or button styles can't undo
+   the shared height, centring or stacked faces). */
+.copy-email .copy-email__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--copy-h);
+  max-width: 100%;
   overflow-wrap: anywhere;
+}
+.copy-email__link--default {
+  color: rgb(var(--paper));
   text-decoration: underline;
   text-decoration-color: rgb(var(--rule-control));
   text-underline-offset: 4px;
   transition: text-decoration-color var(--dur-fast) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .copy-email__link:hover { text-decoration-color: rgb(var(--accent)); }
+  .copy-email__link--default:hover { text-decoration-color: rgb(var(--accent)); }
 }
-/* Compact and inline: sits on the email's baseline, same line, fixed width. */
-.copy-email__btn {
+.copy-email .copy-email__btn {
   position: relative;
   flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  align-self: center;
-  height: 26px;
-  min-height: 0; /* the global 44px rule; ::after keeps a 44px hit area */
-  padding: 0 8px;
-  color: rgb(var(--muted));
-  font: 400 12px/1 var(--font-mono);
-  background: none;
-  border: 1px solid rgb(var(--rule-control));
-  border-radius: var(--radius-control);
+  display: inline-grid;
+  place-items: center;
+  height: var(--copy-h);
+  min-height: var(--copy-h); /* overrides the global 44px rule; ::after keeps a 44px hit band */
   cursor: pointer;
-  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
   -webkit-tap-highlight-color: transparent;
 }
-/* 44px touch target without a bigger box. */
-.copy-email__btn::after { content: ''; position: absolute; inset: -9px -4px; }
+.copy-email__btn::after { content: ''; position: absolute; inset: -6px -2px; }
+/* The site's secondary surface (D-167), compact. */
+.copy-email__btn--default {
+  padding-inline: 12px;
+  border: 1px solid rgb(var(--rule-control));
+  border-radius: var(--radius-control);
+  background-color: rgb(var(--paper) / 0.02);
+  box-shadow: var(--edge-light);
+  color: rgb(var(--paper));
+  font: 500 13px/1 var(--font-sans);
+  transition:
+    border-color var(--dur-hover-out) var(--ease-enter),
+    scale var(--dur-spring) var(--ease-spring);
+}
 @media (hover: hover) and (pointer: fine) {
-  .copy-email__btn:hover { color: rgb(var(--paper)); border-color: rgb(var(--muted)); }
+  .copy-email__btn--default:hover { border-color: rgb(var(--muted)); }
 }
-.copy-email__btn:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
-.copy-email__btn:active { scale: 0.96; }
-.copy-email__icon { display: inline-grid; place-items: center; width: 14px; height: 14px; }
-.copy-email__states { display: inline-grid; }
-.copy-email__states > span {
+.copy-email__btn--default:focus-visible { border-color: rgb(var(--muted)); }
+.copy-email__btn--default:active { scale: 0.97; box-shadow: var(--edge-sunk); }
+.copy-email__face {
   grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
   opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-out);
+  translate: 0 4px;
+  transition: opacity var(--dur-fast) var(--ease-out), translate var(--dur-base) var(--ease-out);
 }
-.copy-email__states > span[data-show] { opacity: 1; }
-.copy-email[data-state='copied'] .copy-email__btn { color: rgb(var(--paper)); border-color: rgb(var(--accent-muted)); }
-.copy-email[data-state='copied'] .copy-email__icon { color: rgb(var(--accent)); }
-.copy-email[data-state='failed'] .copy-email__btn { color: rgb(var(--danger-text)); }
+.copy-email__face[data-show] { opacity: 1; translate: 0 0; }
+.copy-email__face svg { flex: none; }
+.copy-email[data-state='copied'] .copy-email__face--copied svg { color: rgb(var(--accent)); }
+.copy-email[data-state='copied'] .copy-email__btn--default { border-color: rgb(var(--accent-muted)); }
+.copy-email[data-state='failed'] .copy-email__face--failed { color: rgb(var(--danger-text)); }
 @media (prefers-reduced-motion: reduce) {
-  .copy-email__btn, .copy-email__states > span { transition: none; }
+  .copy-email__btn--default, .copy-email__face { transition: none; translate: none; }
 }

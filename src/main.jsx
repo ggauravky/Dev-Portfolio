@@ -9,11 +9,15 @@ import './styles/page.css'
 // All CSS ships as one render-blocking file (cssCodeSplit: false, D-046), so the
 // Home hero shell in index.html is styled before the app boots (D-044).
 
-// Boot the app only after the first paint. On "/" the static hero shell paints
-// first, so FCP/LCP don't wait for the React/vendor bundles (D-044). On "/" it
-// also waits for the web fonts and their paint (capped at 1.5 s; the hero has
-// no image since D-074), so the final hero paint (the LCP) is the shell's, not
-// React's identical copy of it. A hidden tab gets no rAF, so it boots at once.
+import { setMountGate, shellReady } from './lib/shellGate'
+
+// Boot (D-044, reworked in D-181). The static shell ("/" hero, or a route
+// shell, D-057) paints before any JS. The app then downloads straight after
+// that first paint, in parallel with the shell's arrival, and mounts as soon
+// as replacing the shell can't be seen: its finite intro animations are done
+// and its fonts are in (src/lib/shellGate.js; infinite decoration such as the
+// availability dot is never waited on; capped at 1.2 s). Downloading never
+// waits on animation or fonts.
 let booted = false
 const boot = () => {
     if (booted) return
@@ -31,60 +35,13 @@ const boot = () => {
     })
 }
 
-const SHELL_WAIT_MS = 1500
-
 // The three faces the hero uses. `document.fonts.ready` isn't enough: it
 // resolves at once if a face hasn't started loading yet.
 const SHELL_FONTS = ['460 56px Fraunces', '400 17px Geist', '400 13px "Geist Mono"']
 
 const afterPaint = (fn) => requestAnimationFrame(() => setTimeout(fn, 0))
 
-// Resolve once the settled hero has actually been painted: the browser reports
-// that paint as a largest-contentful-paint entry. If no new entry comes (it was
-// already painted), go after 300 ms.
-const settledPaint = () => new Promise((resolve) => {
-    const supported = typeof PerformanceObserver !== 'undefined'
-        && PerformanceObserver.supportedEntryTypes?.includes('largest-contentful-paint')
-    if (!supported) {
-        afterPaint(resolve)
-        return
-    }
-    let timer = 0
-    const observer = new PerformanceObserver(() => {
-        clearTimeout(timer)
-        timer = setTimeout(done, 50)
-    })
-    function done() {
-        observer.disconnect()
-        resolve()
-    }
-    observer.observe({ type: 'largest-contentful-paint' })
-    timer = setTimeout(done, 300)
-})
-
-// A static shell is painted before any JS: the Home hero (D-044) or a
-// /projects route shell (D-057). Either way JS waits until it has settled, so
-// the page's first content never competes with the bundle for bandwidth.
-const homeShell = () => document.documentElement.classList.contains('route-home')
-const routeShell = () => Boolean(document.getElementById('route-shell'))
-
-// Every load (html.intro, D-146/D-147): the shell's lines settle in with CSS.
-// React must not replace them mid-animation, so the wait also covers those
-// (they end within ~1 s of first paint, inside the same cap).
-const shellIntroDone = () => {
-    if (!document.documentElement.classList.contains('intro')) return Promise.resolve()
-    const shell = document.getElementById('home-shell') || document.getElementById('route-shell')
-    if (!shell || typeof shell.getAnimations !== 'function') return Promise.resolve()
-    return Promise.all(shell.getAnimations({ subtree: true }).map((a) => a.finished.catch(() => {})))
-}
-
-const shellSettled = () => {
-    const fonts = document.fonts
-        ? Promise.all(SHELL_FONTS.map((font) => document.fonts.load(font).catch(() => {})))
-        : Promise.resolve()
-    const cap = new Promise((resolve) => { setTimeout(resolve, SHELL_WAIT_MS) })
-    return Promise.race([Promise.all([fonts.then(settledPaint), shellIntroDone()]), cap])
-}
+const shellEl = () => document.getElementById('home-shell') || document.getElementById('route-shell')
 
 // A route with a shell also fetches its own chunk alongside boot, not after it
 // (D-056); App's route loader reuses the same module (src/lib/routeChunks.js).
@@ -107,14 +64,25 @@ const start = () => {
     boot()
 }
 
-if (!homeShell() && !routeShell()) start()
-else if (document.visibilityState === 'hidden') start()
-else {
-    // If the tab is hidden mid-wait, rAF stops: boot straight away instead.
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') start()
-    }, { once: true })
-    afterPaint(() => shellSettled().then(start))
+const shell = shellEl()
+const gate = () => shellReady({
+    shell,
+    fonts: document.fonts ? SHELL_FONTS : [],
+    loadFont: (font) => document.fonts.load(font),
+    hidden: () => document.visibilityState === 'hidden',
+    reducedMotion: () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+})
+if (!shell || document.visibilityState === 'hidden') {
+    // No shell to protect, or a hidden tab (no frames, no rAF): go at once.
+    start()
+} else {
+    // CSS animations exist only once styles are resolved, so the gate is read
+    // after the first paint; the download starts in the same tick.
+    afterPaint(() => {
+        // performance marks make the handoff measurable (DevTools, tests).
+        setMountGate(gate().then((reason) => { performance.mark('boot:gate', { detail: reason }); return reason }))
+        start()
+    })
 }
 
 // unlock("…") for the curious (D-164): a lazy chunk, registered once the page

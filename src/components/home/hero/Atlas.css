@@ -244,8 +244,8 @@
 .atlas__list {
   min-width: 0;
   padding: var(--space-2) 0;
-  animation: atlas-in var(--dur-base) var(--ease-out);
 }
+.atlas[data-moved] .atlas__list { animation: atlas-in var(--dur-base) var(--ease-out); }
 .atlas__panel-head {
   margin-bottom: var(--space-1);
   font: 400 12px/1.4 var(--font-mono);
@@ -299,7 +299,7 @@
   text-overflow: ellipsis;
 }
 /* Rows arrive one after another when the world changes (transform/opacity). */
-.atlas__rows li { animation: atlas-in var(--dur-base) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms); }
+.atlas[data-moved] .atlas__rows li { animation: atlas-in var(--dur-base) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms); }
 .atlas-row__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .atlas-row__title {
   display: -webkit-box;
@@ -341,8 +341,8 @@
 .atlas-preview {
   display: none;
   min-width: 0;
-  animation: atlas-in var(--dur-base) var(--ease-out);
 }
+.atlas[data-moved] .atlas-preview { animation: atlas-in var(--dur-base) var(--ease-out); }
 .atlas-preview__frame {
   display: none;
   aspect-ratio: 16 / 9;
@@ -352,7 +352,7 @@
   border-radius: var(--radius-control);
   background: rgb(var(--ink-raised));
 }
-.atlas-preview__frame img { animation: atlas-fade var(--dur-base) var(--ease-out); }
+.atlas[data-moved] .atlas-preview__frame img { animation: atlas-fade var(--dur-base) var(--ease-out); }
 @keyframes atlas-fade { from { opacity: 0; } }
 .atlas-preview__frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .atlas-preview__frame--plate { display: none; }
@@ -448,10 +448,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atlas__list,
-  .atlas__rows li,
-  .atlas-preview__frame img,
-  .atlas-preview { animation: none; }
+  .atlas[data-moved] :is(.atlas__list, .atlas__rows li, .atlas-preview__frame img, .atlas-preview) { animation: none; }
   .door__no,
   .atlas-row__face,
   .door__fill,

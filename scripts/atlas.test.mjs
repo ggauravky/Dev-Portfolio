@@ -66,6 +66,15 @@ test('every item has a real image file or none (no placeholder requests)', () =>
   }
 })
 
+test('every item with an image has its small atlas thumbnail (D-181)', () => {
+  const items = [...atlas.collections.flatMap((c) => c.items), ...atlas.bridges]
+  for (const item of items) {
+    if (!item.image) { assert.equal(item.thumb, undefined, `${item.key}: no thumb without an image`); continue }
+    assert.match(item.thumb, /^\/images\/atlas\/[a-z0-9-]+\.webp$/i, `${item.key}: thumb path`)
+    assert.ok(fs.existsSync(new URL(`../public${item.thumb}`, import.meta.url)), `${item.key}: ${item.thumb} exists (run node scripts/atlas-thumbs.mjs)`)
+  }
+})
+
 test('noteImage: small variants for JPEG covers, others as they are, junk dropped', () => {
   assert.equal(noteImage('/images/blogs/irctc-tatkal/cover.jpg'), '/images/blogs/irctc-tatkal/cover-480.webp')
   assert.equal(noteImage('/images/blogs/mcp/cover.png'), '/images/blogs/mcp/cover.png')

@@ -77,6 +77,11 @@ const FINISHED = [
   'src/lib/atlas.js',
   'src/main.jsx',
   'src/boot.jsx',
+  // D-181 — boot gate, atlas shell, hint geometry
+  'src/lib/shellGate.js',
+  'src/lib/hintGeometry.js',
+  'src/components/home/hero/atlasShell.jsx',
+  'src/components/home/FigmaSelect.jsx',
   // P4 — Projects index + case studies
   'src/styles/page.css',
   'src/lib/projects.js',

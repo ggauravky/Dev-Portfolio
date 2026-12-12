@@ -19,14 +19,13 @@
 // It is also where signed-out visitors find "Sign in" (D-002) and where the
 // owner's name leads to /admin.
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import PropTypes from 'prop-types'
-import toast from 'react-hot-toast'
-import { ArrowUpRight, Copy } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import RowArrow, { sendArrow } from './ui/RowArrow'
 import LiveDot from './ui/LiveDot'
-import CheckDraw from './ui/CheckDraw'
+import CopyEmail from './ui/CopyEmail'
 import useAuth from '../hooks/useAuth'
 import { useMagnetic } from '../hooks/useMagnetic'
 import TextLink from './ui/TextLink'
@@ -64,51 +63,8 @@ const LEGAL = [
     { name: 'Refund Policy', path: '/refund' },
 ]
 
-// The address may break only before the "@" (a <wbr>), never mid-domain.
-const emailAt = siteStatus.email.indexOf('@')
-const emailLocal = emailAt > 0 ? siteStatus.email.slice(0, emailAt) : siteStatus.email
-const emailDomain = emailAt > 0 ? siteStatus.email.slice(emailAt) : ''
-
-const COPIED_MS = 2200
 const SIGNATURE = ['Gaurav', 'Kumar', 'Yadav']
 
-function CopyEmail() {
-    const [copied, setCopied] = useState(false)
-    const timer = useRef(0)
-    useEffect(() => () => window.clearTimeout(timer.current), [])
-    const copy = async () => {
-        try {
-            await navigator.clipboard.writeText(siteStatus.email)
-            setCopied(true)
-            window.clearTimeout(timer.current)
-            timer.current = window.setTimeout(() => setCopied(false), COPIED_MS)
-        } catch {
-            toast.error(`Couldn't copy. The address is ${siteStatus.email}`)
-        }
-    }
-    return (
-        <>
-            <button
-                type="button"
-                className="cta__copy"
-                onClick={copy}
-                data-cursor="Copy"
-                data-copied={copied ? '' : undefined}
-                aria-label={copied ? 'Email address copied' : 'Copy email address'}
-            >
-                <span className="cta__copy-face" aria-hidden="true">
-                    <Copy size={14} strokeWidth={1.5} />
-                    Copy
-                </span>
-                <span className="cta__copy-face cta__copy-face--done" aria-hidden="true">
-                    <CheckDraw on={copied} size={14} />
-                    Copied
-                </span>
-            </button>
-            <span className="sr-only" role="status">{copied ? 'Email address copied' : ''}</span>
-        </>
-    )
-}
 
 function LinkList({ links }) {
     return (
@@ -236,10 +192,9 @@ function Footer() {
                         <p className="cta__invite" data-enter="">
                             Good things start with a conversation. Write about an internship, a freelance project or a collaboration.
                         </p>
-                        <p className="cta__email" data-enter="">
-                            <TextLink href={`mailto:${siteStatus.email}`} translate="no">{emailLocal}<wbr />{emailDomain}</TextLink>
+                        <div className="cta__email" data-enter="">
                             <CopyEmail />
-                        </p>
+                        </div>
                     </div>
                     <Link ref={discRef} to="/contact" className="cta__disc" data-disc="" aria-label="Contact Gaurav">
                         <span ref={discInnerRef} className="cta__disc-inner">

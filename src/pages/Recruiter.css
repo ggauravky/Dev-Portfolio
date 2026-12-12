@@ -266,7 +266,7 @@
 .rv-share[data-state='done'] .rv-share__face--idle { opacity: 0; transform: translate3d(0, -6px, 0); }
 .rv-share[data-state='done'] .rv-share__face--done { opacity: 1; transform: none; }
 .rv-share[data-state='done'],
-.rv-copy[data-state='done'] { border-color: rgb(var(--accent) / 0.4); background-color: rgb(var(--accent) / 0.06); }
+.rv-reach__email .copy-email[data-state='copied'] .copy-email__btn { border-color: rgb(var(--accent) / 0.4); background-color: rgb(var(--accent) / 0.06); }
 
 /* An icon that becomes a tick: the icon turns and shrinks away as the tick
    scales in and draws its stroke; back again when the confirmation ends. */
@@ -295,15 +295,8 @@
   75% { transform: translate3d(2px, 0, 0); }
 }
 
-/* Copy button: the label pair works like the share labels. */
-.rv-copy__label { display: inline-grid; }
-.rv-copy__text {
-  grid-area: 1 / 1;
-  transition: opacity var(--rv-confirm) var(--rv-ease), transform var(--rv-confirm) var(--rv-ease);
-}
-.rv-copy__text--done { opacity: 0; transform: translate3d(0, 6px, 0); }
-.rv-copy:is([data-state='done'], [data-state='error']) .rv-copy__text--idle { opacity: 0; transform: translate3d(0, -6px, 0); }
-.rv-copy:is([data-state='done'], [data-state='error']) .rv-copy__text--done { opacity: 1; transform: none; }
+/* The email's copy faces (shared CopyEmail) move at the share labels' pace. */
+.rv-reach__email .copy-email__face { transition-duration: var(--rv-confirm); transition-timing-function: var(--rv-ease); }
 
 @media (pointer: coarse) {
   .rv-btn--tool { width: 44px; }
@@ -1426,7 +1419,10 @@
   font: 400 12px/1.5 var(--font-mono);
 }
 .rv-reach dd { margin: 0; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
-.rv-reach__email { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+/* The shared CopyEmail (D-181) in the recruiter's own link and button looks;
+   its height follows .rv-btn--sm so the address and button share one band. */
+.rv-reach__email .copy-email { --copy-h: 36px; column-gap: 14px; }
+@media (pointer: coarse) { .rv-reach__email .copy-email { --copy-h: 44px; } }
 .rv-reach__or { display: block; margin-top: 4px; color: rgb(var(--muted)); font-size: 14px; }
 
 @media (min-width: 1024px) {
@@ -1449,7 +1445,7 @@
   .rv-swapicon__b path,
   .rv-anchor,
   .rv-anchor__tip,
-  .rv-copy__text,
+  .rv-reach__email .copy-email__face,
   .rv-skill { transition: none !important; }
   .rv-evidence,
   [data-state='error'] .rv-swapicon { animation: none !important; }
@@ -1492,7 +1488,7 @@
   .rv-collapse__inner > * { transform: none !important; }
   .rv-evidence-wrap,
   .rv-anchor,
-  .rv-copy,
+  .rv-reach__email .copy-email__btn,
   .rv-skill__n { display: none !important; }
   .rv-print-only { display: block; }
   .rv-skill { padding: 0; text-decoration: none !important; color: inherit; }

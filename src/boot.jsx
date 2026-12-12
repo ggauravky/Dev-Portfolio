@@ -9,6 +9,7 @@ import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext'
 import { preloadRoute } from './lib/routeChunks'
+import { getMountGate } from './lib/shellGate'
 
 // The first render runs as a transition, so React time-slices it instead of
 // one long main-thread task (TBT). The page is already painted (the shell on
@@ -22,7 +23,11 @@ const routeReady = Promise.race([
     new Promise((resolve) => { setTimeout(resolve, ROUTE_WAIT_MS) }),
 ])
 
-routeReady.then(() => {
+// boot.jsx now downloads alongside the shell's arrival (D-181); it mounts once
+// the shell gate says replacing the shell can't be seen.
+performance.mark('boot:loaded')
+Promise.all([routeReady, getMountGate()]).then(() => {
+    performance.mark('boot:render')
     const root = ReactDOM.createRoot(document.getElementById('root'))
     startTransition(() => {
         root.render(

@@ -20,7 +20,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PropTypes from 'prop-types'
-import { getAtlas } from '../../../lib/atlas'
+import { defaultCat, getAtlas } from '../../../lib/atlas'
 import { journeyData } from '../../../data/journeyData'
 import { siteStatus, isAvailable } from '../../../data/siteStatus'
 import { timeFormat, useLucknowTime } from '../../../lib/liveStatus'
@@ -34,7 +34,7 @@ import './Atlas.css'
 
 const ATLAS = getAtlas()
 const HAS = new Set(ATLAS.collections.map((c) => c.id))
-const DEFAULT_CAT = HAS.has('full') ? 'full' : ATLAS.collections[0]?.id
+const DEFAULT_CAT = defaultCat(ATLAS)
 
 const HEADLINE = [
     { text: 'Curiosity,', className: 'axis-line--one' },

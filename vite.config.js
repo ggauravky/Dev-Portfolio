@@ -4,6 +4,7 @@ import { visualizer } from "rollup-plugin-visualizer";
 import { viteObfuscateFile } from "vite-plugin-obfuscator";
 import routeShells from "./scripts/route-shells.js";
 import routeHeads from "./scripts/route-heads.js";
+import atlasShell from "./scripts/atlas-shell.js";
 
 // vite-plugin-obfuscator obfuscates every chunk in the bundle. Pass it a view of
 // the bundle without third-party chunks (it mutates the chunk objects in place).
@@ -70,6 +71,8 @@ export default defineConfig({
     routeShells(),
     // Per-route <head> (title, canonical, OG, JSON-LD) prerendered into dist/<route>/index.html.
     routeHeads(),
+    // Home shell: the real <Atlas> rendered beside the hero shell (D-181).
+    atlasShell(),
     react(),
     visualizer({
       open: false,

@@ -1,7 +1,8 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// The public email as a mailto link plus a copy button (D-180). The address
+// The public email as a mailto link plus a copy button (D-180, D-181: the
+// only one on the site; hero, Home, footer, Contact and recruiter use it). The address
 // always comes from siteStatus.email. The button never changes size: its
 // states ("Copy", "Copied", "Select it") are stacked in one grid cell, so
 // nothing shifts. A failed copy (permission denied, insecure context, no
@@ -32,7 +33,19 @@ function legacyCopy(text) {
     }
 }
 
-function CopyEmail({ email = siteStatus.email, className = '' }) {
+const FACES = [
+    ['idle', 'Copy', Copy],
+    ['copied', 'Copied', Check],
+    ['failed', 'Select it', null],
+]
+
+/**
+ * The public email with a copy button. Layout and alignment: ui.css (D-181).
+ * `linkClassName` / `buttonClassName` replace the default link and button
+ * looks for a page with its own controls (the recruiter view); structure,
+ * alignment, faces and behaviour stay shared.
+ */
+function CopyEmail({ email = siteStatus.email, className = '', linkClassName = '', labelClassName = '', buttonClassName = '', label = 'Copy' }) {
     const [state, setState] = useState('idle')
     const timer = useRef(0)
     const textRef = useRef(null)
@@ -69,18 +82,22 @@ function CopyEmail({ email = siteStatus.email, className = '' }) {
 
     return (
         <span className={`copy-email ${className}`.trim()} data-state={state}>
-            <a href={`mailto:${email}`} className="copy-email__link" translate="no">
-                <span ref={textRef}>{at > 0 ? <>{email.slice(0, at)}<wbr />{email.slice(at)}</> : email}</span>
+            <a href={`mailto:${email}`} className={`copy-email__link ${linkClassName || 'copy-email__link--default'}`} translate="no">
+                <span ref={textRef} className={labelClassName || undefined}>{at > 0 ? <>{email.slice(0, at)}<wbr />{email.slice(at)}</> : email}</span>
             </a>
-            <button type="button" className="copy-email__btn" onClick={copy} aria-label={`Copy email address ${email}`}>
-                <span className="copy-email__icon" aria-hidden="true">
-                    {state === 'copied' ? <Check size={14} strokeWidth={1.75} /> : <Copy size={14} strokeWidth={1.5} />}
-                </span>
-                <span className="copy-email__states" aria-hidden="true">
-                    <span data-show={state === 'idle' ? '' : undefined}>Copy</span>
-                    <span data-show={state === 'copied' ? '' : undefined}>Copied</span>
-                    <span data-show={state === 'failed' ? '' : undefined}>Select it</span>
-                </span>
+            <button
+                type="button"
+                className={`copy-email__btn ${buttonClassName || 'copy-email__btn--default'}`}
+                onClick={copy}
+                data-cursor="Copy"
+                aria-label={`Copy email address ${email}`}
+            >
+                {FACES.map(([key, text, Icon]) => (
+                    <span key={key} className={`copy-email__face copy-email__face--${key}`} data-show={state === key ? '' : undefined} aria-hidden="true">
+                        {Icon ? <Icon size={14} strokeWidth={1.5} /> : null}
+                        {key === 'idle' ? label : text}
+                    </span>
+                ))}
             </button>
             <span className="sr-only" role="status" aria-live="polite">
                 {state === 'copied' ? 'Email address copied' : state === 'failed' ? 'Copy failed. The address is selected; press Control or Command C.' : ''}
@@ -89,6 +106,13 @@ function CopyEmail({ email = siteStatus.email, className = '' }) {
     )
 }
 
-CopyEmail.propTypes = { email: PropTypes.string, className: PropTypes.string }
+CopyEmail.propTypes = {
+    email: PropTypes.string,
+    className: PropTypes.string,
+    linkClassName: PropTypes.string,
+    labelClassName: PropTypes.string,
+    buttonClassName: PropTypes.string,
+    label: PropTypes.string,
+}
 
 export default CopyEmail

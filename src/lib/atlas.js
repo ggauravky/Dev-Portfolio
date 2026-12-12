@@ -48,6 +48,7 @@ export function projectItem(project) {
         stack: (project.techStack || []).slice(0, 3),
         categories: project.categories || [],
         image: preview && hasRealImage(project.image) ? preview.src : null,
+        thumb: preview && hasRealImage(project.image) ? thumbPath(`p:${project.slug}`) : null,
         href: `/projects/${project.slug}`,
         action: 'Open case study',
     }
@@ -75,6 +76,7 @@ export function noteItem(blog) {
         stack: [blog.category, blog.readTime].filter(Boolean),
         categories: [blog.category].filter(Boolean),
         image: noteImage(blog.image),
+        thumb: noteImage(blog.image) ? thumbPath(`n:${blog.slug}`) : null,
         href: `/blog/${blog.slug}`,
         action: 'Read the note',
     }
@@ -114,3 +116,13 @@ export function getAtlas() {
 
     return { collections, bridges }
 }
+
+/** The world shown first: Full stack when it has items (D-179). */
+export const defaultCat = (atlas) => (atlas.collections.some((c) => c.id === 'full') ? 'full' : atlas.collections[0]?.id)
+
+/**
+ * Small face for doorway marks and list rows (D-181): a 192x136 WebP cut by
+ * scripts/atlas-thumbs.mjs from the item's own image, so a 42-56px tile never
+ * downloads a 480px screenshot. Null when the item has no image.
+ */
+export const thumbPath = (key) => `/images/atlas/${key.replace(/[^a-z0-9-]+/gi, '-')}.webp`

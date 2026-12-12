@@ -93,69 +93,11 @@
   text-wrap: pretty;
 }
 
-/* The address breaks only before the "@" (a <wbr>); Copy follows it. */
+/* The email + copy pair is the shared CopyEmail (ui.css, D-181). */
 .cta__email {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
   margin-top: var(--space-2);
   font-size: 16px;
   line-height: 1.4;
-}
-.cta__email > .text-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  overflow-wrap: anywhere;
-}
-
-/* Copy: the secondary button's surface (D-167) at 32px, a 44px tap band.
-   Two faces share one box, so "Copied" never changes its width. */
-.cta__copy {
-  position: relative;
-  display: inline-grid;
-  height: 32px;
-  min-height: 0;
-  padding-inline: 12px;
-  border: 1px solid rgb(var(--rule-control));
-  border-radius: var(--radius-control);
-  background-color: rgb(var(--paper) / 0.02);
-  box-shadow: var(--edge-light);
-  color: rgb(var(--paper));
-  font: 500 13px/1 var(--font-sans);
-  transition:
-    border-color var(--dur-hover-out) var(--ease-enter),
-    scale var(--dur-spring) var(--ease-spring);
-}
-.cta__copy::after {
-  content: '';
-  position: absolute;
-  inset: -6px 0;
-}
-.cta__copy-face {
-  grid-area: 1 / 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: opacity var(--dur-fast) var(--ease-out), translate var(--dur-base) var(--ease-out);
-}
-.cta__copy-face--done { opacity: 0; translate: 0 4px; }
-.cta__copy[data-copied] .cta__copy-face:not(.cta__copy-face--done) { opacity: 0; translate: 0 -4px; }
-.cta__copy[data-copied] .cta__copy-face--done { opacity: 1; translate: 0 0; }
-
-.cta__copy:hover,
-.cta__copy:focus-visible {
-  border-color: rgb(var(--muted));
-  transition-duration: var(--dur-hover-in), var(--dur-spring);
-  transition-timing-function: var(--ease-out), var(--ease-spring);
-}
-.cta__copy:active {
-  scale: 0.97;
-  box-shadow: var(--edge-sunk);
-  transition-duration: var(--dur-press-in);
-  transition-timing-function: var(--ease-out);
 }
 
 /* The contact disc: the one lime fill in the footer (D-175). Magnetic pull

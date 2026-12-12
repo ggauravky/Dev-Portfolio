@@ -58,10 +58,13 @@
   min-height: 44px;
 }
 
-/* About facts */
+/* About facts. Each label sits on its value's first line (grid baseline
+   alignment, D-181), whatever height the value's control band has: plain
+   text, the 32px CopyEmail band or 44px link targets. No offsets. */
 .home-facts {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr);
+  align-items: baseline;
   gap: var(--space-2) var(--space-3);
   max-width: 62ch;
   margin-top: var(--space-4);
@@ -75,6 +78,14 @@
 }
 
 .home-facts dd { margin: 0; color: rgb(var(--paper)); }
+
+/* Phones: a 96px label column would leave the values ~170px, breaking the
+   address and the "Open to" list. Labels go above their values instead. */
+@media (max-width: 479px) {
+  .home-facts { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .home-facts dt { line-height: 1.5; }
+  .home-facts dt:not(:first-child) { margin-top: var(--space-2); }
+}
 
 .home-now {
   display: flex;
@@ -95,7 +106,6 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: -10px;
 }
 
 /* ── Selected work: a contents page ───────────────────────── */

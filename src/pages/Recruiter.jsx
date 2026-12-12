@@ -50,7 +50,7 @@ import { variantSrcSet } from '../lib/imageVariants'
 import Arch from '../components/Arch'
 import Reveal from '../components/Reveal'
 import RvIcon from '../components/recruiter/RvIcon'
-import { LiveDot } from '../components/ui'
+import { CopyEmail, LiveDot } from '../components/ui'
 import './Recruiter.css'
 
 const SHOT_WIDTHS = [480, 768, 1200]
@@ -160,29 +160,6 @@ function SwapIcon({ name, size = 16 }) {
 }
 
 SwapIcon.propTypes = { name: PropTypes.string.isRequired, size: PropTypes.number }
-
-/** A secondary button that copies `text`, confirming in place. */
-function CopyButton({ text, label, doneLabel = 'Copied', srLabel, className = '' }) {
-    const [state, run, announce] = useCopy(text, { done: `${doneLabel}` })
-    return (
-        <button type="button" className={`rv-btn rv-btn--secondary rv-btn--sm rv-copy ${className}`.trim()} data-state={state} onClick={run} aria-label={srLabel}>
-            <SwapIcon name="copy" size={14} />
-            <span className="rv-copy__label">
-                <span className="rv-copy__text rv-copy__text--idle">{label}</span>
-                <span className="rv-copy__text rv-copy__text--done" aria-hidden="true">{state === 'error' ? 'Try again' : doneLabel}</span>
-            </span>
-            <span className="sr-only" role="status" aria-live="polite">{announce}</span>
-        </button>
-    )
-}
-
-CopyButton.propTypes = {
-    text: PropTypes.string.isRequired,
-    label: PropTypes.string.isRequired,
-    doneLabel: PropTypes.string,
-    srLabel: PropTypes.string,
-    className: PropTypes.string,
-}
 
 /**
  * A disclosure body (D-162). Height, opacity and a short settle are one CSS
@@ -1014,8 +991,12 @@ function Recruiter() {
                                 <div>
                                     <dt>Email</dt>
                                     <dd className="rv-reach__email">
-                                        <RvLink href={`mailto:${RECRUITER_CONTACT.email}`} translate="no">{RECRUITER_CONTACT.email}</RvLink>
-                                        <CopyButton text={RECRUITER_CONTACT.email} label="Copy" doneLabel="Copied" srLabel="Copy email address" />
+                                        <CopyEmail
+                                            email={RECRUITER_CONTACT.email}
+                                            linkClassName="rv-link"
+                                            labelClassName="rv-link__label"
+                                            buttonClassName="rv-btn rv-btn--secondary rv-btn--sm"
+                                        />
                                     </dd>
                                 </div>
                                 <div>

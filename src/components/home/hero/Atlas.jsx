@@ -33,10 +33,13 @@ const countLabel = (c) => `${c.items.length} ${c.kind === 'note' ? (c.items.leng
  *  note's cover, so each item is recognisable; its number if the image fails. */
 function MarkFace({ item, n }) {
     const [broken, setBroken] = useState(false)
-    if (!item.image || broken) return <span className="mark-face mark-face--no">{pad2(n)}</span>
+    const src = item.thumb || item.image
+    if (!src || broken) return <span className="mark-face mark-face--no">{pad2(n)}</span>
+    // Small (192x136, scripts/atlas-thumbs.mjs) and on screen from the first
+    // paint, so eager; low priority so the preview image is fetched first.
     return (
         <span className="mark-face">
-            <img src={item.image} alt="" width="48" height="36" loading="lazy" decoding="async" onError={() => setBroken(true)} />
+            <img src={src} alt="" width="192" height="136" loading="eager" fetchpriority="low" decoding="async" onError={() => setBroken(true)} />
         </span>
     )
 }
@@ -117,7 +120,9 @@ function Preview({ item, collection, index }) {
         <article className="atlas-preview" key={item.key}>
             <div className={`atlas-preview__frame${image ? '' : ' atlas-preview__frame--plate'}`}>
                 {image ? (
-                    <img src={image} alt="" width="480" height="300" loading="lazy" decoding="async" onError={() => setBroken(true)} />
+                    // The largest image above the fold (the page's LCP on wide
+                    // screens), so it is fetched first (D-181).
+                    <img src={image} alt="" width="480" height="300" loading="eager" fetchpriority="high" decoding="async" onError={() => setBroken(true)} />
                 ) : (
                     <span className="atlas-preview__plate" aria-hidden="true">
                         <span className="atlas-preview__plate-no">{index >= 0 ? pad2(index + 1) : '↔'}</span>
@@ -140,9 +145,14 @@ function Preview({ item, collection, index }) {
 
 Preview.propTypes = { item: PropTypes.object, collection: PropTypes.object.isRequired, index: PropTypes.number }
 
-function Atlas({ atlas, cat, previewKey, onSelect, onPreview, hintMuted, marked }) {
+function Atlas({ atlas, cat, previewKey, onSelect, onPreview, hintMuted, marked, hint = true }) {
     const { collections, bridges } = atlas
     const intentRef = useRef(0)
+    // Switch animations run only once the reader has changed world, so React
+    // taking over the static shell's identical atlas replays nothing (D-181).
+    const firstCat = useRef(cat)
+    const movedRef = useRef(false)
+    if (cat !== firstCat.current || previewKey) movedRef.current = true
     const doorsRef = useRef(null)
     const current = collections.find((c) => c.id === cat) || collections[0]
     const pool = current ? [...current.items, ...(current.id === 'ai' || current.id === 'full' ? bridges : [])] : []
@@ -171,14 +181,14 @@ function Atlas({ atlas, cat, previewKey, onSelect, onPreview, hintMuted, marked 
     const showBridges = bridges.length > 0 && collections[0]?.id === 'ai' && collections[1]?.id === 'full'
 
     return (
-        <section className="atlas" id="atlas" data-cat={current.id} aria-labelledby="atlas-title">
+        <section className="atlas" id="atlas" data-cat={current.id} data-moved={movedRef.current ? '' : undefined} aria-labelledby="atlas-title">
             <header className="atlas__head">
                 <h2 id="atlas-title" className="atlas__fig">Fig. 1 — The work, mapped</h2>
                 <span className="atlas__credit">Curated, not generated</span>
             </header>
 
             <div className="atlas__map">
-                <PenNote variant="dip-down" arrowAfter className="atlas__hint" fine="pick a world." coarse="tap a world." muted={hintMuted} delay={900} />
+                {hint ? <PenNote variant="dip-down" arrowAfter className="atlas__hint" fine="pick a world." coarse="tap a world." muted={hintMuted} delay={900} /> : null}
                 <div ref={doorsRef} className="atlas__doors" style={{ '--doors': collections.length }}>
                     {collections.map((c) => (
                         <Door
@@ -287,6 +297,7 @@ Atlas.propTypes = {
     onPreview: PropTypes.func.isRequired,
     hintMuted: PropTypes.bool,
     marked: PropTypes.string,
+    hint: PropTypes.bool,
 }
 
 export default memo(Atlas)

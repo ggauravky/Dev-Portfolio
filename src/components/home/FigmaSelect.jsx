@@ -27,6 +27,7 @@ import { useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
 import { hasFinePointer, prefersReducedMotion } from '../../lib/motion'
 import './FigmaSelect.css'
+import { hintGeometry } from '../../lib/hintGeometry'
 
 const HIDE_DELAY = 90
 const GHOSTS = 2
@@ -152,6 +153,7 @@ function FigmaSelect({ children, className = '' }) {
 
         // ── Hint ────────────────────────────────────────────────────────────
         let hintShown = false
+        let hintSeen = false // scrolled into view at least once
         let hintObserver = null
         const coarse = !hasFinePointer()
 
@@ -160,51 +162,37 @@ function FigmaSelect({ children, className = '' }) {
             hint?.toggleAttribute('data-muted', on)
         }
 
+        // Geometry lives in src/lib/hintGeometry.js (D-181): label right of the
+        // heading's ink, arrow inside the box between label and a first-line
+        // word, so it can never cross the heading or the text. Re-run on every
+        // resize, font load and rewrap; null means "no room": hide, never clip.
         const layoutHint = () => {
             if (!hint) return false
-            const first = root.querySelector('[data-sel]')
             const heading = root.parentElement?.querySelector('h2')
-            if (!first || !heading) return false
+            if (!heading) return false
             const base = root.getBoundingClientRect()
-            const word = rectsOf(measured(first))[0]
-            if (!word) return false
+            const rel = (r) => ({ left: r.left - base.left, right: r.right - base.left, top: r.top - base.top, bottom: r.bottom - base.top })
             // The heading's ink, not its block: union of its text nodes' boxes.
             const range = document.createRange()
             const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
-            const head = { right: -Infinity, bottom: -Infinity }
+            let ink = null
             for (let n = walker.nextNode(); n; n = walker.nextNode()) {
                 if (!n.textContent.trim()) continue
                 range.selectNodeContents(n)
-                const r = range.getBoundingClientRect()
-                head.right = Math.max(head.right, r.right)
-                head.bottom = Math.max(head.bottom, r.bottom)
+                const r = rel(range.getBoundingClientRect())
+                ink = ink
+                    ? { left: Math.min(ink.left, r.left), right: Math.max(ink.right, r.right), top: Math.min(ink.top, r.top), bottom: Math.max(ink.bottom, r.bottom) }
+                    : r
             }
-            if (!Number.isFinite(head.right)) return false
-
-            // Tip just above the word; tail out to the right of the heading.
-            const tipX = word.left - base.left + Math.min(word.width * 0.55, 48)
-            const tipY = word.top - base.top - 6
-            const tailX = Math.max(tipX + 56, head.right - base.left + 28)
-            const tailY = Math.min(tipY - 30, head.bottom - base.top - 18)
-            const path = hint.querySelector('[data-hint-path]')
-            const head1 = hint.querySelector('[data-hint-head]')
-            // A loose hand-drawn curve: out to the left, then down onto the word.
-            const c1x = tailX - (tailX - tipX) * 0.55
-            const c1y = tailY - 10
-            const c2x = tipX + 6
-            const c2y = tipY - (tipY - tailY) * 0.7
-            path.setAttribute('d', `M ${tailX} ${tailY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${tipX} ${tipY}`)
-            // Arrowhead along the end tangent.
-            const a = Math.atan2(tipY - c2y, tipX - c2x)
-            const len = 8
-            const p1 = [tipX - len * Math.cos(a - 0.5), tipY - len * Math.sin(a - 0.5)]
-            const p2 = [tipX - len * Math.cos(a + 0.5), tipY - len * Math.sin(a + 0.5)]
-            head1.setAttribute('d', `M ${p1[0]} ${p1[1]} L ${tipX} ${tipY} L ${p2[0]} ${p2[1]}`)
+            const words = [...root.querySelectorAll('[data-sel]')].flatMap((el) => rectsOf(measured(el))).map(rel)
             const label = hint.querySelector('[data-hint-text]')
-            label.textContent = coarse ? 'tap to explore' : 'hover to explore'
-            label.style.transform = `translate(${Math.round(tailX + 6)}px, ${Math.round(tailY - 16)}px)`
-            // Never wider than the wrapper: drop the hint rather than clip it.
-            return tailX + 6 + label.offsetWidth <= base.width + 8
+            label.textContent = coarse ? 'tap to inspect' : 'hover to explore'
+            const g = hintGeometry({ width: base.width, heading: ink, words, label: { width: label.offsetWidth, height: label.offsetHeight } })
+            if (!g) return false
+            hint.querySelector('[data-hint-path]').setAttribute('d', g.path)
+            hint.querySelector('[data-hint-head]').setAttribute('d', g.head)
+            label.style.transform = `translate(${g.label.x}px, ${g.label.y}px)`
+            return true
         }
 
         const showHint = () => {
@@ -218,6 +206,7 @@ function FigmaSelect({ children, className = '' }) {
                 if (!entries.some((e) => e.isIntersecting)) return
                 hintObserver.disconnect()
                 hintObserver = null
+                hintSeen = true
                 document.fonts?.ready.then(showHint) ?? showHint()
             }, { threshold: 0.6 })
             hintObserver.observe(root)
@@ -283,11 +272,16 @@ function FigmaSelect({ children, className = '' }) {
 
         const relayout = () => {
             if (current && visible) place(true)
-            // Too narrow for the hint after a resize: step aside until it fits.
+            // Too narrow for the hint after a resize: step aside until it fits;
+            // one that never fitted gets its first chance when room appears.
             if (hintShown) hint.toggleAttribute('data-out', !layoutHint())
+            else if (hintSeen) showHint()
         }
         const ro = 'ResizeObserver' in window ? new ResizeObserver(relayout) : null
         ro?.observe(root)
+        // The heading can rewrap on its own (zoom, font swap): watch it too.
+        const headingEl = root.parentElement?.querySelector('h2')
+        if (headingEl) ro?.observe(headingEl)
         let alive = true
         document.fonts?.ready.then(() => { if (alive) relayout() })
         document.fonts?.addEventListener?.('loadingdone', relayout)

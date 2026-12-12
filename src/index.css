@@ -393,7 +393,18 @@ html[data-doc-hidden] [data-ambient] *::after {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.55; }
 }
-.live-dot { animation: dot-breathe var(--dur-breath) var(--ease-breath) infinite; }
+/* The dot itself (D-181): it used to rely on each placement to size it, and
+   the hero mast and Home's "Open to" never did, so it was invisible there. */
+.live-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%; /* design-allow: status dot */
+  background: rgb(var(--accent));
+  vertical-align: middle;
+  animation: dot-breathe var(--dur-breath) var(--ease-breath) infinite;
+}
 
 /* Toasts (react-hot-toast, rendered through ToastBar in App.jsx, D-148):
    they settle down from the top edge and lift away. */
@@ -415,7 +426,7 @@ html[data-doc-hidden] [data-ambient] *::after {
    no opacity keyframe). Fading them from 0 would drop the shell's copy as an
    LCP candidate and push LCP to React's copy, ~2 s later on a slow phone.
    Pages: rail → h1 → lede. Home (D-179): mast and eyebrow → h1 → identity →
-   lede → actions, ≈1 s in all. */
+   lede → actions, ≈1 s in all; the atlas rises beside them (D-181). */
 @media (prefers-reduced-motion: no-preference) {
   .intro :is(#home-shell, #route-shell) :is(.hh__mast, .hh__eyebrow, .pg-head__rail, .hh__identity, .hh__actions) {
     animation: enter-up var(--dur-enter) var(--ease-enter) both;
@@ -427,6 +438,9 @@ html[data-doc-hidden] [data-ambient] *::after {
   .intro #home-shell .hh__identity { animation-delay: calc(var(--stagger-tight) + var(--stagger)); }
   .intro :is(#home-shell, #route-shell) :is(.hh__lede, .pg-lede) { animation-delay: calc(var(--stagger-tight) + var(--stagger)); }
   .intro #home-shell .hh__actions { animation-delay: calc(var(--stagger-tight) + 2 * var(--stagger)); }
+  /* The atlas is in the shell too (D-181). Its preview image is the largest
+     thing above the fold on wide screens, so it rises without fading. */
+  .intro #home-shell .atlas { animation: enter-rise var(--dur-enter) var(--ease-enter) both; animation-delay: var(--stagger); }
 }
 @keyframes enter-up {
   from { opacity: 0; transform: translate3d(0, var(--enter-y), 0); }

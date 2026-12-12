@@ -5,21 +5,10 @@
 
 /* Contact (P5) on the shared .pg-* primitives (src/styles/page.css). */
 
+/* The address + copy pair is the shared CopyEmail (ui.css, D-181). */
 .ct-email {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--space-3);
   margin-top: var(--space-3);
   font-size: 18px;
-}
-
-.ct-email .text-link,
-.ct-email .btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  overflow-wrap: anywhere;
 }
 
 .ct-form {
