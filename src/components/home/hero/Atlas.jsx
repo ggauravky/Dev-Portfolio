@@ -26,6 +26,10 @@ import { pad2 } from '../../../lib/projects'
 import PenNote from './PenNote'
 
 const INTENT_MS = 120
+// Where the preview panel is shown; keep in step with Atlas.css.
+const PREVIEW_MEDIA = '(min-width: 768px) and (hover: hover) and (pointer: fine)'
+// A transparent 1x1 GIF: the <img> fallback where the panel is hidden.
+const NO_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
 
 const countLabel = (c) => `${c.items.length} ${c.kind === 'note' ? (c.items.length === 1 ? 'note' : 'notes') : (c.items.length === 1 ? 'work' : 'works')}`
 
@@ -35,11 +39,13 @@ function MarkFace({ item, n }) {
     const [broken, setBroken] = useState(false)
     const src = item.thumb || item.image
     if (!src || broken) return <span className="mark-face mark-face--no">{pad2(n)}</span>
-    // Small (192x136, scripts/atlas-thumbs.mjs) and on screen from the first
-    // paint, so eager; low priority so the preview image is fetched first.
+    // Small (192x136, scripts/atlas-thumbs.mjs). Lazy (D-182): on a desktop the
+    // doors are in view, so they load right after layout; on phones the doors'
+    // marks are display:none and the rows sit below the fold, so they no longer
+    // compete with the CSS and fonts for the first paint.
     return (
         <span className="mark-face">
-            <img src={src} alt="" width="192" height="136" loading="eager" fetchpriority="low" decoding="async" onError={() => setBroken(true)} />
+            <img src={src} alt="" width="192" height="136" loading="lazy" decoding="async" onError={() => setBroken(true)} />
         </span>
     )
 }
@@ -59,7 +65,6 @@ function Door({ collection, active, marked, onSelect, onPreview, onIntent, onKey
                 className="door__btn"
                 aria-pressed={active}
                 aria-controls="atlas-panel"
-                aria-label={`${collection.short}: ${collection.label}, ${countLabel(collection)}`}
                 onClick={() => onSelect(collection.id)}
                 onPointerEnter={(e) => { if (e.pointerType === 'mouse') onIntent(collection.id) }}
                 onPointerLeave={(e) => { if (e.pointerType === 'mouse') onIntent(null) }}
@@ -73,6 +78,8 @@ function Door({ collection, active, marked, onSelect, onPreview, onIntent, onKey
                         <path d="M101 11C84 2.5 35 1.5 15 12.5C-1.5 21.5 4 42 30 49C60 56.5 104 50 113.5 34C120 22 106 8.5 81 5" pathLength="1" />
                     </svg>
                 </span>
+                {/* The name is the visible text plus this (WCAG 2.5.3, D-182). */}
+                <span className="sr-only">: {collection.label},</span>
                 <span className="door__count">{countLabel(collection)}</span>
                 <span className="door__tick" aria-hidden="true" />
             </button>
@@ -120,9 +127,14 @@ function Preview({ item, collection, index }) {
         <article className="atlas-preview" key={item.key}>
             <div className={`atlas-preview__frame${image ? '' : ' atlas-preview__frame--plate'}`}>
                 {image ? (
-                    // The largest image above the fold (the page's LCP on wide
-                    // screens), so it is fetched first (D-181).
-                    <img src={image} alt="" width="480" height="300" loading="eager" fetchpriority="high" decoding="async" onError={() => setBroken(true)} />
+                    // The largest image above the fold on wide screens (their
+                    // LCP), so it is fetched first (D-181). The panel shows only
+                    // under PREVIEW_MEDIA (Atlas.css); elsewhere the empty data
+                    // image means no download at all (D-182).
+                    <picture>
+                        <source media={PREVIEW_MEDIA} srcSet={image} />
+                        <img src={NO_IMAGE} alt="" width="480" height="300" loading="eager" fetchpriority="high" decoding="async" onError={() => setBroken(true)} />
+                    </picture>
                 ) : (
                     <span className="atlas-preview__plate" aria-hidden="true">
                         <span className="atlas-preview__plate-no">{index >= 0 ? pad2(index + 1) : '↔'}</span>

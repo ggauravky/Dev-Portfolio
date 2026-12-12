@@ -3,6 +3,13 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Performance and Lighthouse pass (2026-12-12, D-182): on `main`, uncommitted, awaiting the owner's review
+- Lab only (Lighthouse 12.8.2, local production build with Vercel headers minus COOP, median of 3). No field data was available: the PageSpeed API quota was exhausted.
+- Home, mobile: Performance 72 → 74 (runs 62/76/74), LCP 4.2 → 3.0 s, FCP 2.9 → 2.5 s, SI 2.9 → 2.6 s, CLS 0, requests 57 → 44, bytes 628 → 589 KB; TBT about 460–700 ms (noisy, not improved). Desktop: 96 → 97, LCP 1.2 → 1.1 s.
+- Accessibility 100 (label-content-name-mismatch fixed), SEO 100. Best Practices 96 locally, because of the `/api/github-activity` 404, which only exists on Vercel. The deployed site already audits 100.
+- Gates: build (CSP hashes, seo-check with the new 64 KB document budget), test:ui 22, test:atlas 9, test:blog 15, test:chat 197, test:eggs/spring/number/warmup/github, check:design, test:seo:rendered (48 routes), git diff --check: all pass.
+- Not reached: mobile 95+. See D-182 for what is left (CSS volume, mount cost, obfuscation).
+
 ## UI stabilization, landing performance, responsive refinement (2026-12-12, D-181): on `main`, uncommitted, awaiting the owner's review
 - Boot: `src/lib/shellGate.js` (new) gates the mount on finite shell animations + fonts only; `src/main.jsx`, `src/boot.jsx` download in parallel and mark `boot:gate`/`boot:loaded`/`boot:render`.
 - Atlas in the static shell: `scripts/atlas-shell.js` (Vite plugin, dev + build), `src/components/home/hero/atlasShell.jsx`, `<!-- atlas-shell -->` in `index.html`; thumbnails `public/images/atlas/*.webp` from `scripts/atlas-thumbs.mjs` (in `npm run build`).

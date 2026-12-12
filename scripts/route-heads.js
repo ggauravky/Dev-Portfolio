@@ -31,6 +31,7 @@ import {
     staticSeo,
 } from '../src/lib/seo.js'
 import { allRouteSeo } from '../src/lib/seoRoutes.js'
+import { STATIC_SHELL_MARK, routeShellMarkup } from './route-shells.js'
 import { variantWidths } from '../src/lib/imageVariants.js'
 import { FRONTIS_SIZES, FRONTIS_WIDTHS, RANKED_PROJECTS, hasRealImage, hasUrl, projectSummary } from '../src/lib/projects.js'
 import { projectsData } from '../src/data/projectsData.js'
@@ -278,10 +279,12 @@ function routeContent(seo) {
 }
 
 /** Fallback for clients without JS: the route's heading, summary, own content and the main links. */
-function renderNoscript(seo) {
+function renderNoscript(seo, shellHasHeading = false) {
     const heading = seo.crumbs?.length ? seo.crumbs[seo.crumbs.length - 1].name : seo.title
+    // A baked route shell (D-182) already shows the page's h1 without JS.
+    const tag = shellHasHeading ? 'p' : 'h1'
     return '<noscript>'
-        + `<h1>${esc(heading)}</h1>`
+        + `<${tag}>${esc(heading)}</${tag}>`
         + `<p>${esc(seo.description)}</p>`
         + (seo.noindex ? '' : routeContent(seo))
         + `<ul>${NAV.map(([href, label]) => `<li><a href="${absoluteUrl(href)}">${label}</a></li>`).join('')}</ul>`
@@ -303,9 +306,13 @@ function removeDiv(html, open) {
     throw new Error(`route-heads: unbalanced ${open}`)
 }
 
-function routeDocument(baseHtml, seo) {
+function routeDocument(baseHtml, seo, route) {
     const head = baseHtml.replace(new RegExp(`${START}[\\s\\S]*?${END}`), renderHead(seo))
-    const body = head.replace(/<noscript>[\s\S]*?<\/noscript>/, renderNoscript(seo))
+    const shell = routeShellMarkup(route)
+    const body = head.replace(/<noscript>[\s\S]*?<\/noscript>/, () => renderNoscript(seo, /<h1[\s>]/.test(shell)))
+        // Inside #root, as the dev script puts it, so React's mount replaces it.
+        .replace(STATIC_SHELL_MARK, '')
+        .replace('<div id="root">', () => `<div id="root">${shell}`)
     return removeDiv(body, '<div id="home-shell">')
 }
 
@@ -337,9 +344,11 @@ export default function routeHeads() {
                 if (route === '/') continue
                 const file = path.join(outDir, route, 'index.html')
                 fs.mkdirSync(path.dirname(file), { recursive: true })
-                fs.writeFileSync(file, routeDocument(base, seo))
+                fs.writeFileSync(file, routeDocument(base, seo, route))
                 count += 1
             }
+            // Home needs no route shell: it has #home-shell (D-182).
+            fs.writeFileSync(indexPath, base.replace(STATIC_SHELL_MARK, ''))
             this.info?.(`route-heads: wrote ${count} route documents`)
         },
         // `vite preview` mirrors vercel.json: /about serves dist/about/index.html

@@ -219,9 +219,10 @@ function recruiterShell() {
     return `<main class="rv">${bar}<div class="rv-layout page-wrap">${nav}<div class="rv-body">${intro}</div></div></main>`
 }
 
-/** The inline script: picks the shell for this URL and paints it into #root. */
-function shellScript() {
-    const shells = {
+let SHELLS = null
+function allShells() {
+    if (SHELLS) return SHELLS
+    SHELLS = {
         index: projectsHeader(),
         // /blog?category=… or ?q=…: the page shows its controls and a filtered
         // list, so the shell paints only the header (no unfiltered rows to swap).
@@ -238,6 +239,26 @@ function shellScript() {
             ...getPublicBlogs().map((blog) => [`/blog/${blog.slug}`, articleHeader(blog)]),
         ]),
     }
+    return SHELLS
+}
+
+/**
+ * The static shell for one route (D-182), as the build bakes it into that
+ * route's own document: /projects, /projects/:slug, the static pages and the
+ * blog. '' when the route has none (Home has #home-shell instead).
+ * On /blog?category=… or ?q=… the pre-paint script in index.html adds
+ * html.blog-q, and the inline style there hides the shell's unfiltered archive.
+ */
+export function routeShellMarkup(pathname) {
+    const S = allShells()
+    const p = pathname.replace(/\/+$/, '')
+    const h = p === '/projects' ? S.index : (p.startsWith('/projects/') ? S.cases[p.slice(10)] : S.pages[p])
+    return h ? `<div class="App" id="route-shell"><div style="padding-top:var(--chrome-h)">${h}</div></div>` : ''
+}
+
+/** Dev only: one index.html serves every route, so a script picks the shell. */
+function shellScript() {
+    const shells = allShells()
     // `<` escaped so no string can close the script element.
     const data = JSON.stringify(shells).replace(/</g, '\\u003c')
     return '<script>(function(){'
@@ -251,9 +272,14 @@ function shellScript() {
         + '})()</script>'
 }
 
+// Build: route-heads replaces this with each route's own shell markup.
+export const STATIC_SHELL_MARK = '<!-- route-shell-static -->'
+
 export default function routeShells() {
+    let build = false
     return {
         name: 'route-shells',
+        configResolved(config) { build = config.command === 'build' },
         transformIndexHtml: {
             order: 'pre',
             handler(html) {
@@ -261,7 +287,10 @@ export default function routeShells() {
                 if (!html.includes(marker)) {
                     throw new Error('route-shells: index.html is missing the <!-- route-shells --> marker after #root')
                 }
-                return html.replace(marker, shellScript())
+                // D-182: every built route has its own document, so it carries
+                // only its own shell as plain HTML. The script with every
+                // route's shell (~110 KB) stays a dev-server convenience.
+                return html.replace(marker, build ? STATIC_SHELL_MARK : shellScript())
             },
         },
     }

@@ -73,9 +73,11 @@
     <!-- Home hero shell (P3): the hero is painted from this HTML before the app's JS
          runs, so mobile FCP/LCP don't wait for the bundles. It shows only on "/";
          React replaces it on mount. Keep it in sync with src/pages/Home.jsx (hero).
-         The same script sets html.intro, so the opening sequence plays on every load (D-146, D-147). -->
-    <script>(function(d){d.classList.toggle('route-home',location.pathname==='/');d.classList.add('intro')})(document.documentElement)</script>
-    <style>#home-shell{display:none}.route-home #home-shell{display:block;padding-top:var(--chrome-h)}</style>
+         The same script sets html.intro, so the opening sequence plays on every load (D-146, D-147),
+         and html.blog-q on a filtered /blog URL, whose static route shell then hides its
+         unfiltered archive (D-182: each built route carries its own shell as plain HTML). -->
+    <script>(function(d,l){d.classList.toggle('route-home',l.pathname==='/');d.classList.toggle('blog-q',/^\/blog\/?$/.test(l.pathname)&&/[?&](category|q)=/.test(l.search));d.classList.add('intro')})(document.documentElement,location)</script>
+    <style>#home-shell{display:none}.route-home #home-shell{display:block;padding-top:var(--chrome-h)}.blog-q #route-shell #archive{display:none}</style>
 
   </head>
   <body style="background-color: #0E0D0B; color: #9C978C;">

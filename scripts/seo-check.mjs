@@ -27,6 +27,9 @@ const SITE = 'https://ggauravky.vercel.app'
 const SHARE_IMAGE_MAX_BYTES = 5 * 1024 * 1024
 const SHARE_IMAGE_WARN_BYTES = 1024 * 1024
 const TITLE_MAX = 100
+// D-182 budget: a route document carries only its own head and shell (largest
+// ~31 KB). The old all-routes shell script made every document ~139 KB.
+const DOCUMENT_MAX_BYTES = 64 * 1024
 
 const errors = []
 const warnings = []
@@ -122,6 +125,10 @@ for (const loc of locs) {
     const file = route === '/' ? path.join(dist, 'index.html') : path.join(dist, route, 'index.html')
     if (!fs.existsSync(file)) { fail(route, `no prerendered document (${path.relative(root, file)})`); continue }
     const html = fs.readFileSync(file, 'utf8')
+    if (Buffer.byteLength(html) > DOCUMENT_MAX_BYTES) fail(route, `document is ${Buffer.byteLength(html)} bytes, over the ${DOCUMENT_MAX_BYTES}-byte budget (D-182)`)
+    if (html.includes('<!-- route-shell')) fail(route, 'route-shell marker left in the built document')
+    // The baked shell must open #root, so React's mount replaces it (else two h1s after JS).
+    if (html.includes('id="route-shell"') && !html.includes('<div id="root"><div class="App" id="route-shell">')) fail(route, 'route shell is not the first child of #root')
 
     const title = pick(html, /<title>([^<]*)<\/title>/)
     const description = pick(html, /<meta name="description" content="([^"]*)"/)
@@ -136,7 +143,7 @@ for (const loc of locs) {
     if (title) { if (seenTitles.has(title)) fail(route, `title duplicates ${seenTitles.get(title)}`); else seenTitles.set(title, route) }
     if (description) { if (seenDescriptions.has(description)) fail(route, `description duplicates ${seenDescriptions.get(description)}`); else seenDescriptions.set(description, route) }
 
-    // h1 count in the markup outside <script> (the route shells live in a script).
+    // h1 count in the markup outside <script> (the baked route shell carries it, D-182).
     const markup = html.replace(/<script\b[\s\S]*?<\/script>/g, '')
     const h1 = (markup.match(/<h1[\s>]/g) || []).length
     if (h1 !== 1) fail(route, `expected one <h1>, found ${h1}`)
