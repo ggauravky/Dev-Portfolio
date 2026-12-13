@@ -13,7 +13,7 @@ This document outlines completed milestones, current active development, and pla
 
 ---
 
-## ✅ Version 6.0.0 — Flagship Open Source Release (Completed)
+## ✅ Version 6.0.0 - Flagship Open Source Release (Completed)
 
 - [x] Streamlined, high-performance frontend architecture (Vite, React 18, Tailwind CSS, Framer Motion).
 - [x] Universal Command Center (`⌘K` Raycast-style search engine).
@@ -23,7 +23,7 @@ This document outlines completed milestones, current active development, and pla
 
 ---
 
-## 🚧 Version 6.1.0 — Performance & Monitoring (In Progress)
+## 🚧 Version 6.1.0 - Performance & Monitoring (In Progress)
 
 - [ ] Automated Lighthouse CI threshold enforcement ($>98$ performance budget).
 - [ ] Enhanced Web Vitals telemetry tracking via Sentry / Vercel Analytics.

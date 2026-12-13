@@ -28,7 +28,7 @@ const GENERAL = [
 // tail, and a long title that starts with its own product name ("Kanoon-Mate
 // AI Legal Assistance Platform") is called by that name.
 function projectName(title = '') {
-    const clean = title.replace(/\s*\([^)]*\)/g, '').split(/\s+[-–—]\s+/)[0].trim()
+    const clean = title.replace(/\s*\([^)]*\)/g, '').split(/\s+[-–-]\s+/)[0].trim()
     const first = clean.split(/\s+/)[0]
     if (clean.length > 24 && /^[A-Z][a-z]+-[A-Z][a-z]+$/.test(first)) return first
     return clean

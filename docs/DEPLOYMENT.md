@@ -52,11 +52,11 @@ CLOUDINARY_AVATAR_FOLDER=dev-portfolio/user-avatars
 
 ### Installation & Launch
 ```bash
-# Terminal 1 — Frontend
+# Terminal 1 - Frontend
 npm install
 npm run dev
 
-# Terminal 2 — Backend
+# Terminal 2 - Backend
 cd backend
 npm install
 npm run dev

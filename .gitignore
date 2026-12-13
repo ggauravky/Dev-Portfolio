@@ -70,7 +70,7 @@ exports/
 # The site serves only the optimised images already in public/images
 # (they stay tracked); originals belong outside the repo.
 # Note: core.ignorecase is on, so *.jpg/*.png patterns are avoided here
-# on purpose — they would also hide the site's own images.
+# on purpose - they would also hide the site's own images.
 *.mp4
 *.mov
 *.webm

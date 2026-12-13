@@ -162,4 +162,4 @@ if (failures.length) {
     failures.forEach((f) => console.error(`  - ${f}`))
     process.exit(1)
 }
-console.log(`verify-medium: ${slug} OK — 0 missing text, 0 missing images (${texts.length} fragments, ${expected.figures} images, ${expected.tables} tables, ${expected.references} references)`)
+console.log(`verify-medium: ${slug} OK - 0 missing text, 0 missing images (${texts.length} fragments, ${expected.figures} images, ${expected.tables} tables, ${expected.references} references)`)

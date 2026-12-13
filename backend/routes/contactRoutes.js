@@ -20,7 +20,7 @@ router.post(
   submitContact
 );
 
-// Private routes — require ADMIN_KEY header (x-admin-key)
+// Private routes - require ADMIN_KEY header (x-admin-key)
 router.get("/", requireAdminKey, getAllContacts);
 router.get("/stats", requireAdminKey, getContactStats);
 

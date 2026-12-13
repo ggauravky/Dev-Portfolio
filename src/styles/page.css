@@ -96,7 +96,7 @@
 
 /* Split headings (src/components/LineMask.jsx): every word clips itself, and
    all words on one rendered line share a delay, so lines rise one after
-   another — never characters. 280 ms + up to 3 × 80 ms = 520 ms, under 600. */
+   another - never characters. 280 ms + up to 3 × 80 ms = 520 ms, under 600. */
 .line-mask--split {
   overflow: visible;
   padding-bottom: 0;

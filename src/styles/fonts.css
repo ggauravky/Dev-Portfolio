@@ -1,5 +1,5 @@
 /*
- * Self-hosted fonts (redesign v2, Phase A). All SIL OFL 1.1 — licences in public/fonts/.
+ * Self-hosted fonts (redesign v2, Phase A). All SIL OFL 1.1 - licences in public/fonts/.
  * Latin subset only. Source: Fontsource 5.3.0 (@fontsource-variable/fraunces
  * "opsz" file = wght 100–900 + opsz 9–144, @fontsource-variable/geist,
  * @fontsource-variable/geist-mono). Fraunces picked from the P2 specimen (D-033);
@@ -38,7 +38,7 @@
 }
 
 /* "compiled." only (home hero): Fraunces Italic (OFL) pinned SOFT 0 / WONK 0
-   like the upright cut, opsz + wght kept, subset to c o m p i l e d . , — 6 KB. */
+   like the upright cut, opsz + wght kept, subset to c o m p i l e d . , - 6 KB. */
 @font-face {
   font-family: 'Fraunces';
   font-style: italic;
@@ -49,7 +49,7 @@
 }
 
 /* Handwritten notes (About hint, hero pen notes): Caveat (OFL) at weight 500,
-   lowercase and . , ' ’ / - ? ! only — 5.6 KB, fetched only when a note shows. */
+   lowercase and . , ' ’ / - ? ! only - 5.6 KB, fetched only when a note shows. */
 @font-face {
   font-family: 'Hint Hand';
   font-style: normal;

@@ -1,7 +1,15 @@
-# Redesign v2 — Progress
+# Redesign v2 - Progress
 
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
+
+## Universal social preview (2026-12-13, D-186)
+
+- Finalized Composition C with “Full-stack Developer · AI & Machine Learning” in Geist. Checked the full image, the 300px preview and the 160px centered square crop. The 1200×630 JPEG is `/og/portfolio-adb1ef24.jpg` (57,575 bytes), and the built copy matches it byte for byte. See D-187.
+- SEO checks cover public routes, aliases, archived notes and protected heads. Rendered checks compare all social tags and catch duplicate tags. The existing client canonical for the `/my-supports` alias now matches static HTML.
+- Local verification passed: complete production build, 63 static route documents, 62 rendered routes (`/admin` redirects), CSP and design checks, 197 chatbot tests and 90 other regressions. The largest route document is 31,634 bytes against the 64 KiB budget.
+- The public deployment answered HTTP 200 on the sampled pages for all seven social crawler user agents and still serves the previous share images. The new card is pending deployment.
+- The approved incremental Gemini run embedded 25 punctuation-only passages in one request and reused 321 passage vectors and 124 FAQ vectors. Index freshness passes at version `0d6cdb4039f6bb5d`. Offline retrieval probes retained the top result group and continued to retrieve each affected passage in 25 of 25 cases.
 
 ## Recruiter Shortcut as a handwritten invitation (2026-12-13, D-185): on `main`, uncommitted, awaiting the owner's review
 - `HeroActions.jsx` (recruiter link only), `PenNote.jsx` (`swoop-down` redrawn, new `drop-left`), `HomeHero.css` (recruiter rules), `index.html` shell. The Work Index, chatbot, pulse, atlas and navbar are untouched.
@@ -45,7 +53,7 @@ Update this file at the end of every session.
 
 ## Home hero, "Curiosity, compiled." + atlas (2026-12-12, D-179): on `main`, uncommitted, awaiting the owner's review
 - New: `src/components/home/hero/{HomeHero,Atlas}.{jsx,css}`, `hero/PenNote.jsx`, `hero/AxisHeadline.jsx` (moved from `HeroName.jsx`), `src/lib/atlas.js`, `scripts/atlas.test.mjs` (`npm run test:atlas`), `public/fonts/fraunces-italic-sub.woff2`; re-cut `public/fonts/hint-hand.woff2` (face moved to `fonts.css`). Removed: `HeroLive.jsx`, `NeuralField.jsx`, `usePointerParallax.js`, old hero CSS. Static shell (`index.html`) and its intro animation selectors (`index.css`) rewritten for the new hero.
-- Verified (browser pane, Vite dev + preview build): 320/375 (touch), 1024×768, 1280×720, 1440×900, 1920×1080 — no horizontal overflow; CTA row clear of the Ask pill at 375×812 (≈38px), 1280×720 (25px), 1440×900; tap selects without navigating; hover phrase → pen loop on the doorway; arrow keys between doorways, Tab into the list, focus previews; no console errors. `check:design`, `test:atlas` (5), `test:blog` (15), `npm run build` (CSP + SEO checks) and `git diff --check` pass.
+- Verified (browser pane, Vite dev + preview build): 320/375 (touch), 1024×768, 1280×720, 1440×900, 1920×1080 - no horizontal overflow; CTA row clear of the Ask pill at 375×812 (≈38px), 1280×720 (25px), 1440×900; tap selects without navigating; hover phrase → pen loop on the doorway; arrow keys between doorways, Tab into the list, focus previews; no console errors. `check:design`, `test:atlas` (5), `test:blog` (15), `npm run build` (CSP + SEO checks) and `git diff --check` pass.
 - Not verified: 390/430/768 individually, landscape phones, 200% zoom, reduced-motion emulation, Lighthouse mobile score, Safari/Firefox, `test:seo:rendered`. `scripts/launch-video/record.mjs` still targets the old hero classes (marketing tool, not updated).
 
 ## Floating UI safe-area contract (2026-12-12, D-178): on `main`, uncommitted, awaiting the owner's review
@@ -172,7 +180,7 @@ Update this file at the end of every session.
 - **Open:** the first open in a fresh profile spends about 75 ms on the GPU thread compiling shaders (5–6 dropped frames). Keyboard focus on the trigger no longer auto-opens the menu (Enter/click does). `MotionConfig` in `App.jsx` is now framer's only use.
 
 ## Current state (2026-11-13)
-**P6 — Polish & QA is built, uncommitted, awaiting the owner's review. With it the redesign is complete** (P5 `b1c745b` is committed).
+**P6 - Polish & QA is built, uncommitted, awaiting the owner's review. With it the redesign is complete** (P5 `b1c745b` is committed).
 - Every route is on v2: Privacy/Terms/Refund share `LegalPage` (D-066); Updates, BookNow, Support, PaymentSuccess and My activity (+ both account dialogs) are rebuilt on the page primitives, logic untouched (D-070); offline page, error boundary and network banner too (D-073).
 - New: v2 favicon set and `og-image.jpg` (D-067), scroll restoration (D-068), route skeleton and empty states (D-069), focus parity for hover-only effects.
 - Cleanup: legacy Tailwind aliases, font aliases, ~400 lines of unused CSS, 5 legacy components and 7 unused deps deleted (D-071, D-072). `check:design --all`: **0** repo-wide.
@@ -233,7 +241,7 @@ Only `/contact`, plus two opt-in kit props (D-078–D-082).
 Meta, data and structure only; no visual or layout change. Report: `docs/SEO_AUDIT.md`.
 - `src/lib/seo.js` is the one source for every route's title, description, canonical, OG/Twitter and JSON-LD `@graph`; `useSEO` reads it on the client and `scripts/route-heads.js` prerenders it into `dist/<route>/index.html` (60 routes + Home). `vercel.json` rewrites each route to its own file, so unknown slugs return a real 404.
 - Removed the dead `/api/ai/chat` function (500 since `0d4b615`); `openapi.json`, `mcp.json`, `llms.txt`, `llms-full.txt` corrected from the repo data.
-- **Freshness:** SEO/structured-data files (llms.txt, llms-full.txt, sitemap.xml, JSON-LD project data) must be reviewed whenever a project, journey entry, or blog post is added/changed — they are hand-written summaries, not auto-generated, so they drift out of sync silently.
+- **Freshness:** SEO/structured-data files (llms.txt, llms-full.txt, sitemap.xml, JSON-LD project data) must be reviewed whenever a project, journey entry, or blog post is added/changed - they are hand-written summaries, not auto-generated, so they drift out of sync silently.
 - **Lighthouse (13.4.1, `vite preview`, median of 3, alternating with `main`):** mobile Perf 94–98 (main 94–98), desktop 100 on all 6 routes; A11y 100, SEO 100, CLS 0 on both. `/projects/smartmess` mobile LCP 2.7 s on both builds (pre-existing).
 - Gates: `npm run build` ✓, `test:blog` 14/14 ✓, `check:design --all` 0 ✓, `git diff --check` ✓.
 
@@ -615,7 +623,7 @@ Second-opinion audit with the `unslop` skill: `docs/UNSLOP_AUDIT.md` (audited `m
 - **Screenshots:** `docs/audit/unslop/home/{before,after}-{1440,390}-{fold.png,full.jpg}`, `docs/audit/unslop/chat/after-*`.
 
 ### Unslop Home self-critique ("would a stranger think this is AI-made?")
-1. **"— email or WhatsApp."** An em dash in short UI copy is a ChatGPT tell. Resolved: "…, by email or WhatsApp."
+1. **"- email or WhatsApp."** An em dash in short UI copy is a ChatGPT tell. Resolved: "…, by email or WhatsApp."
 2. **Truncated "production-ready…" blurbs** were the most generated-sounding text on the page. Resolved: plain one-sentence summaries from existing facts.
 3. **A centred chat start with a chip cloud is the ChatGPT screen.** Resolved: left-aligned title, ruled list, 4px box.
 4. **Two pills at the bottom read as a SaaS widget.** Resolved: one pill.
@@ -642,7 +650,7 @@ Page 2 of 7 (`docs/UNSLOP_AUDIT.md` P-1–P-4).
 ## Unslop polish: case study (2026-11-23, branch `fix/unslop-polish`, uncommitted, D-117)
 Page 3 of 7 (`docs/UNSLOP_AUDIT.md` C-1–C-3), checked on `/projects/smartmess` and across all 25 case studies with an image.
 - **C-1, wider than audited:** every frontispiece is a full desktop capture, so the tall arch crop showed the browser tab bar and the Windows taskbar, and often half a headline ("our / s Food", "d your next / peat."). The image now scales 1.16 (a transform), biased upward to trim the chrome. `FRONTIS_FOCUS` in `src/lib/projects.js` points 8 projects' horizontal crop at product UI (SmartMess phone, DishDash photo, ShopEase photo, TrueCert snapshot list…). Contact sheets: `docs/audit/unslop/case-study/{before,after}-frontis-all.png`.
-- **C-2:** `LeadList` uses one row recipe per list. If every item is "Lead — detail", leads are paper and details muted. If only some are (116 of 208 items in the data have no lead), every item is one plain paper sentence. Both lists use the same number column ("What I learned" was an unnumbered list with a left rule).
+- **C-2:** `LeadList` uses one row recipe per list. If every item is "Lead - detail", leads are paper and details muted. If only some are (116 of 208 items in the data have no lead), every item is one plain paper sentence. Both lists use the same number column ("What I learned" was an unnumbered list with a left rule).
 - **C-3:** details are capitalised at render; the data is untouched.
 - **Self-critique fix:** the six case-study ledes (and their static route shells, `scripts/route-shells.js`) use the approved `projectSummary()` instead of the "Comprehensive… / production-ready…" description. Other projects keep their description.
 - **Gates:** build ✓ · `test:blog` 14/14 ✓ · `check:design --all` 0 ✓ · `git diff --check` ✓.
@@ -707,7 +715,7 @@ Page 6 of 7 (`docs/UNSLOP_AUDIT.md` B-1, B-2, B-3; B-4, the "Uber … Works" tit
 3. **Text baked into the cover.** Resolved (diagram labels only).
 4. **Still open, content (owner's call):**
    - B-4: the "…Apps like Uber, Lyft Works at Scale" title grammar.
-   - The MCP subtitle's em dash ("workflows — explained simply").
+   - The MCP subtitle's em dash ("workflows - explained simply").
    - The Uber excerpt's "Learn how…" marketing tone.
 
 ## Unslop polish: Contact + form fields (2026-11-23, branch `fix/unslop-polish`, uncommitted, D-121)
@@ -824,17 +832,17 @@ A separate Remotion project, `launch-video/` (own `package.json`, nothing import
 3. Earlier: owner answers the ⚠ copy rows (P3–P6); re-run Lighthouse on the live site after deploy.
 
 ## Checklist
-- [x] Phase 0 — Recon & audit (`REPO_MAP.md`, `AUDIT.md`, screenshots)
-- [x] Phase 1 — Design direction (`DESIGN.md`, A — Monograph)
-- [x] Phase 2 — Plan (`PLAN.md`, `PROGRESS.md`, `DECISIONS.md`, CLAUDE.md section)
-- [x] A — Foundations (tokens, self-hosted fonts, scales, focus/selection/scrollbar, skip link, `check:design`)
-- [x] B — Core components (ui kit, nav without Sign-in, footer, Cmd+K, auth dialog). Partly superseded by P2.
+- [x] Phase 0 - Recon & audit (`REPO_MAP.md`, `AUDIT.md`, screenshots)
+- [x] Phase 1 - Design direction (`DESIGN.md`, A - Monograph)
+- [x] Phase 2 - Plan (`PLAN.md`, `PROGRESS.md`, `DECISIONS.md`, CLAUDE.md section)
+- [x] A - Foundations (tokens, self-hosted fonts, scales, focus/selection/scrollbar, skip link, `check:design`)
+- [x] B - Core components (ui kit, nav without Sign-in, footer, Cmd+K, auth dialog). Partly superseded by P2.
 - [x] Signature-layer revision of DESIGN/PLAN (owner review, D-026)
-- [x] P2 — System: type specimen, motion, dock, cursor, buttons/inputs, preloader, route wipe, reveal fix (`529650f`)
-- [x] P3 — Home end to end + colophon footer (`45150a9`)
-- [x] P4 — Projects index + case studies (`dec113f`)
-- [x] P5 — About, Skills, Journey, Services, Blog, Contact, 404 (`b1c745b`)
-- [x] P6 — Polish & QA (OG image, icons, remaining pages, cleanup, sweep, cross-browser) (uncommitted, awaiting review)
+- [x] P2 - System: type specimen, motion, dock, cursor, buttons/inputs, preloader, route wipe, reveal fix (`529650f`)
+- [x] P3 - Home end to end + colophon footer (`45150a9`)
+- [x] P4 - Projects index + case studies (`dec113f`)
+- [x] P5 - About, Skills, Journey, Services, Blog, Contact, 404 (`b1c745b`)
+- [x] P6 - Polish & QA (OG image, icons, remaining pages, cleanup, sweep, cross-browser) (uncommitted, awaiting review)
 
 ## Lighthouse log (mobile, median of 3)
 | Phase | Perf | A11y | BP | SEO | LCP | TBT |
@@ -868,7 +876,7 @@ A separate Remotion project, `launch-video/` (own `package.json`, nothing import
 | **P6 `/blog`** | **95** | 100 | 100 | 100 | 2.7 s | 39 ms |
 | **P6 `/blog/what-is-mcp`** | **98** | 100 | 100 | 100 | 2.1 s | 100 ms |
 | **P6 `/contact`** | **99** | 100 | 100 | 100 | 2.0 s | 39 ms |
-| **Journey redesign `/journey`** (median of 3) | **99** | 100 | — | — | 2.0 s | 60 ms |
+| **Journey redesign `/journey`** (median of 3) | **99** | 100 | - | - | 2.0 s | 60 ms |
 | **Chat P-chat-3 `/`** branch vs main, mobile median of 5 | 82 vs 83 | 100 | 96 | 100 | 2.2 s vs 2.1 s | 632 vs 591 ms |
 | **Chat P-chat-3 `/projects`** branch vs main | 88 vs 86 | 100 | 96 | 100 | 2.2 s vs 2.1 s | 379 vs 487 ms |
 | **Chat P-chat-3 `/contact`** branch vs main | 85 vs 86 | 100 | 96 | 100 | 2.2 s vs 2.2 s | 528 vs 474 ms |
@@ -877,7 +885,7 @@ A separate Remotion project, `launch-video/` (own `package.json`, nothing import
 ¹ Runs 1–2 were CPU-contended (TBT > 2 s, Perf 36) so 5 more were taken; runs: 36, 36, 54, 55, 55, 47, 53, 56. Render-blocking savings fell 751 → 300 ms and CLS 0.023 → 0.002. FCP is still ≈ 4.3 s, set by the JS-rendered splash/hero (fixed in C/D1/E, not fonts).
 ² Runs 62, 64, 65; FCP 4.2 s, CLS 0.004. Gain is mostly the nav dropping framer-motion `layoutId` and the scroll listener. Desktop after B: 97 (LCP 1.0 s).
 Desktop (median of 3): before 93 (LCP 1.4 s), after 96 (LCP 1.0 s). BP 96 locally on both sides (not 100 as on live); not caused by A.
-³ Runs 62, 63, 65, 64, 64 (an earlier CPU-contended set of 3 gave 34/61/49 and was discarded). FCP 3.8 s, CLS 0. Target ≥ 70 missed: LCP is the old Home hero (P3). Without the preloader: 62, 61, 63 — it costs nothing (D-039). Desktop (median of 3): 94 (runs 94, 71 contended, 96; LCP 1.2 s).
+³ Runs 62, 63, 65, 64, 64 (an earlier CPU-contended set of 3 gave 34/61/49 and was discarded). FCP 3.8 s, CLS 0. Target ≥ 70 missed: LCP is the old Home hero (P3). Without the preloader: 62, 61, 63 - it costs nothing (D-039). Desktop (median of 3): 94 (runs 94, 71 contended, 96; LCP 1.2 s).
 ⁴ Runs 98, 97, 97 (TBT 80/110/130 ms); FCP 1.7 s, CLS 0, 0 rAF calls at idle. Desktop: 100 ×3 (LCP 0.5 s). Path there: 46 → 66 (portrait eager, one word per line, so the font swap has no CLS) → 74 (static hero shell + boot after paint) → 87 (boot waits for the hero's fonts and image) → 92–97 (icons no longer fetch the 406 KB `favicon.svg` before LCP; TBT still 180–330 ms) → 97–98 (first render in `startTransition`, so React time-slices it; TBT ≤ 130 ms). BP 96 is the same local-only gap as before.
 
 ⁵ Runs 68, 68, 69; CLS 0. **Target ≥ 90 missed because of the P2 preloader, not P4:** the mobile LCP element is `.preloader__name` (Lighthouse is always a first visit, and the preloader is skipped only on "/"). `/about` (untouched in P4) scores 55 for the same reason. The case study passes because its lede is larger than the preloader text. Desktop: `/projects` 99 (runs 94, 99, 99), case study 95 (94, 99, 95). A11y 100, SEO 100 everywhere; BP 96 is the known local-only gap. Owner chose to drop it (D-055, ⁶).

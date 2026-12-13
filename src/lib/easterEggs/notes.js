@@ -37,7 +37,7 @@ export const CHAT_NOTE = [
 /** The 404 letter: a small place to come back to. */
 export const FOUND_NOTE = {
     eyebrow: 'Some things aren’t meant to be found by everyone.',
-    title: '200 — Home found.',
+    title: '200 - Home found.',
     subtitle: 'Funny how getting lost sometimes leads you exactly where you belong.',
     paragraphs: [
         { text: 'The rest of this website is about who I’m becoming. This little corner is about the person who makes me happy to be who I already am.' },

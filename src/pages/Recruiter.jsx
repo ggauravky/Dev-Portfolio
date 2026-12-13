@@ -58,7 +58,7 @@ const SEO = staticSeo('/recruiter')
 const pad = (n) => String(n).padStart(2, '0')
 const SECTION_NO = Object.fromEntries(RECRUITER_SECTIONS.map((s, i) => [s.id, pad(i + 1)]))
 const SHARE_URL = 'https://ggauravky.vercel.app/recruiter'
-const SHARE_TITLE = 'Gaurav Kumar Yadav — Recruiter view'
+const SHARE_TITLE = 'Gaurav Kumar Yadav - Recruiter view'
 // Achievements shown before "Show all" on a phone.
 const MOBILE_ACHIEVEMENTS = 4
 

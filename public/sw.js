@@ -1,5 +1,5 @@
 // ============================================================
-// Gaurav Kumar Yadav Portfolio — Production Service Worker
+// Gaurav Kumar Yadav Portfolio - Production Service Worker
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // ============================================================
 

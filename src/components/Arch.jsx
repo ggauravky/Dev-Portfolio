@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// S3 — the Lucknow arch (DESIGN.md "Signature layer"). A cusped, pointed Awadhi
+// S3 - the Lucknow arch (DESIGN.md "Signature layer"). A cusped, pointed Awadhi
 // arch: three foils a side meeting at a pointed crown, on straight jambs. One SVG
 // clipPath in objectBoundingBox units, so it fits any box; the hairline outline
 // is the same path drawn 8px outside the masked image.

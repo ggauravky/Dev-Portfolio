@@ -1,10 +1,10 @@
-# Redesign v2 — Build plan
+# Redesign v2 - Build plan
 
 > Approved 2026-11-12 (Phase 2). Branch `redesign/v2`. One phase per session; track status in `docs/PROGRESS.md`, decisions in `docs/DECISIONS.md`.
 
 
 ## Context
-Phase 0 (`docs/REPO_MAP.md`, `docs/AUDIT.md`) and Phase 1 (`docs/DESIGN.md`, direction **A — Monograph**) are done. This plan splits the build into one-session phases, each with files, acceptance criteria, risks and rollback. The goals are mobile Lighthouse Performance ≥ 90 (baseline 38) and removing the "AI-look" tells. Data, URLs, SEO and hosting stay as they are.
+Phase 0 (`docs/REPO_MAP.md`, `docs/AUDIT.md`) and Phase 1 (`docs/DESIGN.md`, direction **A - Monograph**) are done. This plan splits the build into one-session phases, each with files, acceptance criteria, risks and rollback. The goals are mobile Lighthouse Performance ≥ 90 (baseline 38) and removing the "AI-look" tells. Data, URLs, SEO and hosting stay as they are.
 
 **User decisions (2026-11-12):**
 - Sign-in leaves the main nav.
@@ -24,7 +24,7 @@ Phase 0 (`docs/REPO_MAP.md`, `docs/AUDIT.md`) and Phase 1 (`docs/DESIGN.md`, dir
 4. Screenshots: run `.gitignore` → `docs/audit/**/*.png`, then convert the 52 `*-fold.png` first-viewport shots to WebP (q≈70, using the `sharp` already in devDeps, via a one-off script in the scratchpad) and commit those as the "before" set, about 1.6 MB. The full-page PNGs stay local only. **Recommendation:** compress the fold shots and ignore the rest, because 119 MB of PNGs would bloat clone size forever.
 
 ## Decisions log seed (`docs/DECISIONS.md`)
-- D-001: Direction A — Monograph.
+- D-001: Direction A - Monograph.
 - D-002: Sign-in moves out of the nav. It stays in the footer, the signed-in avatar menu, and the existing inline triggers in BookNow, Support, ActivityTimeline and SupportButton.
 - D-003: Quiet motion. No cursor effects, no magnetic buttons, no scroll reveals.
 - D-004: No Lenis or GSAP. Native scroll and CSS cover the motion language.
@@ -102,7 +102,7 @@ After the owner's review of Phase B, the old C, D1–D9, E, F and G phases are r
 5. **Self-critique:** list 5 reasons a stranger might think the result is templated or AI-made, and fix them. For each signature move used, say why it is specific to Gaurav and not copyable.
 6. Update `docs/PROGRESS.md` and `docs/DECISIONS.md`, commit after the owner approves, then tell the owner to /clear.
 
-### P2 — System
+### P2 - System
 - **Type:** dev-only `/dev/type-specimen` → the owner picks with AskUserQuestion → self-host the picked fonts and drop the losers. Add the Devanagari face.
 - **Tokens:** update to the new type, add the motion tokens, and the grain overlay (S8).
 - **Motion:** `src/lib/motion.js` holds the durations, easing and springs. Add a global reduced-motion kill switch.
@@ -117,23 +117,23 @@ After the owner's review of Phase B, the old C, D1–D9, E, F and G phases are r
 - **Risks:** many pages lose the old nav at once, but they still render because the dock is global. Framer in the entry chunk is limited by lazy features.
 - **Rollback:** revert the phase commit.
 
-### P3 — Home, end to end
+### P3 - Home, end to end
 - **Sections:** hero (S2 name, S6), about, selected-work index (uses the `featured` flag, not hard-coded slugs), skills, notebook, journey teaser, contact, plus the S4 colophon footer (site-wide).
 - **Portrait:** in the S3 arch mask.
 - **Delete:** `NeuralNetworkCanvas`, every gradient and glow on Home, the pill, the badge, the marquee, the ring and the filler stats.
 - **Owner fills in:** the `siteStatus` values.
 - **Accept:** mobile Performance ≥ 90, TBT < 200 ms, no rAF loop at idle.
 
-### P4 — Projects
+### P4 - Projects
 - The S7 index, the case-study template, and the top 5–6 case studies (problem, role, stack, decisions, outcome, links), using facts from `projectsData.js` only.
 - **The owner confirms the list:** proposed `smartmess`, `rag-ai-teaching-assistant`, `kanoon-mate`, `smart-lms`, `insightaudio` and `real-time-chat-app`.
 - The other projects use the same template with partial data. Case studies stay on `/projects/:slug` (D-009).
 
-### P5 — Remaining pages
+### P5 - Remaining pages
 - About, Skills, Journey (may split into P5a/b), Services and `ServiceDetail` (fix the clipped "Razorpay"), Blog and BlogPost (reading progress, TOC, code styling), Contact and 404.
 - Sign-in stays as decided in D-002.
 
-### P6 — Polish and QA
+### P6 - Polish and QA
 - Performance, a11y, SEO and the OG image (`public/og-image.jpg` is referenced but missing today; build it with the S2 name).
 - The 390/768/1024/1440 sweep and cross-browser checks (Chromium, Firefox, WebKit).
 - Scroll restoration, skeletons and empty states.

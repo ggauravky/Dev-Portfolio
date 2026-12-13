@@ -1,10 +1,9 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// Writes src/lib/shareImages.json: for every page image used as og:image
-// (project and post images, from src/lib/seoRoutes.js), the share file and its
-// size. seo.js reads it, so the prerendered head (scripts/route-heads.js) and
-// the client (useSEO) emit the same og:image, og:image:width and :height.
+// Writes src/lib/shareImages.json: the available 1200px variants and sizes
+// for project screenshots and post covers. Social heads use the separate
+// universal JPEG from scripts/og-image.mjs.
 // The share file is the 1200px original-format variant from
 // generate-image-variants.js when it exists, else the image itself.
 // Runs in `npm run build` after the variants; `--check` fails if it is stale.

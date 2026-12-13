@@ -8,7 +8,7 @@
 
 @import './styles/fonts.css';
 
-/* Fingerprint: identity marker — do not remove.
+/* Fingerprint: identity marker - do not remove.
    Origin: https://github.com/ggauravky/Dev-Portfolio | Author: Gaurav Kumar Yadav */
 :root {
   --_cp: 'ggauravky-2026-all-rights-reserved';
@@ -18,7 +18,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* === DESIGN TOKENS (v2 Monograph — docs/DESIGN.md) ===
+/* === DESIGN TOKENS (v2 Monograph - docs/DESIGN.md) ===
    Colours are RGB channels so Tailwind opacity modifiers work (`bg-ink/80`).
    In raw CSS use rgb(var(--ink)). Accent's one job: "live / current", < 5% of a screen. */
 :root {
@@ -27,12 +27,12 @@
   --rule: 42 40 36;         /* #2A2824 1px hairlines */
   --paper: 237 234 227;     /* #EDEAE3 primary text */
   --muted: 156 151 140;     /* #9C978C secondary text */
-  --accent: 198 244 50;     /* #C6F432 live / current — 15.16:1 on ink (DESIGN.md "Where lime is / isn't allowed") */
-  --accent-contrast-text: 14 13 11; /* #0E0D0B ink — text on an accent fill, 15.16:1 */
+  --accent: 198 244 50;     /* #C6F432 live / current - 15.16:1 on ink (DESIGN.md "Where lime is / isn't allowed") */
+  --accent-contrast-text: 14 13 11; /* #0E0D0B ink - text on an accent fill, 15.16:1 */
   --danger: 248 113 113;      /* #F87171 field error hairline and toast error icon (D-148 tokenized) */
   --danger-text: 252 165 165; /* #FCA5A5 error message text on ink */
   --rose: 227 163 173;        /* #E3A3AD hidden notes only (D-164): the heart cursor and the 404 note, 8.5:1 on ink */
-  --accent-muted: 78 94 25; /* #4E5E19 accent at 35% over ink — tracks and the resting primary-CTA outline, never text */
+  --accent-muted: 78 94 25; /* #4E5E19 accent at 35% over ink - tracks and the resting primary-CTA outline, never text */
 
   --font-serif: 'Fraunces', 'Fraunces Fallback', Georgia, serif;
   --font-sans: 'Geist', 'Geist Fallback', Arial, sans-serif;
@@ -48,7 +48,7 @@
   --leading-body: 1.6;
   --text-small: 0.875rem; /* 14 */
 
-  /* Spacing — 8px base (4 only inside controls) */
+  /* Spacing - 8px base (4 only inside controls) */
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -63,7 +63,7 @@
   --radius-control: 4px;
   --radius-dialog: 8px;
 
-  /* Motion — mirrors src/lib/motion.js (D-030). Transform/opacity only. */
+  /* Motion - mirrors src/lib/motion.js (D-030). Transform/opacity only. */
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --dur-fast: 160ms;
   --dur-base: 280ms;
@@ -168,7 +168,7 @@ body::after {
   background-size: 160px 160px;
 }
 
-/* === REDUCED MOTION — global kill switch ===
+/* === REDUCED MOTION - global kill switch ===
    Collapses every CSS animation and transition site-wide; JS motion checks
    useReducedMotion() / prefersReducedMotion() from src/lib/motion.js, and
    framer-motion follows <MotionConfig reducedMotion="user"> in App.jsx. */
@@ -335,7 +335,7 @@ img, video, iframe {
 }
 
 
-/* ── Motion (D-146, slowed in D-147) — mirrors MOTION / EASE_ENTER / STAGGER /
+/* ── Motion (D-146, slowed in D-147) - mirrors MOTION / EASE_ENTER / STAGGER /
    ENTER_Y / REVEAL_Y in src/lib/motion.js; keep both in sync.
    Arrivals are long and decelerate; exits are short. UI feedback (hover, press,
    menus) keeps --dur-fast/--dur-base and --ease-out. Transform/opacity only. */
@@ -351,7 +351,7 @@ img, video, iframe {
   --stagger: 80ms;
   --stagger-tight: 40ms;
 
-  /* Interaction states (D-148) — mirrors INTERACT / AMBIENT in src/lib/motion.js.
+  /* Interaction states (D-148) - mirrors INTERACT / AMBIENT in src/lib/motion.js.
      Base rules carry the -out transition, :hover/:focus-visible the -in one. */
   --dur-hover-in: 320ms;
   --dur-hover-out: 480ms;
@@ -360,7 +360,7 @@ img, video, iframe {
   --dur-breath: 4800ms;
   --ease-breath: cubic-bezier(.45, 0, .55, 1); /* symmetric, for loops that breathe */
 
-  /* Motion V2 (D-163) — mirrors SPRING_CSS / SPRING_DURATION / ANTICIPATE_CSS.
+  /* Motion V2 (D-163) - mirrors SPRING_CSS / SPRING_DURATION / ANTICIPATE_CSS.
      Spring: arrivals at a place (indicators, selected marks, press release).
      Anticipate: small directional marks on hover-in only. */
   --ease-spring: cubic-bezier(.34, 1.3, .64, 1);
@@ -489,7 +489,7 @@ html.vt-page::view-transition-new(root) {
   }
 }
 
-/* ── Reveal (src/components/Reveal.jsx) — DESIGN.md "Reveal rules" ──
+/* ── Reveal (src/components/Reveal.jsx) - DESIGN.md "Reveal rules" ──
    Content is visible by default. It is hidden only while JS has armed reveals
    (html.reveal-armed, never under reduced motion) and the element is still
    waiting: a <Reveal> without [data-revealed], or a list row marked

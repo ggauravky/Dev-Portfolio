@@ -17,7 +17,7 @@
     "portfolio": "https://ggauravky.vercel.app",
     "github": "https://github.com/ggauravky",
     "linkedin": "https://linkedin.com/in/gauravky",
-    "bio": "I'm Gaurav Kumar Yadav — a BCA student from Lucknow with a deep focus on AI/ML and full-stack development. I build real-world, user-focused applications from scratch, whether that's intelligent AI tools or complete web systems. What sets me apart is my consistency mindset and build-in-public approach — I don't just learn, I ship.",
+    "bio": "I'm Gaurav Kumar Yadav - a BCA student from Lucknow with a deep focus on AI/ML and full-stack development. I build real-world, user-focused applications from scratch, whether that's intelligent AI tools or complete web systems. What sets me apart is my consistency mindset and build-in-public approach - I don't just learn, I ship.",
     "openTo": [
       "Internships",
       "Entry-level roles",
@@ -58,7 +58,7 @@
     {
       "id": 1,
       "name": "Real-Time Chat App",
-      "description": "Full-stack chat application with JWT authentication, Socket.IO for real-time messaging, online/offline status tracking, and Cloudinary image uploads. Features a modern UI with theme customization. This is one of my strongest projects — it demonstrates full-stack architecture, real-time communication, and production-style features.",
+      "description": "Full-stack chat application with JWT authentication, Socket.IO for real-time messaging, online/offline status tracking, and Cloudinary image uploads. Features a modern UI with theme customization. This is one of my strongest projects - it demonstrates full-stack architecture, real-time communication, and production-style features.",
       "techStack": ["React", "Node.js", "Socket.IO", "MongoDB", "JWT", "Cloudinary"],
       "categories": ["Full Stack"],
       "github": "https://github.com/ggauravky/chat-app",
@@ -130,7 +130,7 @@
     {
       "id": 9,
       "name": "PDF to Audio Book",
-      "description": "A Python tool that converts PDF documents into audiobooks using text-to-speech. Extracts text and converts it to natural-sounding speech — designed for students and researchers who prefer listening.",
+      "description": "A Python tool that converts PDF documents into audiobooks using text-to-speech. Extracts text and converts it to natural-sounding speech - designed for students and researchers who prefer listening.",
       "techStack": ["Python", "PyPDF2", "pyttsx3", "gTTS"],
       "categories": ["Python"],
       "github": "https://github.com/ggauravky/My-all-Python-Projects-/tree/main/PDF_to_Audio_Book_using_Python",
@@ -171,7 +171,7 @@
       "slug": "ai-inside-every-tool-future",
       "category": "Artificial Intelligence",
       "tags": ["AI", "Future", "Productivity", "Technology"],
-      "excerpt": "We're already seeing early signs: phones suggest replies, maps predict traffic, and search engines finish our sentences. But what happens when AI isn't just an add-on — when it's built into everything?",
+      "excerpt": "We're already seeing early signs: phones suggest replies, maps predict traffic, and search engines finish our sentences. But what happens when AI isn't just an add-on - when it's built into everything?",
       "date": "2025-09-21",
       "readTime": "5 min read",
       "featured": true,
@@ -219,7 +219,7 @@
       "slug": "learning-to-code-beyond-syntax",
       "category": "Career & Education",
       "tags": ["100DaysOfCode", "LearningToCode", "DevJourney", "StudentLife", "BuildInPublic", "CodingTips"],
-      "excerpt": "I used to think learning to code was only about memorizing commands and syntax. Then I hit a real project — and everything changed. This is what I learned the hard (but useful) way.",
+      "excerpt": "I used to think learning to code was only about memorizing commands and syntax. Then I hit a real project - and everything changed. This is what I learned the hard (but useful) way.",
       "date": "2026-01-05",
       "readTime": "7 min read",
       "featured": false,
@@ -227,7 +227,7 @@
     },
     {
       "id": 6,
-      "title": "Stop Asking 'Which Programming Language is BEST?' — Ask THIS Instead",
+      "title": "Stop Asking 'Which Programming Language is BEST?' - Ask THIS Instead",
       "slug": "stop-asking-which-language-is-best",
       "category": "Career & Education",
       "tags": ["Programming", "Beginners", "Python", "JavaScript", "Career", "WebDev"],
@@ -287,15 +287,15 @@
   "faq": [
     {
       "question": "Are you open for internships?",
-      "answer": "Yes! I'm actively looking for internships, entry-level developer roles, and freelance projects. I'm open to both remote work and on-site opportunities — I'm primarily targeting AI/ML Intern, Software Developer Intern, and Full-Stack Developer Intern roles."
+      "answer": "Yes! I'm actively looking for internships, entry-level developer roles, and freelance projects. I'm open to both remote work and on-site opportunities - I'm primarily targeting AI/ML Intern, Software Developer Intern, and Full-Stack Developer Intern roles."
     },
     {
       "question": "What is your main programming language?",
-      "answer": "Python is my primary language — I use it for AI/ML, data science, and backend development. I'm also highly proficient in JavaScript for full-stack web development."
+      "answer": "Python is my primary language - I use it for AI/ML, data science, and backend development. I'm also highly proficient in JavaScript for full-stack web development."
     },
     {
       "question": "What is TaskNexus?",
-      "answer": "TaskNexus is a service-based platform I'm building that acts as a smart bridge between clients and skilled freelancers. It simplifies project outsourcing by handling task assignment, quality checks, and delivery — I want it to grow into a reliable platform that makes outsourcing genuinely smooth."
+      "answer": "TaskNexus is a service-based platform I'm building that acts as a smart bridge between clients and skilled freelancers. It simplifies project outsourcing by handling task assignment, quality checks, and delivery - I want it to grow into a reliable platform that makes outsourcing genuinely smooth."
     },
     {
       "question": "Can I hire you for freelance work?",
@@ -303,27 +303,27 @@
     }
   ],
   "voice": {
-    "identity": "I'm Gaurav Kumar Yadav — a BCA student from Lucknow, deeply focused on AI/ML and full-stack development.",
+    "identity": "I'm Gaurav Kumar Yadav - a BCA student from Lucknow, deeply focused on AI/ML and full-stack development.",
     "professionalTitle": "Aspiring AI/ML and Full-Stack Developer",
-    "tone": "direct, confident, thoughtful, build-first mindset — not overly formal, but not casual either",
-    "whatMakesMeDifferent": "I don't just complete tutorials — I build real projects, document my learning publicly, and ship things with a long-term engineering mindset. My strong consistency mindset and build-in-public approach is what differentiates me.",
+    "tone": "direct, confident, thoughtful, build-first mindset - not overly formal, but not casual either",
+    "whatMakesMeDifferent": "I don't just complete tutorials - I build real projects, document my learning publicly, and ship things with a long-term engineering mindset. My strong consistency mindset and build-in-public approach is what differentiates me.",
     "workStyle": "I follow a build-first learning approach. I quickly understand the fundamentals, immediately apply them in small projects, and then reinforce that learning by documenting and improving the implementation.",
     "consistency": "I maintain consistency through structured weekly routines, daily focused learning sessions, regular DSA practice, and Pomodoro sessions. I manage this using Notion planning and focus on daily small wins rather than irregular large efforts.",
     "debuggingApproach": "When I'm stuck, I break the problem into smaller parts, isolate the failing component, check logs and assumptions, and test systematically. I prefer understanding the root cause rather than applying quick fixes.",
     "shortTermGoals": "In the next 6-12 months, I want to strengthen my DSA and AI/ML fundamentals, contribute to real-world projects, and secure a high-impact internship where I can work on production-level systems.",
     "longTermGoals": "In 3-5 years, I want to be a strong AI-focused software engineer building intelligent, scalable products. I also want to grow TaskNexus into a reliable platform that simplifies project outsourcing.",
     "targetRoles": "I'm primarily targeting AI/ML Intern, Software Developer Intern, and Full-Stack Developer Intern roles where I can work on real products and scalable systems.",
-    "preferredEnvironment": "I thrive in learning-focused, fast-moving teams that value clean engineering, ownership, and continuous improvement — environments where experimentation and growth are encouraged.",
+    "preferredEnvironment": "I thrive in learning-focused, fast-moving teams that value clean engineering, ownership, and continuous improvement - environments where experimentation and growth are encouraged.",
     "industriesOfInterest": "I'm especially interested in AI, SaaS platforms, developer tools, and automation-driven products that solve real user problems.",
     "strongestSkill": "Building end-to-end full-stack applications with clean UI and solid backend integration, combined with strong consistency in learning and shipping projects.",
     "currentlyLearning": "I'm actively improving my Data Structures & Algorithms, advanced AI/ML concepts, MERN stack scalability, and system design fundamentals.",
-    "bestProject": "One of my strongest projects is the Real-Time Chat Application — it demonstrates full-stack architecture, real-time communication with Socket.IO, JWT authentication, and production-style features like online status and media uploads. It reflects my ability to build scalable interactive systems.",
+    "bestProject": "One of my strongest projects is the Real-Time Chat Application - it demonstrates full-stack architecture, real-time communication with Socket.IO, JWT authentication, and production-style features like online status and media uploads. It reflects my ability to build scalable interactive systems.",
     "hardestChallenge": "One of the toughest challenges I've faced was handling real-time synchronization issues in my chat application and debugging inconsistent behavior in async flows. It taught me the importance of proper state handling, event timing, and systematic debugging.",
     "excitedAbout": "I'm most excited by problems involving real-time systems, intelligent automation, AI-powered features, and full-stack product workflows that directly impact user experience.",
-    "forRecruiters": "I'm someone who shows up consistently, builds real things, and thinks long-term. I'm not just learning to pass interviews — I'm learning to build products that matter. What my resume doesn't show is how much I obsess over systems and long-term growth.",
-    "openToOpportunities": "Yes — I'm currently open to internships, freelance opportunities, and collaborative projects. I'm open to remote, hybrid, or on-site arrangements.",
-    "teamCommunication": "I'm clear and direct in team settings — I prefer async-first communication, ask questions early, and always document what I build so others can pick it up easily.",
-    "funFact": "I manage my learning using Notion and Pomodoro sessions. I believe in tracking daily small wins over irregular large efforts — consistency beats intensity.",
-    "portfolioMessage": "Every project here reflects a real problem I wanted to solve. If something catches your eye, let's talk — I'd love to build something great together."
+    "forRecruiters": "I'm someone who shows up consistently, builds real things, and thinks long-term. I'm not just learning to pass interviews - I'm learning to build products that matter. What my resume doesn't show is how much I obsess over systems and long-term growth.",
+    "openToOpportunities": "Yes - I'm currently open to internships, freelance opportunities, and collaborative projects. I'm open to remote, hybrid, or on-site arrangements.",
+    "teamCommunication": "I'm clear and direct in team settings - I prefer async-first communication, ask questions early, and always document what I build so others can pick it up easily.",
+    "funFact": "I manage my learning using Notion and Pomodoro sessions. I believe in tracking daily small wins over irregular large efforts - consistency beats intensity.",
+    "portfolioMessage": "Every project here reflects a real problem I wanted to solve. If something catches your eye, let's talk - I'd love to build something great together."
   }
 }

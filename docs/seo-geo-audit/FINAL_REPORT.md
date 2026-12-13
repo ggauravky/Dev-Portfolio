@@ -21,8 +21,8 @@ Raw tool output that was kept: `docs/seo-geo-audit/raw/seo/` (crawl summary) and
 
 | Window | Clicks | Impressions | CTR | Avg. position |
 |---|---|---|---|---|
-| Last 7 days (Nov 30 – Dec 6) | 11 | 504 | 2.2% | — |
-| Previous 7 (Nov 23 – 29) | 8 | 479 | 1.7% | — |
+| Last 7 days (Nov 30 – Dec 6) | 11 | 504 | 2.2% | - |
+| Previous 7 (Nov 23 – 29) | 8 | 479 | 1.7% | - |
 | Last 28 days (Nov 9 – Dec 6) | 38 | 2,029 | 1.9% | 9.8 |
 | Previous 28 (Oct 12 – Nov 8) | 24 | 1,133 | 2.1% | ~7.9 |
 | Last 90 days (Sep 8 – Dec 7) | 82 | 3,535 | 2.3% | 8.8 |
@@ -87,10 +87,10 @@ Both are addressed below as far as the repo data allows.
 | 5 | Uber post: `<dl>` with a `<p>` child; X/Twitter share link and Copy button accessible names don't contain their visible text. | Chrome DevTools Lighthouse: Accessibility 97, `definition-list` and `label-content-name-mismatch`. | **Confirmed defect (P2)** | Fixed |
 | 6 | Dock trigger name "Open menu. Current page: Home" doesn't contain the visible "01 / Home" (WCAG 2.5.3), on every page. | Lighthouse on `/` and the post. | **Confirmed defect (P3)** | Fixed (aria only, no visual change) |
 | 7 | Uber title grammar: "Apps like Uber, Lyft **Works**". The excerpt doesn't answer the 211-impression, zero-click query about distributing ride requests. | GSC; live `<title>`. | **Confirmed (P2) + CTR improvement** | Fixed (title and excerpt; h1 follows title) |
-| 8 | llms-full.txt still said "AI and Machine Learning Program Certificate — IIT Mandi x Masai School" and "AI/ML Developer & Web Developer". It contradicted the JSON-LD fixed in D-137, and the current role was missing from both llms files. | File vs `src/lib/seo.js` PERSON and journeyData. | **Confirmed defect (P2)** | Fixed |
+| 8 | llms-full.txt still said "AI and Machine Learning Program Certificate - IIT Mandi x Masai School" and "AI/ML Developer & Web Developer". It contradicted the JSON-LD fixed in D-137, and the current role was missing from both llms files. | File vs `src/lib/seo.js` PERSON and journeyData. | **Confirmed defect (P2)** | Fixed |
 | 9 | Person JSON-LD had no `worksFor`, though journeyData and About show a current role at Ashoksoft Technologies. GSC shows that name as a query. | `seo.js` | **Improvement (P3)** | Added |
 | 10 | Legacy JSON copies (`data/`, `public/data/`, `api/data/`, `backend/data/portfolioData.json`, `public/data/gauravData.json`) still served 3–9 URLs that `linkStatus.js` marks unavailable. The `public/data` files are publicly fetchable. | `unavailableLinksIn` | **Confirmed (P3)** | Dead URL values emptied; the 3 copies stay byte-identical |
-| 11 | No automatic check kept llms.txt and llms-full.txt in step with the data. They were hand-maintained and had drifted (#8). | — | **Regression risk** | New build gate |
+| 11 | No automatic check kept llms.txt and llms-full.txt in step with the data. They were hand-maintained and had drifted (#8). | - | **Regression risk** | New build gate |
 | 12 | 7 archived posts | GSC: all **unknown to Google**, 0 impressions in 90 days; not in sitemap; unlinked | **No change** | Rule from SEO_FINAL_REPORT applied. With no indexing or impressions, there is nothing to surface or suppress yet. |
 | 13 | 19 "Discovered – not indexed" and 13 "unknown" sitemap URLs | GSC | **Pending Google processing** (+ #1 and #3 help) | Owner may request indexing for `/projects` and `/blog`; see §6 |
 | 14 | Lighthouse "ARD manifest invalid" (agentic browsing) | Lighthouse 13 | **Optional / rejected for now** | `/.well-known/ard.json` is a draft spec; adding an unverified manifest isn't warranted |

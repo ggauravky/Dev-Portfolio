@@ -68,7 +68,7 @@ const corsOptions = {
 app.use(cors(corsOptions));
 
 // Body parser middleware
-// 2 MB global limit — enough for base64 image uploads (~400 KB) with headroom.
+// 2 MB global limit - enough for base64 image uploads (~400 KB) with headroom.
 // Tighter per-route overrides are applied where smaller inputs are expected.
 app.use(
   express.json({

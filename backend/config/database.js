@@ -14,7 +14,7 @@ const connectDatabase = async (retries = 3) => {
       socketTimeoutMS: 45000,
       maxPoolSize: 10,
       minPoolSize: 2,
-      family: 4, // Force IPv4 — fixes querySrv ECONNREFUSED on many networks
+      family: 4, // Force IPv4 - fixes querySrv ECONNREFUSED on many networks
     });
 
     logger.info(

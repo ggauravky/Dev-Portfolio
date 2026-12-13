@@ -2,7 +2,7 @@
 
 Every copy change made during the redesign, page by page. Each one uses facts already in the repo. **⚠ confirm** means the owner should check the wording or the fact before it ships. All ⚠ rows were resolved by the owner on 2026-11-13: ✔ kept, ↩ reverted, ✎ edited.
 
-## P3 — Home and colophon footer (2026-11-12)
+## P3 - Home and colophon footer (2026-11-12)
 
 | # | Where | Old | New | Source fact | ⚠ confirm |
 |---|---|---|---|---|---|
@@ -40,7 +40,7 @@ Every copy change made during the redesign, page by page. Each one uses facts al
 
 `useSEO` title, description and keywords, the JSON-LD and all URLs are unchanged.
 
-## P4 — Projects index and case studies (2026-11-12)
+## P4 - Projects index and case studies (2026-11-12)
 
 Project facts (descriptions, problems, solutions, architecture, decisions, lessons, stacks, team roles, links) are shown **verbatim** from `projectsData.js`; only headings, labels and connecting copy changed. The data's own claims are flagged below so the owner can check them before they ship more prominently.
 
@@ -69,7 +69,7 @@ Project facts (descriptions, problems, solutions, architecture, decisions, lesso
 
 `useSEO` titles, descriptions, keywords, OG images, the ItemList JSON-LD, URLs, `vercel.json`, the sitemap and `llms.txt` are unchanged.
 
-## P5 — Remaining pages (2026-11-13)
+## P5 - Remaining pages (2026-11-13)
 
 | # | Where | Old | New | Source fact | ⚠ confirm |
 |---|---|---|---|---|---|
@@ -111,7 +111,7 @@ Project facts (descriptions, problems, solutions, architecture, decisions, lesso
 | 36 | Contact platforms | Icon cards with subtitles; "Want my full resume?" | "Elsewhere" rows with the same handles and shorter subtitles; a resume row | Same links | ✎ edited: `/in/gauravky` everywhere (siteStatus, commandRegistry, portfolioData/gauravData JSON copies) |
 | 37 | 404 (SPA + `public/404.html`) | Animated "404", jokes, countdown, gradient text; "🤖 Machine-Readable Resources" | "Not found"; "There's no page at <path>. It may have moved, or the link has a typo."; Home, Projects, Contact and the other pages; machine-readable links kept on the static page | | |
 
-## P6 — Polish and remaining surfaces (2026-11-13)
+## P6 - Polish and remaining surfaces (2026-11-13)
 
 | # | Where | Old | New | Source fact | ⚠ confirm |
 |---|---|---|---|---|---|
@@ -123,8 +123,8 @@ Project facts (descriptions, problems, solutions, architecture, decisions, lesso
 | 6 | Trust strip (BookNow, Support) | TrustStrip claims incl. "within 24h" | *(removed)* | Unverified claim | ✔ kept |
 | 7 | PaymentSuccess | "Payment Failed", "Payment Pending", "Download Receipt", "Server-Verified Payment" | Sentence case; rail "Payment · Server-verified" | Same states | |
 | 8 | My activity | Tab counts inline, upper-case statuses, icon-only buttons | Counts beside tab names; "Success"/"Failed"; buttons say "Refresh", "Download receipt", "Details"; new empty states ("No supported posts yet", "No {filter} payments", …) and a "Supported posts" block | Same data | ✔ kept |
-| 9 | Error boundary | "Oops! Something went wrong" / "We're sorry for the inconvenience…" | "Something broke" / "This page hit an unexpected error. Reloading usually fixes it." | — | ✔ kept |
-| 10 | Offline page | "You're Offline", 💡 note, "Go Home" | "You're offline", plain note, "Home" | — | |
+| 9 | Error boundary | "Oops! Something went wrong" / "We're sorry for the inconvenience…" | "Something broke" / "This page hit an unexpected error. Reloading usually fixes it." | - | ✔ kept |
+| 10 | Offline page | "You're Offline", 💡 note, "Go Home" | "You're offline", plain note, "Home" | - | |
 | 11 | OG image | *(missing file)* | Name in Fraunces, "AI/ML and web developer. BCA student at BBDU, Lucknow.", portrait in the arch | `index.html` og:description | ✔ kept |
 
 ## SEO + AI visibility (2026-11-13, owner-approved)
@@ -134,29 +134,29 @@ Project facts (descriptions, problems, solutions, architecture, decisions, lesso
 | 1 | Home hero lede (`Home.jsx`, `index.html` shell) | "AI/ML and web developer. I build …" | "Gaurav Kumar Yadav is an AI/ML and web developer. I build …" | Name (repo) | ✔ |
 | 2 | About lede (`pageHeads.js`) | "Full-stack developer and AI/ML learner. …" | "Gaurav Kumar Yadav, a BCA student at BBD University, Lucknow. Full-stack developer and AI/ML learner. …" | About "Now": BCA, Babu Banarasi Das University, Lucknow | ✔ |
 
-## P-chat-2 — Site assistant (2026-11-20)
+## P-chat-2 - Site assistant (2026-11-20)
 
 Everything is new copy; there is no old text. The starter questions name only things in the data, and each was checked against live retrieval.
 
 | # | Where | Old | New | Source fact | ⚠ confirm |
 |---|---|---|---|---|---|
-| 1 | Dock trigger | *(none)* | "Ask" (aria-label "Ask the site assistant about Gaurav") | — | |
-| 2 | Chat greeting (Fraunces) | *(none)* | "Ask about Gaurav’s work." | — | ⚠ |
+| 1 | Dock trigger | *(none)* | "Ask" (aria-label "Ask the site assistant about Gaurav") | - | |
+| 2 | Chat greeting (Fraunces) | *(none)* | "Ask about Gaurav’s work." | - | ⚠ |
 | 3 | Chat lede | *(none)* | "Answers come only from this site: his projects, journey, skills, services and blog. Questions are stored for 180 days to improve the answers." | D-101 (180-day TTL) | ⚠ wording; the Privacy page still needs your line |
-| 4 | Starter 1 | — | "How does Kanoon-Mate work under the hood?" | projectsData `kanoon-mate` | |
-| 5 | Starter 2 | — | "What did Gaurav build for the RAG AI teaching assistant?" | projectsData `rag-ai-teaching-assistant` | |
-| 6 | Starter 3 | — | "Has Gaurav done any open-source work?" | journeyData `ecsoc-open-source-2026`, `opensource-connect-2026` | |
-| 7 | Starter 4 | — | "What happened at the TechX26 Hackathon?" | journeyData `techx26-hackathon-2026` | |
-| 8 | Starter 5 | — | "What did Gaurav work on in the MERN Stack internship?" | journeyData `codec-mern-internship-2025` | |
-| 9 | Starter 6 | — | "What’s in the Full Stack Development service, and what does it cost?" | servicesData `fullstack-development` | |
-| 10 | Starter 7 | — | "What did Gaurav write about MCP?" | blog `what-is-mcp` | |
-| 11 | Starter 8 | — | "What is Gaurav studying right now?" | journeyData `bbdu-bca-2024` | |
-| 12 | Greeting reply (API) | — | "Hi. Ask me anything about Gaurav: the projects he has built, his journey so far (study, internships, hackathons), his skills, the services he offers, or what he has written on the blog." | — | ⚠ |
-| 13 | Decline (API, no match) | — | "I don't have anything on that in Gaurav's site. I can answer questions about his projects, his journey (education, internships, hackathons), his skills, his services and his blog posts." | — | ⚠ |
-| 14 | Off-topic reply (model) | — | "I can only answer questions about Gaurav and his work." | — | ⚠ |
-| 15 | Limit note | — | "That’s a lot of questions in a short time. You can ask again at {time}." | D-102 limits | |
-| 16 | Kill-switch reply | — | "The assistant is resting right now. Everything it knows is on the site: try Projects, Journey or Services, or write to Gaurav from the Contact page." | — | |
-| 17 | ⌘K action | — | "Ask the site assistant" / "Questions about Gaurav’s work, answered from this site" | — | |
+| 4 | Starter 1 | - | "How does Kanoon-Mate work under the hood?" | projectsData `kanoon-mate` | |
+| 5 | Starter 2 | - | "What did Gaurav build for the RAG AI teaching assistant?" | projectsData `rag-ai-teaching-assistant` | |
+| 6 | Starter 3 | - | "Has Gaurav done any open-source work?" | journeyData `ecsoc-open-source-2026`, `opensource-connect-2026` | |
+| 7 | Starter 4 | - | "What happened at the TechX26 Hackathon?" | journeyData `techx26-hackathon-2026` | |
+| 8 | Starter 5 | - | "What did Gaurav work on in the MERN Stack internship?" | journeyData `codec-mern-internship-2025` | |
+| 9 | Starter 6 | - | "What’s in the Full Stack Development service, and what does it cost?" | servicesData `fullstack-development` | |
+| 10 | Starter 7 | - | "What did Gaurav write about MCP?" | blog `what-is-mcp` | |
+| 11 | Starter 8 | - | "What is Gaurav studying right now?" | journeyData `bbdu-bca-2024` | |
+| 12 | Greeting reply (API) | - | "Hi. Ask me anything about Gaurav: the projects he has built, his journey so far (study, internships, hackathons), his skills, the services he offers, or what he has written on the blog." | - | ⚠ |
+| 13 | Decline (API, no match) | - | "I don't have anything on that in Gaurav's site. I can answer questions about his projects, his journey (education, internships, hackathons), his skills, his services and his blog posts." | - | ⚠ |
+| 14 | Off-topic reply (model) | - | "I can only answer questions about Gaurav and his work." | - | ⚠ |
+| 15 | Limit note | - | "That’s a lot of questions in a short time. You can ask again at {time}." | D-102 limits | |
+| 16 | Kill-switch reply | - | "The assistant is resting right now. Everything it knows is on the site: try Projects, Journey or Services, or write to Gaurav from the Contact page." | - | |
+| 17 | ⌘K action | - | "Ask the site assistant" / "Questions about Gaurav’s work, answered from this site" | - | |
 
 The draft starter "Which projects were team builds, and what was your part?" was replaced (starter 3), because list questions retrieve poorly.
 
@@ -260,13 +260,13 @@ Fixed replies in `lib/chat/intents.js` and `lib/chat/handler.js`, sent with no m
 | 6 | Selected work: Smart LMS | description (clamped) | "A course platform with Gemini search, Google sign-in and Razorpay checkout for students and instructors." | description + solution | ⚠ |
 | 7 | Selected work: SmartMess | description (clamped) | "A hostel mess app for menus, one-click attendance, meal ratings and tracked complaints, with an admin dashboard." | description + solution | ⚠ |
 | 8 | Selected work: Real-Time Chat App | description (clamped) | "Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads." | description + solution | ⚠ |
-| 9 | Chat placeholder (start) | "Ask about a project, his skills, hiring…" | "Ask about a project or skill" | — | ⚠ |
-| 10 | Dock chat trigger | "Ask about my work" / "Ask" | "Ask" (icon + word, every width) | — | ⚠ |
-| 11 | Chat start title (**suggested, not applied**) | "What would you like to know about Gaurav's work?" | "Ask about Gaurav's work" | — | ⚠ owner to decide |
-| 12 | Projects mobile filter row (D-116) | — | "Filter and search" (+ "· <active filter>") | — | ⚠ |
-| 13 | Projects case-study rows | description (clamped) | the six summaries in rows 3–8 | — | (same as 3–8) |
-| 14 | Case-study lede, 6 case studies (D-117) | `description` | the six summaries in rows 3–8 | — | (same as 3–8) |
-| 15 | Journey mobile filter row (D-118) | rail "Filter" + legend "Category" | "Filter by category" (+ "· <category>"); desktop rail "Category" | — | ⚠ |
+| 9 | Chat placeholder (start) | "Ask about a project, his skills, hiring…" | "Ask about a project or skill" | - | ⚠ |
+| 10 | Dock chat trigger | "Ask about my work" / "Ask" | "Ask" (icon + word, every width) | - | ⚠ |
+| 11 | Chat start title (**suggested, not applied**) | "What would you like to know about Gaurav's work?" | "Ask about Gaurav's work" | - | ⚠ owner to decide |
+| 12 | Projects mobile filter row (D-116) | - | "Filter and search" (+ "· <active filter>") | - | ⚠ |
+| 13 | Projects case-study rows | description (clamped) | the six summaries in rows 3–8 | - | (same as 3–8) |
+| 14 | Case-study lede, 6 case studies (D-117) | `description` | the six summaries in rows 3–8 | - | (same as 3–8) |
+| 15 | Journey mobile filter row (D-118) | rail "Filter" + legend "Category" | "Filter by category" (+ "· <category>"); desktop rail "Category" | - | ⚠ |
 | 16 | Services close (D-119) | Book a service (primary) · Projects · GitHub | View projects (primary) · GitHub · Book a service · Support my work | existing labels | ⚠ |
 | 17 | MCP cover diagram (D-120) | cover with "Engineering notes / Protocol 01", "One protocol", "Open standard" | labels only: "AI application / The host and its MCP client", "MCP", "GitHub / Issues, code and pull requests", "Database / Queries and structured data", "Local files / Documents on your machine" | old cover + article | ⚠ |
 | 18 | MCP diagram labels (D-120) | ALL-CAPS labels | sentence case ("MCP architecture", "Inside the host", "Server features", "Example", "Same computer", "Network connection", "Illustrative flow", "User question", "Result") | same words | ⚠ |

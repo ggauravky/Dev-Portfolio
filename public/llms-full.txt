@@ -10,7 +10,7 @@
 - Experience: Full-stack Developer Intern at Ashoksoft Technologies (August 2026 to November 2026, remote, completed)
 - Availability: Open to internships, roles and freelance work
 - Degree / Institution: BCA Student at BBD University (BBDU), Lucknow, Uttar Pradesh, India (in progress, expected March 2027)
-- Credential: Minor in Artificial Intelligence — IIT Mandi × NSDC × Masai School (completed March 2025)
+- Credential: Minor in Artificial Intelligence - IIT Mandi × NSDC × Masai School (completed March 2025)
 - Portfolio Website: https://ggauravky.vercel.app
 - GitHub: https://github.com/ggauravky
 - LinkedIn: https://www.linkedin.com/in/gauravky/
@@ -54,7 +54,7 @@
 - URL: https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel
 - GitHub: https://github.com/ggauravky/Dev-Portfolio-Admin-Panel
 - Demo: https://ggauravkyadmin.vercel.app
-- Description: Blazing-fast admin panel for managing portfolio backend data — contact messages, newsletter subscriptions — with JWT auth, smart filtering, full CRUD operations, and a professional analytics dashboard.
+- Description: Blazing-fast admin panel for managing portfolio backend data - contact messages, newsletter subscriptions - with JWT auth, smart filtering, full CRUD operations, and a professional analytics dashboard.
 - Tech Stack: React, Node.js, Express, MongoDB, JWT, Tailwind CSS, Vercel
 
 ### 3. Real-Time Chat App
@@ -203,7 +203,7 @@
 ### 26. InsightAudio
 - URL: https://ggauravky.vercel.app/projects/insightaudio
 - GitHub: https://github.com/ggauravky/InsightAudio
-- Description: Autonomous AI Meeting Assistant & Video Intelligence Platform. Converts YouTube links and local media recordings into structured executive summaries, actionable task trackers, and conversational RAG memory — 100% self-hosted, private, and cost-free.
+- Description: Autonomous AI Meeting Assistant & Video Intelligence Platform. Converts YouTube links and local media recordings into structured executive summaries, actionable task trackers, and conversational RAG memory - 100% self-hosted, private, and cost-free.
 - Tech Stack: Python, Streamlit, OpenAI Whisper, Sarvam AI API, LangChain, Mistral AI, ChromaDB, Sentence-Transformers, yt-dlp, FFmpeg, PyTorch, ReportLab
 
 ## Blog Articles

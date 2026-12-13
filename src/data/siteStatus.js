@@ -5,7 +5,7 @@
 // truth"). The dock, footer, ⌘K and Contact read from here; nothing else should
 // hard-code these values.
 //
-// ⚠ PLACEHOLDERS — the owner fills these in P3. Do not invent values.
+// ⚠ PLACEHOLDERS - the owner fills these in P3. Do not invent values.
 // While a value is `null`, every surface hides that piece instead of guessing.
 
 export const siteStatus = {
@@ -19,7 +19,7 @@ export const siteStatus = {
      * "Currently building" line for the footer colophon.
      * Fill in P3, e.g. { title: '…', href: '/projects/…' }.
      */
-    currentlyBuilding: null, // ⚠ PLACEHOLDER — owner skipped in P3; hidden everywhere
+    currentlyBuilding: null, // ⚠ PLACEHOLDER - owner skipped in P3; hidden everywhere
 
     // Existing facts (from the contact page, ⌘K registry and footer).
     email: 'gaurav.ky.work@gmail.com',

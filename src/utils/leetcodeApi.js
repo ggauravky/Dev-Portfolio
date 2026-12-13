@@ -5,7 +5,7 @@
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
 // ────────────────────────────────────────────────────────────────────────────
-// LeetCode API Service — Using LeetCode GraphQL with localStorage caching
+// LeetCode API Service - Using LeetCode GraphQL with localStorage caching
 // ────────────────────────────────────────────────────────────────────────────
 
 const LEETCODE_USERNAME = 'gauravky'

@@ -5,15 +5,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 Frontend (repo root, ESM):
-- `npm run dev` — Vite dev server on :5173
-- `npm run build` — generates image variants and `public/sitemap.xml`, runs `vite build`, then the CSP-hash check and `scripts/seo-check.mjs` (per-URL head/JSON-LD/share-image check; `npm run check:seo` alone). This is the only CI gate (`.github/workflows/ci.yml`, Node 22).
-- `npm run test:blog` — `node --test scripts/blog-data.test.mjs`
-- `npm run test:seo:rendered` — after a build: headless-Chrome check of every sitemap URL after JS (head kept, one h1, internal links resolve). Needs local Chrome (`CHROME_PATH`).
+- `npm run dev` - Vite dev server on :5173
+- `npm run build` - generates image variants and `public/sitemap.xml`, runs `vite build`, then the CSP-hash check and `scripts/seo-check.mjs` (per-URL head/JSON-LD/share-image check; `npm run check:seo` alone). This is the only CI gate (`.github/workflows/ci.yml`, Node 22).
+- `npm run test:blog` - `node --test scripts/blog-data.test.mjs`
+- `npm run test:seo:rendered` - after a build: headless-Chrome check of every sitemap URL after JS (head kept, one h1, internal links resolve). Needs local Chrome (`CHROME_PATH`).
 
 Backend (`cd backend`, CommonJS, separate `package.json`/`node_modules`):
-- `npm run dev` (nodemon) / `npm start` — Express on :5000
-- `npm test` — runs `node --test` over `backend/tests/`. One file: `node --test tests/payment.test.js`. One test: `node --test --test-name-pattern="<name>" tests/payment.test.js`
-- `npm run preflight` — environment/config sanity check
+- `npm run dev` (nodemon) / `npm start` - Express on :5000
+- `npm test` - runs `node --test` over `backend/tests/`. One file: `node --test tests/payment.test.js`. One test: `node --test --test-name-pattern="<name>" tests/payment.test.js`
+- `npm run preflight` - environment/config sanity check
 - `test:email`, `test:razorpay`, `test:email:templates`, and `email:reconcile` hit real external services (Brevo, Razorpay, MongoDB). Don't run them unless asked.
 
 There is no linter or formatter configured.
@@ -48,7 +48,7 @@ The full payment and auth design is in `docs/ARCHITECTURE.md`. These invariants 
 
 ## Redesign v2 (in progress, branch `redesign/v2`)
 
-Before any redesign work, read `docs/REPO_MAP.md`, `docs/DESIGN.md` (direction A — Monograph) and `docs/PROGRESS.md`; the plan is `docs/PLAN.md`. Do one phase per session, run its quality gates, then update `docs/PROGRESS.md` and `docs/DECISIONS.md`.
+Before any redesign work, read `docs/REPO_MAP.md`, `docs/DESIGN.md` (direction A - Monograph) and `docs/PROGRESS.md`; the plan is `docs/PLAN.md`. Do one phase per session, run its quality gates, then update `docs/PROGRESS.md` and `docs/DECISIONS.md`.
 
 Anti-slop rules:
 - Banned: gradients and gradient text, glassmorphism, glow and coloured shadows, emoji icons, card-in-card, 3-icon feature rows, generic bento, pills (except the dock, buttons and a status dot), `// comment` labels, ALL-CAPS eyebrows, and ghost or marquee text.

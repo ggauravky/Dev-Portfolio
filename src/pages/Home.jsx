@@ -4,7 +4,7 @@
 // consent of the author. See LICENSE for details.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
-// Home (P3, direction A — Monograph). Each section is a different "page" of the
+// Home (P3, direction A - Monograph). Each section is a different "page" of the
 // book: title page, essay, contents, list, notebook, timeline, colophon.
 // Motion moments: the hero's own (HomeHero.jsx, D-179) and the section reveals
 // with line-masked headings below it.

@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// Motion tokens — the single source (DESIGN.md "Buttons and micro-interactions",
+// Motion tokens - the single source (DESIGN.md "Buttons and micro-interactions",
 // D-030). CSS mirrors these as --dur-fast/--dur-base/--dur-slow and --ease-out in
 // src/index.css; keep both in sync. Animate transform and opacity only (the S6
 // hero-name axis is the one exception, D-031) and honour reduced motion.

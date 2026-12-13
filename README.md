@@ -175,10 +175,10 @@ RAZORPAY_WEBHOOK_SECRET=your_separate_webhook_secret
 ### 3. Run Locally
 
 ```bash
-# Terminal 1 — Launch Frontend Dev Server
+# Terminal 1 - Launch Frontend Dev Server
 npm run dev
 
-# Terminal 2 — Launch Backend Server
+# Terminal 2 - Launch Backend Server
 cd backend
 npm run dev
 ```
@@ -227,10 +227,10 @@ See the full [Deployment Guide](docs/DEPLOYMENT.md) for detailed instructions.
 
 We maintain an active open-source policy:
 
-- 📖 [Contributing Guide](CONTRIBUTING.md) — Learn how to submit pull requests and propose updates.
-- 📜 [Code of Conduct](CODE_OF_CONDUCT.md) — Contributor Covenant standard.
-- 🔒 [Security Policy](SECURITY.md) — Vulnerability disclosure procedure.
-- 💬 [Support & Help](SUPPORT.md) — Questions and contact channels.
+- 📖 [Contributing Guide](CONTRIBUTING.md) - Learn how to submit pull requests and propose updates.
+- 📜 [Code of Conduct](CODE_OF_CONDUCT.md) - Contributor Covenant standard.
+- 🔒 [Security Policy](SECURITY.md) - Vulnerability disclosure procedure.
+- 💬 [Support & Help](SUPPORT.md) - Questions and contact channels.
 
 ---
 

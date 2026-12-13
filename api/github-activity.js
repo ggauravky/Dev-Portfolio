@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// GET /api/github-activity — last-year GitHub contribution count for the hero
+// GET /api/github-activity - last-year GitHub contribution count for the hero
 // live panel and the footer colophon (D-094), plus the last 26 weeks of daily
 // counts for the footer heatmap (D-175).
 //

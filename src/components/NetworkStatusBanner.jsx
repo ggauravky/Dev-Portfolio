@@ -50,7 +50,7 @@ export default function NetworkStatusBanner() {
         setState(STATE.OFFLINE)
     }, [clearDismissTimer])
 
-    // Handle coming back online — verify with real ping then show "Back online"
+    // Handle coming back online - verify with real ping then show "Back online"
     const handleOnline = useCallback(async () => {
         clearDismissTimer()
         setState(STATE.CHECKING)
@@ -64,7 +64,7 @@ export default function NetworkStatusBanner() {
                 setState(STATE.HIDDEN)
             }, 3500)
         } else {
-            // Ping failed — still treat as offline
+            // Ping failed - still treat as offline
             setState(STATE.OFFLINE)
         }
     }, [clearDismissTimer])
@@ -109,7 +109,7 @@ export default function NetworkStatusBanner() {
                         : state === STATE.CHECKING ? 'Verifying connection…' : 'Some features may be unavailable.'}
                 </span>
             </p>
-            {/* Dismiss button — hidden while checking */}
+            {/* Dismiss button - hidden while checking */}
             {state !== STATE.CHECKING && (
                 <button
                     type="button"

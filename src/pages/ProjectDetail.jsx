@@ -91,7 +91,7 @@ const capitalise = (text) => text.charAt(0).toUpperCase() + text.slice(1)
 
 /**
  * Numbered decisions/lessons. One row recipe per list (unslop audit C-2/C-3):
- * when every item has a "Lead — detail" shape, leads are paper and details
+ * when every item has a "Lead - detail" shape, leads are paper and details
  * muted (capitalised); when only some do, every item is one plain paper
  * sentence, so no row looks like it lost its title.
  */

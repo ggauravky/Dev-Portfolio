@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
-// Site search (Cmd/Ctrl+K) — v2 Monograph, compact layout (D-143).
+// Site search (Cmd/Ctrl+K) - v2 Monograph, compact layout (D-143).
 // Idle: four destinations and two quick actions. Everything else is reached
 // by typing or by a category filter. Dark-only, so no theme action (D-028).
 // Source: https://github.com/ggauravky/Dev-Portfolio
@@ -85,7 +85,7 @@ function getEmptyHint(q) {
 }
 
 // ---------------------------------------------------------------------------
-// ICONS — one muted Lucide icon per item; colour is not used for meaning.
+// ICONS - one muted Lucide icon per item; colour is not used for meaning.
 // Page icons match the mobile drawer (D-142).
 // ---------------------------------------------------------------------------
 const PAGE_ICON = {
@@ -205,7 +205,7 @@ Group.propTypes = {
 }
 
 // ---------------------------------------------------------------------------
-// FILTER TABS — scroll sideways on narrow screens
+// FILTER TABS - scroll sideways on narrow screens
 // ---------------------------------------------------------------------------
 // One plate slides to the selected filter (D-168): transform only, sized by
 // scaleX from a 64px base, placed without motion the first time and after a
@@ -269,7 +269,7 @@ FilterTabs.propTypes = {
 }
 
 // ---------------------------------------------------------------------------
-// IDLE STATE — destinations, quick actions, recent searches
+// IDLE STATE - destinations, quick actions, recent searches
 // ---------------------------------------------------------------------------
 function IdleState({ recents, onQuerySelect, onClearRecents, onRemoveRecent, onSelect }) {
     const hasRecents = recents && recents.length > 0
@@ -489,7 +489,7 @@ export default function CommandPalette({ isOpen, onClose }) {
         if (listRef.current) listRef.current.scrollTop = 0
     }, [activeFilter])
 
-    // Body scroll lock — restores the previous value (the drawer may hold its own lock)
+    // Body scroll lock - restores the previous value (the drawer may hold its own lock)
     useEffect(() => {
         if (!isOpen) return undefined
         const previousOverflow = document.body.style.overflow
@@ -570,7 +570,7 @@ export default function CommandPalette({ isOpen, onClose }) {
                 }
             }
         } catch (_) {
-            // Any error during command execution — close gracefully
+            // Any error during command execution - close gracefully
             onClose()
         }
     }, [navigate, onClose, search, addRecent])

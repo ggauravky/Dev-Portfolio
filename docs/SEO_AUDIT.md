@@ -2,7 +2,7 @@
 
 Branch `feat/seo-ai-visibility`. Production: https://ggauravky.vercel.app. Audited 2026-11-13. Nothing is committed or deployed.
 
-## Part 0 — production audit (before changes)
+## Part 0 - production audit (before changes)
 
 | Resource | Reachable | Content-Type | Content accurate | Action taken |
 |---|---|---|---|---|
@@ -16,10 +16,10 @@ Branch `feat/seo-ai-visibility`. Production: https://ggauravky.vercel.app. Audit
 | `/api/content` | 200 | application/json; `text/markdown` with `Accept: text/markdown` | Yes | Documented in OpenAPI |
 | Per-route HTML | 200 | text/html | **No.** Every route shipped Home's title, description, OG and `canonical=/` | Per-route prerendered heads (Part 2) |
 | Unknown `/projects/x`, `/blog/x`, `/services/x` | **200** | text/html | Soft 404 | Real 404 after deploy (Part 5) |
-| Unknown top-level path | 404 | text/html | Yes | — |
-| `http://` | 308 → https | — | HSTS preload on | — |
+| Unknown top-level path | 404 | text/html | Yes | - |
+| `http://` | 308 → https | - | HSTS preload on | - |
 
-## Part 1 — JSON-LD
+## Part 1 - JSON-LD
 One `@graph` per page from `src/lib/seo.js`, shared by the client (`useSEO`) and the build. Stable ids: `/#person`, `/#website`, `<url>#webpage`, `<url>#breadcrumb`, `<url>#work|#article|#service`.
 - **Person:** `alternateName` Gaurav BBDU, ggauravky; `image` `/images/profile.jpg` (200); `jobTitle` "AI/ML Developer & Web Developer" (existing wording); `alumniOf`/`affiliation` EducationalOrganization BBD University (BBDU, Babu Banarasi Das University), no URL; `sameAs` = the 7 Contact-page profiles; `knowsLanguage` English only. The old static block in `index.html` (different sameAs, `bbdniit.ac.in`) and the stray Organization node are gone.
 - **WebSite** once, with a SearchAction to `/projects?q=` (Projects reads `?q=` on load, so it is URL-addressable).
@@ -27,16 +27,16 @@ One `@graph` per page from `src/lib/seo.js`, shared by the client (`useSEO`) and
 - **BreadcrumbList** on every non-home page, named from the data (project/post/service titles).
 - **Projects:** SoftwareSourceCode with `codeRepository` when the repo is public (18), CreativeWork otherwise (8, see owner actions). Fields from `projectsData.js` only.
 - **Posts:** BlogPosting (author/publisher → Person, dates, image). **Services:** Service + Offer (price from `servicesData`, which matches `servicePricing.json`).
-- **Validation** (script over the built HTML: JSON parses, one Person/WebSite, no duplicate or dangling `@id`, ProfilePage → Person, ListItem position/name/item, page url = canonical, headline ≤ 110, project/post required fields): 15 templates checked — `/`, `/about`, `/projects`, 2 projects, `/skills`, `/journey`, `/services`, a service page, `/blog`, a published and an archived post, `/contact`, `/updates`, `/privacy` — **0 issues**. Lighthouse does not validate JSON-LD; see the Rich Results Test owner action.
+- **Validation** (script over the built HTML: JSON parses, one Person/WebSite, no duplicate or dangling `@id`, ProfilePage → Person, ListItem position/name/item, page url = canonical, headline ≤ 110, project/post required fields): 15 templates checked - `/`, `/about`, `/projects`, 2 projects, `/skills`, `/journey`, `/services`, a service page, `/blog`, a published and an archived post, `/contact`, `/updates`, `/privacy` - **0 issues**. Lighthouse does not validate JSON-LD; see the Rich Results Test owner action.
 
-## Part 2 — per-page meta
-- `scripts/route-heads.js` (Vite plugin) writes `dist/<route>/index.html` for 60 routes (+ Home): unique `<title>` "[purpose] — Gaurav Kumar Yadav", a description of 150–160 characters (static pages hand-written; project/post/service pages built from whole sentences of the data, emoji stripped, never cut mid-sentence — 8 run 118–144 where the source has no better split), self-referencing production canonical, OG + Twitter tags (`@xgauravky`), robots, JSON-LD, and a route-specific `<noscript>` fallback. Checked on all 61 files: one of each tag, unique titles, one `h1`; on 3 sample routes the head React applies after load is byte-identical to the prerendered one.
+## Part 2 - per-page meta
+- `scripts/route-heads.js` (Vite plugin) writes `dist/<route>/index.html` for 60 routes (+ Home): unique `<title>` "[purpose] - Gaurav Kumar Yadav", a description of 150–160 characters (static pages hand-written; project/post/service pages built from whole sentences of the data, emoji stripped, never cut mid-sentence - 8 run 118–144 where the source has no better split), self-referencing production canonical, OG + Twitter tags (`@xgauravky`), robots, JSON-LD, and a route-specific `<noscript>` fallback. Checked on all 61 files: one of each tag, unique titles, one `h1`; on 3 sample routes the head React applies after load is byte-identical to the prerendered one.
 - `/services/<slug>` canonicalises to the short service URL (`/frontend-development` …).
 - `rel="alternate" type="text/markdown"` → `/llms-full.txt` on Home, About, Projects, Skills, Journey, Services, Contact.
 - Private/transactional routes (`/my-activity`, `/my-supports`, `/payment-success`, `/admin`) and the 404 are now `noindex` (they were indexable).
 - `vite preview` serves the same per-route files (preview middleware), so local checks match Vercel.
 
-## Part 3 — search intent
+## Part 3 - search intent
 - Home: title, `h1` and the first paragraph carry the full name.
 - About: the lede now opens with who and where ("Gaurav Kumar Yadav, a BCA student at BBD University, Lucknow."), then the work; BBD University details follow in "Now".
 - Alt text: every meaningful image has descriptive alt (blog figures from JSON, project screens, journey photos, cover fallbacks). Empty alt only on decorative duplicates (case frontispiece inside `aria-hidden`, avatar beside the name, hover preview).
@@ -44,7 +44,7 @@ One `@graph` per page from `src/lib/seo.js`, shared by the client (`useSEO`) and
 
 **Copy changes (owner-approved, logged in `COPY_REVIEW.md`):** Home lede and About lede as above. Checked at 1440 px and 375 px: no overflow; prerendered shells carry the same text.
 
-## Part 4 — Core Web Vitals
+## Part 4 - Core Web Vitals
 Lighthouse 13.4.1, `vite preview`, median of 3, `main` and this branch alternated on the same host. Perf / LCP / TBT / CLS (A11y 100, SEO 100 and Best Practices 96 on every run, both builds).
 
 | Route | Mobile `main` | Mobile branch | Desktop `main` | Desktop branch |
@@ -61,7 +61,7 @@ Lighthouse 13.4.1, `vite preview`, median of 3, `main` and this branch alternate
 - Best Practices 96 on both builds (pre-existing, not SEO-related).
 - Fonts: `font-display: swap` on all four faces; `geist-var.woff2` preload intact. Images: `LazyImage` serves AVIF/WebP `<source>`s, lazy below the fold, eager+high priority for covers; journey thumbs have width/height. Project screenshots and blog figures have no width/height attributes (CSS `width:100%; height:auto`); measured CLS is 0, so left as is.
 
-## Part 5 — crawlability
+## Part 5 - crawlability
 - No important page is `noindex` or blocked; only `/admin` and `/api/` are disallowed in robots.txt. `noindex` now on account, payment and 404 pages.
 - Internal links: 57 unique internal paths (sitemap, llms files, OpenAPI, manifest, every `to=`/`href=` and data `path` in `src`) checked against the built routes: none broken. (`/_kit` is dev-only by design; `/api/content` is the function.)
 - 404: unknown top-level paths already return a real 404 in production. Unknown `/projects/x`, `/blog/x`, `/services/x` returned 200 (soft 404). `vercel.json` now rewrites `/projects/:slug` → `/projects/:slug/index.html` (same for blog and services, and every static route to its own file); a slug without a built file falls through to `404.html` with status 404. Route URLs are unchanged. Confirm on the Vercel preview (owner action 1): `vite preview` cannot reproduce Vercel's rewrite fallthrough.

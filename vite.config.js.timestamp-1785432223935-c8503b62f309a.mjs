@@ -38,8 +38,8 @@ var vite_config_default = defineConfig({
     }),
     // ── JavaScript obfuscation (production builds only) ──────────────────────
     // Transforms compiled JS chunks so variable names, strings, and control
-    // flow become unreadable — making copy-paste of the built output useless.
-    // Scoped to OUR source chunks only (vendor/framer are excluded — obfuscating
+    // flow become unreadable - making copy-paste of the built output useless.
+    // Scoped to OUR source chunks only (vendor/framer are excluded - obfuscating
     // them wastes build time and can break tree-shaking assumptions).
     viteObfuscateFile({
       compact: true,
@@ -58,7 +58,7 @@ var vite_config_default = defineConfig({
       // Fold number literals into expressions (1 → 0x1)
       numbersToExpressions: true,
       simplify: true,
-      // Keep these OFF — they either bloat the bundle or break React
+      // Keep these OFF - they either bloat the bundle or break React
       controlFlowFlattening: false,
       deadCodeInjection: false,
       selfDefending: false,
@@ -76,7 +76,7 @@ var vite_config_default = defineConfig({
   base: "/",
   // Ensure base path is set for production
   // TF.js and MobileNet are loaded from CDN (window.tf / window.mobilenet) at
-  // runtime — no Vite bundling needed, no CJS→ESM conversion issues.
+  // runtime - no Vite bundling needed, no CJS→ESM conversion issues.
   // compromise is loaded the same way (window.nlp).
   // Nothing to pre-bundle or chunk for these libraries.
   build: {
@@ -106,7 +106,7 @@ var vite_config_default = defineConfig({
   },
   // ── Build-time author constant ──────────────────────────────────────────────
   // __AUTHOR__ is replaced at compile time with a literal string that gets
-  // baked into the bundle — grepping the dist/ for this string confirms origin.
+  // baked into the bundle - grepping the dist/ for this string confirms origin.
   define: {
     __AUTHOR__: JSON.stringify("Gaurav Kumar Yadav | https://ggauravky.vercel.app | \xA9 2026")
   },

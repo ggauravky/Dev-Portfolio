@@ -49,7 +49,7 @@ function copyrightBannerPlugin() {
             writeFileSync(filePath, BANNER + content, "utf8");
           }
         } catch {
-          // Chunk file may not exist in certain edge cases — skip safely
+          // Chunk file may not exist in certain edge cases - skip safely
         }
       }
     },
@@ -83,7 +83,7 @@ export default defineConfig({
     }),
     // ── JavaScript obfuscation (production builds only) ──────────────────────
     // Transforms compiled JS chunks so variable names, strings, and control
-    // flow become unreadable — making copy-paste of the built output useless.
+    // flow become unreadable - making copy-paste of the built output useless.
     // Scoped to OUR source chunks only: the plugin has no exclude option, so
     // obfuscateOwnChunks hides the third-party `vendor` chunk from it (it was
     // being obfuscated too, ~2x its gzip size on the critical path, D-056).
@@ -104,7 +104,7 @@ export default defineConfig({
       // Fold number literals into expressions (1 → 0x1)
       numbersToExpressions: true,
       simplify: true,
-      // Keep these OFF — they either bloat the bundle or break React
+      // Keep these OFF - they either bloat the bundle or break React
       controlFlowFlattening: false,
       deadCodeInjection: false,
       selfDefending: false,
@@ -150,7 +150,7 @@ export default defineConfig({
 
   // ── Build-time author constant ──────────────────────────────────────────────
   // __AUTHOR__ is replaced at compile time with a literal string that gets
-  // baked into the bundle — grepping the dist/ for this string confirms origin.
+  // baked into the bundle - grepping the dist/ for this string confirms origin.
   define: {
     __AUTHOR__: JSON.stringify('Gaurav Kumar Yadav | https://ggauravky.vercel.app | © 2026'),
   },

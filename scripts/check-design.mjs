@@ -36,7 +36,7 @@ const FINISHED = [
   'src/components/auth/GoogleAuthDialog.jsx',
   'src/components/auth/GoogleSignInButton.jsx',
   'src/pages/_Kit.jsx',
-  // P2 — System
+  // P2 - System
   'src/lib/motion.js',
   'src/data/siteStatus.js',
   'src/hooks/useMagnetic.js',
@@ -50,7 +50,7 @@ const FINISHED = [
   'src/components/chrome/TopChrome.css',
   'src/components/chrome/Cursor.jsx',
   'src/components/chrome/Cursor.css',
-  // P-chat-2 — chat surface
+  // P-chat-2 - chat surface
   'src/components/chat/ChatSurface.jsx',
   'src/components/chat/ChatSurface.css',
   'src/components/chat/chatEvents.js',
@@ -61,11 +61,11 @@ const FINISHED = [
   'src/components/chrome/ViewTransitionRouter.jsx',
   'src/lib/revealGate.js',
   'src/App.jsx',
-  // P3 — Home + colophon footer
+  // P3 - Home + colophon footer
   'src/pages/Home.jsx',
   'src/pages/Home.css',
   'src/components/Arch.jsx',
-  // D-179 — Home hero ("Curiosity, compiled." + atlas)
+  // D-179 - Home hero ("Curiosity, compiled." + atlas)
   'src/components/home/hero/HomeHero.jsx',
   'src/components/home/hero/HomeHero.css',
   'src/components/home/hero/AxisHeadline.jsx',
@@ -77,12 +77,12 @@ const FINISHED = [
   'src/lib/atlas.js',
   'src/main.jsx',
   'src/boot.jsx',
-  // D-181 — boot gate, atlas shell, hint geometry
+  // D-181 - boot gate, atlas shell, hint geometry
   'src/lib/shellGate.js',
   'src/lib/hintGeometry.js',
   'src/components/home/hero/atlasShell.jsx',
   'src/components/home/FigmaSelect.jsx',
-  // P4 — Projects index + case studies
+  // P4 - Projects index + case studies
   'src/styles/page.css',
   'src/lib/projects.js',
   'src/lib/viewTransition.js',
@@ -94,7 +94,7 @@ const FINISHED = [
   'src/components/ui/HoverPreview.css',
   'src/lib/arch.js',
   'src/lib/routeChunks.js',
-  // P5 — remaining pages
+  // P5 - remaining pages
   'src/lib/pageHeads.js',
   'src/lib/validate.js',
   'src/components/page/PageHead.jsx',
@@ -123,7 +123,7 @@ const FINISHED = [
   'src/pages/Contact.jsx',
   'src/pages/Contact.css',
   'src/pages/NotFound.jsx',
-  // D-158 — Recruiter view
+  // D-158 - Recruiter view
   'src/pages/Recruiter.jsx',
   'src/pages/Recruiter.css',
   'src/components/recruiter/RvIcon.jsx',
@@ -223,5 +223,5 @@ for (const file of walk(SRC)) {
   }
 }
 
-console.log(`\ncheck:design — ${total - failing} hit(s) in unfinished files (todo); ${failing} in finished files.`);
+console.log(`\ncheck:design - ${total - failing} hit(s) in unfinished files (todo); ${failing} in finished files.`);
 process.exit(failing ? 1 : 0);

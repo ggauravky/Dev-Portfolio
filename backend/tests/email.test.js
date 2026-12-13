@@ -99,7 +99,7 @@ test("welcome and welcome-back emails retain both content formats", async () => 
   });
 
   assert.equal(sentMessages.length, 2);
-  assert.equal(sentMessages[0].subject, "Welcome — good to have you here");
+  assert.equal(sentMessages[0].subject, "Welcome - good to have you here");
   assert.equal(sentMessages[1].subject, "You signed in to Gaurav's portfolio");
   assert.ok(sentMessages.every((message) => message.text && message.html));
   assert.ok(sentMessages.every((message) => !message.html.includes("linear-gradient")));
@@ -129,7 +129,7 @@ test("payment receipt sends the PDF Buffer directly", async () => {
   });
 
   assert.equal(result.sent, true);
-  assert.equal(sentMessages[0].subject, "Payment received — Mentorship");
+  assert.equal(sentMessages[0].subject, "Payment received - Mentorship");
   assert.equal(sentMessages[0].attachments[0].filename, "receipt-GKY-2026-TEST.pdf");
   assert.equal(sentMessages[0].attachments[0].content, pdf);
   assert.equal(sentMessages[0].attachments[0].contentType, "application/pdf");

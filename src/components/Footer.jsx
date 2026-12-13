@@ -4,7 +4,7 @@
 // consent of the author. See LICENSE for details.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
-// S4 — the closing chapter (D-175), site-wide. Read top to bottom like the last
+// S4 - the closing chapter (D-175), site-wide. Read top to bottom like the last
 // page of a book: an invitation (availability, email, the contact disc), the
 // index (Explore / Elsewhere / Information), what is live right now (GitHub,
 // Lucknow time), then the signature and the colophon line.

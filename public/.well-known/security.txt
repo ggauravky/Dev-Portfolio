@@ -1,4 +1,4 @@
-# Security & Copyright Contact — Gaurav Kumar Yadav Portfolio
+# Security & Copyright Contact - Gaurav Kumar Yadav Portfolio
 # RFC 9116 compliant security.txt
 # https://ggauravky.vercel.app/.well-known/security.txt
 

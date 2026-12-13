@@ -18,7 +18,7 @@ const yearOf = (part) => part.match(/\b(\d{4})$/)?.[1] || null
 
 export function shortDateLabel(label) {
     if (!label) return ''
-    const parts = label.split(/\s+[-–—]\s+/).map((part) => shortMonths(part.trim()))
+    const parts = label.split(/\s+[-–-]\s+/).map((part) => shortMonths(part.trim()))
     if (parts.length !== 2) return parts.join('\u00a0– ')
     let [from, to] = parts
     const fromYear = yearOf(from)

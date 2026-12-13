@@ -13,12 +13,12 @@ export const archivedBlogsData = [
     slug: "ai-inside-every-tool-future",
     title: "What Will the World Look Like When Every Tool Has AI Inside It?",
     excerpt:
-      "We're already seeing early signs: phones suggest replies, maps predict traffic, and search engines finish our sentences. But what happens when AI isn't just an add-on — when it's built into everything?",
+      "We're already seeing early signs: phones suggest replies, maps predict traffic, and search engines finish our sentences. But what happens when AI isn't just an add-on - when it's built into everything?",
     content: `
 <div class="blog-content">
   <h2>🤔 Introduction: A Big Question</h2>
   <p>What will the world look like when every tool has AI inside it?</p>
-  <p>We're already seeing early signs: phones suggest replies, maps predict traffic, and search engines finish our sentences. But what happens when AI isn't just an add-on — when it's built into everything?</p>
+  <p>We're already seeing early signs: phones suggest replies, maps predict traffic, and search engines finish our sentences. But what happens when AI isn't just an add-on - when it's built into everything?</p>
 
   <hr />
 
@@ -39,7 +39,7 @@ export const archivedBlogsData = [
     <li>Project boards auto-update as teammates finish work.</li>
     <li>Apps silently sync through AI, boosting productivity and creativity.</li>
   </ul>
-  <p>Here, AI isn't a separate assistant — <strong>it's part of every tool.</strong></p>
+  <p>Here, AI isn't a separate assistant - <strong>it's part of every tool.</strong></p>
 
   <hr />
 
@@ -85,7 +85,7 @@ export const archivedBlogsData = [
   <hr />
 
   <h2>✅ Conclusion & Call-to-Action</h2>
-  <p>A world where every tool has AI could mean seamless productivity, smarter teamwork, and more creativity — or risks like loss of control and privacy.</p>
+  <p>A world where every tool has AI could mean seamless productivity, smarter teamwork, and more creativity - or risks like loss of control and privacy.</p>
   <p><strong>What do you think?</strong></p>
   <ul>
     <li>Is this AI-powered future exciting or risky?</li>
@@ -110,17 +110,17 @@ export const archivedBlogsData = [
     title:
       "The Hidden AI War: How Cybercriminals Are Using AI Against You in 2025",
     excerpt:
-      "🚨 The AI on your desk might be working for a cybercriminal right now — and you'd never know until it's too late. 74% of companies are already under attack from AI-powered threats in 2025.",
+      "🚨 The AI on your desk might be working for a cybercriminal right now - and you'd never know until it's too late. 74% of companies are already under attack from AI-powered threats in 2025.",
     content: `
 <div class="blog-content">
   <h2>🚨 Introduction</h2>
-  <p><strong>The AI on your desk might be working for a cybercriminal right now — and you'd never know until it's too late.</strong></p>
+  <p><strong>The AI on your desk might be working for a cybercriminal right now - and you'd never know until it's too late.</strong></p>
   <p>74% of companies are already under attack from AI-powered threats in 2025. While the world celebrates AI's productivity, hackers are weaponizing it into silent digital assassins.</p>
 
   <hr />
 
   <h2>💥 The $25M Deepfake Wake-Up Call</h2>
-  <p>In 2024, <strong>Arup lost $25M</strong> when their CFO was tricked by a flawless AI-generated Zoom call. Faces, voices, everything looked real — but it was all fake.</p>
+  <p>In 2024, <strong>Arup lost $25M</strong> when their CFO was tricked by a flawless AI-generated Zoom call. Faces, voices, everything looked real - but it was all fake.</p>
 
   <hr />
 
@@ -182,7 +182,7 @@ export const archivedBlogsData = [
   <h2>🏁 We're in an AI Arms Race</h2>
   <p>✅ Companies with strong AI defenses save <strong>$1.9M per breach.</strong></p>
   <p>⚠ 93% of businesses expect daily AI attacks in 2025.</p>
-  <p><strong>Adapt now — or become the next statistic.</strong></p>
+  <p><strong>Adapt now - or become the next statistic.</strong></p>
 
   <hr />
 
@@ -287,7 +287,7 @@ export const archivedBlogsData = [
     <li>💬 Are we ready for AI-generated cyberattacks becoming the new normal?</li>
   </ul>
   <p><strong>Drop your thoughts, tools, or personal experiences below!</strong> 👇</p>
-  <p>Let's build a smarter cyber future — together. 🤝</p>
+  <p>Let's build a smarter cyber future - together. 🤝</p>
 </div>
     `,
     category: "AI & Cybersecurity",
@@ -330,7 +330,7 @@ export const archivedBlogsData = [
     <li>🚀 <strong>82%</strong> said certifications gave them the confidence to pursue better opportunities</li>
     <li>🏆 <strong>63%</strong> landed a promotion or were on track for one after certification</li>
   </ul>
-  <p>These are not just numbers — they're stories of <strong>real growth and career momentum</strong> 🌍</p>
+  <p>These are not just numbers - they're stories of <strong>real growth and career momentum</strong> 🌍</p>
 
   <hr />
 
@@ -363,7 +363,7 @@ export const archivedBlogsData = [
     <li>🖥️ Full Stack Development</li>
   </ul>
   <p>From 2022 to 2024, the number of people planning to earn AI certifications doubled <strong>17% → 35%</strong> 📈</p>
-  <p><strong>69%</strong> of employers invested in AI in 2024 — and they're looking for certified candidates to match!</p>
+  <p><strong>69%</strong> of employers invested in AI in 2024 - and they're looking for certified candidates to match!</p>
 
   <hr />
 

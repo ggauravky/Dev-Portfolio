@@ -1,7 +1,7 @@
 {
     "openapi": "3.0.3",
     "info": {
-        "title": "Gaurav Kumar Yadav — Portfolio API",
+        "title": "Gaurav Kumar Yadav - Portfolio API",
         "description": "Public, read-only discovery endpoints for the developer portfolio of Gaurav Kumar Yadav (ggauravky): an LLM knowledge base in Markdown, a content-negotiated content endpoint, the sitemap, and this specification. There is no chat or write API.",
         "version": "1.0.0",
         "contact": {

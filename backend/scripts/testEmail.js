@@ -73,7 +73,7 @@ const run = async () => {
 
   const result = await sendTransactionalEmail({
     to: recipient,
-    subject: "Dev Portfolio — SMTP Test Successful",
+    subject: "Dev Portfolio - SMTP Test Successful",
     text,
     html: `<p>Hi,</p><p>This is a test email from the Dev Portfolio transactional email system.</p><p><strong>NodeMailer:</strong> Working<br /><strong>Brevo SMTP:</strong> Working<br /><strong>Sender:</strong> Gaurav Kumar Yadav</p><p>If you received this message, SMTP delivery is configured correctly.</p><p>Thanks,<br />Gaurav Kumar Yadav</p>`,
     idempotencyKey: `smtp-test-${Date.now()}`,

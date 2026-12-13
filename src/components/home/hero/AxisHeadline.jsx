@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// S6 — the home headline ("Curiosity, compiled.") responds to the cursor
+// S6 - the home headline ("Curiosity, compiled.") responds to the cursor
 // through Fraunces' weight axis (D-031, the one exception to transform/opacity-
 // only motion; moved from the name to the headline in D-179).
 // - Paints statically: it is the LCP element and is never animated in.

@@ -195,7 +195,7 @@ function Atlas({ atlas, cat, previewKey, onSelect, onPreview, hintMuted, marked,
     return (
         <section className="atlas" id="atlas" data-cat={current.id} data-moved={movedRef.current ? '' : undefined} aria-labelledby="atlas-title">
             <header className="atlas__head">
-                <h2 id="atlas-title" className="atlas__fig">Fig. 1 — The work, mapped</h2>
+                <h2 id="atlas-title" className="atlas__fig">Fig. 1 - The work, mapped</h2>
                 <span className="atlas__credit">Curated, not generated</span>
             </header>
 

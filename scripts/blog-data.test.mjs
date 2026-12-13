@@ -168,7 +168,7 @@ test('IRCTC Tatkal article is published with local, credited images', () => {
   assert.equal(article.category, BLOG_CATEGORIES.SYSTEM_DESIGN)
   assert.equal(article.publishedDate, '2026-12-07')
   assert.equal(article.coverImage, '/images/blogs/irctc-tatkal/cover.jpg')
-  assert.ok(article.seoTitle.length + ' — Gaurav Kumar Yadav'.length <= 60)
+  assert.ok(article.seoTitle.length + ' - Gaurav Kumar Yadav'.length <= 60)
   assert.ok(article.excerpt.length >= 150 && article.excerpt.length <= 160)
   assert.equal(new Set(imageIds).size, imageIds.length)
   assert.deepEqual(bodyImageIds, ['architecture', 'itanium-server', 'load-balancing', 'spike-funnel', 'ledger-partitions', 'booking-sequence'])

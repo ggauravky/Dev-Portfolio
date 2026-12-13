@@ -42,7 +42,7 @@ const validate = (req, res, next) => {
 router.post("/subscribe", contactRateLimiter, emailValidation, validate, subscribe);
 router.post("/unsubscribe", contactRateLimiter, emailValidation, validate, unsubscribe);
 
-// Private route — require ADMIN_KEY header (x-admin-key)
+// Private route - require ADMIN_KEY header (x-admin-key)
 router.get("/stats", requireAdminKey, getStats);
 
 module.exports = router;

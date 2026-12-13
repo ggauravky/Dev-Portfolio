@@ -86,6 +86,9 @@ export function renderHead(seo) {
     const url = absoluteUrl(seo.path)
     const image = seo.ogImage || DEFAULT_OG
     const isArticle = seo.type === 'article'
+    // Link previews read og:/twitter: only, so they may carry their own copy (D-186).
+    const socialTitle = seo.socialTitle || seo.title
+    const socialDescription = seo.socialDescription || seo.description
     // `<` escaped so no string can close the script element.
     const jsonLd = JSON.stringify(buildJsonLd(seo)).replace(/</g, '\\u003c')
 
@@ -106,11 +109,13 @@ export function renderHead(seo) {
             : '')
         + meta('property', 'og:type', isArticle ? 'article' : 'website')
         + meta('property', 'og:url', url)
-        + meta('property', 'og:title', seo.title)
-        + meta('property', 'og:description', seo.description)
+        + meta('property', 'og:title', socialTitle)
+        + meta('property', 'og:description', socialDescription)
         + meta('property', 'og:site_name', SITE_NAME)
         + meta('property', 'og:locale', 'en_US')
         + meta('property', 'og:image', image.url)
+        + meta('property', 'og:image:secure_url', image.url)
+        + meta('property', 'og:image:type', image.type)
         + meta('property', 'og:image:alt', image.alt || seo.title)
         + meta('property', 'og:image:width', image.width)
         + meta('property', 'og:image:height', image.height)
@@ -123,8 +128,8 @@ export function renderHead(seo) {
         + meta('name', 'twitter:card', 'summary_large_image')
         + meta('name', 'twitter:site', TWITTER_HANDLE)
         + meta('name', 'twitter:creator', TWITTER_HANDLE)
-        + meta('name', 'twitter:title', seo.title)
-        + meta('name', 'twitter:description', seo.description)
+        + meta('name', 'twitter:title', socialTitle)
+        + meta('name', 'twitter:description', socialDescription)
         + meta('name', 'twitter:image', image.url)
         + meta('name', 'twitter:image:alt', image.alt || seo.title)
         + `    <script type="application/ld+json" id="seo-json-ld">${jsonLd}</script>\n`

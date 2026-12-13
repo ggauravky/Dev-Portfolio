@@ -18,7 +18,7 @@ exports.requireAdminKey = (req, res, next) => {
   const adminKey = process.env.ADMIN_KEY;
 
   if (!adminKey) {
-    // Misconfiguration — do not expose internal routes without a key
+    // Misconfiguration - do not expose internal routes without a key
     return res.status(503).json({
       success: false,
       message: "Admin access is not configured on this server.",

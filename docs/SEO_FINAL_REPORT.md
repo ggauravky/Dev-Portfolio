@@ -1,4 +1,4 @@
-# SEO final stabilization — report (2026-12-04)
+# SEO final stabilization - report (2026-12-04)
 
 Branch `fix/seo-final-stabilization`, cut from `main` @ 21449d4 (#46). **Nothing is committed, pushed, merged or deployed.** Decision log: D-137.
 
@@ -66,7 +66,7 @@ Not defects (verified, no change):
 | Mobile | 100 | 100 | 100 | 100 | 0.9 s | 0.9 s | 50 ms | 0 |
 | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 0.2 s | 40 ms | 0.004 |
 
-Field data (CrUX): **none** — "No Data" (not enough real-user traffic), so INP is **not measurable** in the field. The keyless PSI API returned 429 (daily quota); the web UI run for `/projects/smartmess` did not finish in the hidden browser pane, so it has no production number today.
+Field data (CrUX): **none** - "No Data" (not enough real-user traffic), so INP is **not measurable** in the field. The keyless PSI API returned 429 (daily quota); the web UI run for `/projects/smartmess` did not finish in the hidden browser pane, so it has no production number today.
 
 Previous production numbers (2026-12-02, local Lighthouse against live): `/` mobile 99 (LCP 1.89 s), `/about` 98, `/blog/what-is-mcp` 98, `/projects/smartmess` mobile 93 (LCP 2.92 s); desktop 100.
 
@@ -87,7 +87,7 @@ Previous production numbers (2026-12-02, local Lighthouse against live): `/` mob
 | `/blog/what-is-mcp` | mobile | 3/3 | 89 | 100 | 96 | 100 | 1.09 s | 2.50 s | 352 ms | 0 | 234 KB |
 | `/blog/what-is-mcp` | desktop | 3/3 | 100 | 100 | 96 | 100 | 0.34 s | 0.56 s | 1 ms | 0 | 234 KB |
 
-Targets: SEO 100 ✔ (every run); Performance ≥ 90: production `/` 100 ✔; local mobile 89–93, held down by this machine's TBT (300–430 ms vs 50 ms in production PSI); SmartMess local mobile LCP 2.19 s (2.20 s on 2026-12-02), MCP post 2.50 s. LCP ≤ 2.5 s ✔ (local worst case at the limit); CLS ≤ 0.1 ✔; INP — no field data; lab TBT 40–50 ms in production. Broken internal links: 0 (static and rendered checks over all 46 URLs).
+Targets: SEO 100 ✔ (every run); Performance ≥ 90: production `/` 100 ✔; local mobile 89–93, held down by this machine's TBT (300–430 ms vs 50 ms in production PSI); SmartMess local mobile LCP 2.19 s (2.20 s on 2026-12-02), MCP post 2.50 s. LCP ≤ 2.5 s ✔ (local worst case at the limit); CLS ≤ 0.1 ✔; INP - no field data; lab TBT 40–50 ms in production. Broken internal links: 0 (static and rendered checks over all 46 URLs).
 
 Not changed (no confirmed problem): bundles (~186 KB transferred for `/`), fonts (3 self-hosted woff2, preloaded), images (AVIF/WebP variants), animations. `label-content-name-mismatch` (informational, not scored) flags the Dock trigger, whose aria-label "Open menu. Current page: Home" doesn't contain the visible "01 / Home" index; pre-existing, left for a design pass.
 
@@ -127,7 +127,7 @@ GitHub Actions on `main` @ 21449d4: "CI Build & Quality Gate" success. Vercel: p
 | 7 archived posts | **Requires Owner Decision**, see below |
 | Production PSI for `/projects/smartmess`, CrUX field data/INP | **Blocked** (PSI API quota; no field data yet) |
 
-**Archived posts — evidence and recommended policy.** All 7 return 200, are self-canonical and indexable, have correct author/dates and full no-JS text, are outside the sitemap and have no internal links. Length: 318–413 words for five (`traditional-cybersecurity-dead-ai-revolution`, `hidden-ai-war-cybercriminals-2025`, `ai-inside-every-tool-future`, `learning-to-code-beyond-syntax`, `certificates-computer-science-2025-guide`), 630 (`india-talent-ai-chatgpt-deepseek-future`) and 813 (`stop-asking-which-language-is-best`). Recommendation: keep every URL live (preserves any backlinks; nothing deleted). Then decide from Search Console, not guesswork: open Pages → filter `/blog/` for these slugs. If they are indexed and get impressions, list them on `/blog` as "Archive" and in the sitemap. If they are "Crawled – currently not indexed" or have no impressions after 3 months, set `noindex, follow` on the short generic ones and keep the two longer, first-person posts. Both are one-line data changes; nothing was changed here.
+**Archived posts - evidence and recommended policy.** All 7 return 200, are self-canonical and indexable, have correct author/dates and full no-JS text, are outside the sitemap and have no internal links. Length: 318–413 words for five (`traditional-cybersecurity-dead-ai-revolution`, `hidden-ai-war-cybercriminals-2025`, `ai-inside-every-tool-future`, `learning-to-code-beyond-syntax`, `certificates-computer-science-2025-guide`), 630 (`india-talent-ai-chatgpt-deepseek-future`) and 813 (`stop-asking-which-language-is-best`). Recommendation: keep every URL live (preserves any backlinks; nothing deleted). Then decide from Search Console, not guesswork: open Pages → filter `/blog/` for these slugs. If they are indexed and get impressions, list them on `/blog` as "Archive" and in the sitemap. If they are "Crawled – currently not indexed" or have no impressions after 3 months, set `noindex, follow` on the short generic ones and keep the two longer, first-person posts. Both are one-line data changes; nothing was changed here.
 
 ## 7. Production deployment readiness
 

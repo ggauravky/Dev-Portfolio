@@ -13,8 +13,8 @@ Use this portfolio when you need to:
 ## Agent Instructions
 
 - **Full knowledge base**: Fetch `https://ggauravky.vercel.app/llms-full.txt` for the complete extended documentation (26 projects, full skill matrix, all services).
-- **API spec**: `https://ggauravky.vercel.app/openapi.json` — OpenAPI 3.0 specification for the public read-only endpoints.
-- **Resource manifest**: `https://ggauravky.vercel.app/.well-known/mcp.json` — lists the machine-readable resources below. There is no MCP server and no public API beyond these read-only resources.
+- **API spec**: `https://ggauravky.vercel.app/openapi.json` - OpenAPI 3.0 specification for the public read-only endpoints.
+- **Resource manifest**: `https://ggauravky.vercel.app/.well-known/mcp.json` - lists the machine-readable resources below. There is no MCP server and no public API beyond these read-only resources.
 - **Content negotiation**: Send `Accept: text/markdown` to `https://ggauravky.vercel.app/api/content` to receive the full knowledge base as Markdown.
 
 ## Identity & Contact
@@ -25,7 +25,7 @@ Use this portfolio when you need to:
 - University: BBD University (BBDU), BCA Program (in progress, expected March 2027)
 - Experience: Full-stack Developer Intern at Ashoksoft Technologies (August 2026 to November 2026, remote, completed)
 - Availability: Open to internships, roles and freelance work
-- Credential: Minor in Artificial Intelligence — IIT Mandi × NSDC × Masai School (completed March 2025)
+- Credential: Minor in Artificial Intelligence - IIT Mandi × NSDC × Masai School (completed March 2025)
 - Email: gaurav.ky.work@gmail.com
 - Portfolio: https://ggauravky.vercel.app
 - GitHub: https://github.com/ggauravky
@@ -53,7 +53,7 @@ Use this portfolio when you need to:
 ## Featured Projects
 
 - [SmartMess](https://ggauravky.vercel.app/projects/smartmess): Comprehensive hostel mess management platform with real-time menu visibility, digital attendance, a student feedback & rating system, complaint portal, and an admin analytics dashboard. Built with React, Node.js, Express, MongoDB, JWT.
-- [Dev Portfolio Admin Panel](https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel): Blazing-fast admin panel for managing portfolio backend data — contact messages, newsletter subscriptions — with JWT auth, smart filtering, full CRUD operations, and a professional analytics dashboard. Built with React, Node.js, Express, MongoDB, JWT.
+- [Dev Portfolio Admin Panel](https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel): Blazing-fast admin panel for managing portfolio backend data - contact messages, newsletter subscriptions - with JWT auth, smart filtering, full CRUD operations, and a professional analytics dashboard. Built with React, Node.js, Express, MongoDB, JWT.
 - [Real-Time Chat App](https://ggauravky.vercel.app/projects/real-time-chat-app): Full-stack chat application with JWT authentication, Socket.IO for real-time messaging, online/offline status, and Cloudinary image uploads. Features modern UI with theme customization. Built with React, Node.js, Socket.IO, MongoDB, JWT.
 - [BuildMyTeam](https://ggauravky.vercel.app/projects/buildmyteam): Production-oriented collaboration platform for colleges to manage hackathons, team formation, join requests, and team workspaces with secure role-based access. Built with React, Node.js, Express, MongoDB, JWT.
 - [FocusGuard](https://ggauravky.vercel.app/projects/focusguard): AI-powered real-time attention monitor that detects sustained phone-looking behavior from webcam input and triggers alerts to reduce distraction and mindless scrolling. Built with Python, OpenCV, YOLOv4-tiny, NumPy, Computer Vision.
@@ -66,7 +66,7 @@ Use this portfolio when you need to:
 - [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone): Full-featured audio streaming and social music platform built with React, Node.js, Express, MongoDB, Socket.io, Cloudinary CDN, and Redux. Includes custom audio playback controls, queue management, live multi-user listening activity tracking, built-in real-time chat, and an admin analytics dashboard. Built with React, Node.js, Express, MongoDB, Mongoose.
 - [Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate): An end-to-end, production-ready legal AI platform designed to break down legal barriers for Indian citizens. Features Multi-Format OCR, Google Gemini 2.5 Flash AI, Bharatiya Nyaya Sanhita (BNS) law mapping, Voice Dictation/Read-Aloud, Automated Deadline Tracking, and Emergency Legal Helpline Hub. Built with React, Vite, Tailwind CSS, Framer Motion, Google Gemini API.
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms): Full-stack SaaS Learning Management System built with React, Redux Toolkit, Tailwind CSS, Node.js, Express, MongoDB, Google OAuth 2.0, Razorpay payment gateway, and Gemini AI-powered smart search. Built with React, Tailwind CSS, Redux Toolkit, Node.js, Express.
-- [InsightAudio](https://ggauravky.vercel.app/projects/insightaudio): Autonomous AI Meeting Assistant & Video Intelligence Platform. Converts YouTube links and local media recordings into structured executive summaries, actionable task trackers, and conversational RAG memory — 100% self-hosted, private, and cost-free. Built with Python, Streamlit, OpenAI Whisper, Sarvam AI API, LangChain.
+- [InsightAudio](https://ggauravky.vercel.app/projects/insightaudio): Autonomous AI Meeting Assistant & Video Intelligence Platform. Converts YouTube links and local media recordings into structured executive summaries, actionable task trackers, and conversational RAG memory - 100% self-hosted, private, and cost-free. Built with Python, Streamlit, OpenAI Whisper, Sarvam AI API, LangChain.
 
 ## Services Offered
 

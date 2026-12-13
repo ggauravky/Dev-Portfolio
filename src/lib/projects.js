@@ -94,7 +94,7 @@ export const FRONTIS_SIZES = '(min-width: 1024px) 280px, 240px'
 
 export const frontisFocus = (project) => FRONTIS_FOCUS[project.slug] || '50%'
 
-/** "No. 03 of 26 · Case study" — shared with the static route shell. */
+/** "No. 03 of 26 · Case study" - shared with the static route shell. */
 export const caseKicker = (project) =>
     `No. ${pad2(RANK_BY_SLUG.get(project.slug))} of ${RANKED_PROJECTS.length}${isCaseStudy(project) ? ' · Case study' : ''}`
 
@@ -141,11 +141,11 @@ export function splitPipeline(text) {
 }
 
 /**
- * "Lead: rest" or "Lead — rest" → { lead, rest } for decision lists. A colon only
+ * "Lead: rest" or "Lead - rest" → { lead, rest } for decision lists. A colon only
  * splits when the rest starts with a capital ("timestamps: true …" stays whole).
  */
 export function splitLead(item) {
-    const dash = item.match(/^(.{3,64}?)\s+—\s+(.+)$/)
+    const dash = item.match(/^(.{3,64}?)\s+-\s+(.+)$/)
     if (dash) return { lead: dash[1], rest: dash[2] }
     const colon = item.match(/^(.{3,64}?):\s+([A-Z].+)$/)
     if (colon) return { lead: colon[1], rest: colon[2] }

@@ -29,7 +29,7 @@ Quotes are verbatim and 25 words or fewer.
 - Posted: **29 Jun 2025, 6:31 PM**. This is **not a Parliament reply**. It reports the Railway Minister's review of the reforms.
 - Headline: "New Passenger Reservation System Capable of generating over 1.5 lakh rail tickets per minute … to be ready by year end."
 - Body: "The new PRS will allow over 1.5 lakh ticket bookings per minute. This will be an increase of roughly five times from 32,000 tickets per minute"
-- Enquiries: "Ticket Enquiry Capacity to Rise Tenfold—From 4 Lakh to Over 40 Lakh Enquiries Per Minute in New PRS System"
+- Enquiries: "Ticket Enquiry Capacity to Rise Tenfold-From 4 Lakh to Over 40 Lakh Enquiries Per Minute in New PRS System"
 - Timeline: the sub-heading reads "Modern Passenger Reservation System (PRS) by December 2025". The release also says the project "is being executed for the last few months by CRIS."
 - Note: later Parliament replies give the current capacity as **25,000**/min, not 32,000 (see claim 3). The post should acknowledge the mismatch.
 

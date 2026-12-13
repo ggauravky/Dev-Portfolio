@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// Reveal — the one scroll reveal (DESIGN.md "Reveal rules", D-147).
+// Reveal - the one scroll reveal (DESIGN.md "Reveal rules", D-147).
 // - Content is visible by default. CSS hides a [data-reveal] element only while
 //   <html> has .reveal-armed and the element lacks [data-revealed], and a list
 //   row only while it carries [data-reveal-pending] (src/index.css).

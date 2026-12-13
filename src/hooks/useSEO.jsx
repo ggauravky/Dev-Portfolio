@@ -59,6 +59,8 @@ const useSEO = ({
     path,
     title,
     description,
+    socialTitle,
+    socialDescription,
     keywords,
     ogImage,
     type = 'website',
@@ -88,10 +90,12 @@ const useSEO = ({
 
         setMeta('property', 'og:type', type)
         setMeta('property', 'og:url', url)
-        setMeta('property', 'og:title', title)
-        setMeta('property', 'og:description', description)
+        setMeta('property', 'og:title', socialTitle || title)
+        setMeta('property', 'og:description', socialDescription || description)
         setMeta('property', 'og:site_name', SITE_NAME)
         setMeta('property', 'og:image', image.url)
+        setMeta('property', 'og:image:secure_url', image.url)
+        setMeta('property', 'og:image:type', image.type)
         setMeta('property', 'og:image:alt', image.alt || title)
         setMeta('property', 'og:image:width', image.width)
         setMeta('property', 'og:image:height', image.height)
@@ -99,8 +103,8 @@ const useSEO = ({
         setMeta('name', 'twitter:card', 'summary_large_image')
         setMeta('name', 'twitter:site', TWITTER_HANDLE)
         setMeta('name', 'twitter:creator', TWITTER_HANDLE)
-        setMeta('name', 'twitter:title', title)
-        setMeta('name', 'twitter:description', description)
+        setMeta('name', 'twitter:title', socialTitle || title)
+        setMeta('name', 'twitter:description', socialDescription || description)
         setMeta('name', 'twitter:image', image.url)
         setMeta('name', 'twitter:image:alt', image.alt || title)
 
@@ -140,7 +144,7 @@ const useSEO = ({
             { path: canonicalPath, title, description, page, crumbs, nodes },
             extras,
         ))
-    }, [canonicalPath, title, description, keywords, ogImage, type, author, publishedTime, modifiedTime, tags, noindex, page, crumbs, nodes, additionalJsonLd])
+    }, [canonicalPath, title, description, socialTitle, socialDescription, keywords, ogImage, type, author, publishedTime, modifiedTime, tags, noindex, page, crumbs, nodes, additionalJsonLd])
 }
 
 export default useSEO

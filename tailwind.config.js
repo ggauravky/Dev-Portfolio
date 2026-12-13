@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 
 // v2 tokens live as CSS variables in src/index.css (RGB channels, so opacity
-// modifiers like `bg-ink/80` work). See docs/DESIGN.md — direction A, Monograph.
+// modifiers like `bg-ink/80` work). See docs/DESIGN.md - direction A, Monograph.
 function token(name) {
   return `rgb(var(--${name}) / <alpha-value>)`;
 }

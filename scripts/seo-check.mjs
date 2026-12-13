@@ -13,12 +13,21 @@
 // resolving references, ordered on-site breadcrumbs, complete BlogPosting, no
 // alumniOf for a degree journeyData still lists as in progress).
 // It also fails if a dev-only report (stats.html) would be deployed.
+// Link previews (D-186): every sitemap route and every private route carries
+// each og:/twitter: tag exactly once; og:image is the one universal share
+// image (src/lib/ogImage.json) on every route, secure_url and twitter:image
+// the same URL, a JPEG whose real format, 1200×630 size and ≤ 200 KB match
+// its tags; titles and descriptions agree between og: and twitter: and
+// differ from route to route; private routes stay noindex.
 
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import sharp from 'sharp'
 import { journeyData } from '../src/data/journeyData.js'
 import { projectsData } from '../src/data/projectsData.js'
+import { allRouteSeo } from '../src/lib/seoRoutes.js'
+import OG_IMAGE from '../src/lib/ogImage.json' with { type: 'json' }
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -38,6 +47,53 @@ const pick = (html, re) => html.match(re)?.[1] ?? null
 const decode = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
 
 const SITE_NAME = 'Gaurav Kumar Yadav'
+const CARD_MAX_BYTES = 200 * 1024
+const UNIVERSAL_IMAGE = `${SITE}${OG_IMAGE.url}`
+const HOME_SOCIAL_TITLE = 'Gaurav Kumar Yadav - Full Stack Developer | AI & ML'
+const SOCIAL_TAGS = [
+    ['property', 'og:type'], ['property', 'og:url'], ['property', 'og:title'], ['property', 'og:description'],
+    ['property', 'og:site_name'], ['property', 'og:locale'], ['property', 'og:image'], ['property', 'og:image:secure_url'], ['property', 'og:image:type'],
+    ['property', 'og:image:width'], ['property', 'og:image:height'], ['property', 'og:image:alt'],
+    ['name', 'twitter:card'], ['name', 'twitter:site'], ['name', 'twitter:creator'], ['name', 'twitter:title'],
+    ['name', 'twitter:description'], ['name', 'twitter:image'], ['name', 'twitter:image:alt'],
+]
+const tagValues = (html, attr, key) => [...html.matchAll(new RegExp(`<meta ${attr}="${key.replace(/\./g, '\\.')}" content="([^"]*)"`, 'g'))].map((m) => decode(m[1]))
+const imageMeta = new Map()
+
+/** The share tags of one built document (see the header). */
+async function socialProblems(html, seo) {
+    const out = []
+    const tag = {}
+    for (const [attr, key] of SOCIAL_TAGS) {
+        const values = tagValues(html, attr, key)
+        if (values.length !== 1) out.push(`${key} appears ${values.length} times`)
+        tag[key] = values[0]
+    }
+    if (tag['twitter:card'] !== 'summary_large_image') out.push(`twitter:card is "${tag['twitter:card']}"`)
+    if (tag['og:type'] !== (seo.type || 'website')) out.push('og:type does not match the route type')
+    if (tag['og:url'] !== `${SITE}${seo.path}`) out.push('og:url does not match the route canonical')
+    if (tag['og:title'] !== (seo.socialTitle || seo.title)) out.push('og:title does not match the route copy')
+    if (tag['og:description'] !== (seo.socialDescription || seo.description)) out.push('og:description does not match the route copy')
+    if (tag['og:title'] !== tag['twitter:title']) out.push('og:title and twitter:title differ')
+    if (tag['og:description'] !== tag['twitter:description']) out.push('og:description and twitter:description differ')
+    if ((tag['og:description'] || '').length > 200) out.push('og:description is over 200 characters')
+    const image = tag['og:image'] || ''
+    if (image !== UNIVERSAL_IMAGE) out.push(`og:image ${image} is not the universal share image ${UNIVERSAL_IMAGE}`)
+    if (tag['og:image:secure_url'] !== image || tag['twitter:image'] !== image) out.push('og:image, og:image:secure_url and twitter:image differ')
+    if (!image.startsWith(`${SITE}/`)) return out
+    const local = path.join(dist, decodeURIComponent(new URL(image).pathname))
+    if (!fs.existsSync(local)) { out.push(`${image} is not in dist/`); return out }
+    if (!imageMeta.has(local)) imageMeta.set(local, { ...(await sharp(local).metadata()), bytes: fs.statSync(local).size })
+    const meta = imageMeta.get(local)
+    const mime = { jpeg: 'image/jpeg', png: 'image/png' }[meta.format]
+    if (!mime) out.push(`${image} is ${meta.format}, not JPEG or PNG`)
+    else if (tag['og:image:type'] !== mime) out.push(`og:image:type ${tag['og:image:type']} but the file is ${mime}`)
+    if (meta.width !== 1200 || meta.height !== 630) out.push(`${image} is ${meta.width}×${meta.height}, not 1200×630`)
+    if (String(meta.width) !== tag['og:image:width'] || String(meta.height) !== tag['og:image:height']) out.push('og:image:width/height do not match the file')
+    if (meta.bytes > CARD_MAX_BYTES) out.push(`${image} is ${Math.round(meta.bytes / 1024)} KB (max 200)`)
+    if (tag['og:image:alt'] !== OG_IMAGE.alt || tag['twitter:image:alt'] !== OG_IMAGE.alt) out.push('image alt text is not the universal image alt')
+    return out
+}
 const textOf = (html) => decode(html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()
 /** "AbcAbc" or "Abc Abc": a heading whose text is a copy of itself (e.g. an sr-only twin). */
 const isRepeated = (text) => {
@@ -208,6 +264,29 @@ for (const loc of locs) {
     }
 }
 
+// Link previews (D-186): one image everywhere, while the copy is the page's own.
+const seenShareCopy = new Map()
+const routeHeads = allRouteSeo()
+const indexedRoutes = new Set(locs.map((loc) => new URL(loc).pathname))
+for (const [route, seo] of routeHeads) {
+    if (!fs.existsSync(routeFile(route))) { fail(route, 'no prerendered document'); continue }
+    const html = fs.readFileSync(routeFile(route), 'utf8')
+    if (Buffer.byteLength(html) > DOCUMENT_MAX_BYTES && !indexedRoutes.has(route)) {
+        fail(route, `document is over the ${DOCUMENT_MAX_BYTES}-byte budget (D-182)`)
+    }
+    if (pick(html, /<link rel="canonical" href="([^"]*)"/) !== `${SITE}${seo.path}`) fail(route, 'canonical does not match the route')
+    if (seo.noindex && !/<meta name="robots" content="noindex/.test(html)) fail(route, 'protected route is not noindex')
+    for (const problem of await socialProblems(html, seo)) fail(route, `share: ${problem}`)
+    const ogTitle = tagValues(html, 'property', 'og:title')[0]
+    if (route === '/' && ogTitle !== HOME_SOCIAL_TITLE) fail(route, `share: og:title is not "${HOME_SOCIAL_TITLE}"`)
+    if (seo.noindex) continue
+    // Services answer at two paths with one canonical; every other page has its own copy.
+    const copy = `${ogTitle}
+${tagValues(html, 'property', 'og:description')[0]}`
+    if (seenShareCopy.has(copy) && seenShareCopy.get(copy) !== seo.path) fail(route, `share: same og:title and og:description as ${seenShareCopy.get(copy)}`)
+    else seenShareCopy.set(copy, seo.path)
+}
+
 // Every sitemap URL is linked from another prerendered page, so crawlers that
 // read the HTML without running JS can reach it (no orphans).
 for (const loc of locs) {
@@ -233,4 +312,4 @@ if (errors.length) {
     console.error(`seo-check: ${errors.length} problem(s)\n  ${errors.join('\n  ')}`)
     process.exit(1)
 }
-console.log(`seo-check: ${locs.length} sitemap URLs OK (canonical, indexable, one h1 not doubled, unique title/description, Open Graph, internal links, JSON-LD graph, share image)`)
+console.log(`seo-check: ${locs.length} sitemap URLs OK (canonical, indexable, heading, title/description, links, JSON-LD); one share image across ${routeHeads.length} route documents`)

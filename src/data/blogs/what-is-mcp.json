@@ -2,7 +2,7 @@
   "id": "what-is-mcp",
   "slug": "what-is-mcp",
   "title": "What is MCP? A Simple Guide to the Model Context Protocol",
-  "subtitle": "How AI assistants connect to tools, data, and workflows — explained simply.",
+  "subtitle": "How AI assistants connect to tools, data, and workflows - explained simply.",
   "excerpt": "A beginner-friendly guide to MCP, the open protocol that helps AI assistants connect to tools, data, and useful developer workflows.",
   "category": "Engineering Deep Dives",
   "status": "published",
@@ -144,9 +144,9 @@
           "type": "list",
           "ordered": false,
           "items": [
-            "Tools — do something. A tool might search a repository, create an issue, or run a read-only database query.",
-            "Resources — provide information. A resource might contain a file, documentation, or a database schema that gives the assistant useful context.",
-            "Prompts — provide reusable instructions. A prompt might define a consistent way to review code or summarize an incident."
+            "Tools - do something. A tool might search a repository, create an issue, or run a read-only database query.",
+            "Resources - provide information. A resource might contain a file, documentation, or a database schema that gives the assistant useful context.",
+            "Prompts - provide reusable instructions. A prompt might define a consistent way to review code or summarize an incident."
           ]
         },
         {
@@ -248,7 +248,7 @@
       "publisher": "Model Context Protocol"
     },
     {
-      "title": "MCP specification — 2026-07-28",
+      "title": "MCP specification - 2026-07-28",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28",
       "publisher": "Model Context Protocol"
     },

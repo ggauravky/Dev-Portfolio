@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// S3 — the Lucknow arch geometry (src/components/Arch.jsx). Plain JS so the
+// S3 - the Lucknow arch geometry (src/components/Arch.jsx). Plain JS so the
 // build-time route shells (scripts/route-shells.js) draw the same shape.
 // A cusped, pointed Awadhi arch: three foils a side meeting at a pointed crown,
 // on straight jambs, in objectBoundingBox units.

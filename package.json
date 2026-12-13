@@ -7,7 +7,7 @@
         "dev": "vite",
         "generate:image-variants": "node scripts/generate-image-variants.js",
         "generate:favicons": "node scripts/generate-favicons.mjs",
-        "build": "node scripts/generate-image-variants.js && node scripts/atlas-thumbs.mjs && node scripts/share-images.mjs && node scripts/generate-sitemap.js && node scripts/build-chat-index.mjs --check && node scripts/sync-ai-resources.mjs --check && vite build && node scripts/build-404-egg.mjs && node scripts/csp-hashes.mjs && node scripts/seo-check.mjs",
+        "build": "node scripts/generate-image-variants.js && node scripts/atlas-thumbs.mjs && node scripts/share-images.mjs && node scripts/og-image.mjs --check && node scripts/generate-sitemap.js && node scripts/build-chat-index.mjs --check && node scripts/sync-ai-resources.mjs --check && vite build && node scripts/build-404-egg.mjs && node scripts/csp-hashes.mjs && node scripts/seo-check.mjs",
         "build:csp": "vite build && node scripts/csp-hashes.mjs --write",
         "preview": "vite preview",
         "sitemap": "node scripts/generate-sitemap.js",
@@ -26,6 +26,7 @@
         "check:seo": "node scripts/seo-check.mjs",
         "sync:ai": "node scripts/sync-ai-resources.mjs",
         "test:seo:rendered": "node scripts/seo-rendered.mjs",
+        "og:render": "node scripts/og-image.mjs",
         "export:medium": "node scripts/medium-export/export.mjs",
         "verify:medium": "node scripts/medium-export/verify.mjs"
     },

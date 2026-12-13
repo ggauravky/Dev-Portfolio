@@ -131,7 +131,7 @@
         {
           "type": "note",
           "title": "Big idea",
-          "text": "A fast ride-booking experience is the result of several smaller systems working together—not one giant API endpoint."
+          "text": "A fast ride-booking experience is the result of several smaller systems working together-not one giant API endpoint."
         }
       ]
     },
@@ -150,7 +150,7 @@
             "Assume 2 million drivers are online at the same time.",
             "Assume each driver sends one location update every 4 seconds.",
             "That produces about 500,000 location updates per second.",
-            "If the core payload averaged 40 bytes, that would be roughly 20 MB/s of raw payload data—not 20 Mb/s.",
+            "If the core payload averaged 40 bytes, that would be roughly 20 MB/s of raw payload data-not 20 Mb/s.",
             "Actual network traffic and stored data can be higher because of metadata, replication, protocols, and retention."
           ]
         },
@@ -216,7 +216,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Uber has described RAMEN—its Real-time Asynchronous Messaging Network—in official engineering articles. Earlier RAMEN delivery used Server-Sent Events (SSE), and Uber later published a move toward gRPC bidirectional streaming. So RAMEN should not be described simply as a custom WebSocket protocol."
+          "text": "Uber has described RAMEN-its Real-time Asynchronous Messaging Network-in official engineering articles. Earlier RAMEN delivery used Server-Sent Events (SSE), and Uber later published a move toward gRPC bidirectional streaming. So RAMEN should not be described simply as a custom WebSocket protocol."
         },
         {
           "type": "subheading",
@@ -383,7 +383,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Redis can support coordination through atomic commands or a carefully designed lock. A transactional database or conditional update can also solve the problem. The key requirement is the atomic state change—not one specific product name."
+          "text": "Redis can support coordination through atomic commands or a carefully designed lock. A transactional database or conditional update can also solve the problem. The key requirement is the atomic state change-not one specific product name."
         },
         {
           "type": "note",

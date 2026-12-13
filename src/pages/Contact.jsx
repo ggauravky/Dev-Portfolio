@@ -273,7 +273,7 @@ function ContactForm() {
             {formError ? <p className="field__error ct-form__error">{formError}</p> : null}
             {thanks ? (
                 <div className="ct-thanks">
-                    <p className="ct-thanks__title">Thanks, {thanks.name} — it’s in my inbox.</p>
+                    <p className="ct-thanks__title">Thanks, {thanks.name} - it’s in my inbox.</p>
                     <p className="ct-thanks__meta">I’ll reply to <span translate="no">{thanks.email}</span>.</p>
                 </div>
             ) : null}

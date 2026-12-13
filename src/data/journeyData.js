@@ -612,7 +612,7 @@ export const journeyData = [
     category: 'Hackathons',
     mode: 'Offline',
     status: 'Completed',
-    description: 'Participated in the Nerds Hack Days offline hackathon in Lucknow, collaborating with developers, designers, and AI builders to engineer Kanoon-Mate—an intelligent AI legal assistance platform designed to simplify complex legal documents into easy-to-understand Hindi and English.',
+    description: 'Participated in the Nerds Hack Days offline hackathon in Lucknow, collaborating with developers, designers, and AI builders to engineer Kanoon-Mate-an intelligent AI legal assistance platform designed to simplify complex legal documents into easy-to-understand Hindi and English.',
     whatILearned: [
       'Engineered Kanoon-Mate AI legal help platform with Google Gemini, OCR text extraction, and automated law mapping',
       'Integrated text-to-speech voice dictation and read-aloud accessibility tools for an inclusive user experience',
@@ -777,7 +777,7 @@ export const journeyData = [
     category: 'Hackathons',
     mode: 'Offline',
     status: 'Completed',
-    description: 'Attended the Build With Swytchcode buildathon at the Paytm Office, Noida, where I built and shipped SupportPilot AI—an autonomous AI-powered customer support agent capable of taking real-world technical and administrative actions under a tight deadline.',
+    description: 'Attended the Build With Swytchcode buildathon at the Paytm Office, Noida, where I built and shipped SupportPilot AI-an autonomous AI-powered customer support agent capable of taking real-world technical and administrative actions under a tight deadline.',
     whatILearned: [
       'Built SupportPilot AI: An autonomous customer support agent leveraging Google Gemini for email intent & context analysis',
       'Connected company knowledge retrieval from Notion and technical codebase investigation via GitHub API integration',

@@ -5,13 +5,13 @@ Fill in the `[ ]` fields and send.
 
 ---
 
-## Template A — GitHub DMCA Takedown
+## Template A - GitHub DMCA Takedown
 
 **File at:** https://github.com/contact/dmca  
 **Or email:** copyright@github.com
 
 ```
-Subject: DMCA Takedown Notice — Unauthorized copy of Dev-Portfolio
+Subject: DMCA Takedown Notice - Unauthorized copy of Dev-Portfolio
 
 To the GitHub DMCA Agent,
 
@@ -28,7 +28,7 @@ License    : All Rights Reserved (see LICENSE file in repository)
 Identifying fingerprints present in original:
   - HTML meta tag   : <meta name="origin-token" content="ggauravky-4f9e-orig-portfolio-2026" />
   - JSON fingerprint: "fingerprint": "ggauravky-4f9e-orig-portfolio-2026"
-  - JS bundle banner: /*! © 2026 Gaurav Kumar Yadav — All Rights Reserved ... */
+  - JS bundle banner: /*! © 2026 Gaurav Kumar Yadav - All Rights Reserved ... */
   - CSS custom prop : --_cp: 'ggauravky-2026-all-rights-reserved'
 
 ─── INFRINGING WORK ─────────────────────────────────────────────
@@ -56,13 +56,13 @@ Date: [TODAY'S DATE]
 
 ---
 
-## Template B — Google DMCA (for indexed/deployed clones)
+## Template B - Google DMCA (for indexed/deployed clones)
 
 **File at:** https://www.google.com/webmasters/tools/dmca-notice  
 **Or use:** Google Search Console → Legal Removals → DMCA
 
 ```
-Subject: DMCA Content Removal — Unauthorized clone of ggauravky.vercel.app
+Subject: DMCA Content Removal - Unauthorized clone of ggauravky.vercel.app
 
 Original work:
   URL   : https://ggauravky.vercel.app
@@ -94,14 +94,14 @@ Date: [TODAY'S DATE]
 
 ---
 
-## Template C — Vercel / Netlify / Render hosting takedown
+## Template C - Vercel / Netlify / Render hosting takedown
 
 **Vercel abuse:** https://vercel.com/legal/privacy-policy (abuse section) or abuse@vercel.com  
 **Netlify abuse:** https://www.netlify.com/abuse/  
 **Render abuse:** https://render.com/abuse
 
 ```
-Subject: Copyright Infringement — Unauthorized copy hosted on your platform
+Subject: Copyright Infringement - Unauthorized copy hosted on your platform
 
 To the Trust & Safety / Abuse Team,
 

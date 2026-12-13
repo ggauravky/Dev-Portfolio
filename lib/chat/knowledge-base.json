@@ -5179,14 +5179,14 @@
       ]
     },
     "fallback_answer": "I don't have reliable public information confirming that detail. You can explore Gaurav's public projects at https://ggauravky.vercel.app/projects or contact him through https://ggauravky.vercel.app/contact.",
-    "sample_opening": "Hi! I can tell you about Gaurav's projects, engineering work, AI/ML experience and future ideas—especially TaskNexus. What would you like to explore?"
+    "sample_opening": "Hi! I can tell you about Gaurav's projects, engineering work, AI/ML experience and future ideas-especially TaskNexus. What would you like to explore?"
   },
   "retrieval_records": [
     {
       "id": "proj:tasknexus:overview:1",
       "kind": "project",
       "project_id": "tasknexus",
-      "title": "TaskNexus — Overview",
+      "title": "TaskNexus - Overview",
       "keywords": [
         "TaskNexus",
         "Teamwork, marketplace and career collaboration",
@@ -5219,7 +5219,7 @@
       "id": "proj:tasknexus:implementation:1",
       "kind": "project",
       "project_id": "tasknexus",
-      "title": "TaskNexus — Implementation",
+      "title": "TaskNexus - Implementation",
       "keywords": [
         "TaskNexus",
         "Teamwork, marketplace and career collaboration",
@@ -5252,7 +5252,7 @@
       "id": "proj:tasknexus:implementation:2",
       "kind": "project",
       "project_id": "tasknexus",
-      "title": "TaskNexus — Implementation",
+      "title": "TaskNexus - Implementation",
       "keywords": [
         "TaskNexus",
         "Teamwork, marketplace and career collaboration",
@@ -5285,7 +5285,7 @@
       "id": "proj:tasknexus:history_roadmap:1",
       "kind": "project",
       "project_id": "tasknexus",
-      "title": "TaskNexus — History Roadmap",
+      "title": "TaskNexus - History Roadmap",
       "keywords": [
         "TaskNexus",
         "Teamwork, marketplace and career collaboration",
@@ -5318,7 +5318,7 @@
       "id": "proj:dev-portfolio:overview:1",
       "kind": "project",
       "project_id": "dev-portfolio",
-      "title": "Dev Portfolio Platform — Overview",
+      "title": "Dev Portfolio Platform - Overview",
       "keywords": [
         "Dev Portfolio Platform",
         "Full-stack portfolio / developer SaaS",
@@ -5345,7 +5345,7 @@
       "id": "proj:dev-portfolio:implementation:1",
       "kind": "project",
       "project_id": "dev-portfolio",
-      "title": "Dev Portfolio Platform — Implementation",
+      "title": "Dev Portfolio Platform - Implementation",
       "keywords": [
         "Dev Portfolio Platform",
         "Full-stack portfolio / developer SaaS",
@@ -5372,7 +5372,7 @@
       "id": "proj:dev-portfolio:history_roadmap:1",
       "kind": "project",
       "project_id": "dev-portfolio",
-      "title": "Dev Portfolio Platform — History Roadmap",
+      "title": "Dev Portfolio Platform - History Roadmap",
       "keywords": [
         "Dev Portfolio Platform",
         "Full-stack portfolio / developer SaaS",
@@ -5399,7 +5399,7 @@
       "id": "proj:mealkhata:overview:1",
       "kind": "project",
       "project_id": "mealkhata",
-      "title": "MealKhata — Overview",
+      "title": "MealKhata - Overview",
       "keywords": [
         "MealKhata",
         "Hostel / group expense and meal management",
@@ -5424,7 +5424,7 @@
       "id": "proj:mealkhata:implementation:1",
       "kind": "project",
       "project_id": "mealkhata",
-      "title": "MealKhata — Implementation",
+      "title": "MealKhata - Implementation",
       "keywords": [
         "MealKhata",
         "Hostel / group expense and meal management",
@@ -5449,7 +5449,7 @@
       "id": "proj:mealkhata:history_roadmap:1",
       "kind": "project",
       "project_id": "mealkhata",
-      "title": "MealKhata — History Roadmap",
+      "title": "MealKhata - History Roadmap",
       "keywords": [
         "MealKhata",
         "Hostel / group expense and meal management",
@@ -5474,7 +5474,7 @@
       "id": "proj:connectifyx:overview:1",
       "kind": "project",
       "project_id": "connectifyx",
-      "title": "ConnectifyX — Overview",
+      "title": "ConnectifyX - Overview",
       "keywords": [
         "ConnectifyX",
         "Campus placements / multi-portal SaaS",
@@ -5498,7 +5498,7 @@
       "id": "proj:connectifyx:implementation:1",
       "kind": "project",
       "project_id": "connectifyx",
-      "title": "ConnectifyX — Implementation",
+      "title": "ConnectifyX - Implementation",
       "keywords": [
         "ConnectifyX",
         "Campus placements / multi-portal SaaS",
@@ -5522,7 +5522,7 @@
       "id": "proj:connectifyx:history_roadmap:1",
       "kind": "project",
       "project_id": "connectifyx",
-      "title": "ConnectifyX — History Roadmap",
+      "title": "ConnectifyX - History Roadmap",
       "keywords": [
         "ConnectifyX",
         "Campus placements / multi-portal SaaS",
@@ -5546,7 +5546,7 @@
       "id": "proj:instax:overview:1",
       "kind": "project",
       "project_id": "instax",
-      "title": "InstaX — Overview",
+      "title": "InstaX - Overview",
       "keywords": [
         "InstaX",
         "Next.js social platform",
@@ -5571,7 +5571,7 @@
       "id": "proj:instax:implementation:1",
       "kind": "project",
       "project_id": "instax",
-      "title": "InstaX — Implementation",
+      "title": "InstaX - Implementation",
       "keywords": [
         "InstaX",
         "Next.js social platform",
@@ -5596,7 +5596,7 @@
       "id": "proj:instax:history_roadmap:1",
       "kind": "project",
       "project_id": "instax",
-      "title": "InstaX — History Roadmap",
+      "title": "InstaX - History Roadmap",
       "keywords": [
         "InstaX",
         "Next.js social platform",
@@ -5621,7 +5621,7 @@
       "id": "proj:insightaudio:overview:1",
       "kind": "project",
       "project_id": "insightaudio",
-      "title": "InsightAudio — Overview",
+      "title": "InsightAudio - Overview",
       "keywords": [
         "InsightAudio",
         "AI transcription / meeting and video intelligence",
@@ -5645,7 +5645,7 @@
       "id": "proj:insightaudio:implementation:1",
       "kind": "project",
       "project_id": "insightaudio",
-      "title": "InsightAudio — Implementation",
+      "title": "InsightAudio - Implementation",
       "keywords": [
         "InsightAudio",
         "AI transcription / meeting and video intelligence",
@@ -5669,7 +5669,7 @@
       "id": "proj:insightaudio:history_roadmap:1",
       "kind": "project",
       "project_id": "insightaudio",
-      "title": "InsightAudio — History Roadmap",
+      "title": "InsightAudio - History Roadmap",
       "keywords": [
         "InsightAudio",
         "AI transcription / meeting and video intelligence",
@@ -5693,7 +5693,7 @@
       "id": "proj:flipkart-capstone:overview:1",
       "kind": "project",
       "project_id": "flipkart-capstone",
-      "title": "Flipkart E-commerce Decision Intelligence — Overview",
+      "title": "Flipkart E-commerce Decision Intelligence - Overview",
       "keywords": [
         "Flipkart E-commerce Decision Intelligence",
         "Machine learning / statistics capstone",
@@ -5717,7 +5717,7 @@
       "id": "proj:flipkart-capstone:implementation:1",
       "kind": "project",
       "project_id": "flipkart-capstone",
-      "title": "Flipkart E-commerce Decision Intelligence — Implementation",
+      "title": "Flipkart E-commerce Decision Intelligence - Implementation",
       "keywords": [
         "Flipkart E-commerce Decision Intelligence",
         "Machine learning / statistics capstone",
@@ -5741,7 +5741,7 @@
       "id": "proj:flipkart-capstone:history_roadmap:1",
       "kind": "project",
       "project_id": "flipkart-capstone",
-      "title": "Flipkart E-commerce Decision Intelligence — History Roadmap",
+      "title": "Flipkart E-commerce Decision Intelligence - History Roadmap",
       "keywords": [
         "Flipkart E-commerce Decision Intelligence",
         "Machine learning / statistics capstone",
@@ -5765,7 +5765,7 @@
       "id": "proj:smartmess:overview:1",
       "kind": "project",
       "project_id": "smartmess",
-      "title": "SmartMess — Overview",
+      "title": "SmartMess - Overview",
       "keywords": [
         "SmartMess",
         "Hostel dining management",
@@ -5789,7 +5789,7 @@
       "id": "proj:smartmess:implementation:1",
       "kind": "project",
       "project_id": "smartmess",
-      "title": "SmartMess — Implementation",
+      "title": "SmartMess - Implementation",
       "keywords": [
         "SmartMess",
         "Hostel dining management",
@@ -5813,7 +5813,7 @@
       "id": "proj:smartmess:history_roadmap:1",
       "kind": "project",
       "project_id": "smartmess",
-      "title": "SmartMess — History Roadmap",
+      "title": "SmartMess - History Roadmap",
       "keywords": [
         "SmartMess",
         "Hostel dining management",
@@ -5837,7 +5837,7 @@
       "id": "proj:dev-portfolio-admin-panel:overview:1",
       "kind": "project",
       "project_id": "dev-portfolio-admin-panel",
-      "title": "Dev Portfolio Admin Panel — Overview",
+      "title": "Dev Portfolio Admin Panel - Overview",
       "keywords": [
         "Dev Portfolio Admin Panel",
         "Admin Portal",
@@ -5865,7 +5865,7 @@
       "id": "proj:dev-portfolio-admin-panel:implementation:1",
       "kind": "project",
       "project_id": "dev-portfolio-admin-panel",
-      "title": "Dev Portfolio Admin Panel — Implementation",
+      "title": "Dev Portfolio Admin Panel - Implementation",
       "keywords": [
         "Dev Portfolio Admin Panel",
         "Admin Portal",
@@ -5893,7 +5893,7 @@
       "id": "proj:dev-portfolio-admin-panel:history_roadmap:1",
       "kind": "project",
       "project_id": "dev-portfolio-admin-panel",
-      "title": "Dev Portfolio Admin Panel — History Roadmap",
+      "title": "Dev Portfolio Admin Panel - History Roadmap",
       "keywords": [
         "Dev Portfolio Admin Panel",
         "Admin Portal",
@@ -5921,7 +5921,7 @@
       "id": "proj:real-time-chat-app:overview:1",
       "kind": "project",
       "project_id": "real-time-chat-app",
-      "title": "Real-Time Chat App — Overview",
+      "title": "Real-Time Chat App - Overview",
       "keywords": [
         "Real-Time Chat App",
         "Real-time MERN messaging",
@@ -5945,7 +5945,7 @@
       "id": "proj:real-time-chat-app:implementation:1",
       "kind": "project",
       "project_id": "real-time-chat-app",
-      "title": "Real-Time Chat App — Implementation",
+      "title": "Real-Time Chat App - Implementation",
       "keywords": [
         "Real-Time Chat App",
         "Real-time MERN messaging",
@@ -5969,7 +5969,7 @@
       "id": "proj:real-time-chat-app:history_roadmap:1",
       "kind": "project",
       "project_id": "real-time-chat-app",
-      "title": "Real-Time Chat App — History Roadmap",
+      "title": "Real-Time Chat App - History Roadmap",
       "keywords": [
         "Real-Time Chat App",
         "Real-time MERN messaging",
@@ -5993,7 +5993,7 @@
       "id": "proj:buildmyteam:overview:1",
       "kind": "project",
       "project_id": "buildmyteam",
-      "title": "BuildMyTeam — Overview",
+      "title": "BuildMyTeam - Overview",
       "keywords": [
         "BuildMyTeam",
         "Student/hackathon collaboration",
@@ -6018,7 +6018,7 @@
       "id": "proj:buildmyteam:implementation:1",
       "kind": "project",
       "project_id": "buildmyteam",
-      "title": "BuildMyTeam — Implementation",
+      "title": "BuildMyTeam - Implementation",
       "keywords": [
         "BuildMyTeam",
         "Student/hackathon collaboration",
@@ -6043,7 +6043,7 @@
       "id": "proj:buildmyteam:history_roadmap:1",
       "kind": "project",
       "project_id": "buildmyteam",
-      "title": "BuildMyTeam — History Roadmap",
+      "title": "BuildMyTeam - History Roadmap",
       "keywords": [
         "BuildMyTeam",
         "Student/hackathon collaboration",
@@ -6068,7 +6068,7 @@
       "id": "proj:truecert:overview:1",
       "kind": "project",
       "project_id": "truecert",
-      "title": "TrueCert — Overview",
+      "title": "TrueCert - Overview",
       "keywords": [
         "TrueCert",
         "Certificate issuance / security",
@@ -6093,7 +6093,7 @@
       "id": "proj:truecert:implementation:1",
       "kind": "project",
       "project_id": "truecert",
-      "title": "TrueCert — Implementation",
+      "title": "TrueCert - Implementation",
       "keywords": [
         "TrueCert",
         "Certificate issuance / security",
@@ -6118,7 +6118,7 @@
       "id": "proj:truecert:history_roadmap:1",
       "kind": "project",
       "project_id": "truecert",
-      "title": "TrueCert — History Roadmap",
+      "title": "TrueCert - History Roadmap",
       "keywords": [
         "TrueCert",
         "Certificate issuance / security",
@@ -6143,7 +6143,7 @@
       "id": "proj:focusguard:overview:1",
       "kind": "project",
       "project_id": "focusguard",
-      "title": "FocusGuard — Overview",
+      "title": "FocusGuard - Overview",
       "keywords": [
         "FocusGuard",
         "Computer vision / personal productivity",
@@ -6164,7 +6164,7 @@
       "id": "proj:focusguard:implementation:1",
       "kind": "project",
       "project_id": "focusguard",
-      "title": "FocusGuard — Implementation",
+      "title": "FocusGuard - Implementation",
       "keywords": [
         "FocusGuard",
         "Computer vision / personal productivity",
@@ -6185,7 +6185,7 @@
       "id": "proj:focusguard:history_roadmap:1",
       "kind": "project",
       "project_id": "focusguard",
-      "title": "FocusGuard — History Roadmap",
+      "title": "FocusGuard - History Roadmap",
       "keywords": [
         "FocusGuard",
         "Computer vision / personal productivity",
@@ -6206,7 +6206,7 @@
       "id": "proj:fire-detection-alert-system:overview:1",
       "kind": "project",
       "project_id": "fire-detection-alert-system",
-      "title": "Fire Detection Alert System — Overview",
+      "title": "Fire Detection Alert System - Overview",
       "keywords": [
         "Fire Detection Alert System",
         "Computer vision / safety prototype",
@@ -6228,7 +6228,7 @@
       "id": "proj:fire-detection-alert-system:implementation:1",
       "kind": "project",
       "project_id": "fire-detection-alert-system",
-      "title": "Fire Detection Alert System — Implementation",
+      "title": "Fire Detection Alert System - Implementation",
       "keywords": [
         "Fire Detection Alert System",
         "Computer vision / safety prototype",
@@ -6250,7 +6250,7 @@
       "id": "proj:fire-detection-alert-system:history_roadmap:1",
       "kind": "project",
       "project_id": "fire-detection-alert-system",
-      "title": "Fire Detection Alert System — History Roadmap",
+      "title": "Fire Detection Alert System - History Roadmap",
       "keywords": [
         "Fire Detection Alert System",
         "Computer vision / safety prototype",
@@ -6272,7 +6272,7 @@
       "id": "proj:ziplink:overview:1",
       "kind": "project",
       "project_id": "ziplink",
-      "title": "ZipLink — Overview",
+      "title": "ZipLink - Overview",
       "keywords": [
         "ZipLink",
         "URL management / Flask",
@@ -6294,7 +6294,7 @@
       "id": "proj:ziplink:implementation:1",
       "kind": "project",
       "project_id": "ziplink",
-      "title": "ZipLink — Implementation",
+      "title": "ZipLink - Implementation",
       "keywords": [
         "ZipLink",
         "URL management / Flask",
@@ -6316,7 +6316,7 @@
       "id": "proj:ziplink:history_roadmap:1",
       "kind": "project",
       "project_id": "ziplink",
-      "title": "ZipLink — History Roadmap",
+      "title": "ZipLink - History Roadmap",
       "keywords": [
         "ZipLink",
         "URL management / Flask",
@@ -6338,7 +6338,7 @@
       "id": "proj:rag-ai-teaching-assistant:overview:1",
       "kind": "project",
       "project_id": "rag-ai-teaching-assistant",
-      "title": "RAG-Based AI Teaching Assistant — Overview",
+      "title": "RAG-Based AI Teaching Assistant - Overview",
       "keywords": [
         "RAG-Based AI Teaching Assistant",
         "Education / RAG",
@@ -6363,7 +6363,7 @@
       "id": "proj:rag-ai-teaching-assistant:implementation:1",
       "kind": "project",
       "project_id": "rag-ai-teaching-assistant",
-      "title": "RAG-Based AI Teaching Assistant — Implementation",
+      "title": "RAG-Based AI Teaching Assistant - Implementation",
       "keywords": [
         "RAG-Based AI Teaching Assistant",
         "Education / RAG",
@@ -6388,7 +6388,7 @@
       "id": "proj:rag-ai-teaching-assistant:history_roadmap:1",
       "kind": "project",
       "project_id": "rag-ai-teaching-assistant",
-      "title": "RAG-Based AI Teaching Assistant — History Roadmap",
+      "title": "RAG-Based AI Teaching Assistant - History Roadmap",
       "keywords": [
         "RAG-Based AI Teaching Assistant",
         "Education / RAG",
@@ -6413,7 +6413,7 @@
       "id": "proj:kanoon-mate:overview:1",
       "kind": "project",
       "project_id": "kanoon-mate",
-      "title": "Kanoon-Mate AI Legal Assistance Platform — Overview",
+      "title": "Kanoon-Mate AI Legal Assistance Platform - Overview",
       "keywords": [
         "Kanoon-Mate AI Legal Assistance Platform",
         "AI / legal accessibility",
@@ -6438,7 +6438,7 @@
       "id": "proj:kanoon-mate:implementation:1",
       "kind": "project",
       "project_id": "kanoon-mate",
-      "title": "Kanoon-Mate AI Legal Assistance Platform — Implementation",
+      "title": "Kanoon-Mate AI Legal Assistance Platform - Implementation",
       "keywords": [
         "Kanoon-Mate AI Legal Assistance Platform",
         "AI / legal accessibility",
@@ -6463,7 +6463,7 @@
       "id": "proj:kanoon-mate:history_roadmap:1",
       "kind": "project",
       "project_id": "kanoon-mate",
-      "title": "Kanoon-Mate AI Legal Assistance Platform — History Roadmap",
+      "title": "Kanoon-Mate AI Legal Assistance Platform - History Roadmap",
       "keywords": [
         "Kanoon-Mate AI Legal Assistance Platform",
         "AI / legal accessibility",
@@ -6488,7 +6488,7 @@
       "id": "proj:smart-lms:overview:1",
       "kind": "project",
       "project_id": "smart-lms",
-      "title": "Smart LMS (SaaS Platform) — Overview",
+      "title": "Smart LMS (SaaS Platform) - Overview",
       "keywords": [
         "Smart LMS (SaaS Platform)",
         "Education / full-stack SaaS",
@@ -6513,7 +6513,7 @@
       "id": "proj:smart-lms:implementation:1",
       "kind": "project",
       "project_id": "smart-lms",
-      "title": "Smart LMS (SaaS Platform) — Implementation",
+      "title": "Smart LMS (SaaS Platform) - Implementation",
       "keywords": [
         "Smart LMS (SaaS Platform)",
         "Education / full-stack SaaS",
@@ -6538,7 +6538,7 @@
       "id": "proj:smart-lms:history_roadmap:1",
       "kind": "project",
       "project_id": "smart-lms",
-      "title": "Smart LMS (SaaS Platform) — History Roadmap",
+      "title": "Smart LMS (SaaS Platform) - History Roadmap",
       "keywords": [
         "Smart LMS (SaaS Platform)",
         "Education / full-stack SaaS",
@@ -6563,7 +6563,7 @@
       "id": "proj:spotify-clone:overview:1",
       "kind": "project",
       "project_id": "spotify-clone",
-      "title": "Spotify Clone — Overview",
+      "title": "Spotify Clone - Overview",
       "keywords": [
         "Spotify Clone",
         "Audio streaming / real-time social",
@@ -6588,7 +6588,7 @@
       "id": "proj:spotify-clone:implementation:1",
       "kind": "project",
       "project_id": "spotify-clone",
-      "title": "Spotify Clone — Implementation",
+      "title": "Spotify Clone - Implementation",
       "keywords": [
         "Spotify Clone",
         "Audio streaming / real-time social",
@@ -6613,7 +6613,7 @@
       "id": "proj:spotify-clone:history_roadmap:1",
       "kind": "project",
       "project_id": "spotify-clone",
-      "title": "Spotify Clone — History Roadmap",
+      "title": "Spotify Clone - History Roadmap",
       "keywords": [
         "Spotify Clone",
         "Audio streaming / real-time social",
@@ -6638,7 +6638,7 @@
       "id": "proj:linkedin-clone:overview:1",
       "kind": "project",
       "project_id": "linkedin-clone",
-      "title": "LinkedIn Clone (MERN Stack) — Overview",
+      "title": "LinkedIn Clone (MERN Stack) - Overview",
       "keywords": [
         "LinkedIn Clone (MERN Stack)",
         "Professional social networking",
@@ -6663,7 +6663,7 @@
       "id": "proj:linkedin-clone:implementation:1",
       "kind": "project",
       "project_id": "linkedin-clone",
-      "title": "LinkedIn Clone (MERN Stack) — Implementation",
+      "title": "LinkedIn Clone (MERN Stack) - Implementation",
       "keywords": [
         "LinkedIn Clone (MERN Stack)",
         "Professional social networking",
@@ -6688,7 +6688,7 @@
       "id": "proj:linkedin-clone:history_roadmap:1",
       "kind": "project",
       "project_id": "linkedin-clone",
-      "title": "LinkedIn Clone (MERN Stack) — History Roadmap",
+      "title": "LinkedIn Clone (MERN Stack) - History Roadmap",
       "keywords": [
         "LinkedIn Clone (MERN Stack)",
         "Professional social networking",
@@ -6713,7 +6713,7 @@
       "id": "proj:freshcart:overview:1",
       "kind": "project",
       "project_id": "freshcart",
-      "title": "FreshCart — Overview",
+      "title": "FreshCart - Overview",
       "keywords": [
         "FreshCart",
         "E-commerce / grocery delivery",
@@ -6731,7 +6731,7 @@
       "id": "proj:freshcart:implementation:1",
       "kind": "project",
       "project_id": "freshcart",
-      "title": "FreshCart — Implementation",
+      "title": "FreshCart - Implementation",
       "keywords": [
         "FreshCart",
         "E-commerce / grocery delivery",
@@ -6749,7 +6749,7 @@
       "id": "proj:freshcart:history_roadmap:1",
       "kind": "project",
       "project_id": "freshcart",
-      "title": "FreshCart — History Roadmap",
+      "title": "FreshCart - History Roadmap",
       "keywords": [
         "FreshCart",
         "E-commerce / grocery delivery",
@@ -6767,7 +6767,7 @@
       "id": "proj:mern-product-store:overview:1",
       "kind": "project",
       "project_id": "mern-product-store",
-      "title": "MERN Product Store — Overview",
+      "title": "MERN Product Store - Overview",
       "keywords": [
         "MERN Product Store",
         "Web commerce / CRUD",
@@ -6789,7 +6789,7 @@
       "id": "proj:mern-product-store:implementation:1",
       "kind": "project",
       "project_id": "mern-product-store",
-      "title": "MERN Product Store — Implementation",
+      "title": "MERN Product Store - Implementation",
       "keywords": [
         "MERN Product Store",
         "Web commerce / CRUD",
@@ -6811,7 +6811,7 @@
       "id": "proj:mern-product-store:history_roadmap:1",
       "kind": "project",
       "project_id": "mern-product-store",
-      "title": "MERN Product Store — History Roadmap",
+      "title": "MERN Product Store - History Roadmap",
       "keywords": [
         "MERN Product Store",
         "Web commerce / CRUD",
@@ -6833,7 +6833,7 @@
       "id": "proj:notes-app:overview:1",
       "kind": "project",
       "project_id": "notes-app",
-      "title": "Notes App — Overview",
+      "title": "Notes App - Overview",
       "keywords": [
         "Notes App",
         "MERN productivity",
@@ -6853,7 +6853,7 @@
       "id": "proj:notes-app:implementation:1",
       "kind": "project",
       "project_id": "notes-app",
-      "title": "Notes App — Implementation",
+      "title": "Notes App - Implementation",
       "keywords": [
         "Notes App",
         "MERN productivity",
@@ -6873,7 +6873,7 @@
       "id": "proj:notes-app:history_roadmap:1",
       "kind": "project",
       "project_id": "notes-app",
-      "title": "Notes App — History Roadmap",
+      "title": "Notes App - History Roadmap",
       "keywords": [
         "Notes App",
         "MERN productivity",
@@ -6893,7 +6893,7 @@
       "id": "proj:aireel-studio:overview:1",
       "kind": "project",
       "project_id": "aireel-studio",
-      "title": "AIReel Studio — Overview",
+      "title": "AIReel Studio - Overview",
       "keywords": [
         "AIReel Studio",
         "AI creator tool",
@@ -6913,7 +6913,7 @@
       "id": "proj:aireel-studio:implementation:1",
       "kind": "project",
       "project_id": "aireel-studio",
-      "title": "AIReel Studio — Implementation",
+      "title": "AIReel Studio - Implementation",
       "keywords": [
         "AIReel Studio",
         "AI creator tool",
@@ -6933,7 +6933,7 @@
       "id": "proj:aireel-studio:history_roadmap:1",
       "kind": "project",
       "project_id": "aireel-studio",
-      "title": "AIReel Studio — History Roadmap",
+      "title": "AIReel Studio - History Roadmap",
       "keywords": [
         "AIReel Studio",
         "AI creator tool",
@@ -6953,7 +6953,7 @@
       "id": "proj:glass-morphism-calculator:overview:1",
       "kind": "project",
       "project_id": "glass-morphism-calculator",
-      "title": "Glass-Morphism Calculator — Overview",
+      "title": "Glass-Morphism Calculator - Overview",
       "keywords": [
         "Glass-Morphism Calculator",
         "Frontend UI",
@@ -6972,7 +6972,7 @@
       "id": "proj:glass-morphism-calculator:implementation:1",
       "kind": "project",
       "project_id": "glass-morphism-calculator",
-      "title": "Glass-Morphism Calculator — Implementation",
+      "title": "Glass-Morphism Calculator - Implementation",
       "keywords": [
         "Glass-Morphism Calculator",
         "Frontend UI",
@@ -6991,7 +6991,7 @@
       "id": "proj:glass-morphism-calculator:history_roadmap:1",
       "kind": "project",
       "project_id": "glass-morphism-calculator",
-      "title": "Glass-Morphism Calculator — History Roadmap",
+      "title": "Glass-Morphism Calculator - History Roadmap",
       "keywords": [
         "Glass-Morphism Calculator",
         "Frontend UI",
@@ -7010,7 +7010,7 @@
       "id": "proj:custom-captcha-generator:overview:1",
       "kind": "project",
       "project_id": "custom-captcha-generator",
-      "title": "Custom CAPTCHA Generator — Overview",
+      "title": "Custom CAPTCHA Generator - Overview",
       "keywords": [
         "Custom CAPTCHA Generator",
         "Frontend experiment / security concepts",
@@ -7030,7 +7030,7 @@
       "id": "proj:custom-captcha-generator:implementation:1",
       "kind": "project",
       "project_id": "custom-captcha-generator",
-      "title": "Custom CAPTCHA Generator — Implementation",
+      "title": "Custom CAPTCHA Generator - Implementation",
       "keywords": [
         "Custom CAPTCHA Generator",
         "Frontend experiment / security concepts",
@@ -7050,7 +7050,7 @@
       "id": "proj:custom-captcha-generator:history_roadmap:1",
       "kind": "project",
       "project_id": "custom-captcha-generator",
-      "title": "Custom CAPTCHA Generator — History Roadmap",
+      "title": "Custom CAPTCHA Generator - History Roadmap",
       "keywords": [
         "Custom CAPTCHA Generator",
         "Frontend experiment / security concepts",
@@ -7070,7 +7070,7 @@
       "id": "proj:taskmaster-pro:overview:1",
       "kind": "project",
       "project_id": "taskmaster-pro",
-      "title": "TaskMaster Pro — Overview",
+      "title": "TaskMaster Pro - Overview",
       "keywords": [
         "TaskMaster Pro",
         "Browser productivity",
@@ -7090,7 +7090,7 @@
       "id": "proj:taskmaster-pro:implementation:1",
       "kind": "project",
       "project_id": "taskmaster-pro",
-      "title": "TaskMaster Pro — Implementation",
+      "title": "TaskMaster Pro - Implementation",
       "keywords": [
         "TaskMaster Pro",
         "Browser productivity",
@@ -7110,7 +7110,7 @@
       "id": "proj:taskmaster-pro:history_roadmap:1",
       "kind": "project",
       "project_id": "taskmaster-pro",
-      "title": "TaskMaster Pro — History Roadmap",
+      "title": "TaskMaster Pro - History Roadmap",
       "keywords": [
         "TaskMaster Pro",
         "Browser productivity",
@@ -7130,7 +7130,7 @@
       "id": "proj:flappy-bird-game:overview:1",
       "kind": "project",
       "project_id": "flappy-bird-game",
-      "title": "Flappy Bird Game — Overview",
+      "title": "Flappy Bird Game - Overview",
       "keywords": [
         "Flappy Bird Game",
         "Browser game",
@@ -7150,7 +7150,7 @@
       "id": "proj:flappy-bird-game:implementation:1",
       "kind": "project",
       "project_id": "flappy-bird-game",
-      "title": "Flappy Bird Game — Implementation",
+      "title": "Flappy Bird Game - Implementation",
       "keywords": [
         "Flappy Bird Game",
         "Browser game",
@@ -7170,7 +7170,7 @@
       "id": "proj:flappy-bird-game:history_roadmap:1",
       "kind": "project",
       "project_id": "flappy-bird-game",
-      "title": "Flappy Bird Game — History Roadmap",
+      "title": "Flappy Bird Game - History Roadmap",
       "keywords": [
         "Flappy Bird Game",
         "Browser game",
@@ -7190,7 +7190,7 @@
       "id": "proj:pdf-to-audio-book:overview:1",
       "kind": "project",
       "project_id": "pdf-to-audio-book",
-      "title": "PDF to Audio Book — Overview",
+      "title": "PDF to Audio Book - Overview",
       "keywords": [
         "PDF to Audio Book",
         "Python accessibility utility",
@@ -7210,7 +7210,7 @@
       "id": "proj:pdf-to-audio-book:implementation:1",
       "kind": "project",
       "project_id": "pdf-to-audio-book",
-      "title": "PDF to Audio Book — Implementation",
+      "title": "PDF to Audio Book - Implementation",
       "keywords": [
         "PDF to Audio Book",
         "Python accessibility utility",
@@ -7230,7 +7230,7 @@
       "id": "proj:pdf-to-audio-book:history_roadmap:1",
       "kind": "project",
       "project_id": "pdf-to-audio-book",
-      "title": "PDF to Audio Book — History Roadmap",
+      "title": "PDF to Audio Book - History Roadmap",
       "keywords": [
         "PDF to Audio Book",
         "Python accessibility utility",
@@ -7250,7 +7250,7 @@
       "id": "proj:shopease:overview:1",
       "kind": "project",
       "project_id": "shopease",
-      "title": "ShopEase — Overview",
+      "title": "ShopEase - Overview",
       "keywords": [
         "ShopEase",
         "Frontend shopping demo",
@@ -7269,7 +7269,7 @@
       "id": "proj:shopease:implementation:1",
       "kind": "project",
       "project_id": "shopease",
-      "title": "ShopEase — Implementation",
+      "title": "ShopEase - Implementation",
       "keywords": [
         "ShopEase",
         "Frontend shopping demo",
@@ -7288,7 +7288,7 @@
       "id": "proj:shopease:history_roadmap:1",
       "kind": "project",
       "project_id": "shopease",
-      "title": "ShopEase — History Roadmap",
+      "title": "ShopEase - History Roadmap",
       "keywords": [
         "ShopEase",
         "Frontend shopping demo",
@@ -7307,7 +7307,7 @@
       "id": "proj:dishdash:overview:1",
       "kind": "project",
       "project_id": "dishdash",
-      "title": "DishDash — Overview",
+      "title": "DishDash - Overview",
       "keywords": [
         "DishDash",
         "Food delivery frontend demo",
@@ -7326,7 +7326,7 @@
       "id": "proj:dishdash:implementation:1",
       "kind": "project",
       "project_id": "dishdash",
-      "title": "DishDash — Implementation",
+      "title": "DishDash - Implementation",
       "keywords": [
         "DishDash",
         "Food delivery frontend demo",
@@ -7345,7 +7345,7 @@
       "id": "proj:dishdash:history_roadmap:1",
       "kind": "project",
       "project_id": "dishdash",
-      "title": "DishDash — History Roadmap",
+      "title": "DishDash - History Roadmap",
       "keywords": [
         "DishDash",
         "Food delivery frontend demo",
@@ -7364,7 +7364,7 @@
       "id": "proj:python-grocery-store:overview:1",
       "kind": "project",
       "project_id": "python-grocery-store",
-      "title": "Python Grocery Store Application — Overview",
+      "title": "Python Grocery Store Application - Overview",
       "keywords": [
         "Python Grocery Store Application",
         "Flask / inventory management",
@@ -7386,7 +7386,7 @@
       "id": "proj:python-grocery-store:implementation:1",
       "kind": "project",
       "project_id": "python-grocery-store",
-      "title": "Python Grocery Store Application — Implementation",
+      "title": "Python Grocery Store Application - Implementation",
       "keywords": [
         "Python Grocery Store Application",
         "Flask / inventory management",
@@ -7408,7 +7408,7 @@
       "id": "proj:python-grocery-store:history_roadmap:1",
       "kind": "project",
       "project_id": "python-grocery-store",
-      "title": "Python Grocery Store Application — History Roadmap",
+      "title": "Python Grocery Store Application - History Roadmap",
       "keywords": [
         "Python Grocery Store Application",
         "Flask / inventory management",
@@ -7430,7 +7430,7 @@
       "id": "proj:supportpilot-ai:overview:1",
       "kind": "project",
       "project_id": "supportpilot-ai",
-      "title": "SupportPilot AI — Overview",
+      "title": "SupportPilot AI - Overview",
       "keywords": [
         "SupportPilot AI",
         "AI customer support / hackathon",
@@ -7447,7 +7447,7 @@
       "id": "proj:supportpilot-ai:implementation:1",
       "kind": "project",
       "project_id": "supportpilot-ai",
-      "title": "SupportPilot AI — Implementation",
+      "title": "SupportPilot AI - Implementation",
       "keywords": [
         "SupportPilot AI",
         "AI customer support / hackathon",
@@ -7464,7 +7464,7 @@
       "id": "proj:supportpilot-ai:history_roadmap:1",
       "kind": "project",
       "project_id": "supportpilot-ai",
-      "title": "SupportPilot AI — History Roadmap",
+      "title": "SupportPilot AI - History Roadmap",
       "keywords": [
         "SupportPilot AI",
         "AI customer support / hackathon",
@@ -7481,7 +7481,7 @@
       "id": "proj:mental-health-score-predictor:overview:1",
       "kind": "project",
       "project_id": "mental-health-score-predictor",
-      "title": "Mental Health Score Predictor — Overview",
+      "title": "Mental Health Score Predictor - Overview",
       "keywords": [
         "Mental Health Score Predictor",
         "ML regression / FastAPI",
@@ -7504,7 +7504,7 @@
       "id": "proj:mental-health-score-predictor:implementation:1",
       "kind": "project",
       "project_id": "mental-health-score-predictor",
-      "title": "Mental Health Score Predictor — Implementation",
+      "title": "Mental Health Score Predictor - Implementation",
       "keywords": [
         "Mental Health Score Predictor",
         "ML regression / FastAPI",
@@ -7527,7 +7527,7 @@
       "id": "proj:mental-health-score-predictor:history_roadmap:1",
       "kind": "project",
       "project_id": "mental-health-score-predictor",
-      "title": "Mental Health Score Predictor — History Roadmap",
+      "title": "Mental Health Score Predictor - History Roadmap",
       "keywords": [
         "Mental Health Score Predictor",
         "ML regression / FastAPI",
@@ -7550,7 +7550,7 @@
       "id": "proj:notehub-studyspace:overview:1",
       "kind": "project",
       "project_id": "notehub-studyspace",
-      "title": "NoteHub StudySpace — Overview",
+      "title": "NoteHub StudySpace - Overview",
       "keywords": [
         "NoteHub StudySpace",
         "Open educational notes",
@@ -7570,7 +7570,7 @@
       "id": "proj:notehub-studyspace:implementation:1",
       "kind": "project",
       "project_id": "notehub-studyspace",
-      "title": "NoteHub StudySpace — Implementation",
+      "title": "NoteHub StudySpace - Implementation",
       "keywords": [
         "NoteHub StudySpace",
         "Open educational notes",
@@ -7590,7 +7590,7 @@
       "id": "proj:notehub-studyspace:history_roadmap:1",
       "kind": "project",
       "project_id": "notehub-studyspace",
-      "title": "NoteHub StudySpace — History Roadmap",
+      "title": "NoteHub StudySpace - History Roadmap",
       "keywords": [
         "NoteHub StudySpace",
         "Open educational notes",
@@ -7610,7 +7610,7 @@
       "id": "proj:automusic-sync:overview:1",
       "kind": "project",
       "project_id": "automusic-sync",
-      "title": "AutoMusic Sync — Overview",
+      "title": "AutoMusic Sync - Overview",
       "keywords": [
         "AutoMusic Sync",
         "Local-first browser automation",
@@ -7633,7 +7633,7 @@
       "id": "proj:automusic-sync:implementation:1",
       "kind": "project",
       "project_id": "automusic-sync",
-      "title": "AutoMusic Sync — Implementation",
+      "title": "AutoMusic Sync - Implementation",
       "keywords": [
         "AutoMusic Sync",
         "Local-first browser automation",
@@ -7656,7 +7656,7 @@
       "id": "proj:automusic-sync:history_roadmap:1",
       "kind": "project",
       "project_id": "automusic-sync",
-      "title": "AutoMusic Sync — History Roadmap",
+      "title": "AutoMusic Sync - History Roadmap",
       "keywords": [
         "AutoMusic Sync",
         "Local-first browser automation",
@@ -7679,7 +7679,7 @@
       "id": "proj:vscode-error-sound-notifier:overview:1",
       "kind": "project",
       "project_id": "vscode-error-sound-notifier",
-      "title": "Error Sound Notifier (VS Code) — Overview",
+      "title": "Error Sound Notifier (VS Code) - Overview",
       "keywords": [
         "Error Sound Notifier (VS Code)",
         "Developer tooling / extension",
@@ -7698,7 +7698,7 @@
       "id": "proj:vscode-error-sound-notifier:implementation:1",
       "kind": "project",
       "project_id": "vscode-error-sound-notifier",
-      "title": "Error Sound Notifier (VS Code) — Implementation",
+      "title": "Error Sound Notifier (VS Code) - Implementation",
       "keywords": [
         "Error Sound Notifier (VS Code)",
         "Developer tooling / extension",
@@ -7717,7 +7717,7 @@
       "id": "proj:vscode-error-sound-notifier:history_roadmap:1",
       "kind": "project",
       "project_id": "vscode-error-sound-notifier",
-      "title": "Error Sound Notifier (VS Code) — History Roadmap",
+      "title": "Error Sound Notifier (VS Code) - History Roadmap",
       "keywords": [
         "Error Sound Notifier (VS Code)",
         "Developer tooling / extension",
@@ -7736,7 +7736,7 @@
       "id": "proj:github-analytics-dashboard:overview:1",
       "kind": "project",
       "project_id": "github-analytics-dashboard",
-      "title": "GitHub Analytics Dashboard — Overview",
+      "title": "GitHub Analytics Dashboard - Overview",
       "keywords": [
         "GitHub Analytics Dashboard",
         "Developer analytics / experimental",
@@ -7753,7 +7753,7 @@
       "id": "proj:github-analytics-dashboard:implementation:1",
       "kind": "project",
       "project_id": "github-analytics-dashboard",
-      "title": "GitHub Analytics Dashboard — Implementation",
+      "title": "GitHub Analytics Dashboard - Implementation",
       "keywords": [
         "GitHub Analytics Dashboard",
         "Developer analytics / experimental",
@@ -7770,7 +7770,7 @@
       "id": "proj:github-analytics-dashboard:history_roadmap:1",
       "kind": "project",
       "project_id": "github-analytics-dashboard",
-      "title": "GitHub Analytics Dashboard — History Roadmap",
+      "title": "GitHub Analytics Dashboard - History Roadmap",
       "keywords": [
         "GitHub Analytics Dashboard",
         "Developer analytics / experimental",
@@ -7787,7 +7787,7 @@
       "id": "proj:windows-in-browser:overview:1",
       "kind": "project",
       "project_id": "windows-in-browser",
-      "title": "Windows in Browser — Overview",
+      "title": "Windows in Browser - Overview",
       "keywords": [
         "Windows in Browser",
         "Frontend desktop simulation",
@@ -7804,7 +7804,7 @@
       "id": "proj:windows-in-browser:implementation:1",
       "kind": "project",
       "project_id": "windows-in-browser",
-      "title": "Windows in Browser — Implementation",
+      "title": "Windows in Browser - Implementation",
       "keywords": [
         "Windows in Browser",
         "Frontend desktop simulation",
@@ -7821,7 +7821,7 @@
       "id": "proj:windows-in-browser:history_roadmap:1",
       "kind": "project",
       "project_id": "windows-in-browser",
-      "title": "Windows in Browser — History Roadmap",
+      "title": "Windows in Browser - History Roadmap",
       "keywords": [
         "Windows in Browser",
         "Frontend desktop simulation",
@@ -7838,7 +7838,7 @@
       "id": "proj:jarvis-assistant:overview:1",
       "kind": "project",
       "project_id": "jarvis-assistant",
-      "title": "Jarvis Assistant — Overview",
+      "title": "Jarvis Assistant - Overview",
       "keywords": [
         "Jarvis Assistant",
         "AI personal assistant experiment",
@@ -7854,7 +7854,7 @@
       "id": "proj:jarvis-assistant:implementation:1",
       "kind": "project",
       "project_id": "jarvis-assistant",
-      "title": "Jarvis Assistant — Implementation",
+      "title": "Jarvis Assistant - Implementation",
       "keywords": [
         "Jarvis Assistant",
         "AI personal assistant experiment",
@@ -7870,7 +7870,7 @@
       "id": "proj:jarvis-assistant:history_roadmap:1",
       "kind": "project",
       "project_id": "jarvis-assistant",
-      "title": "Jarvis Assistant — History Roadmap",
+      "title": "Jarvis Assistant - History Roadmap",
       "keywords": [
         "Jarvis Assistant",
         "AI personal assistant experiment",
@@ -7886,7 +7886,7 @@
       "id": "proj:qr-code-generator:overview:1",
       "kind": "project",
       "project_id": "qr-code-generator",
-      "title": "QR Code Generator — Overview",
+      "title": "QR Code Generator - Overview",
       "keywords": [
         "QR Code Generator",
         "Small utility",
@@ -7901,7 +7901,7 @@
       "id": "proj:qr-code-generator:implementation:1",
       "kind": "project",
       "project_id": "qr-code-generator",
-      "title": "QR Code Generator — Implementation",
+      "title": "QR Code Generator - Implementation",
       "keywords": [
         "QR Code Generator",
         "Small utility",
@@ -7916,7 +7916,7 @@
       "id": "proj:qr-code-generator:history_roadmap:1",
       "kind": "project",
       "project_id": "qr-code-generator",
-      "title": "QR Code Generator — History Roadmap",
+      "title": "QR Code Generator - History Roadmap",
       "keywords": [
         "QR Code Generator",
         "Small utility",
@@ -9083,7 +9083,7 @@
       "id": "roadmap:tasknexus",
       "kind": "roadmap",
       "project_id": "tasknexus",
-      "title": "Roadmap and plans — tasknexus",
+      "title": "Roadmap and plans - tasknexus",
       "keywords": [
         "tasknexus",
         "vision",
@@ -9102,7 +9102,7 @@
       "id": "roadmap:dev-portfolio",
       "kind": "roadmap",
       "project_id": "dev-portfolio",
-      "title": "Roadmap and plans — dev-portfolio",
+      "title": "Roadmap and plans - dev-portfolio",
       "keywords": [
         "dev-portfolio",
         "vision",
@@ -9121,7 +9121,7 @@
       "id": "roadmap:connectifyx",
       "kind": "roadmap",
       "project_id": "connectifyx",
-      "title": "Roadmap and plans — connectifyx",
+      "title": "Roadmap and plans - connectifyx",
       "keywords": [
         "connectifyx",
         "vision",
@@ -9140,7 +9140,7 @@
       "id": "roadmap:mealkhata",
       "kind": "roadmap",
       "project_id": "mealkhata",
-      "title": "Roadmap and plans — mealkhata",
+      "title": "Roadmap and plans - mealkhata",
       "keywords": [
         "mealkhata",
         "vision",
@@ -9159,7 +9159,7 @@
       "id": "roadmap:insightaudio",
       "kind": "roadmap",
       "project_id": "insightaudio",
-      "title": "Roadmap and plans — insightaudio",
+      "title": "Roadmap and plans - insightaudio",
       "keywords": [
         "insightaudio",
         "vision",
@@ -9178,7 +9178,7 @@
       "id": "roadmap:tasknexus-ai-iqoo-concept",
       "kind": "roadmap",
       "project_id": "tasknexus-ai-iqoo-concept",
-      "title": "Roadmap and plans — tasknexus-ai-iqoo-concept",
+      "title": "Roadmap and plans - tasknexus-ai-iqoo-concept",
       "keywords": [
         "tasknexus-ai-iqoo-concept",
         "vision",

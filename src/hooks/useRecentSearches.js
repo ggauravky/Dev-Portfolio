@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
-// Recent Searches Hook — localStorage-based personalization for Command Palette
+// Recent Searches Hook - localStorage-based personalization for Command Palette
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
 import { useState, useCallback } from 'react'
@@ -8,7 +8,7 @@ const STORAGE_KEY = 'gky-recent-searches'
 const MAX_RECENTS = 6
 const MAX_QUERY_LENGTH = 40
 
-/** Safely read from localStorage — returns [] on failure */
+/** Safely read from localStorage - returns [] on failure */
 function readStorage() {
     try {
         const raw = localStorage.getItem(STORAGE_KEY)
@@ -24,12 +24,12 @@ function readStorage() {
     }
 }
 
-/** Safely write to localStorage — silently fails on storage full / disabled */
+/** Safely write to localStorage - silently fails on storage full / disabled */
 function writeStorage(items) {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
     } catch (_) {
-        // Quota exceeded or localStorage unavailable — silently ignore
+        // Quota exceeded or localStorage unavailable - silently ignore
     }
 }
 
@@ -52,7 +52,7 @@ export function useRecentSearches() {
         if (trimmed.length < 2) return // Ignore single-character queries
 
         setRecents((prev) => {
-            // Deduplicate — remove existing same entry (case-insensitive)
+            // Deduplicate - remove existing same entry (case-insensitive)
             const filtered = prev.filter(
                 (item) => item.query.toLowerCase() !== trimmed.toLowerCase()
             )

@@ -3,7 +3,7 @@
 
 import PropTypes from 'prop-types'
 
-/** Square label for stack/topic metadata. Not interactive — filters are buttons. */
+/** Square label for stack/topic metadata. Not interactive - filters are buttons. */
 function Tag({ children, className = '' }) {
     return (
         <span

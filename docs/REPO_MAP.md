@@ -1,4 +1,4 @@
-# Repo Map — Dev-Portfolio (Phase 0 recon, 2026-11-12)
+# Repo Map - Dev-Portfolio (Phase 0 recon, 2026-11-12)
 
 Snapshot of the frontend as it stands before the v2 redesign. Backend/payment/auth internals: see `docs/ARCHITECTURE.md`.
 
@@ -6,7 +6,7 @@ Snapshot of the frontend as it stands before the v2 redesign. Backend/payment/au
 
 ## Stack (confirmed from `package.json`)
 - **Vite 5 + React 18 SPA**, React Router, Tailwind 3 (+ PostCSS/autoprefixer). Plain JSX, no TypeScript in `src/`.
-- Runtime deps: `framer-motion`, `cmdk` (Cmd/Ctrl+K palette), `lucide-react`, `react-github-calendar`, `react-hot-toast`, `@vercel/analytics`, `@vercel/speed-insights`, `prop-types`, `cobe` (**unused** — no import in `src/`), `pino*` (server logging libs listed in frontend deps).
+- Runtime deps: `framer-motion`, `cmdk` (Cmd/Ctrl+K palette), `lucide-react`, `react-github-calendar`, `react-hot-toast`, `@vercel/analytics`, `@vercel/speed-insights`, `prop-types`, `cobe` (**unused** - no import in `src/`), `pino*` (server logging libs listed in frontend deps).
 - Dev: `sharp` (image variants), `rollup-plugin-visualizer`, `vite-plugin-obfuscator`.
 - Fonts (Google Fonts, `index.html`): **Syne** 700/800 (display), **Plus Jakarta Sans** 300–800 (body), **Space Mono** 400/700 (mono labels).
 
@@ -55,7 +55,7 @@ Hero (L88: `NeuralNetworkCanvas`, ghost marquee L97-106, welcome pill L127, h1 L
 ## Data sources
 | Data | File | Shape |
 |---|---|---|
-| Projects | `src/data/projectsData.js` | 26 entries (15 `featured`). Fields: slug, title, description, techStack, categories, github, demo, image, screenshots, team, **case-study fields** `problem, solution, architecture, diagrams{system,flow,database} (mermaid), keyDecisions[], lessonsLearned` — full on early entries, partial later |
+| Projects | `src/data/projectsData.js` | 26 entries (15 `featured`). Fields: slug, title, description, techStack, categories, github, demo, image, screenshots, team, **case-study fields** `problem, solution, architecture, diagrams{system,flow,database} (mermaid), keyDecisions[], lessonsLearned` - full on early entries, partial later |
 | Journey | `src/data/journeyData.js` | 25 entries + 18 categories (date, org, category, mode, status, skills) |
 | Services | `src/data/servicesData.js` | 4 services; prices from `backend/data/servicePricing.json` |
 | Blog | `src/data/blogs/*.json` (2: `uber-system-design`, `what-is-mcp`) → `blogsData.js` selectors; old posts `archivedBlogsData.js` |
