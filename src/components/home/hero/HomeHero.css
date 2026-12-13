@@ -446,19 +446,28 @@
   transition-delay: 70ms;
 }
 
-/* The Recruiter Shortcut: a note in the margin, the route, what is there. */
+/* The Recruiter Shortcut (D-185): a handwritten invitation. The pen note
+   and its curve sit above the title; the title, its arrow and a hairline
+   underline are the link's one line. Phones first: the curve comes before
+   the words and drops onto the title's first letters. */
 .rs {
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
 }
 .rs__note {
-  justify-self: end;
-  margin: 0 2px -6px 0;
+  justify-self: start;
+  align-items: flex-end;
+  gap: 2px;
+  margin: 0 0 -10px 10px;
   color: rgb(var(--hue-route));
-  font-size: 18px;
-  transform: rotate(-3deg);
+  font-size: 19px;
+  transform: rotate(-2.5deg);
+  transform-origin: left bottom;
 }
-.rs__note .pen-note__text { padding-bottom: 8px; }
+.rs__note .pen-note__text { padding-bottom: 14px; }
+.rs__curve { stroke-width: 1.3; }
+.rs__curve--narrow { width: 40px; height: 32px; }
+.rs__curve--wide { display: none; width: 44px; height: 36px; }
 /* The note steps aside while the link is inspected and returns after (D-180). */
 .rs:focus-visible .rs__note { opacity: 0; transition: opacity 160ms var(--ease-out) 0ms; }
 @media (hover: hover) and (pointer: fine) {
@@ -470,7 +479,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  min-height: 44px;
+  min-height: 48px;
   border-bottom: 1px solid rgb(var(--rule));
 }
 .rs__head::after {
@@ -488,8 +497,8 @@
 .rs__title {
   font-family: var(--font-serif);
   font-weight: 320;
-  font-size: 28px;
-  line-height: 32px;
+  font-size: 30px;
+  line-height: 36px;
   letter-spacing: -0.025em;
   color: rgb(var(--paper));
   font-variation-settings: 'opsz' 144;
@@ -498,20 +507,10 @@
   flex: none;
   width: 16px;
   height: 16px;
+  margin-right: 4px;
   color: rgb(calc(156 + var(--on) * 58) calc(151 + var(--on) * 32) calc(140 + var(--on) * 7));
   transform: translate(calc(var(--on) * 3px), calc(var(--on) * -3px));
   transition: transform var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
-}
-.rs__meta {
-  margin-top: 10px;
-  font: 400 12px/16px var(--font-mono);
-  color: rgb(var(--paper) / calc(0.6 + var(--on) * 0.26));
-  transition: color var(--dur-base) var(--ease-out);
-}
-.rs__line {
-  margin-top: 4px;
-  font: 400 14px/20px var(--font-sans);
-  color: rgb(var(--paper) / 0.62);
 }
 
 /* Touch: an immediate press, never a held hover. */
@@ -520,6 +519,7 @@
   .wi:active .wi__cell { transform: scale(0.94); transition-duration: 0ms; }
   .rs:active .rs__head::after { transform: scaleX(1); transition-duration: var(--dur-fast); }
   .rs:active .rs__title { opacity: 0.8; }
+  .rs:active .rs__arrow { transform: translate(3px, -3px); transition-duration: var(--dur-fast); }
 }
 
 /* Narrow phones (320–360): the sheets move up beside the index label, so the
@@ -549,24 +549,27 @@
   }
   .wi { column-gap: var(--space-1); }
   .wi__title { font-size: 26px; }
+  /* The recruiter's underline meets the index's lower rule across the
+     divider, so the two routes share one line; the note and its curve
+     swing out to the right and back onto the title. */
   .rs {
+    align-content: end;
     margin-left: var(--space-2);
-    padding: 2px 0 0 var(--space-2);
+    padding-left: var(--space-2);
     border-left: 1px solid rgb(var(--rule));
   }
-  .rs__title { font-size: 26px; }
-  /* Shared baselines: both metadata lines sit on one line across the divider. */
   .wi { padding-block: 10px; }
-  .rs__meta { margin-top: 4px; }
-  .rs__note { justify-self: start; margin: 0 0 -8px; }
-  .rs__head { justify-content: flex-start; gap: 10px; min-height: 36px; }
-  .rs__line { display: none; }
+  .rs__note { margin: 0 0 -14px 2px; font-size: 18px; }
+  .rs__note .pen-note__text { padding-bottom: 20px; }
+  .rs__curve--narrow { display: none; }
+  .rs__curve--wide { display: block; }
+  .rs__head { justify-content: flex-start; gap: 12px; min-height: 44px; margin-bottom: -1px; }
+  .rs__title { font-size: 26px; line-height: 32px; }
 }
 /* Side by side but tight (about 520–600px): the two metadata lines drop to
    11px so the counts stay on one line. */
 @container hh-actions (min-width: 520px) and (max-width: 600px) {
-  .wi__meta,
-  .rs__meta { font-size: 11px; }
+  .wi__meta { font-size: 11px; }
 }
 
 /* ── Strip: what a recruiter needs, no interaction required ──────────── */
@@ -662,8 +665,7 @@
       'sheets meta  cell';
     padding-block: 14px 10px;
   }
-  .wi__label,
-  .rs__meta {
+  .wi__label {
     position: absolute;
     top: -8px;
     left: 56px;
@@ -672,11 +674,23 @@
     background: rgb(var(--ink));
     white-space: nowrap;
   }
-  /* The recruiter joins the band: the same top rule, its contents as the
-     legend, its title on the index title's line. */
-  .rs { padding-top: 14px; border-top: 1px solid rgb(var(--rule)); }
-  .rs__meta { left: var(--space-1); }
-  .rs__note { display: none; }
+  /* The recruiter joins the band: the same top rule, the pen note as its
+     legend with the short curve dropping onto the title, the title on the
+     index title's line (clear of the Ask pill). */
+  .rs { align-content: start; padding-top: 16px; border-top: 1px solid rgb(var(--rule)); }
+  .rs__head { min-height: 36px; margin-bottom: 0; }
+  .rs__note {
+    position: absolute;
+    top: -14px;
+    left: 40px;
+    margin: 0;
+    padding: 0 var(--space-1);
+    background: rgb(var(--ink));
+    font-size: 16px;
+  }
+  .rs__note .pen-note__text { padding-bottom: 0; }
+  .rs__curve--wide { display: none; }
+  .rs__curve--narrow { display: block; order: 0; width: 30px; height: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -687,5 +701,7 @@
   .pen-note,
   .pen-note[data-muted],
   .hh__name::after,
-  .hh-role::after { transition: none; }
+  .hh-role::after,
+  .rs__head::after,
+  .rs__arrow { transition: none; }
 }

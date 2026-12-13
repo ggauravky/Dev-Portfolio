@@ -3,6 +3,11 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Recruiter Shortcut as a handwritten invitation (2026-12-13, D-185): on `main`, uncommitted, awaiting the owner's review
+- `HeroActions.jsx` (recruiter link only), `PenNote.jsx` (`swoop-down` redrawn, new `drop-left`), `HomeHero.css` (recruiter rules), `index.html` shell. The Work Index, chatbot, pulse, atlas and navbar are untouched.
+- Verified: 320, 390, 768, 1280×720, 1440×900. No overflow, the arrow lands on the title at each width, and the title row clears the Ask pill in the short-laptop band (9px). Hover/focus end state checked, and reduced motion shows the note fully drawn with instant transitions. Accessible name: "Recruiter view".
+- Gates: build (CSP hashes 2, seo-check 48), test:ui 22, test:atlas 9, test:blog 15, check:design, test:seo:rendered 48, git diff --check: all pass.
+
 ## Hero actions: Work Index and Recruiter Shortcut (2026-12-13, D-184): on `main`, uncommitted, awaiting the owner's review
 - New `src/components/home/hero/HeroActions.jsx`; `HomeHero.jsx` uses it in place of the old Button, TextLink and the "the shorter route." note; `HomeHero.css` swaps the old `.hh-cta`/`.hh__shortcut` rules for the new block; `PenNote.jsx` gains `swoop-down` and loses the unused `hook-up`; the `index.html` static shell carries the new markup.
 - Verified: 320, 360, 375, 390, 430, 768, 1024, 1280×720, 1440×900, 1920 and 844×390 landscape, with no horizontal overflow and the Ask pill clear (11px at 1280×720). Hover and focus states were checked with transitions finished: the sheets fan, the segment fills, the arrow swaps, the note fades and the underline draws. Accessible names come from the visible text only.

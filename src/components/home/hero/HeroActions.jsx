@@ -5,15 +5,16 @@
 // - The Work Index (/projects): an editorial index entry between two rules,
 //   a drawn stack of sheets and a lime arrow cell. Hover/focus fans the
 //   sheets, runs the lime segment along the rule and swaps the arrow.
-// - The Recruiter Shortcut (/recruiter): the short route, with a pen note
-//   ("short on time?") that steps aside while the link is inspected and
-//   comes back, every time (D-180 rhythm).
+// - The Recruiter Shortcut (/recruiter): a handwritten invitation (D-185).
+//   "short on time?" and its pen curve sit above the Fraunces title; they
+//   step aside while the link is inspected and come back, every time (D-180
+//   rhythm). Two curves are drawn, one per composition, and CSS shows one.
 // Motion is CSS only (transform/opacity), so there is no state and no render
 // on hover. The same markup is in the static shell (index.html).
 
 import { Link } from 'react-router-dom'
 import { CASE_STUDY_COUNT, RANKED_PROJECTS } from '../../../lib/projects'
-import PenNote from './PenNote'
+import { PenStroke } from './PenNote'
 
 /** Three sheets of a collection, drawn at 1:1 (48 x 56) so every line is 1px. */
 function Sheets() {
@@ -56,13 +57,15 @@ export default function HeroActions() {
                     </span>
                 </Link>
                 <Link to="/recruiter" className="rs">
-                    <PenNote variant="swoop-down" arrowAfter className="hh-note rs__note" delay={1020}>short on time?</PenNote>
+                    <span className="pen-note rs__note" aria-hidden="true" style={{ '--pen-delay': '1020ms' }}>
+                        <PenStroke variant="drop-left" className="rs__curve rs__curve--narrow" />
+                        <span className="pen-note__text">short on time?</span>
+                        <PenStroke variant="swoop-down" className="rs__curve rs__curve--wide" />
+                    </span>
                     <span className="rs__head">
                         <span className="rs__title">Recruiter view</span>
                         <Arrow className="rs__arrow" />
                     </span>
-                    <span className="rs__meta">Experience · Skills · Resume</span>
-                    <span className="rs__line">A focused professional overview.</span>
                 </Link>
             </div>
         </div>
