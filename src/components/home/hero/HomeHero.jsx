@@ -25,10 +25,11 @@ import { journeyData } from '../../../data/journeyData'
 import { siteStatus, isAvailable } from '../../../data/siteStatus'
 import { timeFormat, useLucknowTime } from '../../../lib/liveStatus'
 import { prefersReducedMotion } from '../../../lib/motion'
-import { Button, CopyEmail, LiveDot, TextLink } from '../../ui'
+import { CopyEmail, LiveDot, TextLink } from '../../ui'
 import AxisHeadline from './AxisHeadline'
 import PenNote, { PenUnderline } from './PenNote'
 import Atlas from './Atlas'
+import HeroActions from './HeroActions'
 import './HomeHero.css'
 import './Atlas.css'
 
@@ -206,13 +207,7 @@ function HomeHero() {
                             <Pointer cat="notes" className="hh-phrase" onLink={onLink} onPick={onPick}>write down what I figure out</Pointer>.
                         </p>
 
-                        <div className="hh__actions">
-                            <Button to="/projects" arrow className="hh-cta">Explore my work</Button>
-                            <span className="hh__shortcut">
-                                <TextLink to="/recruiter" className="hh__recruiter">Recruiter view</TextLink>
-                                <PenNote variant="hook-up" className="hh-note hh-note--route" delay={1020}>the shorter route.</PenNote>
-                            </span>
-                        </div>
+                        <HeroActions />
                     </div>
 
                     <Atlas

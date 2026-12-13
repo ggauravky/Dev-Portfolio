@@ -131,7 +131,6 @@
    keep :hover stuck after a tap, so there the JS mute handles the atlas). */
 .hh__name-row:has(.hh__name:focus-visible) .hh-note--me,
 .hh__roles:has(.hh-role:focus-visible) .hh-note--see,
-.hh__shortcut:has(.hh__recruiter:focus-visible) .hh-note--route,
 .atlas:has(.atlas__doors :focus-visible) .atlas__hint {
   opacity: 0;
   transition: opacity 160ms var(--ease-out) 0ms;
@@ -140,7 +139,6 @@
   .hh__intro:has(.hh-title:hover) .hh-note--compile,
   .hh__name-row:has(.hh__name:hover) .hh-note--me,
   .hh__roles:has(.hh-role:hover) .hh-note--see,
-  .hh__shortcut:has(.hh__recruiter:hover) .hh-note--route,
   .atlas:has(.atlas__doors :hover, .atlas__bridge-node:hover) .atlas__hint {
     opacity: 0;
     transition: opacity 160ms var(--ease-out) 0ms;
@@ -167,7 +165,7 @@
 .pen-note--loop-up .pen-stroke { width: 76px; height: 34px; }
 .pen-note--reach-up .pen-stroke { width: 46px; height: 30px; }
 .pen-note--curl-left .pen-stroke { width: 34px; height: 20px; }
-.pen-note--hook-up .pen-stroke { width: 30px; height: 22px; }
+.pen-note--swoop-down .pen-stroke { width: 34px; height: 30px; }
 .pen-note--dip-down .pen-stroke { width: 42px; height: 30px; }
 
 /* Draw once: stroke, then its arrowhead, then the words settle in. The
@@ -210,13 +208,6 @@
 }
 .hh-note--see .pen-note__text { padding-top: 16px; }
 .hh-note--me { transform: translateY(-2px) rotate(-4deg); font-size: 18px; }
-.hh-note--route {
-  position: absolute;
-  top: calc(100% + 2px);
-  left: 36%;
-  transform: rotate(-3deg);
-  font-size: 18px;
-}
 
 /* ── Identity ────────────────────────────────────────────────────────── */
 .hh__identity {
@@ -316,48 +307,266 @@
 .hh-role:hover::after,
 .hh-role:focus-visible::after { transform: translateX(3px); }
 
-/* ── Actions ─────────────────────────────────────────────────────────── */
+/* ── Actions: the Work Index and the Recruiter Shortcut (D-184) ──────────
+   Two pathways, each one link. Layout follows the space the actions really
+   have (container query), not the viewport: side by side with a hairline
+   between them when there is room, stacked full-width entries when not.
+   Hover/focus state is one variable, --on (0 or 1); every part derives its
+   motion from it, so all of it moves together and comes back together.
+   Hover only where hover is real; touch gets press feedback instead. */
 .hh__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-4);
+  --hue-route: 214 183 147; /* #D6B793 champagne: the short route (owner, D-184) */
+  container: hh-actions / inline-size;
 }
-.hh__shortcut { position: relative; display: inline-flex; }
+.hh__paths {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-4);
+}
+.wi,
+.rs {
+  --on: 0;
+  position: relative;
+  display: grid;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  outline-offset: 6px;
+}
+.wi:focus-visible,
+.rs:focus-visible { --on: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .wi:hover,
+  .rs:hover { --on: 1; }
+}
 
-/* Primary CTA, hero edition (D-180): the kit's accent outline at rest (owner
-   rule: an outline, never a lime fill), taller, with its arrow in its own
-   ruled cell. Hover/focus: the wipe fills paper, the label turns ink, the
-   arrow cell turns lime and the arrow moves on. Press sinks (kit). */
-.hh-cta.btn {
+/* The Work Index: an index entry between two rules. */
+.wi {
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  grid-template-areas:
+    'sheets label cell'
+    'sheets title cell'
+    'sheets meta  cell';
+  column-gap: var(--space-2);
+  align-items: center;
+  padding: 12px 0;
+  border-block: 1px solid rgb(var(--rule));
+}
+/* The lime segment on the upper rule runs along it on hover. */
+.wi::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgb(var(--accent));
+  transform: scaleX(calc(0.08 + var(--on) * 0.92));
+  transform-origin: left center;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.wi__label {
+  grid-area: label;
+  font: 400 12px/16px var(--font-mono);
+  color: rgb(var(--muted));
+}
+.wi__title {
+  grid-area: title;
+  margin: 2px 0 4px;
+  font-family: var(--font-serif);
+  font-weight: 420;
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  color: rgb(var(--paper));
+  font-optical-sizing: auto;
+}
+.wi__meta {
+  grid-area: meta;
+  font: 400 12px/16px var(--font-mono);
+  color: rgb(var(--paper) / calc(0.6 + var(--on) * 0.26));
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+/* The stack of sheets: the back two fan out and the front one lifts. */
+.wi__sheets {
+  grid-area: sheets;
+  width: 48px;
   height: 56px;
-  padding: 0 0 0 var(--space-3);
-  gap: 0;
-  font-size: 16px;
+  overflow: visible;
+  fill: none;
+  stroke-width: 1;
 }
-.hh-cta .btn__label { gap: 0; height: 100%; }
-.hh-cta .btn__roll { margin-right: var(--space-3); }
-.hh-cta .btn__arrow {
-  display: inline-grid;
+.wi__sheet {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.wi__sheet rect,
+.wi__page { fill: rgb(var(--ink)); }
+.wi__sheet--back rect { stroke: rgb(var(--paper) / 0.28); }
+.wi__sheet--mid rect { stroke: rgb(var(--paper) / 0.48); }
+.wi__page,
+.wi__fold { stroke: rgb(var(--paper) / 0.86); }
+.wi__ink { stroke: rgb(var(--muted) / 0.8); }
+.wi__tab { stroke: rgb(var(--accent)); stroke-width: 1.5; }
+.wi__sheet--back { transform: translate(calc(var(--on) * 5px), calc(var(--on) * -3px)) rotate(calc(var(--on) * 8deg)); }
+.wi__sheet--mid { transform: translate(calc(var(--on) * 2px), calc(var(--on) * -2px)) rotate(calc(var(--on) * 3.5deg)); transition-delay: 30ms; }
+.wi__sheet--front { transform: translate(calc(var(--on) * -2px), calc(var(--on) * -2px)) rotate(calc(var(--on) * -3deg)); transition-delay: 60ms; }
+
+/* The lime arrow cell: the arrow leaves up and right, its twin arrives from
+   down and left. Clipped by the square, so the swap reads as one movement. */
+.wi__cell {
+  grid-area: cell;
+  display: grid;
   place-items: center;
-  align-self: stretch;
-  width: 54px;
-  margin: 0;
-  border-left: 1px solid rgb(var(--accent-muted));
-  transition: background-color var(--dur-hover-out) var(--ease-out), color var(--dur-hover-out) var(--ease-out), border-color var(--dur-hover-out) var(--ease-out);
-}
-.hh-cta.btn::before { background: rgb(var(--paper)); }
-.hh-cta.btn:is(:hover, :focus-visible) { color: rgb(var(--ink)); }
-.hh-cta.btn:is(:hover, :focus-visible) .btn__arrow {
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
   background: rgb(var(--accent));
   color: rgb(var(--accent-contrast-text));
-  border-color: rgb(var(--accent));
-  transition-duration: var(--dur-hover-in);
+  transition: transform var(--dur-fast) var(--ease-out);
 }
-.hh-cta.btn:is(:hover, :focus-visible) .btn__roll::after { display: none; }
+.wi__arrow,
+.rs__arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+}
+.wi__arrow {
+  grid-area: 1 / 1;
+  width: 18px;
+  height: 18px;
+  transform: translate(calc(var(--on) * 30px), calc(var(--on) * -30px));
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.wi__arrow--next {
+  transform: translate(calc((1 - var(--on)) * -30px), calc((1 - var(--on)) * 30px));
+  transition-delay: 70ms;
+}
+
+/* The Recruiter Shortcut: a note in the margin, the route, what is there. */
+.rs {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+.rs__note {
+  justify-self: end;
+  margin: 0 2px -6px 0;
+  color: rgb(var(--hue-route));
+  font-size: 18px;
+  transform: rotate(-3deg);
+}
+.rs__note .pen-note__text { padding-bottom: 8px; }
+/* The note steps aside while the link is inspected and returns after (D-180). */
+.rs:focus-visible .rs__note { opacity: 0; transition: opacity 160ms var(--ease-out) 0ms; }
+@media (hover: hover) and (pointer: fine) {
+  .rs:hover .rs__note { opacity: 0; transition: opacity 160ms var(--ease-out) 0ms; }
+}
+.rs__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 44px;
+  border-bottom: 1px solid rgb(var(--rule));
+}
+.rs__head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: rgb(var(--hue-route));
+  transform: scaleX(var(--on));
+  transform-origin: left center;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.rs__title {
+  font-family: var(--font-serif);
+  font-weight: 320;
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: -0.025em;
+  color: rgb(var(--paper));
+  font-variation-settings: 'opsz' 144;
+}
+.rs__arrow {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: rgb(calc(156 + var(--on) * 58) calc(151 + var(--on) * 32) calc(140 + var(--on) * 7));
+  transform: translate(calc(var(--on) * 3px), calc(var(--on) * -3px));
+  transition: transform var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+.rs__meta {
+  margin-top: 10px;
+  font: 400 12px/16px var(--font-mono);
+  color: rgb(var(--paper) / calc(0.6 + var(--on) * 0.26));
+  transition: color var(--dur-base) var(--ease-out);
+}
+.rs__line {
+  margin-top: 4px;
+  font: 400 14px/20px var(--font-sans);
+  color: rgb(var(--paper) / 0.62);
+}
+
+/* Touch: an immediate press, never a held hover. */
 @media (hover: none), (pointer: coarse) {
-  .hh-cta.btn:hover:not(:focus-visible) { color: rgb(var(--paper)); }
-  .hh-cta.btn:hover:not(:focus-visible) .btn__arrow { background: none; color: inherit; border-color: rgb(var(--accent-muted)); }
+  .wi:active { background: rgb(var(--paper) / 0.03); }
+  .wi:active .wi__cell { transform: scale(0.94); transition-duration: 0ms; }
+  .rs:active .rs__head::after { transform: scaleX(1); transition-duration: var(--dur-fast); }
+  .rs:active .rs__title { opacity: 0.8; }
+}
+
+/* Narrow phones (320–360): the sheets move up beside the index label, so the
+   title and the counts each keep one full line next to the 48px cell instead
+   of wrapping in a squeezed middle column. */
+@container hh-actions (max-width: 340px) {
+  .wi {
+    grid-template-areas:
+      'sheets label label'
+      'title  title cell'
+      'meta   meta  cell';
+    column-gap: 12px;
+    row-gap: 4px;
+  }
+  .wi__label { align-self: end; padding-bottom: 4px; }
+  .wi__title { margin-top: 4px; font-size: 26px; line-height: 30px; }
+}
+
+/* Side by side, with a hairline between (laptops, wide tablets). The note
+   moves to the recruiter's own index line, opposite the work index label,
+   and the arrow follows the title. */
+@container hh-actions (min-width: 520px) {
+  /* The recruiter takes its own width; the index takes the rest. */
+  .hh__paths {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+  }
+  .wi { column-gap: var(--space-1); }
+  .wi__title { font-size: 26px; }
+  .rs {
+    margin-left: var(--space-2);
+    padding: 2px 0 0 var(--space-2);
+    border-left: 1px solid rgb(var(--rule));
+  }
+  .rs__title { font-size: 26px; }
+  /* Shared baselines: both metadata lines sit on one line across the divider. */
+  .wi { padding-block: 10px; }
+  .rs__meta { margin-top: 4px; }
+  .rs__note { justify-self: start; margin: 0 0 -8px; }
+  .rs__head { justify-content: flex-start; gap: 10px; min-height: 36px; }
+  .rs__line { display: none; }
+}
+/* Side by side but tight (about 520–600px): the two metadata lines drop to
+   11px so the counts stay on one line. */
+@container hh-actions (min-width: 520px) and (max-width: 600px) {
+  .wi__meta,
+  .rs__meta { font-size: 11px; }
 }
 
 /* ── Strip: what a recruiter needs, no interaction required ──────────── */
@@ -396,16 +605,11 @@
   .hh-note--me { font-size: 15px; }
   .hh-note--me .pen-stroke { width: 26px; height: 15px; }
   .hh__lede { font-size: 17px; margin-bottom: var(--space-3); }
-  .hh-note--route { display: none; }
   .hh-note--see { display: none; }
   .hh__identity { margin-bottom: var(--space-3); }
   .hh-note--compile { margin-left: 8%; font-size: 17px; }
   .hh-note--compile .pen-stroke { width: 58px; height: 26px; }
   .hh-note--compile .pen-note__text { padding-top: 10px; }
-  .hh-cta.btn { height: 52px; padding-left: var(--space-2); font-size: 15px; }
-  .hh-cta .btn__roll { margin-right: var(--space-2); }
-  .hh-cta .btn__arrow { width: 46px; }
-  .hh__actions { gap: var(--space-2); }
   .hh__roles { column-gap: var(--space-2); }
 }
 @media (max-width: 359px) {
@@ -435,19 +639,44 @@
     padding-block: var(--space-5);
   }
   .hh-title { font-size: min(clamp(72px, 7.4vw, 128px), 15vh); }
-  .hh__lede { font-size: clamp(17px, 1.3vw, 19px); }
+  .hh__lede { font-size: clamp(17px, 1.3vw, 19px); margin-bottom: var(--space-3); }
   .hh-note--compile { margin-left: 26%; }
+  /* Room for the two pathways above the Ask pill (D-184). */
+  .hh__identity { margin-bottom: var(--space-4); }
   .hh__strip { grid-template-columns: 0.8fr 1.4fr 1.2fr 1fr; }
 }
 
 /* Short laptops (≤ 800px tall): keep the action row clear of the Ask pill. */
 @media (min-width: 1024px) and (max-height: 800px) {
-  .hh__grid { padding-block: var(--space-3); }
+  .hh__grid { padding-block: var(--space-2) var(--space-3); }
   .hh-title { font-size: min(clamp(64px, 7vw, 112px), 12.5vh); margin: var(--space-2) 0 var(--space-3); }
   .hh-note--compile { display: none; }
-  .hh-note--route { display: none; }
-  .hh__identity { margin-bottom: var(--space-4); }
-  .hh__lede { margin-bottom: var(--space-3); }
+  .hh__identity { margin-bottom: var(--space-3); }
+  .hh__lede { margin-bottom: var(--space-2); }
+  /* The pathways in one compact band (D-184): the index label becomes a legend
+     on the top rule, and the recruiter's margin note rests (as the hero's
+     other notes do here), so the shortcut sits clear of the Ask pill. */
+  .wi {
+    grid-template-areas:
+      'sheets title cell'
+      'sheets meta  cell';
+    padding-block: 14px 10px;
+  }
+  .wi__label,
+  .rs__meta {
+    position: absolute;
+    top: -8px;
+    left: 56px;
+    margin: 0;
+    padding: 0 var(--space-1);
+    background: rgb(var(--ink));
+    white-space: nowrap;
+  }
+  /* The recruiter joins the band: the same top rule, its contents as the
+     legend, its title on the index title's line. */
+  .rs { padding-top: 14px; border-top: 1px solid rgb(var(--rule)); }
+  .rs__meta { left: var(--space-1); }
+  .rs__note { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -458,6 +687,5 @@
   .pen-note,
   .pen-note[data-muted],
   .hh__name::after,
-  .hh-role::after,
-  .hh-cta .btn__arrow { transition: none; }
+  .hh-role::after { transition: none; }
 }

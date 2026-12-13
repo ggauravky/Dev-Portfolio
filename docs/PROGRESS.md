@@ -3,6 +3,18 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Hero actions: Work Index and Recruiter Shortcut (2026-12-13, D-184): on `main`, uncommitted, awaiting the owner's review
+- New `src/components/home/hero/HeroActions.jsx`; `HomeHero.jsx` uses it in place of the old Button, TextLink and the "the shorter route." note; `HomeHero.css` swaps the old `.hh-cta`/`.hh__shortcut` rules for the new block; `PenNote.jsx` gains `swoop-down` and loses the unused `hook-up`; the `index.html` static shell carries the new markup.
+- Verified: 320, 360, 375, 390, 430, 768, 1024, 1280×720, 1440×900, 1920 and 844×390 landscape, with no horizontal overflow and the Ask pill clear (11px at 1280×720). Hover and focus states were checked with transitions finished: the sheets fan, the segment fills, the arrow swaps, the note fades and the underline draws. Accessible names come from the visible text only.
+- Gates: build (CSP hashes 2, seo-check 48 URLs), test:ui 22, test:atlas 9, test:blog 15, check:design, test:seo:rendered (48 routes), git diff --check: all pass. Lighthouse mobile median 74 (5 runs), desktop 97, accessibility 100.
+- The counts in the static shell (26 / 6) are written by hand and React replaces them on mount; update them if the data changes before hydration matters.
+
+## Ask pill silver dual pulse (2026-12-13, D-183): on `main`, uncommitted, awaiting the owner's review
+- `src/components/chrome/TopChrome.css`: the travelling lime beam and its rules are replaced by `.ask-float__pulse`; `FloatingAsk.jsx` gains one `aria-hidden` span. Nothing else in the pill changed.
+- Verified: 1440 and 390 px (2x and 3x), both reflections sit on the hairline; states rest 1, focus 0 (also during a hint change), hint hand-over 0.55; paused in a hidden tab; hidden under reduced motion; no horizontal overflow.
+- Performance: no per-frame paint (compositor-run); Lighthouse mobile A/B pulse on vs off shows no regression.
+- Gates: build (CSP hashes, seo-check), check:design, test:ui 22, git diff --check: all pass.
+
 ## Performance and Lighthouse pass (2026-12-12, D-182): on `main`, uncommitted, awaiting the owner's review
 - Lab only (Lighthouse 12.8.2, local production build with Vercel headers minus COOP, median of 3). No field data was available: the PageSpeed API quota was exhausted.
 - Home, mobile: Performance 72 → 74 (runs 62/76/74), LCP 4.2 → 3.0 s, FCP 2.9 → 2.5 s, SI 2.9 → 2.6 s, CLS 0, requests 57 → 44, bytes 628 → 589 KB; TBT about 460–700 ms (noisy, not improved). Desktop: 96 → 97, LCP 1.2 → 1.1 s.

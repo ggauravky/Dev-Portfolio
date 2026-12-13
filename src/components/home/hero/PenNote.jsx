@@ -25,8 +25,9 @@ export const PEN_STROKES = {
     'reach-up': { box: '0 0 46 30', d: ['M44 25.5C32 29.5 16 25 8.2 6.4', 'M5.4 14 7.8 5 15.8 8.8'] },
     // A short curl back to the thing on its left ("that's me.").
     'curl-left': { box: '0 0 34 20', d: ['M32 15C22 20.5 10 16.5 4.5 5.5', 'M3.6 12.8 4.2 4.8 11.6 6.6'] },
-    // From below, hooking up and left onto a link ("the shorter route.").
-    'hook-up': { box: '0 0 30 22', d: ['M28 17C17 21.5 7 15 3.6 3.6', 'M2.4 11 3.4 2.8 10.6 5.6'] },
+    // After a note, out to the right and swinging back down onto the link
+    // below it ("short on time?", D-184).
+    'swoop-down': { box: '0 0 34 30', d: ['M2.5 9C14 3 27.5 4.5 29.5 13C31 19.5 26 24.5 19.2 26.6', 'M24.4 21.4 18.6 26.8 25.6 29'] },
     // Dropping down and right onto the map ("hover a world").
     'dip-down': { box: '0 0 42 30', d: ['M2 3.5C17 .5 31 6.5 34.5 23', 'M26.5 18.4 34.6 24 37.8 15'] },
 }

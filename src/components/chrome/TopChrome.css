@@ -776,14 +776,10 @@
 /* Typing is calm: the light steps back while the field has words in it. */
 .ask-float__pill[data-state='filled'] .ask-float__light { opacity: 0 !important; }
 
-/* The border beam (D-155 refines the owner-approved beam). A 1px ring masked
-   to the hairline holds three layers:
-   - the travelling beam (::after): a lime tail fading in behind a lime-white
-     head, one lap every 7 s at constant speed (offset-distance along the
-     ring's own rounded rect, so corners take no longer and 100% meets 0%);
-   - the focus outline (::before): the whole ring in accent, faded in as the
-     beam fades out, so the moving light settles into a still outline;
-   - the submit sweep (.ask-float__sweep): one quick lap, played by script. */
+/* The border ring (D-155, D-183). A 1px ring masked to the hairline holds:
+   - the focus outline (::before): the whole ring in accent, faded in on focus;
+   - the submit sweep (.ask-float__sweep): one quick lap, played by script.
+   The idle animation is the silver dual pulse (.ask-float__pulse), below. */
 .ask-float__beam {
   position: absolute;
   inset: -1px;
@@ -792,9 +788,9 @@
   overflow: hidden;
   border-radius: inherit;
   pointer-events: none;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); /* design-allow: border-beam ring mask */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); /* design-allow: border ring mask (static) */
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); /* design-allow: border-beam ring mask */
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); /* design-allow: border ring mask (static) */
 }
 .ask-float__beam::before {
   content: '';
@@ -804,69 +800,84 @@
   opacity: 0;
   transition: opacity var(--dur-hover-out) var(--ease-enter);
 }
-.ask-float__beam::after,
 .ask-float__sweep {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
-  width: 132px;
+  width: 96px;
   height: 24px;
   offset-path: rect(0 auto auto 0 round 24px);
+  background: linear-gradient(90deg, rgb(var(--paper) / 0), rgb(var(--paper) / 0.5) 70%, rgb(var(--paper))); /* design-allow: Ask pill submit sweep (D-155) */
+  opacity: 0;
 }
-.ask-float__pill:is([data-lines='2'], [data-lines='3']) .ask-float__beam::after,
 .ask-float__pill:is([data-lines='2'], [data-lines='3']) .ask-float__sweep {
   offset-path: rect(0 auto auto 0 round 20px);
   offset-anchor: 100% 50%;
   offset-rotate: auto;
 }
-.ask-float__beam::after {
-  /* Tail to head: nothing, a faint lime, a stronger lime, then a short
-     lime-white head 2px long. */
-  background: linear-gradient(90deg, rgb(var(--accent) / 0) 0%, rgb(var(--accent) / 0.16) 40%, rgb(var(--accent) / 0.62) 80%, color-mix(in srgb, rgb(var(--accent)) 45%, rgb(var(--paper))) 96%, rgb(var(--paper)) 100%); /* design-allow: border-beam highlight (owner-approved, D-155) */
-  opacity: 0.6;
-  animation: ask-beam 7s linear infinite;
+@supports not (offset-path: rect(0 auto auto 0 round 1px)) {
+  .ask-float__sweep { display: none; }
+}
+.ask-float__pill:focus-within .ask-float__beam::before { opacity: 1; transition-duration: var(--dur-slow); }
+
+/* Silver dual pulse (D-183, replaces the D-155 travelling beam). Two 1px
+   silver reflections sit on the hairline, one on the top edge and one on the
+   bottom, each fading from the middle out (transparent, silver, transparent).
+   They breathe open and shut from their centres, the bottom one a quarter
+   cycle behind the top. Only transform and opacity animate, on their own
+   layers, so the compositor runs them with no repaint: unlike the old beam
+   (D-161) phones get them too. They stay on the straight run of each edge
+   (inset past the 24px corners), so they need no clip and follow any pill
+   width or line count. Offscreen and in a hidden tab they pause (data-ambient,
+   D-148); focus, typing and a hint hand-over quieten them. */
+.ask-float__pulse {
+  --ask-silver: 222 221 210; /* #DEDDD2 */
+  position: absolute;
+  inset: -1px 28px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 1;
   transition: opacity var(--dur-slow) var(--ease-out);
 }
-.ask-float__sweep {
-  width: 96px;
-  background: linear-gradient(90deg, rgb(var(--paper) / 0), rgb(var(--paper) / 0.5) 70%, rgb(var(--paper))); /* design-allow: Ask pill submit sweep (D-155) */
-  opacity: 0;
+.ask-float__pulse::before,
+.ask-float__pulse::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(var(--ask-silver) / 0), rgb(var(--ask-silver) / 0.75) 50%, rgb(var(--ask-silver) / 0)); /* design-allow: Ask pill silver pulse (D-183) */
+  transform: scaleX(0.3);
+  opacity: 0.2;
+  animation: ask-pulse 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
 }
-/* Touch screens (D-161, measured): the beam's offset-distance animation is not
-   compositor-run, so it repainted the masked ring every frame forever: at 4x
-   CPU throttle ~70% of idle main-thread time on every page with the pill.
-   Phones get a still, faint lime arc instead; the focus ring and the submit
-   sweep (one lap, on demand) stay. The backdrop blur goes too: re-blurring
-   the page under a fixed layer on every scroll frame is the other big cost on
-   phone GPUs, and at 0.97 the surface reads the same. */
+.ask-float__pulse::before { top: 0; }
+.ask-float__pulse::after { bottom: 0; animation-delay: -0.9s; }
+@keyframes ask-pulse {
+  0%, 100% { transform: scaleX(0.3); opacity: 0.2; }
+  50% { transform: scaleX(1); opacity: 0.9; }
+}
+/* Focus and typing: the pulse fades and holds, the ring settles into the still
+   accent outline. A hint hand-over dims it, so two things never move brightly
+   at once (D-151). */
+.ask-float__pill[data-hint-moving] .ask-float__pulse { opacity: 0.55; }
+/* After the hint rule, so focus wins while a hint is handing over. */
+.ask-float__pill:focus-within .ask-float__pulse { opacity: 0; }
+.ask-float__pill:focus-within .ask-float__pulse::before,
+.ask-float__pill:focus-within .ask-float__pulse::after,
+.ask-float[data-hidden] .ask-float__pulse::before,
+.ask-float[data-hidden] .ask-float__pulse::after { animation-play-state: paused; }
+/* Touch screens (D-161, measured): no backdrop blur. Re-blurring the page under
+   a fixed layer on every scroll frame is the big cost on phone GPUs, and at
+   0.97 the surface reads the same. */
 @media (hover: none) {
-  .ask-float__beam::after {
-    animation: none;
-    offset-distance: 18%;
-    opacity: 0.45;
-  }
   .ask-float__pill {
     background: rgb(var(--ink-raised) / 0.97);
     -webkit-backdrop-filter: none; /* design-allow: Ask pill translucency off on touch (D-161) */
     backdrop-filter: none; /* design-allow: Ask pill translucency off on touch (D-161) */
   }
-}
-@keyframes ask-beam { /* design-allow: border-beam travel along its motion path (offset-distance) */
-  from { offset-distance: 0%; }
-  to { offset-distance: 100%; }
-}
-/* Focus and typing: the beam fades and holds where it is, the ring settles
-   into a still accent outline. On blur the beam carries on from there. */
-.ask-float__pill:focus-within .ask-float__beam::before { opacity: 1; transition-duration: var(--dur-slow); }
-.ask-float__pill:focus-within .ask-float__beam::after { opacity: 0; animation-play-state: paused; }
-/* While one suggestion hands over to the next, the beam dims, so two things
-   never move brightly at once (D-151). */
-.ask-float__pill[data-hint-moving] .ask-float__beam::after { opacity: 0.32; }
-.ask-float[data-hidden] .ask-float__beam::after { animation-play-state: paused; }
-@supports not (offset-path: rect(0 auto auto 0 round 1px)) {
-  .ask-float__beam::after,
-  .ask-float__sweep { display: none; }
 }
 
 /* The chat mark: still at rest (the cycling suggestion is the pill's idle
@@ -1058,9 +1069,6 @@
     transition-duration: var(--dur-hover-in), var(--dur-base);
     transition-timing-function: var(--ease-out);
   }
-  .ask-float__pill:hover .ask-float__beam::after { opacity: 0.95; }
-  .ask-float__pill:focus-within:hover .ask-float__beam::after { opacity: 0; }
-  .ask-float__pill[data-hint-moving]:hover .ask-float__beam::after { opacity: 0.5; }
   .ask-float__pill:hover .ask-float__icon {
     translate: 0 -1px;
     rotate: -8deg;
@@ -1116,9 +1124,9 @@
   .ask-float *,
   .ask-float *::before,
   .ask-float *::after { transition: none !important; animation: none !important; }
-  /* No travelling beam (a parked highlight would read as a stray mark), no
-     sweep, no moving light. The still focus outline stays. */
-  .ask-float__beam::after,
+  /* No pulse (a parked highlight would read as a stray mark), no sweep, no
+     moving light. The still focus outline stays. */
+  .ask-float__pulse,
   .ask-float__sweep,
   .ask-float__surface { display: none; }
   .chrome-action:active,

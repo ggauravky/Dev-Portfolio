@@ -18,7 +18,7 @@
 //   holds it, and it never touches what the visitor typed. Sending an empty
 //   field asks the question on screen (the generic invitation opens the chat).
 //
-// - Its states (D-155): a slow beam at rest, a brighter surface and a light
+// - Its states (D-155, D-183): a silver dual pulse at rest, a brighter surface and a light
 //   that follows the pointer on hover, a still accent outline on focus and
 //   while typing, a lime disc once words are typed, and on send a quick lap
 //   of light while the chat grows out of the pill (never delayed by it).
@@ -164,7 +164,7 @@ function FloatingAsk() {
     useEffect(() => { setHintAt(0) }, [hints])
     const hint = hints[hintAt] || ASK_PLACEHOLDER
     const showHint = value === '' && !composing
-    // The beam pauses offscreen and in a hidden tab (D-148).
+    // The pulse pauses offscreen and in a hidden tab (D-148).
     useAmbient(rootRef, CHAT_ENABLED)
 
     useEffect(() => {
@@ -438,11 +438,13 @@ function FloatingAsk() {
                 <span className="ask-float__surface" aria-hidden="true">
                     <span ref={lightRef} className="ask-float__light" />
                 </span>
-                {/* The border beam (owner-approved, D-155): the travelling light, the
-                    focus outline and the submit sweep, all on the 1px ring. */}
+                {/* The border ring (D-155): the focus outline and the submit sweep,
+                    on the 1px ring. The idle silver dual pulse (D-183) sits on
+                    the top and bottom edges. */}
                 <span className="ask-float__beam" aria-hidden="true">
                     <span ref={sweepRef} className="ask-float__sweep" />
                 </span>
+                <span className="ask-float__pulse" aria-hidden="true" />
                 <MessageCircle className="ask-float__icon" size={18} strokeWidth={1.5} aria-hidden="true" />
                 <span className="ask-float__field">
                     <textarea
