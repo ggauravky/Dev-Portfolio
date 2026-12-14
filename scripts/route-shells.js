@@ -205,7 +205,7 @@ function recruiterShell() {
             + `<img src="${esc(i.portrait.src)}" alt="${esc(i.portrait.alt)}" width="640" height="800" decoding="async" fetchpriority="high">`
             + '</picture>')
         + '</figure><div class="rv-intro__body"><dl class="rv-facts">'
-        + fact('Current role', `<dd>${esc(i.currentRole)}<span class="rv-fact__sub">${esc(i.currentSince)}</span></dd>`)
+        + fact('Latest role', `<dd>${esc(i.latestRole)}<span class="rv-fact__sub">${esc(i.latestPeriod)}</span></dd>`)
         + fact('Education', `<dd>${esc(i.education)}<span class="rv-fact__sub">${esc(i.graduation)}</span></dd>`)
         + fact('Location', `<dd>${esc(i.location)}</dd>`)
         + fact('Looking for', `<dd>${esc(i.roles)}</dd>`)

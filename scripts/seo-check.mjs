@@ -28,6 +28,8 @@ import { journeyData } from '../src/data/journeyData.js'
 import { projectsData } from '../src/data/projectsData.js'
 import { allRouteSeo } from '../src/lib/seoRoutes.js'
 import OG_IMAGE from '../src/lib/ogImage.json' with { type: 'json' }
+import { routeShellMarkup } from './route-shells.js'
+import { shellContentProblems, staticShell } from './seo-shell-content.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -271,6 +273,13 @@ const indexedRoutes = new Set(locs.map((loc) => new URL(loc).pathname))
 for (const [route, seo] of routeHeads) {
     if (!fs.existsSync(routeFile(route))) { fail(route, 'no prerendered document'); continue }
     const html = fs.readFileSync(routeFile(route), 'utf8')
+    const shell = staticShell(html)
+    if (shell || route === '/' || routeShellMarkup(route)) {
+        for (const problem of shellContentProblems(shell, route)) fail(route, problem)
+        for (const [, src] of shell.matchAll(/<img\b[^>]*\bsrc="(\/[^"?#]+)"/g)) {
+            if (!pageOrFileExists(decode(src))) fail(route, `shell image ${src} has no file`)
+        }
+    }
     if (Buffer.byteLength(html) > DOCUMENT_MAX_BYTES && !indexedRoutes.has(route)) {
         fail(route, `document is over the ${DOCUMENT_MAX_BYTES}-byte budget (D-182)`)
     }

@@ -278,7 +278,7 @@ function routeContent(seo) {
             + list([link('/journey', 'The full journey'), link('/projects', 'Projects'), link('/skills', 'Skills')])
     }
     if (p === '/journey') {
-        return section('Milestones', journeyData.map((entry) => `${esc(entry.title)}${entry.organization ? `, ${esc(entry.organization)}` : ''}${entry.dateLabel ? ` (${esc(entry.dateLabel)})` : ''}`))
+        return section('Milestones', journeyData.map((entry) => `${esc(entry.title)}${entry.organization ? `, ${esc(entry.organization)}` : ''}${entry.dateLabel ? ` (${esc(entry.dateLabel)})` : ''}${entry.status ? ` · ${esc(entry.status)}` : ''}`))
     }
     return ''
 }

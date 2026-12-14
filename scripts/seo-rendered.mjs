@@ -25,6 +25,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { launchChrome, sleep, waitFor as wait } from './chrome.mjs'
 import { allRouteSeo } from '../src/lib/seoRoutes.js'
+import { routeShellMarkup } from './route-shells.js'
+import { shellContentProblems, staticShell } from './seo-shell-content.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -69,6 +71,35 @@ const staticSocial = (html) => [...html.split('</head>')[0].matchAll(/<meta (?:p
     .map(([, key, value]) => [key, decode(value)])
 const socialValues = (entries, key) => entries.filter(([name]) => name === key).map(([, value]) => value).sort()
 
+// Compare the shared first-view content. Interactive React routes can add
+// sections and controls beyond what the shell needs to paint.
+function compareShell(shell) {
+    const staticMain = new DOMParser().parseFromString(shell, 'text/html').querySelector('main')
+    const liveMain = document.querySelector('#root main')
+    const selectors = [
+        'h1', '.pg-lede', '.pj-lede', '.case-kicker', '.case-lede', '.hh__lede',
+        '.ar-byline', '.rv-role', '.rv-status', '.rv-facts dt', '.rv-facts dd',
+        '.rv-fact__sub', '.rv-intro__links a',
+    ]
+    const read = (main, selector) => [...(main?.querySelectorAll(selector) || [])].map((el) => {
+        const text = el.textContent.replace(/\s+/g, ' ').trim()
+        return selector.endsWith(' a') ? [text, el.getAttribute('href')] : text
+    })
+    const differences = selectors.flatMap((selector) => {
+        const before = read(staticMain, selector)
+        const after = read(liveMain, selector)
+        return before.length && JSON.stringify(before) !== JSON.stringify(after)
+            ? [`${selector} differs after React mounts (static ${JSON.stringify(before)}, rendered ${JSON.stringify(after)})`]
+            : []
+    })
+    // The recruiter shell paints the section index before React adds the
+    // sections below the introduction. Check those targets after mounting.
+    for (const link of staticMain?.querySelectorAll('.rv-nav a[href^="#"]') || []) {
+        if (!document.getElementById(link.hash.slice(1))) differences.push(`missing recruiter section ${link.hash} after React mounts`)
+    }
+    return differences
+}
+
 const routeFile = (route) => (route === '/' ? path.join(dist, 'index.html') : path.join(dist, route, 'index.html'))
 const linkTargetExists = (pathname) => {
     const clean = decodeURIComponent(pathname).replace(/\/+$/, '') || '/'
@@ -105,6 +136,14 @@ async function main() {
             got = await page.evaluate(INSPECT)
 
             const html = fs.readFileSync(routeFile(route), 'utf8')
+            const shell = staticShell(html)
+            if (shell || route === '/' || routeShellMarkup(route)) {
+                for (const problem of shellContentProblems(shell, route)) fail(problem)
+                if (shell) {
+                    const differences = await page.evaluate(`(${compareShell})(${JSON.stringify(shell)})`)
+                    for (const difference of differences) fail(difference)
+                }
+            }
             const pre = prerendered(html)
             for (const key of Object.keys(pre)) {
                 if (String(got[key]) !== String(pre[key])) fail(`after JS ${key} is "${got[key]}", prerendered "${pre[key]}"`)
@@ -145,7 +184,7 @@ async function main() {
         console.error(`seo-rendered: ${errors.length} problem(s)\n  ${errors.join('\n  ')}`)
         process.exit(1)
     }
-    console.log(`seo-rendered: ${routes.length} routes OK after JS (head kept, canonical = URL, one visible h1 not doubled, indexable, JSON-LD, internal links resolve)`)
+    console.log(`seo-rendered: ${routes.length} routes OK after JS (head, shell content, heading, JSON-LD, internal links)`)
 }
 
 main().catch((error) => { console.error(error.message); process.exit(1) })
