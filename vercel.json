@@ -137,6 +137,10 @@
         {
             "source": "/refund",
             "destination": "/refund/index.html"
+        },
+        {
+            "source": "/:file((?!api/).+\\.(?:js|mjs|css))",
+            "destination": "/api/asset-not-found"
         }
     ],
     "headers": [

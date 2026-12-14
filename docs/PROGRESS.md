@@ -3,6 +3,12 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## SEO and asset cache release (2026-12-14)
+
+- The canonical sitemap registry emits 46 URLs. `/booknow` and `/support` remain public with `noindex`.
+- Vercel checks the filesystem before the missing JS/CSS fallback. The fallback returns a 404 with `no-store`, while current hashed assets keep one-year immutable caching.
+- Run `npm run check:seo:live -- --expect-local` after promotion to verify the sitemap, route reachability, asset graph and cache policies. Search Console remains the source for Google indexing status.
+
 ## Universal social preview (2026-12-13, D-186)
 
 - Finalized Composition C with “Full-stack Developer · AI & Machine Learning” in Geist. Checked the full image, the 300px preview and the 160px centered square crop. The 1200×630 JPEG is `/og/portfolio-adb1ef24.jpg` (57,575 bytes), and the built copy matches it byte for byte. See D-187.

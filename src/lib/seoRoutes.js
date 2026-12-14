@@ -5,7 +5,7 @@
 // (scripts/route-heads.js). Imports all page data, so keep it out of the client.
 
 import { projectsData } from '../data/projectsData.js'
-import { blogsData } from '../data/blogsData.js'
+import { blogsData, getPublishedBlogs } from '../data/blogsData.js'
 import { archivedBlogsData } from '../data/archivedBlogsData.js'
 import { servicesData } from '../data/servicesData.js'
 import { STATIC, blogSeo, projectSeo, serviceSeo, staticSeo } from './seo.js'
@@ -23,4 +23,16 @@ export function allRouteSeo() {
     const archived = archivedBlogsData.map((b) => ({ ...b, status: 'archived', publishedDate: b.date }))
     for (const blog of [...blogsData, ...archived]) routes.push([`/blog/${blog.slug}`, blogSeo(blog)])
     return routes
+}
+
+/** Canonical discovery routes. Archived articles remain accessible by URL. */
+export function sitemapPages() {
+    const published = new Map(getPublishedBlogs().map((post) => [
+        `/blog/${post.slug}`, post.updatedDate || post.publishedDate,
+    ]))
+    const latestArticleDate = [...published.values()].filter(Boolean).sort().at(-1)
+    return allRouteSeo()
+        .filter(([route, seo]) => route === seo.path && !seo.noindex
+            && (!route.startsWith('/blog/') || published.has(route)))
+        .map(([route]) => ({ path: route, lastmod: route === '/blog' ? latestArticleDate : published.get(route) }))
 }

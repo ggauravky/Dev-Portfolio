@@ -265,11 +265,13 @@ export const STATIC = {
     },
     '/booknow': {
         name: 'Book a service',
+        noindex: true,
         title: 'Book a service - Gaurav Kumar Yadav',
         description: 'Book a frontend, backend, full-stack or AI and data science service with Gaurav Kumar Yadav, using secure Razorpay checkout with server-verified pricing.',
     },
     '/support': {
         name: 'Support',
+        noindex: true,
         title: 'Support my work - Gaurav Kumar Yadav',
         description: 'Support the work of Gaurav Kumar Yadav through secure Razorpay checkout, with server-side payment verification and a downloadable receipt for each payment.',
     },

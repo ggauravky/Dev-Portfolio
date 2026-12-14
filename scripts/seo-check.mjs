@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { journeyData } from '../src/data/journeyData.js'
 import { projectsData } from '../src/data/projectsData.js'
-import { allRouteSeo } from '../src/lib/seoRoutes.js'
+import { allRouteSeo, sitemapPages } from '../src/lib/seoRoutes.js'
 import OG_IMAGE from '../src/lib/ogImage.json' with { type: 'json' }
 import { routeShellMarkup } from './route-shells.js'
 import { shellContentProblems, staticShell } from './seo-shell-content.mjs'
@@ -171,7 +171,20 @@ function graphProblems(nodes, loc) {
 const sitemap = fs.readFileSync(path.join(root, 'public', 'sitemap.xml'), 'utf8')
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim())
 if (!locs.length) fail('sitemap.xml', 'no <loc> entries')
-if (new Set(locs).size !== locs.length) fail('sitemap.xml', 'duplicate <loc> entries')
+const actualLocs = new Set(locs)
+if (actualLocs.size !== locs.length) fail('sitemap.xml', 'duplicate <loc> entries')
+const expectedPages = new Map(sitemapPages().map(({ path, lastmod }) => [`${SITE}${path}`, lastmod]))
+for (const loc of expectedPages.keys()) {
+    if (!actualLocs.has(loc)) fail('sitemap.xml', `missing canonical public URL ${loc}`)
+}
+for (const loc of actualLocs) {
+    if (!expectedPages.has(loc)) fail('sitemap.xml', `unexpected or noncanonical URL ${loc}`)
+}
+for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = pick(entry, /<loc>([^<]+)<\/loc>/)
+    const lastmod = pick(entry, /<lastmod>([^<]*)<\/lastmod>/)
+    if (expectedPages.has(loc) && lastmod !== (expectedPages.get(loc) ?? null)) fail(loc, 'sitemap lastmod differs from the content date')
+}
 
 const linkedFromElsewhere = new Set()
 const seenTitles = new Map()
@@ -197,7 +210,13 @@ for (const loc of locs) {
     else if (decode(title).length > TITLE_MAX) fail(route, `title longer than ${TITLE_MAX} characters`)
     if (!description) fail(route, 'missing meta description')
     if (canonical !== loc) fail(route, `canonical ${canonical} does not match sitemap ${loc}`)
-    if (/noindex/i.test(robots)) fail(route, 'listed in the sitemap but noindex')
+    if ([robots, ...tagValues(html, 'name', 'googlebot')].some((value) => /\b(?:noindex|none)\b/i.test(value))) fail(route, 'listed in the sitemap but noindex')
+    for (const [name, re] of [
+        ['title', /<title[\s>]/gi], ['description', /<meta\s+name="description"/gi],
+        ['canonical', /<link\s+rel="canonical"/gi], ['robots', /<meta\s+name="robots"/gi],
+    ]) {
+        if ([...html.split('</head>')[0].matchAll(re)].length !== 1) fail(route, `expected exactly one ${name} in the head`)
+    }
     if (title) { if (seenTitles.has(title)) fail(route, `title duplicates ${seenTitles.get(title)}`); else seenTitles.set(title, route) }
     if (description) { if (seenDescriptions.has(description)) fail(route, `description duplicates ${seenDescriptions.get(description)}`); else seenDescriptions.set(description, route) }
 
@@ -273,6 +292,9 @@ const indexedRoutes = new Set(locs.map((loc) => new URL(loc).pathname))
 for (const [route, seo] of routeHeads) {
     if (!fs.existsSync(routeFile(route))) { fail(route, 'no prerendered document'); continue }
     const html = fs.readFileSync(routeFile(route), 'utf8')
+    for (const [, asset] of html.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="(\/(?:assets|fonts)\/[^"?#]+)"/g)) {
+        if (!pageOrFileExists(decode(asset))) fail(route, `built script, stylesheet or font ${asset} has no file`)
+    }
     const shell = staticShell(html)
     if (shell || route === '/' || routeShellMarkup(route)) {
         for (const problem of shellContentProblems(shell, route)) fail(route, problem)
@@ -306,6 +328,7 @@ for (const loc of locs) {
 // robots.txt: a crawler obeys only the most specific group naming it (RFC 9309),
 // so every group must carry the same /api/ and /admin rules.
 const robotsTxt = fs.readFileSync(path.join(root, 'public', 'robots.txt'), 'utf8')
+if (!robotsTxt.split(/\r?\n/).some((line) => line.trim() === `Sitemap: ${SITE}/sitemap.xml`)) fail('robots.txt', 'missing canonical sitemap declaration')
 const robotGroups = robotsTxt.split(/\r?\n(?:\s*\r?\n)+/).filter((g) => /^User-agent:/im.test(g))
 for (const group of robotGroups) {
     const agents = [...group.matchAll(/^User-agent:\s*(\S+)/gim)].map((m) => m[1]).join(', ')

@@ -9,6 +9,7 @@ Frontend (repo root, ESM):
 - `npm run build` - generates image variants and `public/sitemap.xml`, runs `vite build`, then the CSP-hash check and `scripts/seo-check.mjs` (per-URL head/JSON-LD/share-image check; `npm run check:seo` alone). This is the only CI gate (`.github/workflows/ci.yml`, Node 22).
 - `npm run test:blog` - `node --test scripts/blog-data.test.mjs`
 - `npm run test:seo:rendered` - after a build: headless-Chrome check of every sitemap URL after JS (head kept, one h1, internal links resolve). Needs local Chrome (`CHROME_PATH`).
+- `npm run check:seo:live` - after deployment: read-only GET checks of the production sitemap, raw HTML, same-origin links and static assets, with representative Googlebot user-agent probes. Run with `-- --expect-local` to also require the deployed sitemap to match the current source registry. Runs separately from the offline build.
 
 Backend (`cd backend`, CommonJS, separate `package.json`/`node_modules`):
 - `npm run dev` (nodemon) / `npm start` - Express on :5000

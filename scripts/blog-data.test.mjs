@@ -230,3 +230,14 @@ test('sitemap uses real blog dates without fabricating static-page dates', () =>
   assert.match(irctcEntry || '', /<lastmod>2026-12-07<\/lastmod>/)
   assert.doesNotMatch(aboutEntry || '', /<lastmod>/)
 })
+
+test('sitemap advertises canonical portfolio pages and skips checkout, aliases and archived articles', () => {
+  const sitemap = fs.readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
+  const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => new URL(loc).pathname)
+  assert.ok(paths.includes('/frontend-development'))
+  assert.ok(paths.includes('/recruiter'))
+  for (const route of ['/booknow', '/support', '/payment-success', '/my-activity', '/my-supports', '/admin',
+    '/services/frontend-development', '/blog/ai-inside-every-tool-future']) {
+    assert.ok(!paths.includes(route), `${route} should stay out of the sitemap`)
+  }
+})

@@ -107,6 +107,12 @@ Verify that production build and image variants generate cleanly before deployin
 npm run build
 ```
 
+After promotion, run `npm run check:seo:live -- --expect-local` from the deployed revision. It fetches the production sitemap and its HTML, checks canonical metadata and link reachability, and follows the referenced same-origin JavaScript, CSS, and static files. The Googlebot probes simulate the user agent only. Use `npm run test:seo:rendered` against the local build for React parity, and Search Console's Live Test for Google's own fetch and rendering results.
+
+Existing hashed bundles keep their one-year immutable cache header. Missing JS/CSS paths fall through to a plain 404 with `no-store` for the browser and CDN. The `--expect-local` smoke test checks both policies and verifies that `/booknow` and `/support` serve HTML with `noindex`.
+
+The project is on Hobby. [Vercel Skew Protection](https://vercel.com/docs/skew-protection) requires Pro or Enterprise, and Vite would need explicit deployment-ID propagation through the HTML and its asset graph. The 404 fix does not make an old bundle available. If rollout gaps recur, evaluate retaining the exact public JS/CSS graph of one previous production release, including transitive chunks, with a fixed size cap and expiration. Avoid rewriting an old name to a new bundle. Verify the old graph against the new deployment before promotion. Retention and deployment pinning are not enabled.
+
 ---
 
 ## 4. Google Identity Services Setup
