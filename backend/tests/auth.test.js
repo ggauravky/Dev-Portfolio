@@ -331,6 +331,50 @@ test("19. invalid session is rejected and cleared", async () => {
   assert.equal(res.state.clearCookie.name, AUTH_COOKIE_NAME);
 });
 
+test("19a. a database outage is not treated as signed out", async () => {
+  const originalFindById = User.findById;
+  User.findById = () => ({ select: async () => { throw new Error("db down"); } });
+  const cookies = { [AUTH_COOKIE_NAME]: issueSessionToken({ uid: "507f1f77bcf86cd799439011" }) };
+  try {
+    const req = { cookies };
+    const optional = buildResponse();
+    let nextCalled = false;
+    await authMiddleware.attachOptionalUser(req, optional, () => { nextCalled = true; });
+    assert.equal(nextCalled, true);
+    assert.equal(req.authUser, null);
+    await authController.getCurrentSession(req, optional);
+    assert.equal(optional.state.status, 503);
+    assert.equal(optional.state.clearCookie, null);
+
+    const required = buildResponse();
+    await authMiddleware.requireAuth({ cookies }, required, () => assert.fail("next must not run"));
+    assert.equal(required.state.status, 503);
+    assert.equal(required.state.clearCookie, null);
+  } finally {
+    User.findById = originalFindById;
+  }
+});
+
+test("19b. a failed profile write reaches the error handler", async () => {
+  const layer = require("../routes/authRoutes").stack.find(
+    ({ route }) => route?.path === "/profile" && route.methods.patch
+  );
+  const handler = layer.route.stack.at(-1).handle;
+  const originalUpdate = User.findByIdAndUpdate;
+  const failure = new Error("db write failed");
+  User.findByIdAndUpdate = async () => { throw failure; };
+  try {
+    const forwarded = await new Promise((resolve, reject) => {
+      Promise.resolve(
+        handler({ authUser: { id: "1" }, body: { displayName: "New" } }, buildResponse(), resolve)
+      ).catch(reject);
+    });
+    assert.equal(forwarded, failure);
+  } finally {
+    User.findByIdAndUpdate = originalUpdate;
+  }
+});
+
 test("20. protected route rejects an unauthenticated request", async () => {
   const req = { cookies: {}, headers: {} };
   const res = buildResponse();

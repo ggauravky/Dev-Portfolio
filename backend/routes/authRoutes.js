@@ -53,7 +53,7 @@ router.patch(
   requireAuth,
   authProfileUpdateValidationRules,
   validate,
-  updateProfile
+  asyncHandler(updateProfile)
 );
 router.post(
   "/profile/avatar",

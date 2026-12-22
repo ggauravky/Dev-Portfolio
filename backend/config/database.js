@@ -7,6 +7,8 @@
 const mongoose = require("mongoose");
 const { logger } = require("../utils/logger");
 
+const BACKGROUND_RETRY_MS = 30 * 1000;
+
 const connectDatabase = async (retries = 3) => {
   try {
     const conn = await mongoose.connect(process.env.MONGODB_URI, {
@@ -53,6 +55,9 @@ const connectDatabase = async (retries = 3) => {
     logger.warn(
       "MongoDB unavailable. Server will run in limited mode (chat API still works)."
     );
+    // Mongoose only reconnects after a first successful connection, so keep trying
+    // in the background. unref: this must not keep a script or shutdown waiting.
+    setTimeout(() => connectDatabase(0), BACKGROUND_RETRY_MS).unref();
     return null;
   }
 };

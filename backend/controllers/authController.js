@@ -434,6 +434,10 @@ exports.getCurrentSession = async (req, res) => {
   res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
   res.set("Pragma", "no-cache");
 
+  if (req.authUnavailable) {
+    return res.status(503).json({ success: false, message: "Unable to check your session right now" });
+  }
+
   return res.status(200).json({
     success: true,
     message: req.authUser ? "Session fetched successfully" : "No active session",

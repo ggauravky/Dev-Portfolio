@@ -81,6 +81,24 @@ const handleTokenError = (req, res, required, error) => {
   return setAnonymousUser(req);
 };
 
+// The token is valid but the database can't be read. That is not a sign-out, so
+// the cookie stays and /me answers 503 instead of "no active session".
+const handleStoreError = (req, res, required, error) => {
+  logger.error({ category: error?.name || "SESSION_LOOKUP_FAILED" }, "Session lookup failed");
+  const rejection = rejectIfRequired(
+    res,
+    required,
+    503,
+    "Unable to check your session right now. Please try again shortly"
+  );
+  if (rejection) {
+    return rejection;
+  }
+
+  req.authUnavailable = true;
+  return setAnonymousUser(req);
+};
+
 const attachUserFromToken = async (req, res, options = {}) => {
   const { required = false } = options;
   const token = readSessionToken(req);
@@ -89,8 +107,14 @@ const attachUserFromToken = async (req, res, options = {}) => {
     return handleMissingToken(req, res, required);
   }
 
+  let payload;
   try {
-    const payload = verifySessionToken(token);
+    payload = verifySessionToken(token);
+  } catch (error) {
+    return handleTokenError(req, res, required, error);
+  }
+
+  try {
     const [user, revoked] = await Promise.all([
       User.findById(payload.uid).select(PROFILE_SELECT),
       sessionRevocation.isSessionRevoked(payload.jti),
@@ -104,7 +128,7 @@ const attachUserFromToken = async (req, res, options = {}) => {
 
     return null;
   } catch (error) {
-    return handleTokenError(req, res, required, error);
+    return handleStoreError(req, res, required, error);
   }
 };
 
