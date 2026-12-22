@@ -45,11 +45,18 @@ exports.uploadProfileAvatar = async (req, res) => {
   }
 
   const oldPublicId = String(currentUser.avatarPublicId || "").trim();
-  const updatedUser = await User.findByIdAndUpdate(
-    currentUser._id,
-    { $set: { avatarUrl: uploaded.url, avatarPublicId: uploaded.publicId } },
-    { returnDocument: "after", runValidators: true, fields: PROFILE_SELECT }
-  );
+  let updatedUser;
+  try {
+    updatedUser = await User.findByIdAndUpdate(
+      currentUser._id,
+      { $set: { avatarUrl: uploaded.url, avatarPublicId: uploaded.publicId } },
+      { returnDocument: "after", runValidators: true, fields: PROFILE_SELECT }
+    );
+  } catch (error) {
+    // Not saved, so nothing will ever point at the new image.
+    await profileDependencies.deleteAvatar(uploaded.publicId).catch(() => undefined);
+    throw error;
+  }
 
   if (!updatedUser) {
     await profileDependencies.deleteAvatar(uploaded.publicId).catch(() => undefined);

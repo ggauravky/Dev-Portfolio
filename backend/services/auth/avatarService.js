@@ -25,6 +25,7 @@ const uploadAvatar = ({ buffer, userId, client = cloudinary }) => {
         folder,
         public_id: publicId,
         resource_type: "image",
+        allowed_formats: ["jpg", "png", "webp"],
         overwrite: false,
         transformation: [{ width: 512, height: 512, crop: "fill", gravity: "auto" }],
       },

@@ -3,6 +3,12 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Security remediation (2026-12-22, D-191 to D-193): on `main`, uncommitted, awaiting the owner's review
+
+- All 16 items of the security report were checked against the code; confirmed ones are fixed. Status, evidence, manual steps and rollback: `docs/SECURITY.md`.
+- New tests: `backend/tests/payment-integrity.mongo.test.js`, `backend/tests/access-control.mongo.test.js` (both need a loopback MongoDB), `npm run test:checkout`. CI now runs the backend suite, Gitleaks and Semgrep.
+- Not checked: real Razorpay, Brevo, Cloudinary or Google calls, and any cloud dashboard setting.
+
 ## Google One Tap and sign-in hardening (2026-12-22, D-190): on `main`, uncommitted, awaiting the owner's review
 
 - One Tap on Home behind `GOOGLE_ONE_TAP_ENABLED` (off), single-use nonces, session revocation at logout, JSON-only auth routes, and verifying, success and error states in the sign-in dialog. New tests: `backend/tests/google-one-tap.test.js`, `npm run test:auth`.

@@ -269,6 +269,8 @@ const ensureUmamiReady = async () => {
             script.dataset.websiteId = UMAMI_WEBSITE_ID
             script.dataset.hostUrl = UMAMI_HOST_URL
             script.dataset.autoTrack = 'false'
+            // Emailed links carry a signed token in the fragment (D-193).
+            script.dataset.excludeHash = 'true'
             script.onload = () => {
                 script.dataset.loaded = 'true'
                 logScriptLoaded('network')

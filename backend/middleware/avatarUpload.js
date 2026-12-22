@@ -1,4 +1,5 @@
 const multer = require("multer");
+const { findAvatarProblem } = require("../services/auth/avatarImage");
 
 const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
 const ALLOWED_AVATAR_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -29,6 +30,11 @@ const avatarUpload = multer({
 const handleAvatarUpload = (req, res, next) => {
   avatarUpload(req, res, (error) => {
     if (!error) {
+      const problem = req.file ? findAvatarProblem(req.file.buffer) : null;
+      if (problem) {
+        res.status(400).json({ success: false, ...problem });
+        return;
+      }
       next();
       return;
     }

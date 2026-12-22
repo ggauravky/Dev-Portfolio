@@ -6,184 +6,111 @@
 
 const Newsletter = require("../models/Newsletter");
 const { logger } = require("../utils/logger");
-const { sendNewsletterThankYouEmail } = require("../utils/email");
+const emailService = require("../utils/email");
+const { scheduleBackgroundTask } = require("../utils/backgroundTasks");
+const { takeSharedLimit } = require("../services/sharedLimitService");
+const { upsertOnce } = require("../utils/upsertOnce");
+const { buildNewsletterLink, readNewsletterToken } = require("../services/newsletter/newsletterTokens");
 
-const scheduleNewsletterThankYouEmail = ({ email, reqLogger }) => {
-  setImmediate(async () => {
-    try {
-      const result = await sendNewsletterThankYouEmail({ email });
+// Only the owner of an address can change its subscription (D-193): both ways go
+// through a signed link sent to it. The answers never say whether an address is
+// on the list, and all database and email work happens after the answer, so its
+// timing doesn't say so either.
 
-      if (!result.sent && !result.skipped) {
-        reqLogger.warn(
-          {
-            email,
-            reason: result.reason,
-            error: result.error,
-          },
-          "Newsletter thank-you email was not delivered"
-        );
-        return;
-      }
+const DAY = 24 * 60 * 60 * 1000;
+const EMAILS_PER_RECIPIENT = 3;
+const EMAILS_PER_DAY = 100; // Leaves most of the free email quota to receipts.
 
-      if (result.sent) {
-        reqLogger.info(
-          {
-            email,
-            emailId: result.messageId || result.providerId,
-          },
-          "Newsletter thank-you email sent"
-        );
-      }
-    } catch (error) {
-      reqLogger.error({ err: error, email }, "Newsletter thank-you email processing failed");
-    }
-  });
+const SUBSCRIBE_REPLY = "Check your inbox. If this address isn't subscribed yet, a confirmation link is on its way.";
+const UNSUBSCRIBE_REPLY = "If this address is subscribed, an unsubscribe link is on its way.";
+const INVALID_LINK = "This link is invalid or has expired. Please request a new one.";
+
+const emailUnavailable = (res) =>
+  res.status(503).json({ success: false, message: "The newsletter is temporarily unavailable. Please try again later." });
+
+const mayEmail = async (email) => {
+  const recipient = await takeSharedLimit({ name: "newsletter-to", subject: email, windowMs: DAY, limit: EMAILS_PER_RECIPIENT });
+  if (!recipient.allowed) return false;
+  return (await takeSharedLimit({ name: "newsletter-all", subject: "all", windowMs: DAY, limit: EMAILS_PER_DAY })).allowed;
 };
 
-// @desc    Subscribe to newsletter
+const scheduleLinkEmail = ({ email, purpose, reqLogger }) =>
+  scheduleBackgroundTask({
+    name: `newsletter-${purpose}`,
+    taskLogger: reqLogger,
+    task: async () => {
+      const isSubscribed = Boolean(await Newsletter.exists({ email, subscribed: true }));
+      if (isSubscribed !== (purpose === "unsubscribe") || !(await mayEmail(email))) return;
+      const result = await emailService.sendNewsletterLinkEmail({ email, purpose, url: buildNewsletterLink(purpose, email) });
+      if (!result.sent) reqLogger.warn({ purpose, reason: result.reason }, "Newsletter link email was not delivered");
+    },
+  });
+
+// @desc    Ask to subscribe: emails a confirmation link
 // @route   POST /api/newsletter/subscribe
 // @access  Public
 exports.subscribe = async (req, res) => {
-  const reqLogger = req.log || logger;
-  try {
-    const { email } = req.body;
-
-    // Validate email
-    if (!email) {
-      return res.status(400).json({
-        success: false,
-        message: "Email is required",
-      });
-    }
-
-    // Check if email already exists
-    const existingSubscriber = await Newsletter.findOne({ email });
-
-    if (existingSubscriber) {
-      // If already subscribed
-      if (existingSubscriber.subscribed) {
-        return res.status(400).json({
-          success: false,
-          message: "This email is already subscribed to our newsletter!",
-        });
-      }
-
-      // If previously unsubscribed, resubscribe
-      await existingSubscriber.resubscribe();
-      scheduleNewsletterThankYouEmail({
-        email: existingSubscriber.email,
-        reqLogger,
-      });
-
-      return res.status(200).json({
-        success: true,
-        message:
-          "Welcome back! You have been resubscribed to our newsletter. 🎉",
-      });
-    }
-
-    // req.ip honours `trust proxy`; the raw first X-Forwarded-For entry is client-controlled.
-    const ipAddress = String(req.ip || req.socket?.remoteAddress || "unknown").slice(0, 80);
-    const userAgent = String(req.headers["user-agent"] || "unknown").slice(0, 300);
-
-    // Create new subscriber
-    const subscriber = await Newsletter.create({
-      email,
-      ipAddress,
-      userAgent,
-    });
-
-    scheduleNewsletterThankYouEmail({
-      email: subscriber.email,
-      reqLogger,
-    });
-
-    res.status(201).json({
-      success: true,
-      message:
-        "🎉 Successfully subscribed! You'll receive updates about new blog posts.",
-      data: {
-        email: subscriber.email,
-        subscribedAt: subscriber.subscribedAt,
-      },
-    });
-  } catch (error) {
-    reqLogger.error({ err: error }, "Newsletter subscription error");
-
-    // Handle duplicate key error (shouldn't happen due to check above, but just in case)
-    if (error.code === 11000) {
-      return res.status(400).json({
-        success: false,
-        message: "This email is already subscribed!",
-      });
-    }
-
-    // Handle validation errors
-    if (error.name === "ValidationError") {
-      const errors = Object.values(error.errors).map((err) => ({
-        field: err.path,
-        message: err.message,
-      }));
-
-      return res.status(400).json({
-        success: false,
-        message: "Validation failed",
-        errors,
-      });
-    }
-
-    res.status(500).json({
-      success: false,
-      message: "Failed to subscribe. Please try again later.",
-    });
-  }
+  if (!emailService.isEmailConfigured()) return emailUnavailable(res);
+  scheduleLinkEmail({ email: req.body.email, purpose: "confirm", reqLogger: req.log || logger });
+  return res.status(200).json({ success: true, message: SUBSCRIBE_REPLY });
 };
 
-// @desc    Unsubscribe from newsletter
+// @desc    Confirm a subscription with the emailed token
+// @route   POST /api/newsletter/confirm
+// @access  Whoever holds the link
+exports.confirmSubscription = async (req, res) => {
+  const claim = readNewsletterToken("confirm", req.body?.token);
+  if (!claim) return res.status(400).json({ success: false, message: INVALID_LINK });
+
+  const { email, issuedAt } = claim;
+  const current = await Newsletter.findOne({ email });
+  // A link from before the last unsubscribe must not undo it.
+  if (current?.unsubscribedAt && !current.subscribed && current.unsubscribedAt > issuedAt) {
+    return res.status(400).json({ success: false, message: INVALID_LINK });
+  }
+
+  const now = new Date();
+  const previous = await upsertOnce(() => Newsletter.findOneAndUpdate(
+    { email },
+    {
+      $set: { subscribed: true, unsubscribedAt: null, confirmedAt: now },
+      $setOnInsert: {
+        subscribedAt: now,
+        ipAddress: String(req.ip || "unknown").slice(0, 80),
+        userAgent: String(req.headers["user-agent"] || "unknown").slice(0, 300),
+      },
+    },
+    { upsert: true, returnDocument: "before" }
+  ));
+
+  if (!previous?.subscribed) {
+    const reqLogger = req.log || logger;
+    scheduleBackgroundTask({
+      name: "newsletter-welcome",
+      taskLogger: reqLogger,
+      task: () => emailService.sendNewsletterThankYouEmail({ email, unsubscribeUrl: buildNewsletterLink("unsubscribe", email) }),
+    });
+  }
+  return res.status(200).json({ success: true, message: "You're subscribed. New posts will reach your inbox." });
+};
+
+// @desc    Unsubscribe with the emailed token, or ask for that link by email
 // @route   POST /api/newsletter/unsubscribe
 // @access  Public
 exports.unsubscribe = async (req, res) => {
-  const reqLogger = req.log || logger;
-  try {
-    const { email } = req.body;
-
-    if (!email) {
-      return res.status(400).json({
-        success: false,
-        message: "Email is required",
-      });
-    }
-
-    const subscriber = await Newsletter.findOne({ email });
-
-    if (!subscriber) {
-      return res.status(404).json({
-        success: false,
-        message: "Email not found in our newsletter list",
-      });
-    }
-
-    if (!subscriber.subscribed) {
-      return res.status(400).json({
-        success: false,
-        message: "This email is already unsubscribed",
-      });
-    }
-
-    await subscriber.unsubscribe();
-
-    res.status(200).json({
-      success: true,
-      message: "Successfully unsubscribed from newsletter",
-    });
-  } catch (error) {
-    reqLogger.error({ err: error }, "Newsletter unsubscribe error");
-
-    res.status(500).json({
-      success: false,
-      message: "Failed to unsubscribe. Please try again later.",
-    });
+  if (req.body?.token === undefined) {
+    if (!emailService.isEmailConfigured()) return emailUnavailable(res);
+    scheduleLinkEmail({ email: req.body.email, purpose: "unsubscribe", reqLogger: req.log || logger });
+    return res.status(200).json({ success: true, message: UNSUBSCRIBE_REPLY });
   }
+
+  const claim = readNewsletterToken("unsubscribe", req.body.token);
+  if (!claim) return res.status(400).json({ success: false, message: INVALID_LINK });
+  await Newsletter.updateOne(
+    { email: claim.email, subscribed: true },
+    { $set: { subscribed: false, unsubscribedAt: new Date() } }
+  );
+  return res.status(200).json({ success: true, message: "You're unsubscribed. No more posts will be sent." });
 };
 
 // @desc    Get newsletter stats

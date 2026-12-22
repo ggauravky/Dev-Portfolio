@@ -6,7 +6,13 @@ const normalizeText = (value, maxLength = 200) =>
     .trim()
     .slice(0, maxLength);
 
-const normalizeEmail = (value) => normalizeText(value, 320).toLowerCase();
+const PUBLIC_METADATA = ["flow", "isNewUser", "provider", "receiptNumber", "serviceSlug"];
+
+const toPublicMetadata = (metadata) =>
+  Object.fromEntries(
+    PUBLIC_METADATA.filter((key) => ["string", "number", "boolean"].includes(typeof metadata?.[key]))
+      .map((key) => [key, metadata[key]])
+  );
 
 const toTimelineItem = (event) => ({
   id: String(event._id),
@@ -24,14 +30,14 @@ const toTimelineItem = (event) => ({
   orderId: normalizeText(event.orderId, 120),
   paymentId: normalizeText(event.paymentId, 120),
   flow: normalizeText(event.receiptKind, 20),
-  metadata: event.metadata && typeof event.metadata === "object" ? event.metadata : {},
+  metadata: toPublicMetadata(event.metadata),
 });
 
 exports.getMyActivity = async (req, res) => {
   const reqLogger = req.log || logger;
   const authUser = req.authUser;
 
-  if (!authUser?.id || !authUser?.email) {
+  if (!authUser?.id) {
     return res.status(401).json({
       success: false,
       message: "Please sign in first",
@@ -41,7 +47,6 @@ exports.getMyActivity = async (req, res) => {
   try {
     const events = await listUserActivity({
       userId: authUser.id,
-      userEmail: normalizeEmail(authUser.email),
       limit: req.query?.limit,
       cursorCreatedAt: req.query?.cursor,
     });
@@ -53,10 +58,11 @@ exports.getMyActivity = async (req, res) => {
       message: "Activity timeline fetched successfully",
       data: {
         items,
-        nextCursor: items.length ? String(items[items.length - 1].timestamp || "") : "",
+        nextCursor: items.length ? new Date(items[items.length - 1].timestamp).toISOString() : "",
       },
     });
   } catch (error) {
+    if (error?.status === 400) return res.status(400).json({ success: false, message: error.message });
     reqLogger.error({ err: error, userId: authUser.id }, "Failed to fetch activity timeline");
     return res.status(500).json({
       success: false,

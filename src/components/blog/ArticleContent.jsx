@@ -67,6 +67,8 @@ function ArticleContent({ content, onHeadingsChange }) {
     <div
       ref={contentRef}
       className="article-content"
+      // Article HTML comes from this repository, never from a visitor or the API.
+      // nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml
       dangerouslySetInnerHTML={{ __html: content }}
     />
   )

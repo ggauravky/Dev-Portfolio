@@ -9,12 +9,16 @@ const router = express.Router();
 const { submitContact, getAllContacts, getContactStats } = require("../controllers/contactController");
 const { contactValidationRules, validate } = require("../middleware/validator");
 const { contactRateLimiter } = require("../middleware/rateLimiter");
+const { sharedContactLimit } = require("../middleware/sharedRateLimit");
+const { browserMutation } = require("../middleware/browserMutation");
 const { requireAdminKey } = require("../middleware/adminAuth");
 
 // Public route - Submit contact form
 router.post(
   "/",
   contactRateLimiter,
+  browserMutation(),
+  sharedContactLimit,
   contactValidationRules,
   validate,
   submitContact

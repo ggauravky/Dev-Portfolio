@@ -16,15 +16,9 @@ exports.submitContact = async (req, res) => {
     const { name, email, subject, message } = req.body;
 
     // Get client IP and user agent
-    const ipAddress =
-      req.headers["x-forwarded-for"]?.split(",")[0]?.trim() ||
-      req.socket.remoteAddress ||
-      req.ip ||
-      "unknown";
-
-    const userAgent = req.headers["user-agent"] || "unknown";
-
-    reqLogger.info({ email, ipAddress }, "New contact submission");
+    // req.ip honours `trust proxy`; the raw first X-Forwarded-For entry is client-controlled.
+    const ipAddress = String(req.ip || req.socket?.remoteAddress || "unknown").slice(0, 80);
+    const userAgent = String(req.headers["user-agent"] || "unknown").slice(0, 300);
 
     // Create contact entry
     const contact = await Contact.create({
@@ -87,7 +81,7 @@ exports.getAllContacts = async (req, res) => {
     const { status, limit = 50, page = 1 } = req.query;
 
     const query = {};
-    if (status) {
+    if (["unread", "read", "replied"].includes(status)) {
       query.status = status;
     }
 

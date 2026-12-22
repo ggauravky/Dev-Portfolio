@@ -48,10 +48,10 @@ export const fetchSupportCounts = async (slugs) => {
     })
 }
 
-export const supportBlogPost = async ({ slug, title, content }) => {
+export const supportBlogPost = async ({ slug }) => {
     return requestSupportApi('/api/blog/support', {
         method: 'POST',
-        body: JSON.stringify({ slug, title, content }),
+        body: JSON.stringify({ slug }),
     })
 }
 

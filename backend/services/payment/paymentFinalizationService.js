@@ -1,6 +1,7 @@
 const Booking = require("../../models/Booking");
 const PaymentTransaction = require("../../models/PaymentTransaction");
 const { recordActivityEvent } = require("../activityService");
+const { SETTLED_STATUSES, applyRefund, isFullyRefunded } = require("./paymentState");
 const {
   classifyEmailDeliveryResult,
   classifySmtpError,
@@ -9,6 +10,7 @@ const {
 } = require("../../utils/email");
 const { generatePaymentReceipt } = require("../../utils/paymentReceipt");
 const { logger } = require("../../utils/logger");
+const { upsertOnce } = require("../../utils/upsertOnce");
 const { scheduleBackgroundTask, waitForBackgroundTasks } = require("../../utils/backgroundTasks");
 
 const EMAIL_CLAIM_TIMEOUT_MS = 5 * 60 * 1000;
@@ -45,7 +47,7 @@ const ensureReceiptIdentity = async (transaction) => {
 };
 
 const ensureBooking = async (transaction) => {
-  const booking = await Booking.findOneAndUpdate(
+  const booking = await upsertOnce(() => Booking.findOneAndUpdate(
     { orderId: transaction.razorpayOrderId },
     {
       $setOnInsert: {
@@ -69,7 +71,7 @@ const ensureBooking = async (transaction) => {
       },
     },
     { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
-  );
+  ));
 
   if (!transaction.bookingId || String(transaction.bookingId) !== String(booking._id)) {
     await PaymentTransaction.updateOne({ _id: transaction._id }, { $set: { bookingId: booking._id } });
@@ -298,23 +300,28 @@ const finalizeSuccessfulPayment = async ({ transaction, payment, source = "verif
     throw error;
   }
 
-  const now = new Date();
-  const update = {
-    status: "paid",
-    razorpayPaymentId: paymentId,
-    paidAt: transaction.paidAt || now,
-    failureCode: "",
-    failureReason: "",
-  };
-  if (source === "verification") update.verificationAcceptedAt = now;
-  if (source === "webhook") update.webhookReceivedAt = now;
+  // Already given back in full: record that, and never book or send a receipt.
+  if (isFullyRefunded(payment, transaction)) return applyRefund({ transaction, payment });
 
+  const now = new Date();
+  const seen = {};
+  if (source === "verification") seen.verificationAcceptedAt = now;
+  if (source === "webhook") seen.webhookReceivedAt = now;
+
+  // One caller makes the transition and sets paidAt. A parallel one only adds
+  // its own timestamp, and a refunded transaction matches neither update.
   let finalized = await PaymentTransaction.findOneAndUpdate(
-    { _id: transaction._id, $or: [{ status: { $ne: "paid" } }, { razorpayPaymentId: paymentId }] },
-    { $set: update },
+    { _id: transaction._id, status: { $nin: SETTLED_STATUSES } },
+    { $set: { ...seen, status: "paid", razorpayPaymentId: paymentId, paidAt: transaction.paidAt || now, failureCode: "", failureReason: "" } },
     { returnDocument: "after" }
   );
-  finalized = finalized || (await PaymentTransaction.findById(transaction._id));
+  finalized ||= await PaymentTransaction.findOneAndUpdate(
+    { _id: transaction._id, status: "paid", razorpayPaymentId: paymentId },
+    { $set: { ...seen, status: "paid" } },
+    { returnDocument: "after" }
+  );
+  finalized ||= await PaymentTransaction.findById(transaction._id);
+  if (finalized?.status === "refunded" && finalized.razorpayPaymentId === paymentId) return finalized;
   if (!finalized || finalized.status !== "paid" || finalized.razorpayPaymentId !== paymentId) {
     throw new Error("Unable to finalize payment safely");
   }

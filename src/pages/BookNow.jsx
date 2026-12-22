@@ -17,6 +17,7 @@ import PageSection from '../components/page/PageSection'
 import { Button, Input, Textarea, TextLink } from '../components/ui'
 // Page-only CSS ships with this chunk, not the global stylesheet (D-128).
 import checkoutCss from '../styles/checkout.css?inline'
+import { finishCheckout, openCheckoutOrder } from '../lib/checkoutKey'
 import injectStyle from '../lib/injectStyle'
 
 injectStyle('checkout-css', checkoutCss)
@@ -97,7 +98,8 @@ function BookNow() {
                 throw new Error('Please sign in again before checkout')
             }
             const name = form.name.trim()
-            const order = await createPaymentOrder({ ...form, name })
+            const order = await openCheckoutOrder('booking', (checkoutKey) =>
+                createPaymentOrder({ ...form, name, checkoutKey }))
             transactionId = order.transactionId
             void trackEvent('checkout_started', {
                 transaction_id: transactionId,
@@ -124,10 +126,17 @@ function BookNow() {
                 return
             }
 
+            finishCheckout('booking')
             void trackEvent('payment_verified', { transaction_id: transactionId, service_slug: form.serviceSlug })
             toast.success('Payment verified and booking confirmed')
             navigate(`/payment-success/${encodeURIComponent(transactionId)}`)
         } catch (error) {
+            const paidId = error?.code === 'CHECKOUT_ALREADY_PAID' ? error.payload?.transactionId : ''
+            if (paidId) {
+                toast.success(error.message)
+                navigate(`/payment-success/${encodeURIComponent(paidId)}`)
+                return
+            }
             const message = error?.message || 'Unable to start secure checkout'
             setPaymentMessage(message)
             toast.error(message)

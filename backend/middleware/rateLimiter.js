@@ -5,6 +5,8 @@
  * their window empties, and a single class-level sweep (unref'd, so it never
  * keeps the process alive) clears keys that went idle without another request.
  */
+const { networkOf } = require("../utils/clientNetwork");
+
 const DEFAULT_SWEEP_INTERVAL_MS = 5 * 60 * 1000;
 
 class RateLimiter {
@@ -65,7 +67,7 @@ class RateLimiter {
   middleware() {
     return (req, res, next) => {
       const clientIp =
-        this.keyGenerator?.(req) || req.ip || req.headers["x-forwarded-for"] || "127.0.0.1";
+        this.keyGenerator?.(req) || networkOf(req.ip);
       const now = Date.now();
 
       // Filter out timestamps outside window

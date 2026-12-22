@@ -1,4 +1,5 @@
 const ActivityEvent = require("../models/ActivityEvent");
+const { upsertOnce } = require("../utils/upsertOnce");
 
 const normalizeText = (value, maxLength = 200) =>
   String(value || "")
@@ -34,7 +35,7 @@ const recordActivityEvent = async (input = {}) => {
   const payload = buildEventPayload(input);
 
   if (payload.eventKey) {
-    return ActivityEvent.findOneAndUpdate(
+    return upsertOnce(() => ActivityEvent.findOneAndUpdate(
       { eventKey: payload.eventKey },
       {
         $set: payload,
@@ -46,31 +47,23 @@ const recordActivityEvent = async (input = {}) => {
         returnDocument: "after",
         upsert: true,
       }
-    );
+    ));
   }
 
   return ActivityEvent.create(payload);
 };
 
-const listUserActivity = async ({ userId, userEmail, limit = 100, cursorCreatedAt = null }) => {
-  const query = {
-    $or: [],
-  };
+/** Only by the immutable account ID: an email address can move to another person. */
+const listUserActivity = async ({ userId, limit = 100, cursorCreatedAt = null }) => {
+  if (!userId) return [];
 
-  if (userId) {
-    query.$or.push({ userId });
-  }
-
-  if (normalizeEmail(userEmail)) {
-    query.$or.push({ userEmail: normalizeEmail(userEmail) });
-  }
-
-  if (!query.$or.length) {
-    return [];
-  }
-
+  const query = { userId };
   if (cursorCreatedAt) {
-    query.createdAt = { $lt: new Date(cursorCreatedAt) };
+    const before = new Date(String(cursorCreatedAt));
+    if (Number.isNaN(before.getTime())) {
+      throw Object.assign(new Error("Activity cursor is invalid"), { status: 400 });
+    }
+    query.createdAt = { $lt: before };
   }
 
   const normalizedLimit = Math.max(1, Math.min(Number.parseInt(limit, 10) || 50, 200));

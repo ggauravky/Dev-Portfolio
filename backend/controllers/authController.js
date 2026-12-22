@@ -32,7 +32,7 @@ const {
   issueNonce,
 } = require("../services/auth/authNonceService");
 const { verifyGoogleCredential } = require("../services/auth/googleTokenService");
-const { revokeSessionToken } = require("../services/auth/sessionRevocationService");
+const { endSession } = require("../services/auth/sessionRevocationService");
 const {
   AUTH_COOKIE_NAME,
   issueSessionToken,
@@ -55,7 +55,7 @@ const requireGoogleClientId = () => {
 
 const defaultDependencies = {
   consumeNonce,
-  revokeSessionToken,
+  endSession,
   claimLoginEmailEvent: (input) => claimLoginEmailEvent(input),
   markLifecycleEmailSent: (input) => markLifecycleEmailSent(input),
   reconcileGoogleAccount,
@@ -382,9 +382,7 @@ exports.googleSignIn = async (req, res) => {
     // Always a new session: an ID the browser already held is never carried over.
     const previousToken = req.cookies?.[AUTH_COOKIE_NAME];
     if (previousToken) {
-      authDependencies.revokeSessionToken(previousToken).catch((error) => {
-        reqLogger.warn({ category: error?.name || "SESSION_REVOKE_FAILED" }, "Previous session was not revoked");
-      });
+      await authDependencies.endSession(previousToken);
     }
 
     res.set("Cache-Control", "no-store");
@@ -499,12 +497,9 @@ exports.logout = async (req, res) => {
   const reqLogger = req.log || logger;
   const authenticatedUser = req.authUser;
 
-  try {
-    await authDependencies.revokeSessionToken(req.cookies?.[AUTH_COOKIE_NAME]);
-  } catch (error) {
-    // The browser is still signed out; only a copied cookie would outlive this.
-    reqLogger.warn({ category: error?.name || "SESSION_REVOKE_FAILED" }, "Session was not revoked at logout");
-  }
+  // The browser is signed out either way. `revoked: false` means a copied cookie
+  // could still work on another instance until the retry succeeds.
+  const { pending } = await authDependencies.endSession(req.cookies?.[AUTH_COOKIE_NAME]);
 
   res.clearCookie(AUTH_COOKIE_NAME, getClearCookieOptions());
   res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
@@ -512,7 +507,10 @@ exports.logout = async (req, res) => {
 
   const response = res.status(200).json({
     success: true,
-    message: "Logged out successfully",
+    message: pending
+      ? "Signed out on this device. We are still closing the session on our server"
+      : "Logged out successfully",
+    data: { revoked: !pending },
   });
 
   scheduleLogoutActivity({ user: authenticatedUser, reqLogger });

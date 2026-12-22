@@ -8,15 +8,21 @@ const express = require("express");
 const router = express.Router();
 const { body, validationResult } = require("express-validator");
 const {
+  confirmSubscription,
   subscribe,
   unsubscribe,
   getStats,
 } = require("../controllers/newsletterController");
 const { contactRateLimiter } = require("../middleware/rateLimiter");
+const { sharedNewsletterLimit } = require("../middleware/sharedRateLimit");
+const { browserMutation } = require("../middleware/browserMutation");
+const { asyncHandler } = require("../utils/asyncHandler");
 const { requireAdminKey } = require("../middleware/adminAuth");
 
 const emailValidation = [
   body("email")
+    .isString()
+    .withMessage("Email is required.")
     .trim()
     .notEmpty()
     .withMessage("Email is required.")
@@ -38,9 +44,15 @@ const validate = (req, res, next) => {
   next();
 };
 
-// Apply rate limiting to newsletter routes
-router.post("/subscribe", contactRateLimiter, emailValidation, validate, subscribe);
-router.post("/unsubscribe", contactRateLimiter, emailValidation, validate, unsubscribe);
+const guards = [contactRateLimiter, browserMutation(), sharedNewsletterLimit];
+// A token replaces the address: it is signed, and names the address itself.
+const emailUnlessToken = (req, res, next) =>
+  req.body?.token === undefined ? next() : next("route");
+
+router.post("/subscribe", guards, emailValidation, validate, asyncHandler(subscribe));
+router.post("/confirm", guards, asyncHandler(confirmSubscription));
+router.post("/unsubscribe", guards, emailUnlessToken, emailValidation, validate, asyncHandler(unsubscribe));
+router.post("/unsubscribe", asyncHandler(unsubscribe));
 
 // Private route - require ADMIN_KEY header (x-admin-key)
 router.get("/stats", requireAdminKey, getStats);

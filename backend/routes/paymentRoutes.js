@@ -24,13 +24,17 @@ const {
   validate,
 } = require("../middleware/validator");
 
+const { sharedPaymentOrderLimit } = require("../middleware/sharedRateLimit");
+const { browserMutation } = require("../middleware/browserMutation");
+
 const router = express.Router();
 
+// Server-to-server: trusted by its signature, so it has no Origin check.
 router.post("/webhook/razorpay", paymentWebhookRateLimiter, handleRazorpayWebhook);
-router.post("/create-order", paymentOrderRateLimiter, requireAuth, paymentOrderValidationRules, validate, createOrder);
-router.post("/create-support-order", paymentOrderRateLimiter, requireAuth, supportOrderValidationRules, validate, createSupportOrder);
-router.post("/verify", paymentVerificationRateLimiter, requireAuth, paymentVerificationValidationRules, validate, verifyPayment);
-router.post("/failure", paymentVerificationRateLimiter, requireAuth, paymentFailureValidationRules, validate, recordPaymentFailure);
+router.post("/create-order", paymentOrderRateLimiter, browserMutation(), requireAuth, sharedPaymentOrderLimit, paymentOrderValidationRules, validate, createOrder);
+router.post("/create-support-order", paymentOrderRateLimiter, browserMutation(), requireAuth, sharedPaymentOrderLimit, supportOrderValidationRules, validate, createSupportOrder);
+router.post("/verify", paymentVerificationRateLimiter, browserMutation(), requireAuth, paymentVerificationValidationRules, validate, verifyPayment);
+router.post("/failure", paymentVerificationRateLimiter, browserMutation(), requireAuth, paymentFailureValidationRules, validate, recordPaymentFailure);
 router.get("/transaction/:transactionId", paymentReadRateLimiter, requireAuth, paymentTransactionParamValidationRules, validate, getTransaction);
 router.get("/:transactionId/receipt", paymentReadRateLimiter, requireAuth, paymentTransactionParamValidationRules, validate, downloadReceipt);
 

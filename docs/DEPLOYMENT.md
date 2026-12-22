@@ -145,7 +145,7 @@ To see the prompt again after closing it, delete `pf_one_tap` from local storage
 1. Create API keys in Razorpay Dashboard and configure test keys first.
 2. Enable automatic capture so fulfilment occurs only for captured payments.
 3. Add `<BACKEND_URL>/api/payment/webhook/razorpay` as the webhook endpoint.
-4. Select `payment.captured`, `payment.failed`, and `order.paid` events.
+4. Select `payment.captured`, `payment.failed`, `order.paid`, and `refund.processed` events. Without the last one, refunds are only noticed by `npm run payments:reconcile`.
 5. Set a webhook secret and store it as `RAZORPAY_WEBHOOK_SECRET`. It is different from `RAZORPAY_KEY_SECRET`.
 6. Keep `RAZORPAY_ENABLED=false` until MongoDB, keys, webhook, and Brevo settings are verified; then change it to `true` and redeploy.
 

@@ -1,0 +1,6 @@
+# Fake credentials in test fixtures (reviewed 2026-12-22). Real secrets are never listed here: rotate them.
+86f451af31a628cb3d9b2a81ea27d5e483581c3a:backend/tests/auth.test.js:generic-api-key:424
+86f451af31a628cb3d9b2a81ea27d5e483581c3a:backend/tests/auth.test.js:generic-api-key:425
+86f451af31a628cb3d9b2a81ea27d5e483581c3a:backend/tests/auth.test.js:generic-api-key:428
+86f451af31a628cb3d9b2a81ea27d5e483581c3a:backend/tests/auth.test.js:generic-api-key:429
+b8cf4f1597ac79633b744c23a44498e0432d2f4a:backend/tests/env.test.js:generic-api-key:49

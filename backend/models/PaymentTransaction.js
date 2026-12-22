@@ -50,6 +50,14 @@ const paymentTransactionSchema = new mongoose.Schema(
     bookingId: { type: mongoose.Schema.Types.ObjectId, ref: "Booking", default: null },
     paidAt: { type: Date, default: null },
     failedAt: { type: Date, default: null },
+    // Total refunded so far, as reported by Razorpay. Only a full refund changes the status.
+    amountRefundedPaise: { type: Number, min: 0, default: 0 },
+    refundedAt: { type: Date, default: null },
+    // Checkout idempotency (services/payment/checkoutIdempotency.js). No defaults:
+    // older records have no key and stay out of the unique index.
+    checkoutKey: { type: String, trim: true, maxlength: 64 },
+    checkoutFingerprint: { type: String, maxlength: 64 },
+    orderClaimedAt: { type: Date },
     verificationAcceptedAt: { type: Date, default: null },
     webhookReceivedAt: { type: Date, default: null },
     receiptNumber: { type: String, trim: true, maxlength: 40, default: "" },
@@ -91,6 +99,7 @@ const paymentTransactionSchema = new mongoose.Schema(
 paymentTransactionSchema.index({ razorpayOrderId: 1 }, { unique: true, partialFilterExpression: { razorpayOrderId: { $type: "string", $gt: "" } } });
 paymentTransactionSchema.index({ razorpayPaymentId: 1 }, { unique: true, partialFilterExpression: { razorpayPaymentId: { $type: "string", $gt: "" } } });
 paymentTransactionSchema.index({ receiptNumber: 1 }, { unique: true, partialFilterExpression: { receiptNumber: { $type: "string", $gt: "" } } });
+paymentTransactionSchema.index({ userId: 1, checkoutKey: 1 }, { unique: true, partialFilterExpression: { checkoutKey: { $type: "string" } } });
 paymentTransactionSchema.index({ userId: 1, createdAt: -1 });
 
 module.exports = mongoose.model("PaymentTransaction", paymentTransactionSchema);

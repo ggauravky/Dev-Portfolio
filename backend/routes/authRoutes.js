@@ -19,6 +19,7 @@ const {
   uploadProfileAvatar,
 } = require("../controllers/profileController");
 const { authNonceRateLimiter, authRateLimiter, avatarUploadRateLimiter } = require("../middleware/rateLimiter");
+const { sharedAvatarLimit, sharedSignInLimit } = require("../middleware/sharedRateLimit");
 const { handleAvatarUpload } = require("../middleware/avatarUpload");
 const { requireJson } = require("../middleware/requireJson");
 const { attachOptionalUser, requireAuth } = require("../middleware/auth");
@@ -39,6 +40,7 @@ router.post(
   authRateLimiter,
   requireTrustedOrigin,
   requireJson(),
+  sharedSignInLimit,
   googleSignInValidationRules,
   validate,
   googleSignIn
@@ -60,6 +62,7 @@ router.post(
   requireTrustedOrigin,
   requireAuth,
   avatarUploadRateLimiter,
+  sharedAvatarLimit,
   handleAvatarUpload,
   asyncHandler(uploadProfileAvatar)
 );

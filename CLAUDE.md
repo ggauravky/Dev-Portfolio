@@ -9,14 +9,16 @@ Frontend (repo root, ESM):
 - `npm run build` - generates image variants and `public/sitemap.xml`, runs `vite build`, then the CSP-hash check and `scripts/seo-check.mjs` (per-URL head/JSON-LD/share-image check; `npm run check:seo` alone). This is the only CI gate (`.github/workflows/ci.yml`, Node 22).
 - `npm run test:auth` - Google sign-in client: nonce handling, One Tap moments and prompt pauses
 - `npm run test:blog` - `node --test scripts/blog-data.test.mjs`
+- `npm run test:checkout` - one key per checkout, across retries and reloads
 - `npm run test:seo:rendered` - after a build: headless-Chrome check of every sitemap URL after JS (head kept, one h1, internal links resolve). Needs local Chrome (`CHROME_PATH`).
 - `npm run check:seo:live` - after deployment: read-only GET checks of the production sitemap, raw HTML, same-origin links and static assets, with representative Googlebot user-agent probes. Run with `-- --expect-local` to also require the deployed sitemap to match the current source registry. Runs separately from the offline build.
 
 Backend (`cd backend`, CommonJS, separate `package.json`/`node_modules`):
 - `npm run dev` (nodemon) / `npm start` - Express on :5000
 - `npm test` - runs `node --test` over `backend/tests/`. One file: `node --test tests/payment.test.js`. One test: `node --test --test-name-pattern="<name>" tests/payment.test.js`
+- `*.mongo.test.js` need a loopback MongoDB on port 39173 (`mongod --dbpath <empty dir> --port 39173 --bind_ip 127.0.0.1`) and skip without one; `REQUIRE_TEST_MONGO=1` makes that a failure
 - `npm run preflight` - environment/config sanity check
-- `test:email`, `test:razorpay`, `test:email:templates`, and `email:reconcile` hit real external services (Brevo, Razorpay, MongoDB). Don't run them unless asked.
+- `test:email`, `test:razorpay`, `test:email:templates`, `email:reconcile`, and `payments:reconcile` hit real external services (Brevo, Razorpay, MongoDB). Don't run them unless asked.
 
 There is no linter or formatter configured.
 
@@ -38,7 +40,7 @@ The full payment and auth design is in `docs/ARCHITECTURE.md`. These invariants 
 
 ## Content and data
 
-- **Blog:** current articles are structured JSON in `src/data/blogs/*.json` (with `sections[].blocks`). Each one is imported into `src/data/blogsData.js` and run through `normalizeStructuredArticle`, which computes `readTime` and `date`. Old posts live in `archivedBlogsData.js`; don't move them back to make old URLs work, because `getBlogBySlug` already resolves them. `status` controls exposure: `preview` is visible but `noindex` and left out of the sitemap, and `published` is indexable. Discovery surfaces (blog index, Home teaser, command palette, related articles, sitemap) must use the selector functions exported from `blogsData.js`, not the raw arrays. See `docs/blog-authoring.md`; its HTML-`content` description predates the structured JSON format. Before publishing, run `npm run test:blog`, `npm run build` and `git diff --check`.
+- **Blog:** current articles are structured JSON in `src/data/blogs/*.json` (with `sections[].blocks`). Each one is imported into `src/data/blogsData.js` and run through `normalizeStructuredArticle`, which computes `readTime` and `date`. Old posts live in `archivedBlogsData.js`; don't move them back to make old URLs work, because `getBlogBySlug` already resolves them. `status` controls exposure: `preview` is visible but `noindex` and left out of the sitemap, and `published` is indexable. Discovery surfaces (blog index, Home teaser, command palette, related articles, sitemap) must use the selector functions exported from `blogsData.js`, not the raw arrays. See `docs/blog-authoring.md`; its HTML-`content` description predates the structured JSON format. Before publishing, run `npm run sync:blog-registry` (the API accepts support only for articles in it), `npm run test:blog`, `npm run build` and `git diff --check`.
 - **Portfolio JSON copies:** `data/`, `public/data/` and `api/data/` hold identical copies of `portfolioData.json`, while `backend/data/portfolioData.json` has diverged. If you edit one, check whether the others need the same change.
 - **AI-discovery files:** `public/llms.txt`, `llms-full.txt`, `openapi.json` and `.well-known/` are hand-maintained. Update them when public pages or APIs change.
 - **Build output:** production builds obfuscate our JS chunks and stamp a copyright banner (`vite.config.js`). Keep the `console.log` watermark in `App.jsx`, which is why console output isn't stripped.

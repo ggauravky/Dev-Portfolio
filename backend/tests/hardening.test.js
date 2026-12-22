@@ -47,7 +47,7 @@ test("asyncHandler leaves successful handlers alone", async () => {
 test("blog support never overwrites an existing post's title or content", async (t) => {
   const existing = {
     _id: "64b000000000000000000001",
-    slug: "real-post",
+    slug: "uber-system-design",
     title: "Real title",
     content: "Real content",
     save: () => {
@@ -61,11 +61,12 @@ test("blog support never overwrites an existing post's title or content", async 
   t.mock.method(BlogPost, "updateOne", async () => ({}));
   t.mock.method(BlogPost, "findById", () => ({ select: async () => ({ supportCount: 3 }) }));
   t.mock.method(Support, "updateOne", async () => ({ upsertedCount: 1 }));
+  t.mock.method(Support, "countDocuments", async () => 1);
 
   const res = createRes();
   await blogSupportController.supportBlogPost(
     {
-      body: { slug: "real-post", title: "Defaced", content: "x".repeat(5000) },
+      body: { slug: "uber-system-design", title: "Defaced", content: "x".repeat(5000) },
       authUser: { id: "64b0000000000000000000aa", name: "A", email: "a@example.com" },
       log: { error() {} },
     },
@@ -77,7 +78,7 @@ test("blog support never overwrites an existing post's title or content", async 
   assert.equal(existing.content, "Real content");
 });
 
-test("blog support stores only a short content snapshot for a new slug", async (t) => {
+test("blog support takes a new post's title from the registry and stores nothing from the browser", async (t) => {
   let created;
   t.mock.method(BlogPost, "findOne", async () => null);
   t.mock.method(BlogPost, "create", async (doc) => {
@@ -87,11 +88,12 @@ test("blog support stores only a short content snapshot for a new slug", async (
   t.mock.method(BlogPost, "updateOne", async () => ({}));
   t.mock.method(BlogPost, "findById", () => ({ select: async () => ({ supportCount: 1 }) }));
   t.mock.method(Support, "updateOne", async () => ({ upsertedCount: 1 }));
+  t.mock.method(Support, "countDocuments", async () => 1);
 
   const res = createRes();
   await blogSupportController.supportBlogPost(
     {
-      body: { slug: "new-post", title: "New post", content: "y".repeat(120000) },
+      body: { slug: "what-is-mcp", title: "Defaced", content: "y".repeat(120000) },
       authUser: { id: "64b0000000000000000000aa", name: "A", email: "a@example.com" },
       log: { error() {} },
     },
@@ -99,7 +101,8 @@ test("blog support stores only a short content snapshot for a new slug", async (
   );
 
   assert.equal(res.statusCode, 200);
-  assert.equal(created.content.length, 500);
+  assert.match(created.title, /^What is MCP/);
+  assert.equal(created.content, created.title);
 });
 
 test("Sentry events drop request bodies and cookies and redact secret-like keys", () => {

@@ -269,7 +269,9 @@ export function AuthProvider({ children }) {
         }
     }, [closeAuthDialog, signIn])
 
+    /** Resolves to false when the server couldn't be reached and the browser is still signed in. */
     const signOut = useCallback(async () => {
+        const signedInUser = user
         const controller = replaceActiveRequestController()
         setIsLoading(true)
         setUser(null)
@@ -280,18 +282,26 @@ export function AuthProvider({ children }) {
         pauseOneTapAfterLogout()
 
         try {
+            // Safe to repeat, and a sleeping backend often answers the second time.
             await logoutSession({ signal: controller.signal })
-        } catch (error) {
-            if (error?.name !== 'AbortError') {
-                // Local state is cleared immediately; the server cookie still expires normally.
+                .catch(() => logoutSession({ signal: controller.signal }))
+        } catch {
+            // The cookie is HttpOnly, so only the server can remove it: say so
+            // instead of looking signed out until the next reload.
+            if (!controller.signal.aborted) {
+                setSessionHint(Boolean(signedInUser))
+                setUser(signedInUser)
+                toast.error('We couldn’t reach the server, so this browser is still signed in. Please try again when you’re online.')
             }
+            return false
         } finally {
             if (activeRequestControllerRef.current === controller) {
                 activeRequestControllerRef.current = null
                 setIsLoading(false)
             }
         }
-    }, [closeAuthDialog, replaceActiveRequestController])
+        return true
+    }, [closeAuthDialog, replaceActiveRequestController, user])
 
     const updateProfile = useCallback(async (payload) => {
         const controller = replaceActiveRequestController()

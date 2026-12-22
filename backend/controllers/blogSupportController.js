@@ -7,51 +7,30 @@
 const BlogPost = require("../models/BlogPost");
 const Support = require("../models/Support");
 const { logger } = require("../utils/logger");
+// Generated from the site's own articles by scripts/sync-blog-registry.mjs.
+const blogRegistry = new Map(Object.entries(require("../data/blogRegistry.json")));
 
 const normalizeSlug = (value) => String(value || "").trim().toLowerCase();
 const normalizeTitle = (value) => String(value || "").trim().slice(0, 220);
-// The stored content is only a snapshot (nothing reads it back), so keep it small:
-// any signed-in user can create a BlogPost record for a new slug.
-const CONTENT_SNAPSHOT_MAX = 500;
-const normalizeContent = (value) => String(value || "").trim().slice(0, CONTENT_SNAPSHOT_MAX);
 const normalizeName = (value) => String(value || "").trim().slice(0, 120);
 const normalizeEmail = (value) => String(value || "").trim().toLowerCase().slice(0, 320);
 const normalizePicture = (value) => String(value || "").trim().slice(0, 2048);
-
-const buildFallbackTitle = (slug) =>
-  String(slug || "blog-post")
-    .split("-")
-    .filter(Boolean)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ") || "Blog Post";
 
 const toPublicSupportData = (supportCount, supported) => ({
   supported: Boolean(supported),
   totalSupporters: Number.isFinite(Number(supportCount)) ? Number(supportCount) : 0,
 });
 
-const ensureBlogPostExists = async ({ slug, title, content }) => {
-  const normalizedSlug = normalizeSlug(slug);
-  const normalizedTitle = normalizeTitle(title) || buildFallbackTitle(normalizedSlug);
-  const normalizedContent = normalizeContent(content);
+/** The title comes from the registry. Anything the browser sends as one is ignored. */
+const ensureBlogPostExists = async (slug) => {
+  const existing = await BlogPost.findOne({ slug });
+  if (existing) return existing;
 
-  const existing = await BlogPost.findOne({ slug: normalizedSlug });
-  if (existing) {
-    // Title and content come from the browser, so an existing record is never
-    // overwritten: one user must not be able to retitle a post for everyone.
-    return existing;
-  }
-
+  const title = normalizeTitle(blogRegistry.get(slug));
   try {
-    return await BlogPost.create({
-      slug: normalizedSlug,
-      title: normalizedTitle,
-      content: normalizedContent || normalizedTitle,
-    });
+    return await BlogPost.create({ slug, title, content: title });
   } catch (error) {
-    if (Number(error?.code) === 11000) {
-      return BlogPost.findOne({ slug: normalizedSlug });
-    }
+    if (Number(error?.code) === 11000) return BlogPost.findOne({ slug });
     throw error;
   }
 };
@@ -127,8 +106,11 @@ exports.supportBlogPost = async (req, res) => {
   const reqLogger = req.log || logger;
 
   try {
-    const { slug, title, content } = req.body;
-    const blogPost = await ensureBlogPostExists({ slug, title, content });
+    const slug = normalizeSlug(req.body.slug);
+    if (!blogRegistry.has(slug)) {
+      return res.status(404).json({ success: false, message: "Article not found" });
+    }
+    const blogPost = await ensureBlogPostExists(slug);
     const supporterSnapshot = {
       name: normalizeName(req.authUser?.name),
       email: normalizeEmail(req.authUser?.email),
@@ -136,7 +118,7 @@ exports.supportBlogPost = async (req, res) => {
     };
     const blogSnapshot = {
       slug: normalizeSlug(blogPost.slug),
-      title: normalizeTitle(blogPost.title),
+      title: blogRegistry.get(slug),
     };
 
     let alreadySupported = false;
@@ -171,16 +153,10 @@ exports.supportBlogPost = async (req, res) => {
       }
     }
 
-    if (!alreadySupported) {
-      await BlogPost.updateOne(
-        { _id: blogPost._id },
-        {
-          $inc: {
-            supportCount: 1,
-          },
-        }
-      );
-    }
+    // Derived from the records, so a crash between the two writes repairs itself
+    // on the next support. Support is never withdrawn, so $max is safe in parallel.
+    const records = await Support.countDocuments({ blogPostId: blogPost._id });
+    await BlogPost.updateOne({ _id: blogPost._id }, { $max: { supportCount: records } });
 
     const updatedPost = await BlogPost.findById(blogPost._id).select("supportCount");
 
@@ -225,7 +201,7 @@ exports.getMySupports = async (req, res) => {
           createdAt: record.createdAt,
           blog: {
             id: liveBlog?._id ? String(liveBlog._id) : String(record.blogPostId || ""),
-            title: liveBlog?.title || fallbackTitle,
+            title: blogRegistry.get(resolvedSlug) || liveBlog?.title || fallbackTitle,
             slug: resolvedSlug,
             supportCount: Number(liveBlog?.supportCount || 0),
           },

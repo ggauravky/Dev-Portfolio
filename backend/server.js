@@ -70,7 +70,10 @@ app.use(requestParsing);
 
 // Trust the first hop of the reverse proxy (Render, etc.) so that
 // req.ip reflects the real client IP, making rate limiting effective.
-app.set("trust proxy", 1);
+// TRUST_PROXY_HOPS exists because the right number depends on the host: too low
+// and every visitor shares one address, too high and a client can forge its own.
+const proxyHops = Number.parseInt(process.env.TRUST_PROXY_HOPS, 10);
+app.set("trust proxy", proxyHops >= 0 && proxyHops <= 5 ? proxyHops : 1);
 
 // Apply general rate limiting to all routes
 app.use(generalRateLimiter);

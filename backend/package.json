@@ -11,7 +11,8 @@
         "test:razorpay": "node scripts/testRazorpayAuth.js",
         "test:email": "node scripts/testEmail.js",
         "test:email:templates": "node scripts/testEmailTemplates.js",
-        "email:reconcile": "node scripts/reconcilePaymentEmails.js"
+        "payments:reconcile": "node scripts/reconcilePayments.js",
+    "email:reconcile": "node scripts/reconcilePaymentEmails.js"
     },
     "keywords": [
         "portfolio",

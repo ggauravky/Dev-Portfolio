@@ -38,6 +38,8 @@
 
 .bl-news__field { flex: 1 1 260px; }
 
+.bl-news__go { margin-top: 16px; }
+
 .bl-news__done {
   color: rgb(var(--paper));
   font-size: 20px;

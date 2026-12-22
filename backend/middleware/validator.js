@@ -13,6 +13,8 @@ const {
 // Validation rules for contact form
 exports.contactValidationRules = [
   body("name")
+    .isString()
+    .withMessage("name must be text")
     .trim()
     .notEmpty()
     .withMessage("Name is required")
@@ -24,6 +26,8 @@ exports.contactValidationRules = [
     ),
 
   body("email")
+    .isString()
+    .withMessage("email must be text")
     .trim()
     .notEmpty()
     .withMessage("Email is required")
@@ -32,6 +36,8 @@ exports.contactValidationRules = [
     .normalizeEmail(),
 
   body("subject")
+    .isString()
+    .withMessage("subject must be text")
     .trim()
     .notEmpty()
     .withMessage("Subject is required")
@@ -39,6 +45,8 @@ exports.contactValidationRules = [
     .withMessage("Subject must be between 5 and 200 characters"),
 
   body("message")
+    .isString()
+    .withMessage("message must be text")
     .trim()
     .notEmpty()
     .withMessage("Message is required")
@@ -159,6 +167,10 @@ exports.googleSignInValidationRules = [
     .withMessage("Google login event ID is invalid"),
 ];
 
+// Optional, so a page loaded before this existed can still check out.
+const checkoutKeyRule = () =>
+  body("checkoutKey").optional().isUUID().withMessage("Checkout key is invalid");
+
 const transactionIdRule = (location = "body") => {
   const builder = location === "param" ? param("transactionId") : body("transactionId");
   return builder.trim().isMongoId().withMessage("Transaction ID is invalid");
@@ -200,6 +212,7 @@ exports.paymentOrderValidationRules = [
     .trim()
     .isLength({ max: 1200 })
     .withMessage("Project brief cannot exceed 1200 characters"),
+  checkoutKeyRule(),
 ];
 
 exports.supportOrderValidationRules = [
@@ -220,6 +233,7 @@ exports.supportOrderValidationRules = [
     .trim()
     .isLength({ max: 300 })
     .withMessage("Support message cannot exceed 300 characters"),
+  checkoutKeyRule(),
 ];
 
 exports.paymentVerificationValidationRules = [

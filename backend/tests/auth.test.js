@@ -136,7 +136,7 @@ const runGoogleSignIn = async ({
   authController._test.setDependencies({
     verifyGoogleCredential: async () => validPayload,
     consumeNonce: async () => {},
-    revokeSessionToken: async () => false,
+    endSession: async () => ({ pending: false }),
     reconcileGoogleAccount: async () => ({ user, isNewUser }),
     recordActivityEvent: async () => ({}),
     claimLoginEmailEvent: async () => true,

@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [ main ]
 
+# Checks only read the code. Nothing here deploys or needs a secret.
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -38,6 +42,16 @@ jobs:
       - name: Chat assistant tests (offline, mocked providers)
         run: npm run test:chat
 
+      - name: Sign-in, checkout and UI logic tests
+        run: |
+          npm run test:auth
+          npm run test:checkout
+          npm run test:ui
+
+      # Fails on a high or critical advisory in what visitors download.
+      - name: Dependency advisories (production)
+        run: npm audit --omit=dev --audit-level=high
+
       # Every sitemap URL in headless Chrome after React mounts: head kept,
       # canonical = URL, one h1 (not doubled), indexable, JSON-LD, internal links.
       # Uses the runner's preinstalled Google Chrome (no extra action or download).
@@ -48,3 +62,54 @@ jobs:
           if [ -z "$CHROME_PATH" ]; then echo "::error::No Chrome on the runner"; exit 1; fi
           "$CHROME_PATH" --version
           CHROME_PATH="$CHROME_PATH" npm run test:seo:rendered
+
+  # Payments, sign-in, ownership and limits, against a real throwaway MongoDB
+  # and a fake Razorpay. No test here reaches an external service.
+  backend:
+    runs-on: ubuntu-24.04
+    services:
+      mongo:
+        image: mongo:8
+        ports: ['39173:27017']
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - name: Backend tests
+        env:
+          # A missing test database is a failure here, not a skip.
+          REQUIRE_TEST_MONGO: '1'
+        run: npm test
+      - name: Dependency advisories (production)
+        run: npm audit --omit=dev --audit-level=high
+
+  scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # Pinned release, checked against the project's published checksum.
+      - name: Secret scan (Gitleaks, full history)
+        env:
+          VERSION: 8.30.1
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}"
+          file="gitleaks_${VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "$base/$file"
+          curl -sSfL "$base/gitleaks_${VERSION}_checksums.txt" | grep " $file\$" | sha256sum -c -
+          tar -xzf "$file" gitleaks
+          ./gitleaks git . --redact --no-banner
+      - name: Static analysis (Semgrep)
+        run: |
+          pipx run semgrep==1.190.0 scan --error --metrics=off \
+            --config p/javascript --config p/nodejs --config p/expressjs \
+            --config p/react --config p/secrets --config p/jwt \
+            --exclude dist --exclude launch-video .

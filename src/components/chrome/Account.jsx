@@ -56,8 +56,8 @@ function useAccount() {
 
     const logOut = useCallback(async () => {
         try {
-            await signOut()
-            toast.success('Logged out')
+            // signOut explains a failure itself.
+            if (await signOut()) toast.success('Logged out')
         } catch (error) {
             toast.error(error?.message || 'Unable to log out right now')
         }

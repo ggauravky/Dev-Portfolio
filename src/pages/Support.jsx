@@ -16,6 +16,7 @@ import PageSection from '../components/page/PageSection'
 import { Button, Input, Textarea, TextLink } from '../components/ui'
 // Page-only CSS ships with this chunk, not the global stylesheet (D-128).
 import checkoutCss from '../styles/checkout.css?inline'
+import { finishCheckout, openCheckoutOrder } from '../lib/checkoutKey'
 import injectStyle from '../lib/injectStyle'
 
 injectStyle('checkout-css', checkoutCss)
@@ -87,12 +88,13 @@ function Support() {
                 throw new Error('Please sign in again before checkout')
             }
 
-            const order = await createSupportPaymentOrder({
+            const order = await openCheckoutOrder('support', (checkoutKey) => createSupportPaymentOrder({
                 name: form.name.trim(),
                 phone: form.phone,
                 message: form.message.trim(),
                 amount,
-            })
+                checkoutKey,
+            }))
             transactionId = order.transactionId
             void trackEvent('support_checkout_started', { transaction_id: transactionId, amount: order.amount })
 
@@ -115,10 +117,17 @@ function Support() {
                 return
             }
 
+            finishCheckout('support')
             void trackEvent('support_payment_verified', { transaction_id: transactionId, amount: verified.amount })
             toast.success('Support payment verified')
             navigate(`/payment-success/${encodeURIComponent(transactionId)}`)
         } catch (error) {
+            const paidId = error?.code === 'CHECKOUT_ALREADY_PAID' ? error.payload?.transactionId : ''
+            if (paidId) {
+                toast.success(error.message)
+                navigate(`/payment-success/${encodeURIComponent(paidId)}`)
+                return
+            }
             const message = error?.code === 'PAYMENT_GATEWAY_AUTH_FAILED'
                 ? 'Payment gateway is temporarily unavailable. Please try again shortly.'
                 : error?.message || 'Unable to start secure checkout'

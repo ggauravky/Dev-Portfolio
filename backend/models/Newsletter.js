@@ -32,6 +32,11 @@ const newsletterSchema = new mongoose.Schema(
       type: Date,
       default: Date.now,
     },
+    // Set when the owner of the address confirmed it (null on records from before D-193).
+    confirmedAt: {
+      type: Date,
+      default: null,
+    },
     unsubscribedAt: {
       type: Date,
       default: null,

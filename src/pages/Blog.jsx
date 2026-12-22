@@ -7,11 +7,11 @@
 // Blog index (P5). The writing archive as a hairline list on the margin-rail
 // grid: date in the label column, serif title, excerpt, category and reading
 // time. Category and search live in the URL (?category=&q=). Data only through
-// the blogsData selectors. The newsletter form posts to the existing
-// /api/newsletter/subscribe endpoint.
+// the blogsData selectors. The newsletter form asks
+// /api/newsletter for an emailed link; that link lands here (D-193).
 // Motion moments: (1) line-masked section headings.
 
-import { useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
@@ -34,7 +34,66 @@ const SEO = staticSeo('/blog')
 
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '')
 
+const postNewsletter = async (action, body) => {
+    const response = await fetch(`${API_URL}/api/newsletter/${action}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+    })
+    const data = await response.json().catch(() => ({}))
+    if (!response.ok) throw new Error(data.message || 'Something went wrong. Please try again.')
+    return data.message
+}
+
+const EMAIL_LINKS = {
+    confirm: { prompt: 'Confirm that you want new notes by email.', action: 'confirm', label: 'Confirm subscription' },
+    unsubscribe: { prompt: 'Stop getting new notes by email?', action: 'unsubscribe', label: 'Unsubscribe' },
+}
+
+// An emailed link waits for a click: mail scanners open links on their own.
+function NewsletterLink({ link }) {
+    const copy = EMAIL_LINKS[link.purpose]
+    const ref = useRef(null)
+    const [state, setState] = useState({ status: 'idle', message: copy.prompt })
+
+    useEffect(() => {
+        // Keep the token out of the address bar, history and shared links.
+        const { pathname, search } = window.location
+        window.history.replaceState(window.history.state, '', `${pathname}${search}`)
+        ref.current?.scrollIntoView({ block: 'center' })
+    }, [])
+
+    const run = async () => {
+        setState((previous) => ({ ...previous, status: 'loading' }))
+        try {
+            const message = await postNewsletter(copy.action, { token: link.token })
+            setState({ status: 'done', message })
+        } catch (err) {
+            setState({ status: 'idle', message: err.message || 'Network error. Please try again.' })
+        }
+    }
+
+    return (
+        <div ref={ref} className="bl-news">
+            <p className="bl-news__done" role="status">{state.message}</p>
+            {state.status !== 'done' && (
+                <Button className="bl-news__go" onClick={run} loading={state.status === 'loading'}>{copy.label}</Button>
+            )}
+        </div>
+    )
+}
+
+const readNewsletterLink = () => {
+    const match = /^#newsletter-(confirm|unsubscribe)=([\w.-]{20,1000})$/.exec(globalThis.location?.hash || '')
+    return match ? { purpose: match[1], token: match[2] } : null
+}
+
 function Newsletter() {
+    const [link] = useState(readNewsletterLink)
+    return link ? <NewsletterLink link={link} /> : <NewsletterForm />
+}
+
+function NewsletterForm() {
     const [email, setEmail] = useState('')
     const [state, setState] = useState({ status: 'idle', message: '' })
 
@@ -47,14 +106,8 @@ function Newsletter() {
         }
         setState({ status: 'loading', message: '' })
         try {
-            const response = await fetch(`${API_URL}/api/newsletter/subscribe`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: email.trim() }),
-            })
-            const data = await response.json().catch(() => ({}))
-            if (!response.ok) throw new Error(data.message || 'Couldn’t subscribe. Please try again.')
-            setState({ status: 'done', message: data.message || 'You’re subscribed.' })
+            const message = await postNewsletter('subscribe', { email: email.trim() })
+            setState({ status: 'done', message: message || 'Check your inbox for a confirmation link.' })
             setEmail('')
         } catch (err) {
             setState({ status: 'error', message: err.message || 'Network error. Please try again.' })

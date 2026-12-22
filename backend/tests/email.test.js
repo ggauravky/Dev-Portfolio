@@ -112,6 +112,19 @@ test("newsletter email uses the shared SMTP sender", async () => {
   assert.equal(sentMessages[0].to[0].address, "reader@example.test");
 });
 
+test("newsletter link emails carry the signed link in both formats", async () => {
+  for (const purpose of ["confirm", "unsubscribe"]) {
+    const url = `https://portfolio.example.test/blog#newsletter-${purpose}=abc.def`;
+    const result = await email.sendNewsletterLinkEmail({ email: "reader@example.test", purpose, url });
+    assert.equal(result.sent, true);
+    const message = sentMessages.at(-1);
+    assert.match(message.text, new RegExp(`#newsletter-${purpose}=abc\\.def`));
+    assert.match(message.html, new RegExp(`href="https://portfolio\\.example\\.test/blog#newsletter-${purpose}=abc\\.def"`));
+  }
+  await email.sendNewsletterThankYouEmail({ email: "reader@example.test", unsubscribeUrl: "https://portfolio.example.test/blog#x" });
+  assert.match(sentMessages.at(-1).text, /Unsubscribe: https:\/\/portfolio/);
+});
+
 test("payment receipt sends the PDF Buffer directly", async () => {
   const pdf = Buffer.from("%PDF-test-receipt");
   const result = await email.sendPaymentReceiptEmail({
