@@ -197,7 +197,8 @@ function AppLayout({ children }) {
     const { pathname } = useLocation()
     // The Recruiter view (D-158) and /login are focused pages: no Ask pill, so
     // no room reserved for it either.
-    const focused = /^\/(?:recruiter|login)\/?$/.test(pathname)
+    const login = /^\/login\/?$/.test(pathname) // one screen, no footer (D-196)
+    const focused = login || /^\/recruiter\/?$/.test(pathname)
 
     return (
         <div className="App">
@@ -213,7 +214,7 @@ function AppLayout({ children }) {
                 <ErrorBoundary key={pathname}>
                     {children}
                 </ErrorBoundary>
-                <Footer />
+                {login ? null : <Footer />}
             </div>
             {focused ? null : <FloatingAsk />}
         </div>

@@ -7,7 +7,6 @@
 
 import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
-import { ARCH_PATH } from '../../lib/arch'
 import { LOGIN_VIEWS, STEPS } from '../../lib/loginFlow'
 import LoginGate from './LoginGate'
 
@@ -30,12 +29,6 @@ function LoginCard({ view, offers, onOffersChange, onSignIn }) {
 
     return (
         <section className="login-card" data-look={look || undefined} aria-label="Sign in with Google" aria-busy={look === 'busy' || undefined}>
-            {/* The same arch twice more behind the card, like a gate seen through a gate. */}
-            <svg className="login-echo" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
-                <path d={ARCH_PATH} />
-                <path d={ARCH_PATH} />
-            </svg>
-
             <p className="login-note" aria-hidden="true">
                 {note.map((line) => <span key={line}>{line}</span>)}
                 <svg viewBox="0 0 44 34"><path pathLength="1" d="M38 3C36 18 24 27 7 28M15 21l-9 7 10 5" /></svg>

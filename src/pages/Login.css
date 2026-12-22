@@ -2,7 +2,9 @@
  * Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
  * Source: https://github.com/ggauravky/Dev-Portfolio
  *
- * /login (D-194, D-195). The card's edge colour carries its state: quiet, then lime
+ * /login (D-194 to D-196). The page is exactly one screen: the gate is the part
+ * that gives way when the screen is short, so the words and button never shrink.
+ * It scrolls only when the text itself cannot fit (tiny windows, large zoom). The card's edge colour carries its state: quiet, then lime
  * once signed in, then red on a failure. Reduced motion is handled globally
  * (index.css): every state lands on its final frame.
  */
@@ -10,16 +12,18 @@
 .login {
   --login-brass: 216 192 146; /* the site's sand tone (HomeHero --hue-notes) */
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template: minmax(0, 1fr) / 1.1fr 1fr;
   align-items: center;
   gap: var(--space-6);
-  min-height: calc(100svh - var(--chrome-h));
-  padding-block: var(--space-6);
+  height: calc(100svh - var(--chrome-h));
+  padding-block: clamp(12px, 3.6svh, 40px);
 }
+/* 100vh counts the space under a phone's address bar, which would scroll. */
+:is(html, body, .App):has(.login) { min-height: 100svh; }
 
 .login-title {
   color: rgb(var(--paper));
-  font: 400 clamp(2.5rem, 5.4vw, 4.5rem)/1.05 var(--font-serif);
+  font: 400 clamp(2.25rem, min(5.4vw, 10svh), 6rem)/1.05 var(--font-serif);
   letter-spacing: -0.03em;
 }
 .login-title span {
@@ -67,7 +71,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 14px 0;
+  padding: clamp(8px, 1.7svh, 18px) 0;
   border-top: 1px solid rgb(var(--rule));
   color: rgb(var(--paper));
   font-size: 15px;
@@ -89,8 +93,10 @@
 .login-card {
   --edge: rgb(var(--muted) / 0.55);
   position: relative;
-  width: min(420px, 100%);
-  isolation: isolate; /* keeps .login-echo above the page background */
+  display: flex;
+  flex-direction: column;
+  width: min(clamp(340px, 54svh, 560px), 100%);
+  max-height: 100%;
   margin-inline: auto;
   text-align: center;
 }
@@ -106,43 +112,75 @@
   40%, 60% { transform: translate3d(12px, 0, 0) rotate(1deg); }
 }
 
-/* Behind the card, leaning a little against the lantern's swing. */
-.login-echo {
+.login-gate {
+  position: relative;
+  flex: 0 1 auto;
+  aspect-ratio: 2;
+  min-height: 84px;
+  margin-bottom: -1px;
+}
+.login-crown {
   position: absolute;
   inset: 0;
-  z-index: -1;
   width: 100%;
   height: 100%;
   overflow: visible;
-  fill: none;
-  stroke: rgb(var(--rule-control));
-}
-.login-echo path {
-  vector-effect: non-scaling-stroke;
-  transform-origin: 50% 100%;
-  transform: translateX(calc(var(--lean, 0) * 0.012px)) scale(1.12, 1.07);
-}
-.login-echo path + path {
-  opacity: 0.55;
-  transform: translateX(calc(var(--lean, 0) * 0.026px)) scale(1.26, 1.14);
-}
-[data-look='done'] .login-echo path {
-  stroke: rgb(var(--accent));
-  animation: login-echo 1000ms var(--ease-out) both;
-}
-[data-look='done'] .login-echo path + path { animation-delay: 110ms; }
-@keyframes login-echo {
-  from { opacity: 1; transform: scale(1); }
-  to { opacity: 0; transform: scale(1.4, 1.22); }
 }
 
-.login-gate { position: relative; }
-.login-crown {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-bottom: -1px;
-  overflow: visible;
+/* === Depth === flat, darker steps; the further back, the more it shifts. */
+.login-depth {
+  stroke: rgb(var(--login-brass) / 0.28);
+  animation: login-recede 900ms var(--ease-enter) backwards;
+}
+.login-depth--1 { fill: #12110f; stroke: none; }
+.login-depth--2 {
+  fill: #0d0c0a;
+  transform: translateX(calc(var(--lean, 0) * 3px));
+  animation-delay: 120ms;
+}
+.login-depth--3 {
+  fill: #080706;
+  transform: translateX(calc(var(--lean, 0) * 7px));
+  animation-delay: 240ms;
+}
+@keyframes login-recede { from { opacity: 0; transform: translateY(14px); } }
+
+.login-door {
+  stroke: rgb(var(--login-brass) / 0.5);
+  opacity: 0.42;
+  transition: transform 900ms var(--ease-enter);
+}
+[data-look='done'] .login-door { transform: translateX(-112px); }
+[data-look='done'] .login-door--right { transform: translateX(112px); }
+
+/* Lantern light: three flat steps, breathing with the flame. */
+.login-light {
+  fill: rgb(var(--login-brass) / 0.06);
+  transform-origin: 200px 101px;
+  animation: login-light 5200ms var(--ease-breath) infinite;
+  transition: fill var(--dur-slow) var(--ease-out);
+}
+[data-look='done'] .login-light { fill: rgb(var(--accent) / 0.07); }
+[data-look='fail'] .login-light { fill: rgb(var(--danger) / 0.05); }
+@keyframes login-light {
+  0%, 100% { transform: none; }
+  30% { transform: scale(1.05); }
+  62% { transform: scale(0.95); }
+}
+
+.login-string {
+  fill: rgb(var(--login-brass));
+  transform: rotate(calc(var(--lean, 0) * 7deg));
+}
+.login-string path:first-child {
+  stroke: rgb(var(--login-brass) / 0.8);
+  stroke-width: 2.4;
+  stroke-dasharray: 0 5.2;
+}
+.login-finial {
+  fill: rgb(var(--ink-raised));
+  stroke: rgb(var(--login-brass) / 0.85);
+  animation: login-appear var(--dur-enter) 900ms var(--ease-out) backwards;
 }
 .login-crown__fill { fill: rgb(var(--ink-raised)); }
 .login-crown path,
@@ -181,10 +219,6 @@
   stroke: rgb(var(--login-brass));
   stroke-width: 0.8;
 }
-.login-crown__jali {
-  opacity: 0.26;
-  animation: login-appear 900ms 420ms var(--ease-out) backwards;
-}
 @keyframes login-appear { from { opacity: 0; } }
 /* design-allow: the gate draws itself once, on arrival */ @keyframes login-trace { from { stroke-dashoffset: 1; } }
 
@@ -203,7 +237,8 @@
 
 .login-body {
   position: relative;
-  padding: 4px clamp(26px, 8vw, 40px) var(--space-4);
+  flex: none;
+  padding: 4px clamp(26px, 8vw, 36px) clamp(24px, 3.6svh, 40px);
   border: 1px solid var(--edge);
   border-top: 0;
   border-radius: 0 0 var(--radius-dialog) var(--radius-dialog);
@@ -219,6 +254,15 @@
   border-top: 0;
   pointer-events: none;
 }
+/* So does its beaded band. */
+.login-body::after {
+  content: '';
+  position: absolute;
+  inset: 0 calc(1.75% - 1px) 13px;
+  border-inline: 2px dotted rgb(var(--login-brass) / 0.5);
+  pointer-events: none;
+}
+.login-sill { flex: none; }
 .login-sill i {
   display: block;
   height: 9px;
@@ -255,6 +299,7 @@
 }
 .login-lantern__line { stroke-width: 1; }
 .login-lantern__body { fill: rgb(var(--ink-raised)); }
+.login-lantern__shade { fill: rgb(var(--login-brass) / 0.22); stroke: none; }
 .login-lantern__glass {
   fill: rgb(var(--ink));
   transform-origin: 200px 101px;
@@ -539,24 +584,68 @@
   animation: login-draw 900ms 600ms var(--ease-out) forwards;
 }
 
-/* The card comes first in reach on small screens: the words above it are short. */
-/* No room beside the card for the note or the outer arch. */
-@media (max-width: 1199px) {
-  .login-note,
-  .login-echo path + path { display: none; }
+@media (min-width: 1200px) {
+  .login { max-width: 1560px; } /* wider than reading pages: it fills the screen */
+  .login-card { max-width: calc(100% - 116px); } /* room for the note */
 }
+@media (max-width: 1199px) {
+  .login-note { display: none; }
+}
+
+/* === Phones and narrow windows === the card, under a short greeting. */
 @media (max-width: 899px) {
   .login {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
-    min-height: 0;
-    padding-block: var(--space-4) var(--space-6);
+    grid-template: auto minmax(0, auto) / 1fr;
+    align-content: safe center;
+    gap: clamp(26px, 4svh, 40px);
     text-align: center;
   }
+  .login-card { height: 100%; }
   .login-lede,
-  .login-perks,
-  .login-echo { display: none; }
+  .login-perks { display: none; }
   .login-title span { margin-inline: auto; }
   .login-sill i { margin-inline: -5px; }
   .login-sill i + i { margin-inline: -10px; }
+}
+
+/* === Short screens === spacing goes first, then the steps, then the gate. */
+@media (max-height: 759px) {
+  .login-text { min-height: 0; margin-bottom: 12px; }
+  .login-steps, .login-offers, .login-fine { margin-top: 12px; }
+}
+@media (max-height: 719px) and (max-width: 899px) {
+  .login-title { font-size: clamp(1.5rem, 7.2vw, 2.25rem); }
+  .login-title span { display: inline-block; }
+}
+@media (max-height: 619px) {
+  .login-steps { display: none; }
+  .login-lede { margin-top: var(--space-2); }
+  .login-perks { margin-top: var(--space-2); }
+}
+@media (max-height: 499px) {
+  .login { gap: var(--space-2) var(--space-4); padding-block: 8px; }
+  .login-gate, .login-sill, .login-perks, .login-body::before, .login-body::after { display: none; }
+  .login-body {
+    padding-block: 12px;
+    border-top: 1px solid var(--edge);
+    border-radius: var(--radius-dialog);
+  }
+  .login-offers, .login-fine { margin-top: 6px; }
+  .login-fine { padding-top: 6px; }
+}
+/* A phone on its side: words left, card right. */
+@media (max-height: 499px) and (min-width: 560px) and (max-width: 899px) {
+  .login {
+    grid-template: minmax(0, 1fr) / 1fr 1.2fr;
+    align-content: normal;
+    text-align: left;
+  }
+  .login-title span { display: block; margin-inline: 0; }
+  .login-card { height: auto; }
+}
+@media (max-height: 359px) {
+  .login-heading { display: none; } /* the status line says the same */
+  .login-body { padding-block: 6px 8px; }
+  .login-text { margin: 0 0 4px; }
+  .login-google__button { min-height: 44px; }
 }
