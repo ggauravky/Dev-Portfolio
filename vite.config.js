@@ -8,16 +8,21 @@ import atlasShell from "./scripts/atlas-shell.js";
 
 // vite-plugin-obfuscator obfuscates every chunk in the bundle. Pass it a view of
 // the bundle without third-party chunks (it mutates the chunk objects in place).
+// The plugin still declares the hook as `enforce`/`transform`, which Vite 7
+// removed, so it is re-declared here as `order`/`handler`.
 const THIRD_PARTY_CHUNK = /^assets\/vendor-/;
 function obfuscateOwnChunks(options) {
   const plugin = viteObfuscateFile(options);
   const transform = plugin.transformIndexHtml.transform;
-  plugin.transformIndexHtml.transform = (html, ctx) => {
-    if (!ctx?.bundle) return html;
-    const bundle = Object.fromEntries(
-      Object.entries(ctx.bundle).filter(([name]) => !THIRD_PARTY_CHUNK.test(name)),
-    );
-    return transform(html, { ...ctx, bundle });
+  plugin.transformIndexHtml = {
+    order: "post",
+    handler(html, ctx) {
+      if (!ctx?.bundle) return html;
+      const bundle = Object.fromEntries(
+        Object.entries(ctx.bundle).filter(([name]) => !THIRD_PARTY_CHUNK.test(name)),
+      );
+      return transform(html, { ...ctx, bundle });
+    },
   };
   return plugin;
 }

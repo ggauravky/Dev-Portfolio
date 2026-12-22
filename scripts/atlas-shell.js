@@ -8,13 +8,20 @@
 // atlasShell.jsx), so there is one source of markup and nothing to keep in
 // step by hand. Dev uses the running server; the build starts a throwaway one.
 import react from '@vitejs/plugin-react'
+import { defaultExternalConditions, defaultServerConditions } from 'vite'
 
 const MARK = '<!-- atlas-shell -->'
 // React Router 7's "node" export is CommonJS unless the module-sync condition
 // picks its ESM build. Only this plugin uses SSR, so the setting touches
 // nothing else; it goes on the dev server (config hook) and the build's
 // throwaway server alike.
-const SSR = { resolve: { conditions: ['module-sync'], externalConditions: ['module-sync'] } }
+// Vite 6+ no longer adds its own conditions to a custom list, so spread them in.
+const SSR = {
+    resolve: {
+        conditions: [...defaultServerConditions, 'module-sync'],
+        externalConditions: defaultExternalConditions, // includes 'module-sync'
+    },
+}
 const ENTRY = '/src/components/home/hero/atlasShell.jsx'
 
 export default function atlasShell() {

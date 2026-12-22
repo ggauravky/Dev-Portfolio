@@ -1,4 +1,9 @@
 {
+    "git": {
+        "deploymentEnabled": {
+            "dependabot/**": false
+        }
+    },
     "functions": {
         "api/chat.js": {
             "maxDuration": 30,

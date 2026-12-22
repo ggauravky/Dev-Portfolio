@@ -5,8 +5,11 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
-    # React majors are a planned upgrade: these four packages must move together.
+    # Majors that can't be merged one package at a time; each needs a planned,
+    # tested migration. This only filters version updates: minor and patch
+    # updates and all security updates still open PRs.
     ignore:
+      # The React packages must share one major.
       - dependency-name: "react"
         update-types: ["version-update:semver-major"]
       - dependency-name: "react-dom"
@@ -15,12 +18,31 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@types/react-dom"
         update-types: ["version-update:semver-major"]
+      # Vite and the plugins tied to its major and its bundler.
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vitejs/plugin-react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vite-plugin-obfuscator"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "rollup-plugin-visualizer"
+        update-types: ["version-update:semver-major"]
+      # v4 replaces the config format and the PostCSS plugin.
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
+      # v8 needs Node 22.24+.
+      - dependency-name: "mongodb"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "npm"
     directory: "/backend"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    # v5 makes req.query read-only, which express-mongo-sanitize writes to.
+    ignore:
+      - dependency-name: "express"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
