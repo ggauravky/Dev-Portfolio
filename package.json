@@ -38,13 +38,13 @@
         "lucide-react": "^1.25.0",
         "mongodb": "^7.10.1",
         "prop-types": "^15.8.1",
-        "react": "^18.2.0",
+        "react": "^19.3.1",
         "react-dom": "^18.2.0",
         "react-hot-toast": "^2.6.0",
         "react-router-dom": "^7.11.0"
     },
     "devDependencies": {
-        "@types/react": "^18.2.43",
+        "@types/react": "^19.3.4",
         "@types/react-dom": "^18.2.17",
         "@vitejs/plugin-react": "^4.2.1",
         "autoprefixer": "^10.4.23",
