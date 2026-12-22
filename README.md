@@ -98,7 +98,7 @@ Inspired by the design aesthetics of Vercel, Linear, Apple, and Stripe, the code
 | Layer | Technology | Usage / Purpose |
 | :--- | :--- | :--- |
 | **Frontend Core** | [React 18](https://react.dev/) | Component architecture, Concurrent rendering, Hooks |
-| **Build Engine** | [Vite 5](https://vitejs.dev/) | HMR, Rollup bundling, code splitting |
+| **Build Engine** | [Vite 7](https://vitejs.dev/) | HMR, Rollup bundling, code splitting |
 | **Styling** | [Tailwind CSS 3](https://tailwindcss.com/) | Utility-first styling, Obsidian theme tokens |
 | **Animations** | [Framer Motion 12](https://framer.com/motion) | Layout animations, page transitions, spring physics |
 | **Icons** | [Lucide React](https://lucide.dev/) | Clean vector SVG icon suite |

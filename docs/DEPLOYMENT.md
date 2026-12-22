@@ -7,7 +7,7 @@ This playbook covers local environment setup, frontend deployment on **Vercel**,
 ## 1. Local Development Setup
 
 ### Prerequisites
-- **Node.js**: $\ge 20.0.0$
+- **Node.js**: $\ge 20.19$ (or $\ge 22.12$), required by Vite 7
 - **npm**: $\ge 10.0.0$
 
 ### Environment Configuration

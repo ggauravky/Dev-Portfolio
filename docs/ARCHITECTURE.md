@@ -30,7 +30,7 @@ This document provides a comprehensive technical overview of the **Dev-Portfolio
 ## 2. Frontend Architecture Stack
 
 - **Core Library**: React 18 (Concurrent rendering, `useMemo`, `useCallback`, lazy route splitting).
-- **Build System**: Vite 5.4 with Rollup code-splitting, manual vendor chunking, and obfuscation.
+- **Build System**: Vite 7 with Rollup code-splitting, manual vendor chunking, and obfuscation.
 - **Styling Engine**: Tailwind CSS 3.4 with custom Obsidian design system tokens (`#070708` background, `#c5f82a` toxic accent).
 - **Animation Framework**: Framer Motion 12 (`AnimatePresence`, layout animations, spring physics).
 - **Command Center**: `cmdk` library powering the `⌘K` Universal Command Center.

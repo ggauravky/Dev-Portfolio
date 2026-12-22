@@ -1,7 +1,7 @@
 # Frequently Asked Questions (FAQ)
 
 ### 1. What technologies power this portfolio?
-The frontend is built using **React 18**, **Vite 5**, **Tailwind CSS 3.4**, and **Framer Motion 12**. The backend API is powered by **Express.js**, **MongoDB Atlas**, and **Mongoose**. Paid services use Razorpay Standard Checkout with server-controlled pricing and verification.
+The frontend is built using **React 18**, **Vite 7**, **Tailwind CSS 3.4**, and **Framer Motion 12**. The backend API is powered by **Express.js**, **MongoDB Atlas**, and **Mongoose**. Paid services use Razorpay Standard Checkout with server-controlled pricing and verification.
 
 ### 2. Does the portfolio store card or UPI credentials?
 No. Card numbers, CVVs, UPI PINs, and bank credentials remain inside Razorpay Checkout. The backend stores only booking data and the Razorpay identifiers required for verification and receipts.
