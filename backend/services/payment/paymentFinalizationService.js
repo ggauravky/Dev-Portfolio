@@ -40,7 +40,7 @@ const ensureReceiptIdentity = async (transaction) => {
   return PaymentTransaction.findOneAndUpdate(
     { _id: transaction._id, receiptNumber: "" },
     { $set: { receiptNumber, receiptGeneratedAt: now } },
-    { new: true }
+    { returnDocument: "after" }
   ).then((updated) => updated || PaymentTransaction.findById(transaction._id));
 };
 
@@ -68,7 +68,7 @@ const ensureBooking = async (transaction) => {
         date: transaction.paidAt,
       },
     },
-    { upsert: true, new: true, setDefaultsOnInsert: true }
+    { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
   );
 
   if (!transaction.bookingId || String(transaction.bookingId) !== String(booking._id)) {
@@ -123,7 +123,7 @@ const claimEmailDelivery = (transactionId, kind) => {
       $set: { [claimField]: now, [attemptField]: now, [statusField]: "processing" },
       $inc: { [attemptCountField]: 1 },
     },
-    { new: true }
+    { returnDocument: "after" }
   );
 };
 
@@ -312,7 +312,7 @@ const finalizeSuccessfulPayment = async ({ transaction, payment, source = "verif
   let finalized = await PaymentTransaction.findOneAndUpdate(
     { _id: transaction._id, $or: [{ status: { $ne: "paid" } }, { razorpayPaymentId: paymentId }] },
     { $set: update },
-    { new: true }
+    { returnDocument: "after" }
   );
   finalized = finalized || (await PaymentTransaction.findById(transaction._id));
   if (!finalized || finalized.status !== "paid" || finalized.razorpayPaymentId !== paymentId) {

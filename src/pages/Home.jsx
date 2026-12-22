@@ -27,6 +27,7 @@ import LineMask from '../components/LineMask'
 import WorkPeek from '../components/home/WorkPeek'
 import FigmaSelect, { Sel } from '../components/home/FigmaSelect'
 import HomeHero from '../components/home/hero/HomeHero'
+import GoogleOneTap from '../components/auth/GoogleOneTap'
 import HoverPreview from '../components/ui/HoverPreview'
 import { Button, CopyEmail, LiveDot, RowArrow, TextLink } from '../components/ui'
 import './Home.css'
@@ -269,6 +270,7 @@ function Home() {
                     <CopyEmail variant="icon" className="home-contact__email" linkClassName="text-link" labelClassName="text-link__label" />
                 </div>
             </Section>
+            <GoogleOneTap />
             {showPreview ? <HoverPreview ref={previewRef} crossfade /> : null}
         </main>
     )

@@ -16,8 +16,6 @@ dns.setServers(["8.8.8.8", "8.8.4.4", "1.1.1.1"]);
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
-const cookieParser = require("cookie-parser");
-const mongoSanitize = require("express-mongo-sanitize");
 const path = require("node:path");
 require("dotenv").config({ path: path.join(__dirname, ".env") });
 
@@ -29,6 +27,7 @@ const blogSupportRoutes = require("./routes/blogSupportRoutes");
 const activityRoutes = require("./routes/activityRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const { RateLimiter, generalRateLimiter } = require("./middleware/rateLimiter");
+const { requestParsing } = require("./middleware/requestParsing");
 const { logger, requestLogger } = require("./utils/logger");
 const { initMonitoring, captureException } = require("./utils/monitoring");
 const { buildPublicErrorPayload } = require("./utils/publicError");
@@ -55,7 +54,6 @@ connectDatabase();
 
 // Security middleware
 app.use(helmet());
-app.use(mongoSanitize());
 
 const corsOptions = {
   origin: corsOrigin,
@@ -67,21 +65,8 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 
-// Body parser middleware
-// 2 MB global limit - enough for base64 image uploads (~400 KB) with headroom.
-// Tighter per-route overrides are applied where smaller inputs are expected.
-app.use(
-  express.json({
-    limit: "2mb",
-    verify: (req, res, buffer) => {
-      if (buffer?.length) {
-        req.rawBody = Buffer.from(buffer);
-      }
-    },
-  })
-);
-app.use(express.urlencoded({ extended: true, limit: "2mb" }));
-app.use(cookieParser());
+// Body and cookie parsers, then the NoSQL sanitizer (it must run after them)
+app.use(requestParsing);
 
 // Trust the first hop of the reverse proxy (Render, etc.) so that
 // req.ip reflects the real client IP, making rate limiting effective.

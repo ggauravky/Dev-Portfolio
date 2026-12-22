@@ -154,6 +154,9 @@ html {
   scroll-padding-top: var(--chrome-h);
   scroll-padding-bottom: var(--dock-space);
 }
+/* Google's button and One Tap frames are light documents; without this the
+   browser paints an opaque box behind their rounded corners. */
+iframe[src^='https://accounts.google.com/gsi/'] { color-scheme: light; }
 
 /* === GRAIN (S8) === one static SVG noise tile, <= 4% opacity, never animated.
    Above content, below dialogs; ignores the pointer. */

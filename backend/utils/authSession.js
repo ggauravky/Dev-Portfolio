@@ -77,6 +77,7 @@ const getClearCookieOptions = () => {
 };
 
 module.exports = {
+  getAuthSecret,
   AUTH_COOKIE_NAME,
   AUTH_SESSION_ALGORITHM,
   AUTH_SESSION_AUDIENCE,

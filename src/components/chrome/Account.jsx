@@ -48,11 +48,11 @@ export function ProfileAvatar({ user, size = 28 }) {
 ProfileAvatar.propTypes = { user: PropTypes.object, size: PropTypes.number }
 
 function useAccount() {
-    const { user, isAuthenticated, isLoading, sessionResolved, openAuthDialog, signOut } = useAuth()
+    const { user, isAuthenticated, isAuthenticating, isLoading, sessionResolved, openAuthDialog, signOut } = useAuth()
     const signedIn = isAuthenticated && Boolean(user)
     // A returning browser (hint set) waits for the idle /me answer instead of
     // flashing "Sign in" first; the box stays the same size either way.
-    const pending = !signedIn && !sessionResolved && (isLoading || hasSessionHint())
+    const pending = !signedIn && (isAuthenticating || (!sessionResolved && (isLoading || hasSessionHint())))
 
     const logOut = useCallback(async () => {
         try {

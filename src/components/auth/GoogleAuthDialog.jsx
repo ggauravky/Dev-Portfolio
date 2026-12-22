@@ -1,17 +1,19 @@
 import { useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
 import GoogleSignInButton from './GoogleSignInButton'
+import { CheckDraw } from '../ui'
 import { friendlyAuthError } from './authErrors'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
+import './GoogleAuthDialog.css'
 
 const dialogCopy = {
     activity: 'Sign in to securely view your bookings, receipts, and account activity.',
-    checkout: 'Sign in to securely continue with your booking and keep its receipt linked to you.',
-    'blog-support': 'Sign in to support this article and keep the activity linked to your account.',
+    checkout: 'Sign in to securely continue with your booking and keep its receipt linked to you. Payment details stay inside Razorpay Checkout.',
+    'blog-support': 'Sign in to support this article and keep the activity linked to your account. Payment details stay inside Razorpay Checkout.',
     navbar: 'Sign in to securely continue with bookings, receipts, and your activity.',
 }
 
-function GoogleAuthDialog({ error, isAuthenticating, isOpen, onClose, onCredential, openerElement, reason }) {
+function GoogleAuthDialog({ attemptKey, error, isAuthenticating, isOpen, onClose, onCredential, openerElement, reason, successMessage }) {
     const dialogRef = useRef(null)
     const closeButtonRef = useRef(null)
 
@@ -32,7 +34,7 @@ function GoogleAuthDialog({ error, isAuthenticating, isOpen, onClose, onCredenti
 
     return (
         <div
-            className="fixed inset-0 z-[240] flex items-center justify-center overflow-y-auto bg-ink/80 px-4 py-6"
+            className="auth-scrim fixed inset-0 z-[240] flex items-center justify-center overflow-y-auto bg-ink/80 px-4 py-6"
             onMouseDown={(event) => {
                 if (event.target === event.currentTarget) onClose()
             }}
@@ -44,7 +46,7 @@ function GoogleAuthDialog({ error, isAuthenticating, isOpen, onClose, onCredenti
                 aria-labelledby="google-auth-title"
                 aria-describedby="google-auth-description"
                 aria-busy={isAuthenticating}
-                className="relative w-full max-w-md rounded-dialog border border-rule bg-ink-raised p-6 shadow-dialog sm:p-8"
+                className="auth-panel relative w-full max-w-md rounded-dialog border border-rule bg-ink-raised p-6 shadow-dialog sm:p-8"
             >
                 <button
                     ref={closeButtonRef}
@@ -66,23 +68,39 @@ function GoogleAuthDialog({ error, isAuthenticating, isOpen, onClose, onCredenti
                 </p>
 
                 <div className="mt-6 border-t border-rule pt-6">
-                    <GoogleSignInButton isAuthenticating={isAuthenticating} onCredential={onCredential} />
+                    <div className={successMessage ? 'hidden' : undefined}>
+                        <GoogleSignInButton
+                            attemptKey={attemptKey}
+                            isAuthenticating={isAuthenticating}
+                            onCredential={onCredential}
+                        />
+                    </div>
+                    <p className="auth-status text-small" role="status">
+                        {successMessage ? (
+                            <span className="auth-status__line text-paper">
+                                <CheckDraw on size={18} />
+                                {successMessage}
+                            </span>
+                        ) : null}
+                        {isAuthenticating && !successMessage ? (
+                            <span className="auth-status__line text-muted">
+                                <span className="auth-status__spinner" aria-hidden="true" />
+                                Verifying your Google account…
+                            </span>
+                        ) : null}
+                    </p>
                 </div>
 
-                {isAuthenticating ? (
-                    <p className="mt-4 text-center text-small text-muted" role="status">
-                        Verifying your Google account…
-                    </p>
-                ) : null}
-
                 {error ? (
-                    <p className="mt-4 rounded-control border border-red-400/40 px-4 py-3 text-small text-red-200" role="alert">
+                    <p className="auth-error rounded-control text-small" role="alert">
                         {friendlyAuthError(error)}
                     </p>
                 ) : null}
 
                 <p className="mt-6 text-small text-muted">
-                    Google verifies your identity. Payment details remain inside Razorpay Checkout.
+                    New here? Continuing with Google creates your account. Google shares your
+                    name, email and photo with this site. {/* Outside the router, so a plain link. */}
+                    <a href="/privacy" className="text-link">Privacy policy</a>
                 </p>
             </section>
         </div>
@@ -90,6 +108,7 @@ function GoogleAuthDialog({ error, isAuthenticating, isOpen, onClose, onCredenti
 }
 
 GoogleAuthDialog.propTypes = {
+    attemptKey: PropTypes.number,
     error: PropTypes.string,
     isAuthenticating: PropTypes.bool.isRequired,
     isOpen: PropTypes.bool.isRequired,
@@ -97,6 +116,7 @@ GoogleAuthDialog.propTypes = {
     onCredential: PropTypes.func.isRequired,
     openerElement: PropTypes.shape({ focus: PropTypes.func }),
     reason: PropTypes.string,
+    successMessage: PropTypes.string,
 }
 
 export default GoogleAuthDialog

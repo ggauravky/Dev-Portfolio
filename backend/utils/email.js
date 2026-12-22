@@ -615,7 +615,7 @@ const buildWelcomePayload = (user) => {
   });
 
   return {
-    subject: "Welcome \u2014 good to have you here",
+    subject: "Welcome - good to have you here",
     text,
     html,
   };
@@ -866,8 +866,8 @@ const sendPaymentReceiptEmail = async ({ transaction, receiptPdf, subjectPrefix 
     to: [{ email, name: normalizeEnvString(transaction?.customerName) }],
     subject: `${normalizeEnvString(subjectPrefix)}${
       isSupport
-        ? `Thanks for the support \u2014 ${amountLabel}`
-        : `Payment received \u2014 ${serviceName}`
+        ? `Thanks for the support - ${amountLabel}`
+        : `Payment received - ${serviceName}`
     }`,
     htmlContent: html,
     textContent: text,

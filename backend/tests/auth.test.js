@@ -19,6 +19,7 @@ const {
   issueSessionToken,
   verifySessionToken,
 } = require("../utils/authSession");
+const sessionRevocation = require("../services/auth/sessionRevocationService");
 const { isTrustedOrigin, requireTrustedOrigin } = require("../config/trustedOrigins");
 
 const originalEnvironment = {
@@ -39,6 +40,9 @@ process.env.GOOGLE_CLIENT_ID = "123456-test.apps.googleusercontent.com";
 process.env.LOGIN_EMAIL_MAX_ATTEMPTS = "1";
 process.env.LOGIN_EMAIL_RETRY_BASE_MS = "0";
 process.env.NODE_ENV = "test";
+
+// No database in unit tests; the ledger itself is covered in google-one-tap.test.js.
+sessionRevocation.isSessionRevoked = async () => false;
 
 const validPayload = {
   sub: "google-sub-123",
@@ -131,6 +135,8 @@ const runGoogleSignIn = async ({
 } = {}) => {
   authController._test.setDependencies({
     verifyGoogleCredential: async () => validPayload,
+    consumeNonce: async () => {},
+    revokeSessionToken: async () => false,
     reconcileGoogleAccount: async () => ({ user, isNewUser }),
     recordActivityEvent: async () => ({}),
     claimLoginEmailEvent: async () => true,
@@ -251,6 +257,21 @@ test("12. different Google sub cannot take an existing email account", async () 
     }),
     { status: 409 }
   );
+});
+
+test("12a. a racing first sign-in that finds its own new account by email is not a conflict", async () => {
+  const justCreated = buildUser();
+  const UserModel = buildUserModel({ userByGoogleId: null, userByEmail: justCreated });
+  assert.deepEqual(await reconcileGoogleAccount(validPayload, { UserModel }), {
+    user: justCreated,
+    isNewUser: false,
+  });
+  assert.equal(UserModel.calls.creates.length, 0);
+});
+
+test("12b. an email account without a Google ID is still a conflict", async () => {
+  const UserModel = buildUserModel({ userByEmail: buildUser({ googleId: undefined }) });
+  await assert.rejects(() => reconcileGoogleAccount(validPayload, { UserModel }), { status: 409 });
 });
 
 test("13. unverified Google email is rejected", () => {
@@ -407,8 +428,9 @@ test("30. trusted-origin middleware accepts only configured origins in productio
 test("31. public auth config exposes only safe client configuration", async () => {
   const res = buildResponse();
   await authController.getPublicAuthConfig({}, res);
-  assert.deepEqual(Object.keys(res.state.body.data).sort(), ["googleAuthEnabled", "googleClientId"]);
+  assert.deepEqual(Object.keys(res.state.body.data).sort(), ["googleAuthEnabled", "googleClientId", "googleOneTapEnabled"]);
   assert.equal(res.state.body.data.googleAuthEnabled, true);
+  assert.equal(res.state.body.data.googleOneTapEnabled, false);
 });
 
 test("32. login event ID is stable for a retried credential", () => {

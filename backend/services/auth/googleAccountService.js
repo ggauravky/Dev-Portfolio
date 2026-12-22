@@ -104,6 +104,11 @@ const reconcileGoogleAccount = async (
 
   const emailOwner = await UserModel.findOne({ email: profile.email });
   if (emailOwner) {
+    // A racing first sign-in can create this same Google account between the two
+    // lookups above. That is the same person, not a conflict.
+    if (emailOwner.googleId === profile.googleId) {
+      return { user: emailOwner, isNewUser: false };
+    }
     throwAccountConflict();
   }
 
@@ -116,7 +121,13 @@ const reconcileGoogleAccount = async (
 
     return { user, isNewUser: true };
   } catch (error) {
-    mapDuplicateKeyError(error);
+    // Two first sign-ins for one Google account can race; the unique index lets
+    // one through, and the other is the same person, not a conflict.
+    if (error?.code === 11000) {
+      const existing = await UserModel.findOne({ googleId: profile.googleId });
+      if (existing) return { user: existing, isNewUser: false };
+    }
+    return mapDuplicateKeyError(error);
   }
 };
 

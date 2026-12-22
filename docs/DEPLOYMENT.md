@@ -29,6 +29,7 @@ GOOGLE_CLIENT_ID=your_google_oauth_web_client_id.apps.googleusercontent.com
 AUTH_JWT_SECRET=replace_with_at_least_32_random_characters
 AUTH_SESSION_TTL_SECONDS=604800
 AUTH_COOKIE_SAME_SITE=none
+GOOGLE_ONE_TAP_ENABLED=false
 ADMIN_KEY=replace_with_at_least_32_random_characters
 RAZORPAY_ENABLED=false
 RAZORPAY_KEY_ID=rzp_test_your_key_id
@@ -128,6 +129,16 @@ Add these exact **Authorized JavaScript origins**:
 Set the same public web client ID as `GOOGLE_CLIENT_ID` on the Render backend. The frontend fetches it from `GET /api/auth/config`; do not create `VITE_GOOGLE_CLIENT_ID`.
 
 For Render, set `FRONTEND_URL` to the exact Vercel production origin. Add preview/custom origins only as exact comma-separated values in `AUTH_ALLOWED_ORIGINS`; wildcard Vercel origins are intentionally rejected. The current Vercel-to-Render deployment is cross-site, so the production session cookie uses `SameSite=None; Secure`. If both applications later move under the same site, set `AUTH_COOKIE_SAME_SITE=lax`.
+
+### One Tap (D-190)
+
+1. Deploy the backend and the frontend from the same commit. Sign-in needs a nonce that both sides know about, so sign-in fails while only one of them is updated, and in tabs opened before the release until they are reloaded.
+2. Check that the normal Sign in button works in production.
+3. Set `GOOGLE_ONE_TAP_ENABLED=true` on Render. Set it to `false` to turn One Tap off again; the button is unaffected and the frontend needs no redeploy.
+
+One Tap uses the same client ID and the same Authorized JavaScript origins. For local testing Google asks for both `http://localhost` and `http://localhost:5173`. MongoDB creates the `spentauthtokens` collection and its TTL index by itself on first use. No CSP change is needed: `vercel.json` already allows Google's `/gsi/` script, style, frame and connect URLs.
+
+To see the prompt again after closing it, delete `pf_one_tap` from local storage and reset the site's permission from the lock icon in Chrome.
 
 ## 5. Razorpay Setup
 

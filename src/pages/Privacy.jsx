@@ -24,7 +24,7 @@ function Privacy() {
     return (
         <LegalPage
             title="Privacy policy"
-            updated="November 27, 2026"
+            updated="December 22, 2026"
             lede="What this site collects, why, who else handles it, and how to have it removed."
         >
             <LegalSection title="Introduction">
@@ -98,6 +98,7 @@ function Privacy() {
                     <li><strong>Google Analytics:</strong> For understanding visitor behavior and improving content</li>
                     <li><strong>Essential Cookies:</strong> For website functionality (e.g., remembering preferences)</li>
                 </ul>
+                <p>Signing in is optional. On the home page, Google&apos;s sign-in prompt may load if you are signed out; Google then sees that your browser visited this site, and I receive nothing unless you choose an account. While you sign in, a cookie that lasts 10 minutes ties the request to your browser. A session cookie then keeps you signed in for up to 7 days, or until you log out. Neither is readable by page scripts. If you close the prompt or log out, your browser remembers to hold it back for a while.</p>
                 <p>You can disable cookies through your browser settings, but some features may not work properly.</p>
             </LegalSection>
 
@@ -106,6 +107,7 @@ function Privacy() {
                 <ul>
                     <li><strong>Vercel:</strong> Website hosting (read their <Ext href="https://vercel.com/legal/privacy-policy" />)</li>
                     <li><strong>Google Analytics:</strong> Website analytics (read their <Ext href="https://policies.google.com/privacy" />)</li>
+                    <li><strong>Google Sign-In:</strong> Optional account sign-in. If you use it, your Google account ID, name, email, photo and language are stored (read their <Ext href="https://policies.google.com/privacy" />)</li>
                     <li><strong>MongoDB Atlas:</strong> Database storage (read their <Ext href="https://www.mongodb.com/legal/privacy-policy" />)</li>
                     <li><strong>Cloudinary:</strong> Secure image storage and delivery for AI image uploads (read their <Ext href="https://cloudinary.com/privacy" />)</li>
                     <li><strong>Groq:</strong> Generates answers for the site assistant (read their <Ext href="https://groq.com/privacy-policy/" />)</li>

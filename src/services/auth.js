@@ -68,6 +68,14 @@ const requestAuthApi = async (endpoint, { timeoutMs = AUTH_REQUEST_TIMEOUT_MS, .
 export const fetchCurrentSession = (options = {}) =>
     requestAuthApi('/api/auth/me', { method: 'GET', ...options })
 
+// Single-use and bound to this browser by an HttpOnly cookie (D-190).
+export const fetchGoogleNonce = (options = {}) =>
+    requestAuthApi('/api/auth/google/nonce', {
+        method: 'POST',
+        body: JSON.stringify({}),
+        ...options,
+    })
+
 export const signInWithGoogleCredential = ({ credential, selectBy = '', loginEventId = '' }, options = {}) =>
     requestAuthApi('/api/auth/google', {
         method: 'POST',

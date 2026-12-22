@@ -6,6 +6,7 @@
 
 const User = require("../models/User");
 const { logger } = require("../utils/logger");
+const sessionRevocation = require("../services/auth/sessionRevocationService");
 const { PROFILE_SELECT, serializeUser } = require("../services/auth/userProfileService");
 const {
   AUTH_COOKIE_NAME,
@@ -90,9 +91,12 @@ const attachUserFromToken = async (req, res, options = {}) => {
 
   try {
     const payload = verifySessionToken(token);
-    const user = await User.findById(payload.uid).select(PROFILE_SELECT);
+    const [user, revoked] = await Promise.all([
+      User.findById(payload.uid).select(PROFILE_SELECT),
+      sessionRevocation.isSessionRevoked(payload.jti),
+    ]);
 
-    if (!user) {
+    if (!user || revoked) {
       return handleMissingUser(req, res, required);
     }
 

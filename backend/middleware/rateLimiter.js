@@ -101,6 +101,8 @@ const defaultLimiter = new RateLimiter(60 * 1000, 30);
 const contactLimiter = new RateLimiter(60 * 1000, 10);
 const generalLimiter = new RateLimiter(60 * 1000, 100);
 const authLimiter = new RateLimiter(60 * 1000, 15);
+// Separate from authLimiter, so a refreshed nonce never uses up a sign-in attempt.
+const authNonceLimiter = new RateLimiter(60 * 1000, 20);
 const blogSupportLimiter = new RateLimiter(60 * 1000, 20);
 const paymentOrderLimiter = new RateLimiter(60 * 1000, 8);
 const paymentVerificationLimiter = new RateLimiter(60 * 1000, 20);
@@ -117,6 +119,7 @@ module.exports = {
   contactRateLimiter: contactLimiter.middleware(),
   generalRateLimiter: generalLimiter.middleware(),
   authRateLimiter: authLimiter.middleware(),
+  authNonceRateLimiter: authNonceLimiter.middleware(),
   blogSupportRateLimiter: blogSupportLimiter.middleware(),
   paymentOrderRateLimiter: paymentOrderLimiter.middleware(),
   paymentVerificationRateLimiter: paymentVerificationLimiter.middleware(),

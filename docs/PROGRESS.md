@@ -3,6 +3,12 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Google One Tap and sign-in hardening (2026-12-22, D-190): on `main`, uncommitted, awaiting the owner's review
+
+- One Tap on Home behind `GOOGLE_ONE_TAP_ENABLED` (off), single-use nonces, session revocation at logout, JSON-only auth routes, and verifying, success and error states in the sign-in dialog. New tests: `backend/tests/google-one-tap.test.js`, `npm run test:auth`.
+- Checked in the desktop app's browser at desktop and 375px, on a production build with the production CSP and an in-memory backend. Google's real script and button loaded; the credential came from a stand-in. Not checked: a real Google account choosing One Tap, Safari, Firefox, a phone.
+- Site is dark-only (D-028), so there is no light variant of the dialog.
+
 ## Field and button alignment (2026-12-22, D-189): on `main`, uncommitted, awaiting the owner's review
 
 - Blog's Subscribe button now matches its field's height, and the hero strip's email is level with its neighbours. Controls in shared rows were measured on the main public pages at 1440, 768 and 375px. The signed-in views (profile editor, activity) were not measured.

@@ -12,10 +12,14 @@ import {
 } from '../services/auth'
 import { disableGoogleAutoSelect } from '../services/googleIdentity'
 import { trackEvent } from '../utils/analytics'
+import { pauseOneTapAfterLogout, resetOneTapDismissals } from '../lib/oneTapPolicy'
+import { friendlyAuthError } from '../components/auth/authErrors'
 import { hasSessionHint, setSessionHint } from '../utils/sessionHint'
 
 const BACKGROUND_TIMEOUT_MS = 3500
 const BACKGROUND_RETRY_MS = 8000
+const SUCCESS_HOLD_MS = 900 // long enough to read the confirmation in the dialog
+const ONE_TAP_TOAST = { id: 'google-one-tap' }
 
 const AuthContext = createContext(null)
 
@@ -29,7 +33,10 @@ export function AuthProvider({ children }) {
     })
     const [authDialogError, setAuthDialogError] = useState('')
     const [isAuthenticating, setIsAuthenticating] = useState(false)
+    const [authSuccessMessage, setAuthSuccessMessage] = useState('')
+    const [authAttempt, setAuthAttempt] = useState(0)
     const activeRequestControllerRef = useRef(null)
+    const dialogOpenRef = useRef(false)
     const authenticationInFlightRef = useRef(false)
     const onAuthSuccessRef = useRef(null)
 
@@ -79,6 +86,24 @@ export function AuthProvider({ children }) {
             }
         }
     }, [replaceActiveRequestController])
+
+    // One Tap may only start once the server has said nobody is signed in. A
+    // timeout or an error is not that answer.
+    const confirmSignedOut = useCallback(async () => {
+        if (user || authenticationInFlightRef.current || activeRequestControllerRef.current) return false
+        try {
+            const data = await fetchCurrentSession()
+            if (authenticationInFlightRef.current) return false
+            if (data.user) {
+                setUser(data.user)
+                setSessionHint(true)
+            }
+            setSessionResolved(true)
+            return !data.user
+        } catch {
+            return false
+        }
+    }, [user])
 
     // One shared foreground check for gated pages and the auth dialog.
     const ensureSession = useCallback(() => {
@@ -149,9 +174,12 @@ export function AuthProvider({ children }) {
         }
     }, [replaceActiveRequestController])
 
+    useEffect(() => { dialogOpenRef.current = authDialog.isOpen }, [authDialog.isOpen])
+
     const closeAuthDialog = useCallback(() => {
         setAuthDialog((current) => ({ ...current, isOpen: false }))
         setAuthDialogError('')
+        setAuthSuccessMessage('')
         onAuthSuccessRef.current = null
     }, [])
 
@@ -189,15 +217,21 @@ export function AuthProvider({ children }) {
     const handleGoogleCredential = useCallback(async (response) => {
         if (authenticationInFlightRef.current) return
 
+        const showError = (message) => {
+            if (dialogOpenRef.current) setAuthDialogError(message)
+            else toast.error(friendlyAuthError(message), ONE_TAP_TOAST)
+        }
+
         const credential = String(response?.credential || '').trim()
         if (!credential) {
-            setAuthDialogError('Google did not return a valid credential. Please try again.')
+            showError('Google did not return a valid credential. Please try again.')
             return
         }
 
         authenticationInFlightRef.current = true
         setIsAuthenticating(true)
         setAuthDialogError('')
+        if (!dialogOpenRef.current) toast.loading('Signing you in…', ONE_TAP_TOAST)
 
         try {
             const result = await signIn({
@@ -205,15 +239,29 @@ export function AuthProvider({ children }) {
                 selectBy: String(response?.select_by || '').trim(),
                 loginEventId: globalThis.crypto?.randomUUID?.() || '',
             })
-            if (!result?.user) return
+            if (!result?.user) {
+                toast.dismiss(ONE_TAP_TOAST.id)
+                return
+            }
 
+            resetOneTapDismissals()
             const successCallback = onAuthSuccessRef.current
-            closeAuthDialog()
-            toast.success(result.authMessage?.text || 'Signed in with Google')
+            const message = result.authMessage?.text || 'Signed in with Google'
+            if (dialogOpenRef.current) {
+                toast.dismiss(ONE_TAP_TOAST.id)
+                setAuthSuccessMessage(message)
+                await new Promise((resolve) => { setTimeout(resolve, SUCCESS_HOLD_MS) })
+                closeAuthDialog()
+            } else {
+                toast.success(message, ONE_TAP_TOAST)
+            }
             Promise.resolve(successCallback?.(result.user)).catch(() => undefined)
         } catch (error) {
-            if (error?.name !== 'AbortError') {
-                setAuthDialogError(error?.message || 'Unable to complete Google Sign-In.')
+            setAuthAttempt((current) => current + 1)
+            if (error?.name === 'AbortError') toast.dismiss(ONE_TAP_TOAST.id)
+            else {
+                if (dialogOpenRef.current) toast.dismiss(ONE_TAP_TOAST.id)
+                showError(error?.message || 'Unable to complete Google Sign-In.')
             }
         } finally {
             authenticationInFlightRef.current = false
@@ -229,6 +277,7 @@ export function AuthProvider({ children }) {
         setSessionResolved(true)
         closeAuthDialog()
         disableGoogleAutoSelect()
+        pauseOneTapAfterLogout()
 
         try {
             await logoutSession({ signal: controller.signal })
@@ -298,6 +347,10 @@ export function AuthProvider({ children }) {
             user,
             isLoading,
             isAuthenticated: Boolean(user),
+            isAuthenticating,
+            isAuthDialogOpen: authDialog.isOpen,
+            confirmSignedOut,
+            handleGoogleCredential,
             sessionResolved,
             ensureSession,
             openAuthDialog,
@@ -312,6 +365,10 @@ export function AuthProvider({ children }) {
         [
             user,
             isLoading,
+            isAuthenticating,
+            authDialog.isOpen,
+            confirmSignedOut,
+            handleGoogleCredential,
             sessionResolved,
             ensureSession,
             openAuthDialog,
@@ -329,6 +386,8 @@ export function AuthProvider({ children }) {
         <AuthContext.Provider value={value}>
             {children}
             <GoogleAuthDialog
+                attemptKey={authAttempt}
+                successMessage={authSuccessMessage}
                 error={authDialogError}
                 isAuthenticating={isAuthenticating}
                 isOpen={authDialog.isOpen}

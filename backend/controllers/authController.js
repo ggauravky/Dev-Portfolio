@@ -5,7 +5,6 @@
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
 const { createHash, randomUUID } = require("node:crypto");
-const { OAuth2Client } = require("google-auth-library");
 const User = require("../models/User");
 const { logger } = require("../utils/logger");
 const {
@@ -14,6 +13,7 @@ const {
   sendWelcomeEmail,
   sendWelcomeBackEmail,
 } = require("../utils/email");
+const { toBoolean } = require("../config/env");
 const { scheduleBackgroundTask, waitForBackgroundTasks } = require("../utils/backgroundTasks");
 const { recordActivityEvent } = require("../services/activityService");
 const {
@@ -26,14 +26,19 @@ const {
   reconcileGoogleAccount,
 } = require("../services/auth/googleAccountService");
 const {
+  AuthNonceError,
+  clearBindingCookie,
+  consumeNonce,
+  issueNonce,
+} = require("../services/auth/authNonceService");
+const { verifyGoogleCredential } = require("../services/auth/googleTokenService");
+const { revokeSessionToken } = require("../services/auth/sessionRevocationService");
+const {
   AUTH_COOKIE_NAME,
   issueSessionToken,
   getSessionCookieOptions,
   getClearCookieOptions,
 } = require("../utils/authSession");
-
-let googleClient = null;
-let googleClientIdForClient = "";
 
 const getGoogleClientId = () => String(process.env.GOOGLE_CLIENT_ID || "").trim();
 
@@ -48,28 +53,16 @@ const requireGoogleClientId = () => {
   return clientId;
 };
 
-const getGoogleClient = (clientId) => {
-  if (!googleClient || googleClientIdForClient !== clientId) {
-    googleClient = new OAuth2Client(clientId);
-    googleClientIdForClient = clientId;
-  }
-  return googleClient;
-};
-
 const defaultDependencies = {
+  consumeNonce,
+  revokeSessionToken,
   claimLoginEmailEvent: (input) => claimLoginEmailEvent(input),
   markLifecycleEmailSent: (input) => markLifecycleEmailSent(input),
   reconcileGoogleAccount,
   recordActivityEvent,
   sendWelcomeBackEmail,
   sendWelcomeEmail,
-  verifyGoogleCredential: async (credential, clientId) => {
-    const ticket = await getGoogleClient(clientId).verifyIdToken({
-      idToken: credential,
-      audience: clientId,
-    });
-    return ticket.getPayload();
-  },
+  verifyGoogleCredential,
 };
 
 let authDependencies = { ...defaultDependencies };
@@ -330,6 +323,10 @@ const getFailureResponse = (error) => {
     return { status: error.status, message: error.message };
   }
 
+  if (error instanceof AuthNonceError) {
+    return { status: error.status, message: error.message, code: error.code };
+  }
+
   return { status: 401, message: "Google sign-in failed. Please try again" };
 };
 
@@ -341,8 +338,25 @@ exports.getPublicAuthConfig = async (req, res) => {
     data: {
       googleClientId,
       googleAuthEnabled: Boolean(googleClientId),
+      googleOneTapEnabled:
+        Boolean(googleClientId) && toBoolean(process.env.GOOGLE_ONE_TAP_ENABLED, false),
     },
   });
+};
+
+exports.createGoogleNonce = (req, res) => {
+  res.set("Cache-Control", "no-store");
+  try {
+    requireGoogleClientId();
+    return res.status(200).json({
+      success: true,
+      message: "Sign-in request created",
+      data: issueNonce(req, res),
+    });
+  } catch (error) {
+    const failure = getFailureResponse(error);
+    return res.status(failure.status).json({ success: false, message: failure.message });
+  }
 };
 
 exports.googleSignIn = async (req, res) => {
@@ -359,11 +373,22 @@ exports.googleSignIn = async (req, res) => {
 
     const clientId = requireGoogleClientId();
     const googlePayload = await authDependencies.verifyGoogleCredential(credential, clientId);
+    await authDependencies.consumeNonce(req, googlePayload?.nonce);
     const { user, isNewUser } = await authDependencies.reconcileGoogleAccount(googlePayload);
     const sessionToken = issueSessionToken({ uid: String(user._id) });
     const loginEventId = buildLoginEventId(credential, req.body?.loginEventId);
     const selectBy = normalizeText(req.body?.selectBy, 40);
 
+    // Always a new session: an ID the browser already held is never carried over.
+    const previousToken = req.cookies?.[AUTH_COOKIE_NAME];
+    if (previousToken) {
+      authDependencies.revokeSessionToken(previousToken).catch((error) => {
+        reqLogger.warn({ category: error?.name || "SESSION_REVOKE_FAILED" }, "Previous session was not revoked");
+      });
+    }
+
+    res.set("Cache-Control", "no-store");
+    clearBindingCookie(res);
     res.cookie(AUTH_COOKIE_NAME, sessionToken, getSessionCookieOptions());
     const response = res.status(200).json({
       success: true,
@@ -400,6 +425,7 @@ exports.googleSignIn = async (req, res) => {
     return res.status(failure.status).json({
       success: false,
       message: failure.message,
+      ...(failure.code ? { code: failure.code } : {}),
     });
   }
 };
@@ -451,7 +477,7 @@ exports.updateProfile = async (req, res) => {
   const user = await User.findByIdAndUpdate(
     req.authUser.id,
     { $set: profileUpdate },
-    { new: true, runValidators: true, fields: PROFILE_SELECT }
+    { returnDocument: "after", runValidators: true, fields: PROFILE_SELECT }
   );
 
   if (!user) {
@@ -468,6 +494,13 @@ exports.updateProfile = async (req, res) => {
 exports.logout = async (req, res) => {
   const reqLogger = req.log || logger;
   const authenticatedUser = req.authUser;
+
+  try {
+    await authDependencies.revokeSessionToken(req.cookies?.[AUTH_COOKIE_NAME]);
+  } catch (error) {
+    // The browser is still signed out; only a copied cookie would outlive this.
+    reqLogger.warn({ category: error?.name || "SESSION_REVOKE_FAILED" }, "Session was not revoked at logout");
+  }
 
   res.clearCookie(AUTH_COOKIE_NAME, getClearCookieOptions());
   res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");

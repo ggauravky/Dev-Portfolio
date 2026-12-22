@@ -48,7 +48,7 @@ exports.uploadProfileAvatar = async (req, res) => {
   const updatedUser = await User.findByIdAndUpdate(
     currentUser._id,
     { $set: { avatarUrl: uploaded.url, avatarPublicId: uploaded.publicId } },
-    { new: true, runValidators: true, fields: PROFILE_SELECT }
+    { returnDocument: "after", runValidators: true, fields: PROFILE_SELECT }
   );
 
   if (!updatedUser) {

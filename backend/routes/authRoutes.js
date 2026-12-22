@@ -6,6 +6,7 @@
 
 const express = require("express");
 const {
+  createGoogleNonce,
   getPublicAuthConfig,
   googleSignIn,
   getCurrentSession,
@@ -17,8 +18,9 @@ const {
   deleteProfileAvatar,
   uploadProfileAvatar,
 } = require("../controllers/profileController");
-const { authRateLimiter, avatarUploadRateLimiter } = require("../middleware/rateLimiter");
+const { authNonceRateLimiter, authRateLimiter, avatarUploadRateLimiter } = require("../middleware/rateLimiter");
 const { handleAvatarUpload } = require("../middleware/avatarUpload");
+const { requireJson } = require("../middleware/requireJson");
 const { attachOptionalUser, requireAuth } = require("../middleware/auth");
 const { requireTrustedOrigin } = require("../config/trustedOrigins");
 const {
@@ -31,10 +33,12 @@ const { asyncHandler } = require("../utils/asyncHandler");
 const router = express.Router();
 
 router.get("/config", authRateLimiter, getPublicAuthConfig);
+router.post("/google/nonce", authNonceRateLimiter, requireTrustedOrigin, requireJson(), createGoogleNonce);
 router.post(
   "/google",
   authRateLimiter,
   requireTrustedOrigin,
+  requireJson(),
   googleSignInValidationRules,
   validate,
   googleSignIn
@@ -45,6 +49,7 @@ router.patch(
   "/profile",
   authRateLimiter,
   requireTrustedOrigin,
+  requireJson(),
   requireAuth,
   authProfileUpdateValidationRules,
   validate,
@@ -65,6 +70,6 @@ router.delete(
   avatarUploadRateLimiter,
   asyncHandler(deleteProfileAvatar)
 );
-router.post("/logout", authRateLimiter, requireTrustedOrigin, attachOptionalUser, logout);
+router.post("/logout", authRateLimiter, requireTrustedOrigin, requireJson(), attachOptionalUser, logout);
 
 module.exports = router;

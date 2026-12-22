@@ -1,9 +1,11 @@
 const GOOGLE_IDENTITY_SCRIPT_URL = 'https://accounts.google.com/gsi/client'
 const SCRIPT_SELECTOR = `script[src="${GOOGLE_IDENTITY_SCRIPT_URL}"]`
 const SCRIPT_TIMEOUT_MS = 12000
+const NONCE_REFRESH_MARGIN_MS = 60 * 1000
 
 let googleScriptPromise = null
-let initializedClientId = ''
+let attempt = null // { clientId, refreshAt } of the nonce the Google client holds
+let attemptPromise = null
 let activeCredentialHandler = null
 
 const getGoogleIdentityApi = () => globalThis.window?.google?.accounts?.id || null
@@ -86,26 +88,69 @@ export const loadGoogleIdentity = ({ retry = false } = {}) => {
     return googleScriptPromise
 }
 
-export const initializeGoogleIdentity = async ({ clientId, onCredential, retry = false }) => {
+/**
+ * Makes the shared Google client ready for one sign-in attempt. The button and
+ * One Tap use the same client, so they also share its nonce: Google keeps only
+ * the last initialize() call. The nonce works once and for a few minutes, so a
+ * used or nearly expired one is replaced here.
+ */
+export const initializeGoogleIdentity = async ({ clientId, getNonce, onCredential, retry = false }) => {
     const normalizedClientId = String(clientId || '').trim()
     if (!normalizedClientId) throw new Error('Google Sign-In is not configured.')
 
-    activeCredentialHandler = onCredential
     const api = await loadGoogleIdentity({ retry })
 
-    if (initializedClientId !== normalizedClientId) {
-        api.initialize({
-            client_id: normalizedClientId,
-            callback: (response) => activeCredentialHandler?.(response),
-            auto_select: false,
-            button_auto_select: false,
-            use_fedcm_for_button: true,
-            ux_mode: 'popup',
-        })
-        initializedClientId = normalizedClientId
+    if (!attempt || attempt.clientId !== normalizedClientId || attempt.refreshAt <= Date.now()) {
+        attemptPromise ||= getNonce()
+            .then(({ nonce, expiresInSeconds }) => {
+                if (!nonce) throw new Error('Unable to start Google Sign-In.')
+                api.initialize({
+                    client_id: normalizedClientId,
+                    callback: (response) => {
+                        attempt = null // The nonce is spent, whatever the server answers.
+                        activeCredentialHandler?.(response)
+                    },
+                    nonce,
+                    // Never sign anyone in without a click, on either surface.
+                    auto_select: false,
+                    button_auto_select: false,
+                    use_fedcm_for_button: true,
+                    itp_support: true,
+                    ux_mode: 'popup',
+                })
+                attempt = {
+                    clientId: normalizedClientId,
+                    refreshAt: Date.now() + Number(expiresInSeconds) * 1000 - NONCE_REFRESH_MARGIN_MS,
+                }
+            })
+            .finally(() => { attemptPromise = null })
+        await attemptPromise
     }
 
-    return api
+    activeCredentialHandler = onCredential
+    return { api, refreshAt: attempt.refreshAt }
+}
+
+/**
+ * Shows Google's One Tap prompt. Under FedCM the browser reports only skipped
+ * and dismissed moments, so those are the only ones read. `onDismiss` runs when
+ * the prompt went away without a credential and we didn't cancel it.
+ */
+export const promptGoogleOneTap = ({ api, onDismiss }) => {
+    let settled = false
+    api.prompt((notification) => {
+        if (settled) return
+        const dismissed = notification?.isDismissedMoment?.()
+        if (!dismissed && !notification?.isSkippedMoment?.()) return
+        settled = true
+        // Dismissed moments are a returned credential or a cancel, not a refusal.
+        if (!dismissed) onDismiss?.()
+    })
+    return () => {
+        if (settled) return
+        settled = true
+        api.cancel()
+    }
 }
 
 export const renderGoogleSignInButton = ({ api, container, width }) => {
@@ -131,6 +176,7 @@ export const clearGoogleCredentialHandler = (handler) => {
 
 export const _resetGoogleIdentityForTests = () => {
     googleScriptPromise = null
-    initializedClientId = ''
+    attempt = null
+    attemptPromise = null
     activeCredentialHandler = null
 }

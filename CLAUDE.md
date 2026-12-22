@@ -7,6 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Frontend (repo root, ESM):
 - `npm run dev` - Vite dev server on :5173
 - `npm run build` - generates image variants and `public/sitemap.xml`, runs `vite build`, then the CSP-hash check and `scripts/seo-check.mjs` (per-URL head/JSON-LD/share-image check; `npm run check:seo` alone). This is the only CI gate (`.github/workflows/ci.yml`, Node 22).
+- `npm run test:auth` - Google sign-in client: nonce handling, One Tap moments and prompt pauses
 - `npm run test:blog` - `node --test scripts/blog-data.test.mjs`
 - `npm run test:seo:rendered` - after a build: headless-Chrome check of every sitemap URL after JS (head kept, one h1, internal links resolve). Needs local Chrome (`CHROME_PATH`).
 - `npm run check:seo:live` - after deployment: read-only GET checks of the production sitemap, raw HTML, same-origin links and static assets, with representative Googlebot user-agent probes. Run with `-- --expect-local` to also require the deployed sitemap to match the current source registry. Runs separately from the offline build.
@@ -32,7 +33,7 @@ There are three deployables:
 
 The full payment and auth design is in `docs/ARCHITECTURE.md`. These invariants matter when editing:
 - **Payments:** the price always comes from `backend/data/servicePricing.json`, and amounts sent by the browser are ignored. The checkout callback is not proof of payment. `/api/payment/verify` and the Razorpay webhook (raw-body signature check, idempotent on `x-razorpay-event-id`) both go through the single finalizer in `services/payment/paymentFinalizationService.js`. A failed email must never change the paid state.
-- **Auth:** the Google ID token is verified server-side and users are matched on Google `sub` (`User.googleId`). The session is a backend-issued JWT in the HttpOnly cookie `portfolio_session`, so frontend JS never sees it. State-changing auth routes require an exact trusted `Origin` (`config/trustedOrigins.js`, `AUTH_ALLOWED_ORIGINS`), and wildcard origins are rejected on purpose. The frontend fetches the Google client ID from `GET /api/auth/config`, so there is no `VITE_GOOGLE_CLIENT_ID`.
+- **Auth:** the Google ID token is verified server-side and users are matched on Google `sub` (`User.googleId`). The session is a backend-issued JWT in the HttpOnly cookie `portfolio_session`, so frontend JS never sees it. State-changing auth routes require an exact trusted `Origin` (`config/trustedOrigins.js`, `AUTH_ALLOWED_ORIGINS`), and wildcard origins are rejected on purpose. The frontend fetches the Google client ID from `GET /api/auth/config`, so there is no `VITE_GOOGLE_CLIENT_ID`. Every Google credential must carry a single-use nonce from `POST /api/auth/google/nonce` (D-190), and logout revokes the session's `jti`; both live in the `SpentAuthToken` collection. One Tap is behind `GOOGLE_ONE_TAP_ENABLED` on the backend.
 - Secrets never go in `VITE_*` variables. Env vars are documented in `docs/DEPLOYMENT.md` and `backend/.env.example`.
 
 ## Content and data

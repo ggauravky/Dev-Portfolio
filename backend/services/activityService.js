@@ -43,7 +43,7 @@ const recordActivityEvent = async (input = {}) => {
         },
       },
       {
-        new: true,
+        returnDocument: "after",
         upsert: true,
       }
     );
