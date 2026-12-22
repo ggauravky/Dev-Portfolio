@@ -5,21 +5,34 @@
 @keyframes auth-fade { from { opacity: 0; } }
 @keyframes auth-in { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
 
-/* Always present, so "Verifying" and the result never move the text below. */
-.auth-status {
+/* The button slot and the status line keep their size in every state (D-198). */
+.auth-stage {
+  display: grid;
+  width: 100%;
+  min-height: 44px;
+}
+.auth-stage:focus { outline: none; }
+.auth-stage > * { grid-area: 1 / 1; min-width: 0; }
+.auth-stage__google {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 24px;
-  margin-top: 16px;
+  overflow: hidden;
 }
-.auth-status__line {
-  display: inline-flex;
+.auth-stage__google.is-off { visibility: hidden; }
+.auth-stage__google.is-busy { opacity: 0.5; pointer-events: none; }
+.auth-stage__box {
+  display: flex;
   align-items: center;
   gap: 8px;
+  padding-inline: 16px 8px;
+  border: 1px solid rgb(var(--rule-control));
+  border-radius: var(--radius-control);
+  color: rgb(var(--paper));
+  font-size: var(--text-small);
   animation: auth-fade var(--dur-base) var(--ease-out) both;
 }
-.auth-status__spinner {
+.auth-stage__spinner {
   width: 14px;
   height: 14px;
   border: 1.5px solid rgb(var(--rule-control));
@@ -27,11 +40,24 @@
   border-radius: 50%; /* design-allow: spinner ring */
   animation: ui-spin calc(var(--dur-base) * 2.5) linear infinite;
 }
-
-.auth-error {
-  margin-top: 16px;
-  padding: 12px 16px;
-  border: 1px solid rgb(var(--danger));
-  color: rgb(var(--danger-text));
-  animation: auth-in var(--dur-base) var(--ease-out) both;
+.auth-stage__cancel {
+  min-height: 42px;
+  margin-left: auto;
+  padding-inline: 8px;
+  color: rgb(var(--muted));
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
+.auth-stage__cancel:hover { color: rgb(var(--paper)); }
+.auth-stage__retry { width: 100%; }
+
+.auth-status {
+  min-height: 3em; /* two lines */
+  margin-top: 16px;
+  color: rgb(var(--muted));
+  line-height: 1.5;
+}
+.auth-status[data-tone='ok'] { color: rgb(var(--paper)); }
+.auth-status[data-tone='error'] { color: rgb(var(--danger-text)); }
+.auth-status span { display: block; animation: auth-fade var(--dur-base) var(--ease-out) both; }
+@media (max-width: 479px) { .auth-status { min-height: 4.5em; } }

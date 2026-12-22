@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import useSEO from '../hooks/useSEO'
@@ -7,11 +7,13 @@ import useAuth from '../hooks/useAuth'
 import { getServiceBySlug, servicesData } from '../data/servicesData'
 import {
     createPaymentOrder,
+    loadRazorpaySdk,
     openRazorpayCheckout,
     recordPaymentFailure,
     verifyPayment,
 } from '../services/payment'
 import { trackEvent } from '../utils/analytics'
+import { CheckoutMessage, CheckoutWait, PENDING_MESSAGE } from '../components/support/CheckoutStatus'
 import PageHead from '../components/page/PageHead'
 import PageSection from '../components/page/PageSection'
 import { Button, Input, Textarea, TextLink } from '../components/ui'
@@ -54,7 +56,9 @@ function BookNow() {
         preferredTime: '10:00',
         projectBrief: '',
     })
-    const [isSubmitting, setIsSubmitting] = useState(false)
+    const [stage, setStage] = useState('') // '' | starting | paying | confirming
+    const isSubmitting = stage !== ''
+    const startRef = useRef(null)
     const [paymentMessage, setPaymentMessage] = useState('')
 
     const currentService = useMemo(
@@ -89,17 +93,20 @@ function BookNow() {
 
     const startCheckout = async (authenticatedUser = user) => {
         if (isSubmitting) return
-        setIsSubmitting(true)
+        const start = new AbortController()
+        startRef.current = start
+        setStage('starting')
         setPaymentMessage('')
         let transactionId = ''
         try {
-            const refreshedUser = await refreshSession()
+            const refreshedUser = await refreshSession({ timeoutMs: 12000 })
+            start.signal.throwIfAborted()
             if (!refreshedUser?.email && !authenticatedUser?.email) {
                 throw new Error('Please sign in again before checkout')
             }
             const name = form.name.trim()
             const order = await openCheckoutOrder('booking', (checkoutKey) =>
-                createPaymentOrder({ ...form, name, checkoutKey }))
+                createPaymentOrder({ ...form, name, checkoutKey }, { signal: start.signal }))
             transactionId = order.transactionId
             void trackEvent('checkout_started', {
                 transaction_id: transactionId,
@@ -107,6 +114,10 @@ function BookNow() {
                 amount: order.amount,
             })
 
+            await loadRazorpaySdk()
+            // Cancelled, or the visitor went to another page while waiting.
+            start.signal.throwIfAborted()
+            setStage('paying')
             const checkout = await openRazorpayCheckout({ order })
             if (checkout.type === 'dismissed') {
                 setPaymentMessage('Checkout closed. Your booking is not confirmed and no receipt was created.')
@@ -120,9 +131,10 @@ function BookNow() {
                 throw new Error('Payment could not be completed. You have not been charged for a successful booking.')
             }
 
+            setStage('confirming')
             const verified = await verifyPayment({ transactionId, ...checkout.response })
             if (verified.status !== 'paid') {
-                setPaymentMessage('Payment is still being confirmed. Please check My Activity shortly.')
+                setPaymentMessage(PENDING_MESSAGE)
                 return
             }
 
@@ -131,6 +143,10 @@ function BookNow() {
             toast.success('Payment verified and booking confirmed')
             navigate(`/payment-success/${encodeURIComponent(transactionId)}`)
         } catch (error) {
+            if (start.signal.aborted) {
+                setPaymentMessage('Checkout cancelled. Nothing was charged.')
+                return
+            }
             const paidId = error?.code === 'CHECKOUT_ALREADY_PAID' ? error.payload?.transactionId : ''
             if (paidId) {
                 toast.success(error.message)
@@ -141,9 +157,12 @@ function BookNow() {
             setPaymentMessage(message)
             toast.error(message)
         } finally {
-            setIsSubmitting(false)
+            setStage('')
         }
     }
+
+    // Leaving the page stops a checkout that has not opened yet.
+    useEffect(() => () => startRef.current?.abort(), [])
 
     const handleSubmit = async (event) => {
         event?.preventDefault()
@@ -160,13 +179,11 @@ function BookNow() {
         await startCheckout(user)
     }
 
-    const checkoutLabel = isLoading
-        ? 'Checking Sign-In...'
-        : !isAuthenticated
-            ? 'Sign In to Continue'
-            : isSubmitting
-                ? 'Starting Secure Checkout...'
-                : `Pay ${currentService.checkoutLabel}`
+    let checkoutLabel = `Pay ${currentService.checkoutLabel}`
+    if (stage === 'confirming') checkoutLabel = 'Confirming Payment...'
+    else if (isSubmitting) checkoutLabel = 'Starting Secure Checkout...'
+    else if (isLoading) checkoutLabel = 'Checking Sign-In...'
+    else if (!isAuthenticated) checkoutLabel = 'Sign In to Continue'
 
     return (
         <main className="pg checkout">
@@ -184,7 +201,7 @@ function BookNow() {
                     <p className="ck-price__note">Final amount is validated by the server</p>
                 </div>
 
-                {paymentMessage ? <p className="ck-message" role="status">{paymentMessage}</p> : null}
+                <CheckoutMessage message={paymentMessage} />
 
                 <form onSubmit={handleSubmit} className="ck-form">
                     <div className="ck-pair">
@@ -214,6 +231,7 @@ function BookNow() {
                             {checkoutLabel}
                         </Button>
                     </div>
+                    <CheckoutWait stage={stage} onCancel={() => startRef.current?.abort()} />
                 </form>
             </PageSection>
 

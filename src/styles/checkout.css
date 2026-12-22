@@ -103,6 +103,15 @@
 
 .ck-break { overflow-wrap: anywhere; }
 
+.ck-wait {
+  min-height: 1.5em;
+  color: rgb(var(--muted));
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+.ck-wait p { max-width: 62ch; margin: 0; }
+.ck-wait .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+
 .ck-loading {
   min-height: 60vh;
 }

@@ -3,6 +3,7 @@ import PropTypes from 'prop-types'
 import { X } from 'lucide-react'
 import toast from 'react-hot-toast'
 import useAuth from '../../hooks/useAuth'
+import { useSlow } from '../../hooks/useConnection'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { Button, Input, Textarea } from '../ui'
 // Page-only CSS ships with this chunk, not the global stylesheet (D-128).
@@ -35,34 +36,42 @@ export default function ProfileEditorDialog({ isOpen, onClose, openerRef }) {
     const [error, setError] = useState('')
     const [isSaving, setIsSaving] = useState(false)
     const [isRemovingAvatar, setIsRemovingAvatar] = useState(false)
+    const slow = useSlow(isSaving || isRemovingAvatar)
 
+    // Filled once per opening. It used to follow `user` and `isSaving` too, so
+    // pressing Save put the old values back and wiped the error (D-198).
+    const userRef = useRef(user)
+    userRef.current = user
     useEffect(() => {
-        if (!isOpen) return
+        if (!isOpen) return undefined
+        const current = userRef.current
         setForm({
-            displayName: user?.displayName || user?.name || '',
-            bio: user?.bio || '',
-            location: user?.location || '',
-            website: user?.website || '',
-            offersOptIn: Boolean(user?.offersOptIn),
+            displayName: current?.displayName || current?.name || '',
+            bio: current?.bio || '',
+            location: current?.location || '',
+            website: current?.website || '',
+            offersOptIn: Boolean(current?.offersOptIn),
         })
         setAvatarFile(null)
         setPreviewUrl('')
         setError('')
         const focusTimer = window.setTimeout(() => firstInputRef.current?.focus(), 40)
-        const handleKeyDown = (event) => {
-            if (event.key === 'Escape' && !isSaving) onClose()
-        }
-        document.addEventListener('keydown', handleKeyDown)
         const previousOverflow = document.body.style.overflow
         document.body.style.overflow = 'hidden'
 
         return () => {
             window.clearTimeout(focusTimer)
-            document.removeEventListener('keydown', handleKeyDown)
             document.body.style.overflow = previousOverflow
             openerRef?.current?.focus()
         }
-    }, [isOpen, isSaving, onClose, openerRef, user])
+    }, [isOpen, openerRef])
+
+    useEffect(() => {
+        if (!isOpen || isSaving) return undefined
+        const handleKeyDown = (event) => { if (event.key === 'Escape') onClose() }
+        document.addEventListener('keydown', handleKeyDown)
+        return () => document.removeEventListener('keydown', handleKeyDown)
+    }, [isOpen, isSaving, onClose])
 
     useEffect(() => {
         if (!avatarFile) {
@@ -214,6 +223,7 @@ export default function ProfileEditorDialog({ isOpen, onClose, openerRef }) {
                     </div>
 
                     {error ? <p role="alert" className="rounded-control border border-red-400/40 px-4 py-2 text-small text-red-300">{error}</p> : null}
+                    <p role="status" className="min-h-6 text-small text-muted">{slow ? 'Still saving. The server may be waking up, which can take up to a minute.' : ''}</p>
 
                     <div className="flex flex-col-reverse gap-2 border-t border-rule pt-6 sm:flex-row sm:justify-end">
                         <Button variant="secondary" onClick={onClose} disabled={isSaving}>Cancel</Button>

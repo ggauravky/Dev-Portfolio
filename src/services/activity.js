@@ -1,23 +1,5 @@
 import { API_BASE as API_URL } from './apiBase'
-
-const assertResponse = async (response) => {
-    let data = null
-
-    try {
-        data = await response.json()
-    } catch {
-        data = null
-    }
-
-    if (!response.ok || !data?.success) {
-        const error = new Error(data?.message || 'Activity request failed')
-        error.status = response.status
-        error.payload = data
-        throw error
-    }
-
-    return data
-}
+import { requestData } from '../lib/request'
 
 export const fetchMyActivityTimeline = async ({ cursor = '', limit = 100 } = {}) => {
     const query = new URLSearchParams()
@@ -35,11 +17,5 @@ export const fetchMyActivityTimeline = async ({ cursor = '', limit = 100 } = {})
         ? `${API_URL}/api/activity/my?${queryString}`
         : `${API_URL}/api/activity/my`
 
-    const response = await fetch(endpoint, {
-        method: 'GET',
-        credentials: 'include',
-    })
-
-    const data = await assertResponse(response)
-    return data.data
+    return requestData(endpoint, { credentials: 'include' })
 }

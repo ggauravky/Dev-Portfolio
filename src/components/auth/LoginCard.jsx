@@ -23,7 +23,7 @@ function GoogleMark() {
     )
 }
 
-function LoginCard({ view, offers, onOffersChange, onSignIn }) {
+function LoginCard({ view, offers, onOffersChange, onSignIn, onCancel }) {
     const { look, done, bad, title, text, button, note } = LOGIN_VIEWS[view]
     const locked = look === 'busy' || look === 'done'
 
@@ -69,8 +69,10 @@ function LoginCard({ view, offers, onOffersChange, onSignIn }) {
                     <input type="checkbox" checked={offers} disabled={locked} onChange={(event) => onOffersChange(event.target.checked)} />
                     <span>Email me offers. You can stop them any time in My{'\u00a0'}Activity.</span>
                 </label>
-                <p className="login-fine">
-                    I only use your name, email and photo. Read the <Link to="/privacy">privacy policy</Link>.
+                {/* A long wait swaps this line for a way out, in the same space. */}
+                <p className="login-fine" data-waiting={view === 'waking' || undefined}>
+                    {view === 'waking' ? <button type="button" onClick={onCancel}>Cancel and go back</button> : null}
+                    <span>I only use your name, email and photo. Read the <Link to="/privacy">privacy policy</Link>.</span>
                 </p>
             </div>
             <div className="login-sill" aria-hidden="true"><i /><i /></div>
@@ -83,6 +85,7 @@ LoginCard.propTypes = {
     offers: PropTypes.bool.isRequired,
     onOffersChange: PropTypes.func.isRequired,
     onSignIn: PropTypes.func.isRequired,
+    onCancel: PropTypes.func.isRequired,
 }
 
 export default LoginCard

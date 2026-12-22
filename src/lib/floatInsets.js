@@ -73,8 +73,14 @@ function flush() {
     frame = 0
     const band = bottomBand([...floats].map(([el, record]) => measure(el, record)))
     if (band === written) return
-    written = band
     const root = document.documentElement
+    // Usually the band is exactly what the CSS default already reserves
+    // (scroll-padding-bottom resolves it to px). Writing the same value on
+    // <html> would restyle every element for nothing (D-199).
+    const isDefault = written === null && band !== null
+        && Math.ceil(px(getComputedStyle(root).scrollPaddingBottom) ?? -1) === band
+    written = band
+    if (isDefault) return
     if (band === null) root.style.removeProperty(PROP)
     else root.style.setProperty(PROP, `${band}px`)
 }

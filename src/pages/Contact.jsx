@@ -26,6 +26,9 @@ import { Button, CopyEmail, Input, Textarea, TextLink } from '../components/ui'
 import { siteStatus } from '../data/siteStatus'
 import { validateEmail, validateRequired } from '../lib/validate'
 import { useFinePointer } from '../lib/motion'
+import { useSlow } from '../hooks/useConnection'
+import { warmBackend } from '../lib/backendWarmup'
+import { request } from '../lib/request'
 // Page-only CSS ships with this chunk, not the global stylesheet (D-128).
 import contactCss from './Contact.css?inline'
 import injectStyle from '../lib/injectStyle'
@@ -58,6 +61,17 @@ const INTENTS = [
     { value: 'Collaboration', subject: 'Collaboration idea' },
     { value: 'Just saying hi', subject: 'Just saying hi' },
 ]
+
+const SLOW_NOTE = 'Still sending. The server may be waking up, which can take up to a minute.'
+
+// What failed decides what the visitor should do next. A timeout is the one case
+// where the message may still have arrived, so it says so.
+const SEND_ERRORS = {
+    offline: 'You’re offline. Your message is still here, so you can send it once you’re back.',
+    network: 'Couldn’t reach the server. Your message is still here. Please try again, or use WhatsApp or email.',
+    timeout: 'The server took too long to answer, so your message may or may not have arrived. It’s still here if you want to send it again.',
+    server: 'The server isn’t responding right now. Your message is still here. Please try again in a minute, or use WhatsApp or email.',
+}
 const PREFILLS = new Set(INTENTS.map((intent) => intent.subject))
 
 const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '')
@@ -101,6 +115,7 @@ function ContactForm() {
     const [announcement, setAnnouncement] = useState('')
     const finePointer = useFinePointer()
     const sentTimer = useRef(0)
+    const slow = useSlow(status === 'sending')
 
     useEffect(() => () => window.clearTimeout(sentTimer.current), [])
 
@@ -166,44 +181,39 @@ function ContactForm() {
         setStatus('sending')
         setAnnouncement('Sending your message…')
         try {
-            const response = await fetch(`${API_URL}/api/contact`, {
+            await request(`${API_URL}/api/contact`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data),
             })
-            const body = await response.json().catch(() => ({}))
-            if (response.ok) {
-                const firstName = data.name.trim().split(/\s+/)[0]
-                const email = data.email.trim()
-                setThanks({ name: firstName, email })
-                setStatus('sent')
-                setData(EMPTY)
-                setErrors({})
-                setTouched({})
-                setIntent('')
-                setAnnouncement(`Message sent. Thanks, ${firstName}. I’ll reply to ${email}.`)
-                sentTimer.current = window.setTimeout(() => setStatus('idle'), SENT_MS)
+            const firstName = data.name.trim().split(/\s+/)[0]
+            const email = data.email.trim()
+            setThanks({ name: firstName, email })
+            setStatus('sent')
+            setData(EMPTY)
+            setErrors({})
+            setTouched({})
+            setIntent('')
+            setAnnouncement(`Message sent. Thanks, ${firstName}. I’ll reply to ${email}.`)
+            sentTimer.current = window.setTimeout(() => setStatus('idle'), SENT_MS)
+        } catch (error) {
+            // Never clear what was typed on failure.
+            const fieldErrors = error.payload?.errors
+            if (!fieldErrors?.length) {
+                fail(SEND_ERRORS[error.kind] || error.message)
                 return
             }
-            // Never clear what was typed on failure.
             setStatus('idle')
-            if (body.errors?.length) {
-                const mapped = Object.fromEntries(body.errors.map((e) => [e.field, e.message]))
-                setErrors(mapped)
-                setAttempt((n) => n + 1)
-                const first = Object.keys(RULES).find((k) => mapped[k])
-                if (first) {
-                    setAnnouncement(`${LABELS[first]}: ${mapped[first]}`)
-                    form.elements[first]?.focus()
-                } else {
-                    fail(body.errors[0].message || 'The message didn’t send. Please try again.')
-                }
+            const mapped = Object.fromEntries(fieldErrors.map((e) => [e.field, e.message]))
+            setErrors(mapped)
+            setAttempt((n) => n + 1)
+            const first = Object.keys(RULES).find((k) => mapped[k])
+            if (first) {
+                setAnnouncement(`${LABELS[first]}: ${mapped[first]}`)
+                form.elements[first]?.focus()
             } else {
-                fail(body.message || 'The message didn’t send. Please try again.')
+                fail(fieldErrors[0].message || 'The message didn’t send. Please try again.')
             }
-        } catch {
-            setStatus('idle')
-            fail('Couldn’t reach the server. Check your connection and try again.')
         }
     }
 
@@ -215,13 +225,17 @@ function ContactForm() {
         }
     }
 
+    // The visit's one shared warm-up; a tab left open for long wakes the server
+    // again here, while the message is being written.
+    const wake = () => void warmBackend()
+
     const length = data.message.length
     let countTone = ''
     if (length >= MESSAGE_MAX) countTone = ' is-full'
     else if (length >= MESSAGE_WARN) countTone = ' is-warn'
 
     return (
-        <form className="ct-form" onSubmit={submit} onKeyDown={onKeyDown} noValidate>
+        <form className="ct-form" onSubmit={submit} onKeyDown={onKeyDown} onFocus={wake} noValidate>
             <div className="ct-form__pair">
                 <Input label="Name" autoComplete="name" required maxLength={100} {...field('name')} />
                 <Input label="Email" type="email" autoComplete="email" spellCheck={false} required {...field('email')} />
@@ -270,7 +284,10 @@ function ContactForm() {
                     <kbd className="ct-kbd" aria-hidden="true">{isMac() ? '⌘⏎' : 'Ctrl ⏎'}</kbd>
                 ) : null}
             </div>
-            {formError ? <p className="field__error ct-form__error">{formError}</p> : null}
+            <p className={`ct-form__note${formError ? ' field__error' : ''}`}>
+                {formError || (slow ? SLOW_NOTE : '')}
+            </p>
+            <p className="sr-only" role="status">{slow ? SLOW_NOTE : ''}</p>
             {thanks ? (
                 <div className="ct-thanks">
                     <p className="ct-thanks__title">Thanks, {thanks.name} - it’s in my inbox.</p>

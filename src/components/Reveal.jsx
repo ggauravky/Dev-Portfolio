@@ -30,6 +30,9 @@ const MAX_OWN_DELAY_MS = 160
 
 const ROW_SELECTOR = 'main :is(.pg-row, .pj-row, .work-row, .note-row, .journey-row, .jr-entry)'
 
+// Sections with content-visibility: auto (Home.css).
+const DEFERRED_SELECTOR = '.home-section'
+
 const pending = new Set()
 let observer = null
 let observerAlive = false
@@ -125,12 +128,23 @@ function settleMounted() {
         observer?.unobserve(el)
     })
 
-    // Reads.
+    // Reads. A box inside a deferred section (content-visibility, D-199) that is
+    // itself below the screen is below it too; reading the box would force the
+    // layout the section is there to avoid.
+    const sectionBelow = new Map()
+    const onScreen = (el) => {
+        const section = el.closest(DEFERRED_SELECTOR)
+        if (section) {
+            if (!sectionBelow.has(section)) sectionBelow.set(section, section.getBoundingClientRect().top >= limit)
+            if (sectionBelow.get(section)) return false
+        }
+        return el.getBoundingClientRect().top < limit
+    }
     const rows = isArmed
         ? [...document.querySelectorAll(ROW_SELECTOR)].filter((row) => !('revealSeen' in row.dataset))
         : []
-    const rowOnScreen = rows.map((row) => row.getBoundingClientRect().top < limit)
-    const elOnScreen = els.map((el) => !isArmed || el.getBoundingClientRect().top < limit)
+    const rowOnScreen = rows.map(onScreen)
+    const elOnScreen = els.map((el) => !isArmed || onScreen(el))
     // Staggering (D-163): rows already on screen when a page is reached by
     // in-app navigation arrive in reading order, a beat apart, after the page
     // itself; a first load or a back/forward restore shows them at once.

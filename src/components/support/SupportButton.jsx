@@ -11,40 +11,36 @@ import useAuth from '../../hooks/useAuth'
 import { fetchSupportStatus, supportBlogPost } from '../../services/blogSupport'
 import { trackEvent } from '../../utils/analytics'
 import { Button } from '../ui'
+import { useReloadWhenOnline } from '../../hooks/useConnection'
 
 function SupportButton({ slug, title, content = '' }) {
     const { isAuthenticated, isLoading, openAuthDialog } = useAuth()
-    const [supportCount, setSupportCount] = useState(0)
+    const [supportCount, setSupportCount] = useState(null) // null: not known, so nothing is claimed
     const [supported, setSupported] = useState(false)
-    const [isFetching, setIsFetching] = useState(true)
     const [isSubmitting, setIsSubmitting] = useState(false)
 
     const normalizedSlug = useMemo(() => String(slug || '').trim().toLowerCase(), [slug])
 
     const loadStatus = useCallback(async () => {
         if (!normalizedSlug) {
-            setSupportCount(0)
+            setSupportCount(null)
             setSupported(false)
-            setIsFetching(false)
             return
         }
 
         try {
-            setIsFetching(true)
             const data = await fetchSupportStatus(normalizedSlug)
             setSupportCount(Number(data.totalSupporters || 0))
             setSupported(Boolean(data.supported))
         } catch {
-            setSupportCount(0)
-            setSupported(false)
-        } finally {
-            setIsFetching(false)
+            setSupportCount(null)
         }
     }, [normalizedSlug])
 
     useEffect(() => {
         loadStatus()
     }, [loadStatus, isAuthenticated])
+    useReloadWhenOnline(supportCount === null, loadStatus)
 
     const runSupportRequest = useCallback(async () => {
         if (!normalizedSlug || isSubmitting) {
@@ -61,7 +57,7 @@ function SupportButton({ slug, title, content = '' }) {
 
         setIsSubmitting(true)
         setSupported(true)
-        setSupportCount((current) => current + 1)
+        setSupportCount((current) => (current === null ? null : current + 1))
 
         try {
             const data = await supportBlogPost({
@@ -83,7 +79,7 @@ function SupportButton({ slug, title, content = '' }) {
             setSupported(previousSupported)
 
             const message = error?.message || 'Unable to support right now'
-            if (/sign in|session/i.test(message)) {
+            if (error?.status === 401 || /sign in|session/i.test(message)) {
                 openAuthDialog({ reason: 'blog-support', onSuccess: runSupportRequest })
             } else {
                 toast.error(message)
@@ -94,7 +90,7 @@ function SupportButton({ slug, title, content = '' }) {
     }, [normalizedSlug, title, content, isSubmitting, supported, supportCount, openAuthDialog])
 
     const onSupportClick = async () => {
-        if (isFetching || isSubmitting) {
+        if (isSubmitting) {
             return
         }
 
@@ -117,13 +113,13 @@ function SupportButton({ slug, title, content = '' }) {
             <p className="ar-support__text">
                 Did this help? Support the article.
                 <span className="ar-support__count" aria-live="polite">
-                    {supportCount} {supportCount === 1 ? 'supporter' : 'supporters'}
+                    {supportCount === null ? '\u00a0' : `${supportCount} ${supportCount === 1 ? 'supporter' : 'supporters'}`}
                 </span>
             </p>
             <Button
                 variant={supported ? 'secondary' : 'primary'}
                 loading={isSubmitting}
-                disabled={isFetching || isLoading}
+                disabled={isLoading}
                 onClick={onSupportClick}
             >
                 {supported ? 'Supported' : 'Support this article'}

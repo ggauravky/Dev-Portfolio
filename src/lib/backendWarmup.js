@@ -69,12 +69,17 @@ async function attempt(url, fetchImpl) {
  * never rejects. Safe to call from anywhere, any number of times.
  */
 export function warmBackend({ fetchImpl = typeof fetch === 'function' ? fetch.bind(globalThis) : null, now = Date.now, env = ENV } = {}) {
-    if (pending && !(failedAt && now() - failedAt >= FRESH_MS)) return pending
+    const settledAt = failedAt || readyAt
+    if (pending && !(settledAt && now() - settledAt >= FRESH_MS)) return pending
     failedAt = 0
+    readyAt = 0
     const origin = apiOrigin(env)
     const nav = typeof navigator !== 'undefined' ? navigator : {}
-    if (!origin || !fetchImpl || nav.onLine === false || nav.connection?.saveData || recentlyTried(now())) {
-        pending = Promise.resolve(Boolean(readyAt))
+    // Not kept: once the connection is back, the next call may really ask.
+    if (nav.onLine === false) return Promise.resolve(false)
+    if (!origin || !fetchImpl || nav.connection?.saveData || recentlyTried(now())) {
+        failedAt = now()
+        pending = Promise.resolve(false)
         return pending
     }
     const url = `${origin}/health`
@@ -95,7 +100,8 @@ export function warmBackend({ fetchImpl = typeof fetch === 'function' ? fetch.bi
         }
         return ok
     })()
-    // A failure lets a later call (a long-open tab, 10+ minutes on) try again; no timer.
+    // 10+ minutes on, a later call (a long-open tab reaching for a form) may ask
+    // again, because the server has gone back to sleep; no timer.
     pending.then((ok) => { if (!ok) failedAt = now() })
     return pending
 }
@@ -116,7 +122,11 @@ export function scheduleBackendWarmup() {
     let cancelled = false
     let idleId = null
     let timer = null
-    const run = () => { if (!cancelled) void warmBackend() }
+    const run = () => {
+        if (cancelled) return
+        if (navigator.onLine === false) window.addEventListener('online', run, { once: true })
+        else void warmBackend()
+    }
     const whenIdle = () => {
         if ('requestIdleCallback' in window) idleId = window.requestIdleCallback(run, { timeout: 3000 })
         else timer = window.setTimeout(run, 1500)
@@ -126,6 +136,7 @@ export function scheduleBackendWarmup() {
     return () => {
         cancelled = true
         window.removeEventListener('load', whenIdle)
+        window.removeEventListener('online', run)
         if (idleId !== null && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId)
         if (timer !== null) window.clearTimeout(timer)
     }

@@ -20,7 +20,8 @@ import CopyEmail from '../ui/CopyEmail'
 import { HOME_STARTERS } from './starters'
 import { contextFor, headingFor, startersFor } from './chatContext'
 import { fetchQuota, streamChat } from './chatStream'
-import { clearThread, fromServer, getSessionId, interrupted, newerQuota, onQuotaChange, readQuota, readThread, resetSession, writeQuota, writeThread } from './chatStore'
+import { useOnline, useSlow } from '../../hooks/useConnection'
+import { clearThread, fromServer, getSessionId, interrupted, newerQuota, onQuotaChange, readDraft, readQuota, readThread, resetSession, writeDraft, writeQuota, writeThread } from './chatStore'
 import { answerPlainText, parseAnswer, parseInline, safeHref } from './answerFormat'
 import { isSecretCode } from '../../lib/easterEggs/secret'
 
@@ -53,16 +54,17 @@ const timeFormat = (iso) => {
 const ERRORS = {
     TOO_LONG: `Keep questions under ${MAX_CHARS} characters.`,
     EMPTY_QUESTION: 'Type a question first.',
-    NETWORK: "The assistant couldn't be reached. Check your connection and try again.",
+    OFFLINE: 'You’re offline, so this question wasn’t answered. It stays here until you’re back.',
+    NETWORK: 'The assistant couldn’t be reached. Check your connection, then try again.',
+    TIMEOUT: 'The assistant stopped answering. Your question is still here.',
     DEFAULT: 'Something went wrong on the assistant’s side. Please try again.',
     BUSY: 'Still answering your previous question (maybe in another tab). Try again in a moment.',
     UNAVAILABLE: 'The assistant is temporarily unavailable. Please try again in a minute.',
 }
 
-/** Map a failed request to an ERRORS key: a known server code, a fetch failure, or the default. */
+/** Map a failed request to an ERRORS key: a known code (chatStream.js), or the default. */
 function errorCode(error) {
     if (error?.code && ERRORS[error.code]) return error.code
-    if (error?.name === 'TypeError') return 'NETWORK'
     return 'DEFAULT'
 }
 
@@ -180,8 +182,25 @@ const LIMIT_NOTES = {
     day: 'That’s today’s limit of questions for this chat.',
 }
 
+const CUT_NOTES = {
+    length: 'This answer reached its length limit, so it may be incomplete.',
+    connection: 'The connection dropped before this answer was finished.',
+}
+
+/** What the wait is, as it gets longer. The assistant has its own server, so this never mentions the other one. */
+function WaitingNote() {
+    const slow = useSlow(true)
+    const verySlow = useSlow(true, 15000)
+    if (verySlow) return 'This is taking longer than usual. You can keep waiting, or stop and ask again.'
+    return slow ? 'Still working on it' : 'Looking through Gaurav’s site'
+}
+
 /** The answer itself, or the note that replaces it (rate limit, error). */
 function TurnBody({ turn, isLast, onRetry, onNavigate, reveal }) {
+    const online = useOnline()
+    const again = (label = 'Try again') => (isLast
+        ? <button type="button" className="chat-inline-btn" onClick={() => onRetry(turn)}>{label}</button>
+        : null)
     if (turn.status === 'limit') {
         return (
             <p className="chat-note">
@@ -192,24 +211,24 @@ function TurnBody({ turn, isLast, onRetry, onNavigate, reveal }) {
     if (turn.status === 'error') {
         return (
             <p className="chat-note">
-                {ERRORS[turn.error] || ERRORS.DEFAULT}{' '}
-                {isLast ? <button type="button" className="chat-inline-btn" onClick={() => onRetry(turn)}>Try again</button> : null}
+                {turn.error === 'OFFLINE' && online ? 'You’re back online. This question is still waiting.' : ERRORS[turn.error] || ERRORS.DEFAULT}{' '}
+                {turn.error === 'OFFLINE' && !online ? null : again(turn.error === 'OFFLINE' ? 'Ask it now' : undefined)}
             </p>
         )
     }
     const waiting = turn.status === 'streaming' && !turn.a
     return (
         <>
-            {waiting ? <p className="chat-note chat-searching">Looking through Gaurav’s site</p> : null}
+            {waiting ? <p className="chat-note chat-searching"><WaitingNote /></p> : null}
             {reveal.visible ? (
                 <AnswerText text={reveal.visible} onNavigate={onNavigate} citations={turn.citations} settled={turn.status === 'done' && reveal.done} />
             ) : null}
             {turn.status === 'streaming' || !reveal.done ? <span className="chat-caret" aria-hidden="true" /> : null}
-            {turn.status === 'stopped' ? <p className="chat-note">Stopped.</p> : null}
+            {turn.status === 'stopped' ? <p className="chat-note">Stopped. {again()}</p> : null}
             {turn.status === 'done' && turn.cut ? (
                 <p className="chat-note">
-                    {turn.interrupted === 'length' ? 'This answer reached its length limit, so it may be incomplete.' : 'This answer was cut short.'}{' '}
-                    {isLast ? <button type="button" className="chat-inline-btn" onClick={() => onRetry(turn)}>Try again</button> : null}
+                    {CUT_NOTES[turn.interrupted] || 'This answer was cut short.'}{' '}
+                    {again()}
                 </p>
             ) : null}
         </>
@@ -444,7 +463,8 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
     // The hidden note (D-164): shown in the thread but never part of it, so it is
     // never stored, sent to the server or used as context for later questions.
     const [secretTurn, setSecretTurn] = useState(null)
-    const [draft, setDraft] = useState('')
+    const [draft, setDraft] = useState(readDraft)
+    useEffect(() => { writeDraft(draft) }, [draft])
     const [inputError, setInputError] = useState('')
     const [announce, setAnnounce] = useState('')
     // { left, limit, scope, resetAt } from the last answer; `until` once a limit is hit.
@@ -538,9 +558,16 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
     useVisualViewport(rootRef, visible)
 
     // ── thread persistence and scrolling ──────────────────────────────────
+    // Saved when a question starts and when its answer ends, not on every token.
+    // `pagehide` keeps what has arrived if the page goes away in between.
+    const threadRef = useRef(thread)
+    threadRef.current = thread
+    useEffect(() => { writeThread(threadRef.current) }, [thread.length, streaming])
     useEffect(() => {
-        if (!streaming) writeThread(thread)
-    }, [thread, streaming])
+        const save = () => writeThread(threadRef.current)
+        window.addEventListener('pagehide', save)
+        return () => window.removeEventListener('pagehide', save)
+    }, [])
 
     useEffect(() => {
         const node = scrollRef.current
@@ -644,7 +671,8 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
             return
         }
         setInputError('')
-        setDraft('')
+        // A suggested question or a retry leaves a half-written one alone.
+        setDraft((text) => (text.trim() === q ? '' : text))
         stickRef.current = true
 
         // The hidden note (D-164): answered here, before any request, quota or storage.
@@ -699,7 +727,11 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
             })
         } catch (error) {
             if (controller.signal.aborted) {
-                update(id, interrupted(answer))
+                update(id, interrupted())
+            } else if (answer) {
+                // Half an answer is still worth reading: keep it and say it is cut.
+                update(id, { status: 'done', cut: true, interrupted: 'connection' })
+                setAnnounce(`${answer} (${CUT_NOTES.connection})`)
             } else {
                 const code = errorCode(error)
                 update(id, { status: 'error', error: code })

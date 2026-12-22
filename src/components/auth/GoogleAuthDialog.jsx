@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
 import GoogleSignInButton from './GoogleSignInButton'
-import { CheckDraw } from '../ui'
-import { friendlyAuthError } from './authErrors'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import './GoogleAuthDialog.css'
 
@@ -13,7 +11,7 @@ const dialogCopy = {
     navbar: 'Sign in to securely continue with bookings, receipts, and your activity.',
 }
 
-function GoogleAuthDialog({ attemptKey, error, isAuthenticating, isOpen, onClose, onCredential, openerElement, reason, successMessage }) {
+function GoogleAuthDialog({ attemptKey, checking, error, isAuthenticating, isOpen, onClose, onCredential, openerElement, reason, successMessage }) {
     const dialogRef = useRef(null)
     const closeButtonRef = useRef(null)
 
@@ -68,36 +66,18 @@ function GoogleAuthDialog({ attemptKey, error, isAuthenticating, isOpen, onClose
                 </p>
 
                 <div className="mt-6 border-t border-rule pt-6">
-                    <div className={successMessage ? 'hidden' : undefined}>
-                        <GoogleSignInButton
-                            attemptKey={attemptKey}
-                            isAuthenticating={isAuthenticating}
-                            onCredential={onCredential}
-                        />
-                    </div>
-                    <p className="auth-status text-small" role="status">
-                        {successMessage ? (
-                            <span className="auth-status__line text-paper">
-                                <CheckDraw on size={18} />
-                                {successMessage}
-                            </span>
-                        ) : null}
-                        {isAuthenticating && !successMessage ? (
-                            <span className="auth-status__line text-muted">
-                                <span className="auth-status__spinner" aria-hidden="true" />
-                                Verifying your Google account…
-                            </span>
-                        ) : null}
-                    </p>
+                    <GoogleSignInButton
+                        attemptKey={attemptKey}
+                        checking={checking}
+                        error={error}
+                        isAuthenticating={isAuthenticating}
+                        onCancel={onClose}
+                        onCredential={onCredential}
+                        successMessage={successMessage}
+                    />
                 </div>
 
-                {error ? (
-                    <p className="auth-error rounded-control text-small" role="alert">
-                        {friendlyAuthError(error)}
-                    </p>
-                ) : null}
-
-                <p className="mt-6 text-small text-muted">
+                <p className="mt-4 text-small text-muted">
                     New here? Continuing with Google creates your account. Google shares your
                     name, email and photo with this site. {/* Outside the router, so a plain link. */}
                     <a href="/privacy" className="text-link">Privacy policy</a>
@@ -109,6 +89,7 @@ function GoogleAuthDialog({ attemptKey, error, isAuthenticating, isOpen, onClose
 
 GoogleAuthDialog.propTypes = {
     attemptKey: PropTypes.number,
+    checking: PropTypes.bool,
     error: PropTypes.string,
     isAuthenticating: PropTypes.bool.isRequired,
     isOpen: PropTypes.bool.isRequired,

@@ -55,7 +55,7 @@ export const loadGoogleIdentity = ({ retry = false } = {}) => {
             settled = true
             script.dataset.googleIdentityState = 'error'
             cleanup()
-            reject(new Error('Unable to load Google Sign-In.'))
+            reject(Object.assign(new Error('Google sign-in couldn’t load.'), { kind: 'google' }))
         }
         const handleLoad = () => {
             if (settled) return

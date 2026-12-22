@@ -24,7 +24,9 @@ let frame = 0
 let fontsHooked = false
 function flush() {
     frame = 0
-    const els = [...pending]
+    // A heading in a section the browser has not rendered yet has no lines to
+    // measure; its ResizeObserver reports when it does (D-199).
+    const els = [...pending].filter((el) => el.checkVisibility?.({ contentVisibilityAuto: true }) ?? true)
     pending.clear()
     const plans = els.map((el) => {
         const words = [...el.querySelectorAll('.line-mask__word')]

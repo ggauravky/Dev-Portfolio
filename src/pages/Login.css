@@ -638,7 +638,15 @@
   font-size: 13px;
   line-height: 1.5;
 }
-.login-fine a {
+.login-fine[data-waiting] { position: relative; }
+.login-fine[data-waiting] span { visibility: hidden; }
+.login-fine button {
+  position: absolute;
+  inset: 1px auto auto 0;
+  min-height: 44px;
+}
+.login-fine a,
+.login-fine button {
   color: rgb(var(--paper));
   text-decoration: underline;
   text-underline-offset: 3px;

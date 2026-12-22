@@ -6,6 +6,8 @@ import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import { fetchPaymentReceipt, fetchPaymentTransaction } from '../services/payment'
 import { trackEvent } from '../utils/analytics'
+import { useReloadWhenOnline, useSlow } from '../hooks/useConnection'
+import { isUnanswered } from '../lib/request'
 import PageHead from '../components/page/PageHead'
 import PageSection from '../components/page/PageSection'
 import { Button, TextLink } from '../components/ui'
@@ -25,10 +27,13 @@ const formatDate = (value) => {
 
 function PaymentSuccess() {
     const { transactionId = '' } = useParams()
-    const { isAuthenticated, isLoading } = useAuth({ requireSession: true })
+    const { isAuthenticated, isLoading, sessionUnknown, refreshSession } = useAuth({ requireSession: true })
     const [transaction, setTransaction] = useState(null)
     const [pageError, setPageError] = useState('')
     const [isFetching, setIsFetching] = useState(true)
+    const [canRetry, setCanRetry] = useState(false)
+    const [attempt, setAttempt] = useState(0)
+    const slow = useSlow(isLoading || isFetching)
     const [isDownloading, setIsDownloading] = useState(false)
     const isSupport = transaction?.flowType === 'support'
 
@@ -39,13 +44,18 @@ function PaymentSuccess() {
     useEffect(() => {
         if (isLoading) return
         if (!isAuthenticated) {
-            setPageError('Please sign in with the account used for this payment.')
+            // No answer is not "signed out".
+            setCanRetry(sessionUnknown)
+            setPageError(sessionUnknown
+                ? 'The server isn’t answering, so this payment can’t be shown yet. This page only displays it: your payment isn’t affected.'
+                : 'Please sign in with the account used for this payment.')
             setIsFetching(false)
             return
         }
 
         let cancelled = false
         setIsFetching(true)
+        setCanRetry(false)
         fetchPaymentTransaction(transactionId)
             .then((data) => {
                 if (cancelled) return
@@ -56,13 +66,21 @@ function PaymentSuccess() {
                 }
             })
             .catch((error) => {
-                if (!cancelled) setPageError(error?.message || 'Unable to load this payment')
+                if (cancelled) return
+                setCanRetry(isUnanswered(error))
+                setPageError(isUnanswered(error) ? `${error.message} This page only displays the payment: the payment itself isn’t affected.` : error?.message || 'Unable to load this payment')
             })
             .finally(() => {
                 if (!cancelled) setIsFetching(false)
             })
         return () => { cancelled = true }
-    }, [isAuthenticated, isLoading, transactionId])
+    }, [attempt, isAuthenticated, isLoading, sessionUnknown, transactionId])
+
+    const retry = () => {
+        if (isAuthenticated) setAttempt((n) => n + 1)
+        else void refreshSession()
+    }
+    useReloadWhenOnline(canRetry, retry)
 
     const downloadReceipt = async () => {
         if (!transaction?.transactionId || isDownloading) return
@@ -90,7 +108,7 @@ function PaymentSuccess() {
         return (
             <main className="pg checkout">
                 <div className="pg-head page-wrap page-grid ck-loading">
-                    <p className="page-rail" role="status">Loading payment...</p>
+                    <p className="page-rail" role="status">{slow ? 'Still loading. The server may be waking up, which can take up to a minute.' : 'Loading payment...'}</p>
                 </div>
             </main>
         )
@@ -101,7 +119,8 @@ function PaymentSuccess() {
             <main className="pg checkout">
                 <PageHead head={{ rail: ['Payment'], title: 'Payment details unavailable', lede: pageError || 'This transaction could not be found.' }}>
                     <div className="pg-actions">
-                        <Button to="/services" arrow>Back to services</Button>
+                        {canRetry ? <Button onClick={retry}>Try again</Button> : null}
+                        <Button variant={canRetry ? 'secondary' : 'primary'} to="/services" arrow>Back to services</Button>
                     </div>
                 </PageHead>
             </main>

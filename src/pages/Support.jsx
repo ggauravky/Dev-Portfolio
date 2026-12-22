@@ -6,11 +6,13 @@ import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import {
     createSupportPaymentOrder,
+    loadRazorpaySdk,
     openRazorpayCheckout,
     recordPaymentFailure,
     verifyPayment,
 } from '../services/payment'
 import { trackEvent } from '../utils/analytics'
+import { CheckoutMessage, CheckoutWait, PENDING_MESSAGE } from '../components/support/CheckoutStatus'
 import PageHead from '../components/page/PageHead'
 import PageSection from '../components/page/PageSection'
 import { Button, Input, Textarea, TextLink } from '../components/ui'
@@ -37,7 +39,9 @@ function Support() {
     const { user, isAuthenticated, isLoading, openAuthDialog, refreshSession } = useAuth({ requireSession: true })
     const checkoutLock = useRef(false)
     const [form, setForm] = useState({ name: '', phone: '', message: '', amount: '199' })
-    const [isSubmitting, setIsSubmitting] = useState(false)
+    const [stage, setStage] = useState('') // '' | starting | paying | confirming
+    const isSubmitting = stage !== ''
+    const startRef = useRef(null)
     const [paymentMessage, setPaymentMessage] = useState('')
 
     useSEO({
@@ -77,13 +81,16 @@ function Support() {
     const startCheckout = async (authenticatedUser = user) => {
         if (checkoutLock.current) return
         checkoutLock.current = true
-        setIsSubmitting(true)
+        const start = new AbortController()
+        startRef.current = start
+        setStage('starting')
         setPaymentMessage('')
         let transactionId = ''
 
         try {
             const amount = validateForm()
-            const refreshedUser = await refreshSession()
+            const refreshedUser = await refreshSession({ timeoutMs: 12000 })
+            start.signal.throwIfAborted()
             if (!refreshedUser?.email && !authenticatedUser?.email) {
                 throw new Error('Please sign in again before checkout')
             }
@@ -94,10 +101,14 @@ function Support() {
                 message: form.message.trim(),
                 amount,
                 checkoutKey,
-            }))
+            }, { signal: start.signal }))
             transactionId = order.transactionId
             void trackEvent('support_checkout_started', { transaction_id: transactionId, amount: order.amount })
 
+            await loadRazorpaySdk()
+            // Cancelled, or the visitor went to another page while waiting.
+            start.signal.throwIfAborted()
+            setStage('paying')
             const checkout = await openRazorpayCheckout({ order })
             if (checkout.type === 'dismissed') {
                 setPaymentMessage('Checkout closed. No support payment was confirmed.')
@@ -111,9 +122,10 @@ function Support() {
                 throw new Error('Payment could not be completed. No successful contribution was recorded.')
             }
 
+            setStage('confirming')
             const verified = await verifyPayment({ transactionId, ...checkout.response })
             if (verified.status !== 'paid') {
-                setPaymentMessage('Payment is still being confirmed. Please check My Activity shortly.')
+                setPaymentMessage(PENDING_MESSAGE)
                 return
             }
 
@@ -122,6 +134,10 @@ function Support() {
             toast.success('Support payment verified')
             navigate(`/payment-success/${encodeURIComponent(transactionId)}`)
         } catch (error) {
+            if (start.signal.aborted) {
+                setPaymentMessage('Checkout cancelled. Nothing was charged.')
+                return
+            }
             const paidId = error?.code === 'CHECKOUT_ALREADY_PAID' ? error.payload?.transactionId : ''
             if (paidId) {
                 toast.success(error.message)
@@ -135,9 +151,12 @@ function Support() {
             toast.error(message)
         } finally {
             checkoutLock.current = false
-            setIsSubmitting(false)
+            setStage('')
         }
     }
+
+    // Leaving the page stops a checkout that has not opened yet.
+    useEffect(() => () => startRef.current?.abort(), [])
 
     const handleSubmit = async (event) => {
         event.preventDefault()
@@ -159,13 +178,11 @@ function Support() {
         await startCheckout(user)
     }
 
-    const checkoutLabel = isLoading
-        ? 'Checking Sign-In...'
-        : !isAuthenticated
-            ? 'Sign In to Continue'
-            : isSubmitting
-                ? 'Starting Secure Checkout...'
-                : `Support with INR ${Number(form.amount || 0).toLocaleString('en-IN')}`
+    let checkoutLabel = `Support with INR ${Number(form.amount || 0).toLocaleString('en-IN')}`
+    if (stage === 'confirming') checkoutLabel = 'Confirming Payment...'
+    else if (isSubmitting) checkoutLabel = 'Starting Secure Checkout...'
+    else if (isLoading) checkoutLabel = 'Checking Sign-In...'
+    else if (!isAuthenticated) checkoutLabel = 'Sign In to Continue'
 
     return (
         <main className="pg checkout">
@@ -181,7 +198,7 @@ function Support() {
                 title="Contribute"
                 intro="Your contribution supports new portfolio projects, technical writing, and practical learning resources."
             >
-                {paymentMessage ? <p className="ck-message" role="status">{paymentMessage}</p> : null}
+                <CheckoutMessage message={paymentMessage} />
 
                 <form onSubmit={handleSubmit} className="ck-form">
                     <fieldset className="pj-seg ck-amounts">
@@ -219,6 +236,7 @@ function Support() {
                             {checkoutLabel}
                         </Button>
                     </div>
+                    <CheckoutWait stage={stage} onCancel={() => startRef.current?.abort()} />
                 </form>
             </PageSection>
 

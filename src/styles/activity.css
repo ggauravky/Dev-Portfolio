@@ -222,6 +222,9 @@
 .ac-filter { margin-bottom: var(--space-3); }
 
 /* ── Empty state: hairline-bounded, no card ── */
+.activity:has(> .ac-wait) { position: relative; }
+.ac-wait { position: absolute; inset: var(--space-3) 0 auto; color: rgb(var(--muted)); font-size: var(--text-small); }
+
 .ac-empty {
   padding-block: var(--space-4);
   border-top: 1px solid rgb(var(--rule));

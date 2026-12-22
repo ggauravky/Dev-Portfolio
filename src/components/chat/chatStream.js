@@ -11,6 +11,10 @@
 
 export const CHAT_URL = '/api/chat'
 
+// The server ends every request within 30 s (lib/chat/config.js) and never leaves
+// a longer gap between tokens. This much silence means the connection is dead.
+export const SILENCE_MS = 35 * 1000
+
 const timeZone = () => {
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined } catch { return undefined }
 }
@@ -19,7 +23,39 @@ const readJson = async (res) => {
     try { return await res.json() } catch { return null }
 }
 
-export async function streamChat({ sessionId, question, page, signal, onDelta, onDone, onLimit, onBusy, fetchImpl = fetch }) {
+/**
+ * Rejects with `code` OFFLINE, NETWORK or TIMEOUT when the connection fails, a
+ * server code, or the AbortError of the caller's own `signal`.
+ */
+export async function streamChat({ signal, silenceMs = SILENCE_MS, ...options }) {
+    const controller = new AbortController()
+    const cancel = () => controller.abort()
+    if (signal?.aborted) cancel()
+    else signal?.addEventListener('abort', cancel, { once: true })
+    let silent = false
+    let timer = 0
+    const alive = () => {
+        clearTimeout(timer)
+        timer = setTimeout(() => {
+            silent = true
+            controller.abort()
+        }, silenceMs)
+    }
+    alive()
+    try {
+        return await readStream({ ...options, signal: controller.signal, alive })
+    } catch (error) {
+        if (error.code && typeof error.code === 'string') throw error
+        if (signal?.aborted) throw error
+        const code = silent ? 'TIMEOUT' : globalThis.navigator?.onLine === false ? 'OFFLINE' : 'NETWORK'
+        throw Object.assign(new Error(code), { code })
+    } finally {
+        clearTimeout(timer)
+        signal?.removeEventListener('abort', cancel)
+    }
+}
+
+async function readStream({ sessionId, question, page, signal, alive, onDelta, onDone, onLimit, onBusy, fetchImpl = fetch }) {
     const res = await fetchImpl(CHAT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -79,6 +115,7 @@ export async function streamChat({ sessionId, question, page, signal, onDelta, o
     for (;;) {
         const { value, done } = await reader.read()
         if (done) break
+        alive()
         buffer += decoder.decode(value, { stream: true })
         let newline
         while ((newline = buffer.indexOf('\n')) >= 0) {

@@ -9,6 +9,7 @@ import { fetchMyActivityTimeline } from '../services/activity'
 import { fetchMySupports } from '../services/blogSupport'
 import { fetchPaymentReceipt } from '../services/payment'
 import { trackEvent } from '../utils/analytics'
+import { useReloadWhenOnline, useSlow } from '../hooks/useConnection'
 import ProfileEditorDialog from '../components/account/ProfileEditorDialog'
 import PaymentDetailsDialog from '../components/account/PaymentDetailsDialog'
 import { Button, TextLink } from '../components/ui'
@@ -199,9 +200,11 @@ const SkeletonRows = ({ count }) => (
 
 SkeletonRows.propTypes = { count: PropTypes.number.isRequired }
 
-const LoadingState = () => (
+const LoadingState = ({ slow }) => (
     <main className="pg activity" aria-busy="true">
-        <p className="sr-only" role="status">Loading your account</p>
+        <p className={slow ? 'ac-wait page-wrap' : 'sr-only'} role="status">
+            {slow ? 'Still loading your account. The server may be waking up, which can take up to a minute.' : 'Loading your account'}
+        </p>
         <div className="ac-pulse">
             <header className="pg-head page-wrap page-grid" aria-hidden="true">
                 <p className="page-rail pg-head__rail"><span className="ac-skel ac-skel--label" /></p>
@@ -220,13 +223,18 @@ const LoadingState = () => (
     </main>
 )
 
+LoadingState.propTypes = { slow: PropTypes.bool }
+
 function ActivityTimeline() {
-    const { user, isLoading, isAuthenticated, openAuthDialog } = useAuth({ requireSession: true })
+    const { user, isLoading, isAuthenticated, openAuthDialog, refreshSession, sessionUnknown } = useAuth({ requireSession: true })
     const [searchParams, setSearchParams] = useSearchParams()
     const [timeline, setTimeline] = useState([])
     const [blogSupports, setBlogSupports] = useState([])
     const [isPageLoading, setIsPageLoading] = useState(true)
     const [pageError, setPageError] = useState('')
+    const [supportsError, setSupportsError] = useState('')
+    const [hasLoaded, setHasLoaded] = useState(false)
+    const [isRefreshing, setIsRefreshing] = useState(false)
     const [paymentFilter, setPaymentFilter] = useState('all')
     const [selectedPayment, setSelectedPayment] = useState(null)
     const [downloadingId, setDownloadingId] = useState('')
@@ -242,14 +250,17 @@ function ActivityTimeline() {
         ...SEO,
     })
 
-    const loadData = useCallback(async () => {
+    // `refresh` keeps what is on screen while it asks again.
+    const loadData = useCallback(async ({ refresh = false } = {}) => {
         if (!isAuthenticated) {
             setTimeline([])
             setBlogSupports([])
+            setHasLoaded(false)
             setIsPageLoading(false)
             return
         }
-        setIsPageLoading(true)
+        if (refresh) setIsRefreshing(true)
+        else setIsPageLoading(true)
         const [activityResult, supportsResult] = await Promise.allSettled([
             fetchMyActivityTimeline({ limit: 120 }),
             fetchMySupports(),
@@ -257,13 +268,16 @@ function ActivityTimeline() {
         if (activityResult.status === 'fulfilled') {
             setTimeline(Array.isArray(activityResult.value?.items) ? activityResult.value.items : [])
             setPageError('')
+            setHasLoaded(true)
         } else {
             setPageError(activityResult.reason?.message || 'Unable to load account activity right now.')
         }
         if (supportsResult.status === 'fulfilled') {
             setBlogSupports(Array.isArray(supportsResult.value?.items) ? supportsResult.value.items : [])
         }
+        setSupportsError(supportsResult.reason?.message || '')
         setIsPageLoading(false)
+        setIsRefreshing(false)
     }, [isAuthenticated])
 
     useEffect(() => {
@@ -302,6 +316,11 @@ function ActivityTimeline() {
         setSearchParams(params, { replace: true })
     }
 
+    const waiting = isLoading || isPageLoading || (isAuthenticated && !hasLoaded && !pageError)
+    const slow = useSlow(waiting)
+    const reload = () => (isAuthenticated ? loadData({ refresh: hasLoaded }) : refreshSession())
+    useReloadWhenOnline(Boolean(pageError || supportsError || (sessionUnknown && !isAuthenticated)), reload)
+
     const downloadReceipt = async (payment) => {
         if (!payment?.transactionId || downloadingId) return
         setDownloadingId(payment.transactionId)
@@ -324,7 +343,27 @@ function ActivityTimeline() {
         }
     }
 
-    if (isLoading || isPageLoading) return <LoadingState />
+    if (waiting) return <LoadingState slow={slow} />
+
+    // Nothing arrived: an empty account would read as "no payments".
+    if (isAuthenticated ? !hasLoaded : sessionUnknown) {
+        return (
+            <main className="pg activity">
+                <header className="pg-head page-wrap page-grid">
+                    <p className="page-rail pg-head__rail"><span>Account</span></p>
+                    <div className="page-main">
+                        <h1 className="pg-h1">Your account can’t be loaded yet</h1>
+                        <p className="pg-lede" role="alert">
+                            {(isAuthenticated && pageError) || 'The server isn’t answering right now.'} Your payments and receipts are safe.
+                        </p>
+                        <div className="pg-actions">
+                            <Button onClick={() => void reload()}>Try again</Button>
+                        </div>
+                    </div>
+                </header>
+            </main>
+        )
+    }
 
     if (!isAuthenticated) {
         return (
@@ -429,11 +468,11 @@ function ActivityTimeline() {
                                     </button>
                                 ))}
                             </div>
-                            <ActionButton onClick={() => void loadData()} aria-label="Refresh account activity">Refresh</ActionButton>
+                            <ActionButton onClick={() => { if (!isRefreshing) void loadData({ refresh: true }) }} aria-disabled={isRefreshing || undefined}>{isRefreshing ? 'Refreshing…' : 'Refresh'}</ActionButton>
                         </div>
 
                         <div className="mt-6">
-                            {pageError ? <p role="alert" className="ac-alert border-red-400/40 text-red-300">{pageError}</p> : null}
+                            {pageError ? <p role="alert" className="ac-alert border-red-400/40 text-red-300">{pageError} What you see below is from the last successful load.</p> : null}
 
                             <div role="tabpanel" id={panelId} aria-labelledby={`${panelId}-tab-${activeTab}`}>
                                 {activeTab === 'overview' ? (
@@ -450,7 +489,13 @@ function ActivityTimeline() {
 
                                         <div className="ac-block">
                                             <div className="ac-block__head"><h2 className="ac-h3">Supported posts</h2></div>
-                                            {activity.blogs.length ? (
+                                            {supportsError && !activity.blogs.length ? (
+                                                <EmptyState
+                                                    title="Supported posts couldn’t be loaded"
+                                                    body={supportsError}
+                                                    action={<ActionButton onClick={() => void loadData({ refresh: true })}>Try again</ActionButton>}
+                                                />
+                                            ) : activity.blogs.length ? (
                                                 <ul className="pg-rows">
                                                     {activity.blogs.map((item) => (
                                                         <li key={item.id} className="pg-row">

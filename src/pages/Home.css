@@ -24,6 +24,41 @@
   .home-section { padding-block: var(--space-7); }
 }
 
+/* Sections far below the screen are not styled or laid out until the reader gets
+   near them (D-199). --est is the section's usual content height, so the
+   scrollbar and jumps to a section are close before it renders; the browser then
+   remembers the real height. Code that measures inside a section must skip it
+   while it is not rendered (Reveal, LineMask), or the work comes back. */
+.home-section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto calc(var(--est) * 1px);
+}
+#about { --est: 700; }
+#work { --est: 1890; }
+#skills { --est: 475; }
+#notebook { --est: 430; }
+#journey { --est: 610; }
+#contact { --est: 355; }
+@media (min-width: 768px) {
+  #about { --est: 500; }
+  #work { --est: 1445; }
+  #skills { --est: 360; }
+  #notebook { --est: 380; }
+  #journey { --est: 500; }
+  #contact { --est: 280; }
+}
+@media (min-width: 1024px) {
+  #work { --est: 1220; }
+  #skills { --est: 350; }
+  #notebook { --est: 355; }
+}
+@media (min-width: 1280px) {
+  #about { --est: 475; }
+  #work { --est: 1120; }
+  #skills { --est: 335; }
+  #journey { --est: 475; }
+}
+
 .home-h2 {
   margin: 0 0 var(--space-4);
   color: rgb(var(--paper));

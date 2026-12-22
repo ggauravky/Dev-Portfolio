@@ -1,46 +1,40 @@
-import { API_BASE as API_URL } from './apiBase'
+import { API_BASE as API_URL } from './apiBase.js'
+import { isUnanswered, request, requestData } from '../lib/request.js'
+
 const RAZORPAY_SDK_URL = 'https://checkout.razorpay.com/v1/checkout.js'
+const SDK_ERROR = 'Razorpay Checkout couldn’t load. Check your connection or ad blocker, then try again. Nothing was charged.'
 
 let razorpaySdkPromise = null
 
-const parseJsonSafe = async (response) => {
-    try {
-        return await response.json()
-    } catch {
-        return null
-    }
-}
+const requestPaymentApi = (endpoint, options = {}) => requestData(`${API_URL}${endpoint}`, {
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    ...options,
+})
 
-const requestPaymentApi = async (endpoint, options = {}) => {
-    const response = await fetch(`${API_URL}${endpoint}`, {
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-        ...options,
-    })
-    const payload = await parseJsonSafe(response)
-    if (!response.ok || !payload?.success) {
-        const error = new Error(payload?.message || 'Payment request failed')
-        error.status = response.status
-        error.code = payload?.code || 'PAYMENT_REQUEST_FAILED'
-        error.payload = payload
-        throw error
-    }
-    return payload.data || {}
-}
-
-export const createPaymentOrder = (booking) => requestPaymentApi('/api/payment/create-order', {
+export const createPaymentOrder = (booking, options = {}) => requestPaymentApi('/api/payment/create-order', {
     method: 'POST',
     body: JSON.stringify(booking),
+    ...options,
 })
 
-export const createSupportPaymentOrder = (support) => requestPaymentApi('/api/payment/create-support-order', {
+export const createSupportPaymentOrder = (support, options = {}) => requestPaymentApi('/api/payment/create-support-order', {
     method: 'POST',
     body: JSON.stringify(support),
+    ...options,
 })
 
+/**
+ * Called only after Razorpay reported success. If our server doesn't answer, the
+ * payment is unconfirmed, not failed: the webhook still settles it. Reporting a
+ * failure here would invite a second payment.
+ */
 export const verifyPayment = (payload) => requestPaymentApi('/api/payment/verify', {
     method: 'POST',
     body: JSON.stringify(payload),
+}).catch((error) => {
+    if (isUnanswered(error)) return { status: 'pending' }
+    throw error
 })
 
 export const recordPaymentFailure = (payload) => requestPaymentApi('/api/payment/failure', {
@@ -51,19 +45,8 @@ export const recordPaymentFailure = (payload) => requestPaymentApi('/api/payment
 export const fetchPaymentTransaction = (transactionId) =>
     requestPaymentApi(`/api/payment/transaction/${encodeURIComponent(transactionId)}`, { method: 'GET' })
 
-export const fetchPaymentReceipt = async (transactionId) => {
-    const response = await fetch(`${API_URL}/api/payment/${encodeURIComponent(transactionId)}/receipt`, {
-        method: 'GET',
-        credentials: 'include',
-    })
-    if (!response.ok) {
-        const payload = await parseJsonSafe(response)
-        const error = new Error(payload?.message || 'Unable to download receipt')
-        error.status = response.status
-        throw error
-    }
-    return response.blob()
-}
+export const fetchPaymentReceipt = (transactionId) =>
+    request(`${API_URL}/api/payment/${encodeURIComponent(transactionId)}/receipt`, { credentials: 'include', read: 'blob' })
 
 export const loadRazorpaySdk = () => {
     if (typeof window === 'undefined' || typeof document === 'undefined') {
@@ -81,16 +64,16 @@ export const loadRazorpaySdk = () => {
         }
         const handleLoad = () => finish(() => window.Razorpay
             ? resolve(window.Razorpay)
-            : reject(new Error('Razorpay Checkout did not initialize')))
+            : reject(new Error(SDK_ERROR)))
         const handleError = () => {
             window.clearTimeout(timeoutId)
             document.querySelector('script[data-razorpay-checkout="true"]')?.remove()
-            reject(new Error('Unable to load Razorpay Checkout'))
+            reject(new Error(SDK_ERROR))
         }
 
         timeoutId = window.setTimeout(() => {
             document.querySelector('script[data-razorpay-checkout="true"]')?.remove()
-            reject(new Error('Razorpay Checkout took too long to load'))
+            reject(new Error(SDK_ERROR))
         }, 12000)
 
         if (existing) {

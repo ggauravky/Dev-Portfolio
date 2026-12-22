@@ -12,12 +12,15 @@ import {
 } from '../services/auth'
 import { disableGoogleAutoSelect } from '../services/googleIdentity'
 import { trackEvent } from '../utils/analytics'
+import { useReloadWhenOnline } from '../hooks/useConnection'
 import { pauseOneTapAfterLogout, resetOneTapDismissals } from '../lib/oneTapPolicy'
-import { friendlyAuthError } from '../components/auth/authErrors'
+import { warmBackend } from '../lib/backendWarmup'
+import { COLD_START_MS } from '../lib/request'
 import { hasSessionHint, setSessionHint } from '../utils/sessionHint'
 
 const BACKGROUND_TIMEOUT_MS = 3500
 const BACKGROUND_RETRY_MS = 8000
+const CHECK_DIALOG_AFTER_MS = 400 // a warm server answers sooner, so nothing flashes
 const SUCCESS_HOLD_MS = 900 // long enough to read the confirmation in the dialog
 const ONE_TAP_TOAST = { id: 'google-one-tap' }
 
@@ -28,6 +31,7 @@ export function AuthProvider({ children }) {
     const [isLoading, setIsLoading] = useState(false)
     const [authDialog, setAuthDialog] = useState({
         isOpen: false,
+        checking: false,
         reason: 'navbar',
         openerElement: null,
     })
@@ -51,15 +55,21 @@ export function AuthProvider({ children }) {
     // and upgrade on success. Gated pages ask for the check (useAuth({ requireSession })),
     // everything else only checks at idle time when this browser has signed in before.
     const [sessionResolved, setSessionResolved] = useState(false)
+    // The last check got no answer from a browser that has signed in before:
+    // "we don't know", which is not "signed out".
+    const [sessionUnknown, setSessionUnknown] = useState(false)
     const sessionPromiseRef = useRef(null)
 
     const refreshSession = useCallback(async ({ timeoutMs, background = false } = {}) => {
         const controller = replaceActiveRequestController()
+        // Someone who has signed in before is worth waiting a cold start for;
+        // giving up early would show them as signed out.
+        const deadline = timeoutMs || (hasSessionHint() ? COLD_START_MS : undefined)
         if (!background) setIsLoading(true)
         let definitive = false
 
         try {
-            const data = await fetchCurrentSession({ signal: controller.signal, timeoutMs })
+            const data = await fetchCurrentSession({ signal: controller.signal, timeoutMs: deadline })
             if (activeRequestControllerRef.current !== controller) return null
 
             const nextUser = data.user || null
@@ -81,7 +91,10 @@ export function AuthProvider({ children }) {
             if (activeRequestControllerRef.current === controller) {
                 activeRequestControllerRef.current = null
                 // A foreground check always resolves, so gated pages never hang.
-                if (definitive || !background) setSessionResolved(true)
+                if (definitive || !background) {
+                    setSessionResolved(true)
+                    setSessionUnknown(!definitive && hasSessionHint())
+                }
                 setIsLoading(false)
             }
         }
@@ -123,11 +136,14 @@ export function AuthProvider({ children }) {
         let retryTimer = 0
         const run = async (attempt) => {
             if (cancelled || sessionPromiseRef.current || authenticationInFlightRef.current) return
-            const nextUser = await refreshSession({ timeoutMs: BACKGROUND_TIMEOUT_MS, background: true })
-            // A cold Render instance takes 6–11 s; try once more after it has woken.
-            if (!cancelled && !nextUser && attempt === 0 && hasSessionHint()) {
-                retryTimer = window.setTimeout(() => run(1), BACKGROUND_RETRY_MS)
-            }
+            const nextUser = await refreshSession({
+                timeoutMs: attempt ? undefined : BACKGROUND_TIMEOUT_MS,
+                background: !attempt, // the second answer, or its silence, settles it
+            })
+            if (cancelled || nextUser || attempt || !hasSessionHint()) return
+            // Probably a cold start: ask once more when the warm-up says it is up.
+            const awake = await warmBackend()
+            if (!cancelled) retryTimer = window.setTimeout(() => run(1), awake ? 0 : BACKGROUND_RETRY_MS)
         }
         const start = () => run(0)
         const idleId = 'requestIdleCallback' in window
@@ -140,6 +156,8 @@ export function AuthProvider({ children }) {
             window.clearTimeout(idleId)
         }
     }, [refreshSession])
+
+    useReloadWhenOnline(sessionUnknown && !user, () => void refreshSession({ background: true }))
 
     useEffect(() => () => activeRequestControllerRef.current?.abort(), [])
 
@@ -160,6 +178,7 @@ export function AuthProvider({ children }) {
             setUser(nextUser)
             setSessionHint(true)
             setSessionResolved(true)
+            setSessionUnknown(false)
             void trackEvent('google_login_success', {
                 provider: 'google',
                 is_new_user: Boolean(data?.authMessage?.isNewUser),
@@ -176,8 +195,11 @@ export function AuthProvider({ children }) {
 
     useEffect(() => { dialogOpenRef.current = authDialog.isOpen }, [authDialog.isOpen])
 
+    const sessionCheckRef = useRef(null)
+
     const closeAuthDialog = useCallback(() => {
-        setAuthDialog((current) => ({ ...current, isOpen: false }))
+        sessionCheckRef.current = null // closing cancels what was waiting for the check
+        setAuthDialog((current) => ({ ...current, isOpen: false, checking: false }))
         setAuthDialogError('')
         setAuthSuccessMessage('')
         onAuthSuccessRef.current = null
@@ -189,37 +211,45 @@ export function AuthProvider({ children }) {
             return
         }
 
-        // A returning visitor whose idle check has not landed yet: ask the
-        // backend first instead of showing a sign-in they do not need.
-        if (!sessionResolved && hasSessionHint()) {
-            const openerElement = document.activeElement instanceof HTMLElement ? document.activeElement : null
-            void ensureSession().then((existingUser) => {
-                if (existingUser) {
-                    Promise.resolve(onSuccess?.(existingUser)).catch(() => undefined)
-                    return
-                }
-                onAuthSuccessRef.current = typeof onSuccess === 'function' ? onSuccess : null
-                setAuthDialogError('')
-                setAuthDialog({ isOpen: true, reason, openerElement })
-            })
+        const openerElement = document.activeElement instanceof HTMLElement ? document.activeElement : null
+        const show = (checking) => {
+            onAuthSuccessRef.current = typeof onSuccess === 'function' ? onSuccess : null
+            setAuthDialogError('')
+            setAuthDialog({ isOpen: true, checking, reason, openerElement })
+        }
+
+        if (sessionResolved || !hasSessionHint()) {
+            show(false)
             return
         }
 
-        onAuthSuccessRef.current = typeof onSuccess === 'function' ? onSuccess : null
-        setAuthDialogError('')
-        setAuthDialog({
-            isOpen: true,
-            reason,
-            openerElement: document.activeElement instanceof HTMLElement ? document.activeElement : null,
+        // A returning visitor whose idle check has not landed yet: ask the
+        // backend first instead of showing a sign-in they do not need. If that
+        // takes a moment, the dialog says so, and closing it cancels.
+        const check = {}
+        sessionCheckRef.current = check
+        const timer = window.setTimeout(() => {
+            if (sessionCheckRef.current === check) show(true)
+        }, CHECK_DIALOG_AFTER_MS)
+        void ensureSession().then((existingUser) => {
+            window.clearTimeout(timer)
+            if (sessionCheckRef.current !== check) return
+            sessionCheckRef.current = null
+            if (!existingUser) {
+                show(false)
+                return
+            }
+            closeAuthDialog()
+            Promise.resolve(onSuccess?.(existingUser)).catch(() => undefined)
         })
-    }, [ensureSession, sessionResolved, user])
+    }, [closeAuthDialog, ensureSession, sessionResolved, user])
 
     const handleGoogleCredential = useCallback(async (response) => {
         if (authenticationInFlightRef.current) return
 
         const showError = (message) => {
             if (dialogOpenRef.current) setAuthDialogError(message)
-            else toast.error(friendlyAuthError(message), ONE_TAP_TOAST)
+            else toast.error(message, ONE_TAP_TOAST)
         }
 
         const credential = String(response?.credential || '').trim()
@@ -277,6 +307,7 @@ export function AuthProvider({ children }) {
         setUser(null)
         setSessionHint(false)
         setSessionResolved(true)
+        setSessionUnknown(false)
         closeAuthDialog()
         disableGoogleAutoSelect()
         pauseOneTapAfterLogout()
@@ -362,6 +393,7 @@ export function AuthProvider({ children }) {
             confirmSignedOut,
             handleGoogleCredential,
             sessionResolved,
+            sessionUnknown,
             ensureSession,
             openAuthDialog,
             closeAuthDialog,
@@ -380,6 +412,7 @@ export function AuthProvider({ children }) {
             confirmSignedOut,
             handleGoogleCredential,
             sessionResolved,
+            sessionUnknown,
             ensureSession,
             openAuthDialog,
             closeAuthDialog,
@@ -397,6 +430,7 @@ export function AuthProvider({ children }) {
             {children}
             <GoogleAuthDialog
                 attemptKey={authAttempt}
+                checking={authDialog.checking}
                 successMessage={authSuccessMessage}
                 error={authDialogError}
                 isAuthenticating={isAuthenticating}

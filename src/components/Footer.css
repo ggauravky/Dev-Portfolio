@@ -22,7 +22,13 @@
   border-top: 1px solid rgb(var(--rule));
   background: rgb(var(--ink));
   color: rgb(var(--muted));
+  /* Not styled or laid out until the reader gets near it (D-199); the sizes are
+     its usual heights, so the scrollbar is right before it renders. */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 1400px;
 }
+@media (min-width: 640px) { .colophon { contain-intrinsic-block-size: auto 1080px; } }
+@media (min-width: 1024px) { .colophon { contain-intrinsic-block-size: auto 925px; } }
 
 .colophon__wrap {
   max-width: 1200px;

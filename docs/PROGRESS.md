@@ -3,7 +3,24 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
-## /login scene and tighter layout (2026-12-22, D-197): on `main`, uncommitted, awaiting the owner's review
+## Lighter home page start on phones (2026-12-23, D-199): on `main`, uncommitted, awaiting the owner's review
+
+- Sections far below the screen and the footer (every page) are laid out only when the reader gets near them.
+- If a Home section or the footer changes height a lot, update its placeholder height (`--est` in `Home.css`, `contain-intrinsic-block-size` in `Footer.css`).
+- Measured on a 412px touch profile at 4x CPU slowdown, 7 interleaved loads each: blocking in the undisturbed runs about 0.8 s to 0.5 s. LCP and layout shift are not worse.
+- Left: about 0.2 s to run the app's own code, and the first layout of the hero.
+
+## Slow and unavailable servers (2026-12-23, D-198): on `main`, uncommitted, awaiting the owner's review
+
+- Shared: `src/lib/request.js` (deadline and error kinds), `src/hooks/useConnection.js` (online, slow, reload when back). The warm-up runs again after 10 quiet minutes or when the connection returns.
+- Sign-in dialog: preparing, connecting, slow, ready, restored, offline, unavailable, Google blocked. The panel keeps its size. `/login` can be cancelled and knows offline.
+- Checkout: cancel while starting, stops if the visitor leaves the page, "don't pay again" when the confirmation is lost.
+- My Activity, payment page, article support: errors no longer look like "no payments", "signed out" or "0 supporters".
+- Chat: drafts and questions survive a reload, half an answer is kept when the connection drops, a suggested question leaves the draft alone.
+- Bug found on the way: a failed profile save reset the form and hid its error.
+- Checks: `npm run test:resilience`, plus a scripted headless-Chrome run of cold start, down, offline, restored, timeout and dropped stream.
+
+## /login scene and tighter layout (2026-12-22, D-197): live (`a4decc2`)
 
 - New `src/components/auth/LoginScene.jsx`; `Login.jsx`, `Login.css`, `LoginGate.jsx` and `LoginCard.jsx` updated. Sign-in logic is unchanged.
 - Measured in headless Chrome at 22 sizes, 320x454 to 2560x1300, idle and failed: no scroll and nothing cut off.

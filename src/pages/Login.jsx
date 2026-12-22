@@ -6,16 +6,18 @@
 // plays the result. The session itself is checked with the server, so a made-up
 // status can't show anyone as signed in.
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import useAuth from '../hooks/useAuth'
+import { useReloadWhenOnline } from '../hooks/useConnection'
 import useSEO from '../hooks/useSEO'
 import LoginCard from '../components/auth/LoginCard'
 import LoginScene from '../components/auth/LoginScene'
 import { staticSeo } from '../lib/seo'
 import { isGoogleAuthorizationUrl, viewFromSearch } from '../lib/loginFlow'
 import { resetOneTapDismissals } from '../lib/oneTapPolicy'
+import { SLOW_AFTER_MS } from '../lib/request'
 import { startGoogleLogin } from '../services/auth'
 import { trackEvent } from '../utils/analytics'
 // Page-only CSS ships with this chunk, not the global stylesheet (D-128).
@@ -26,7 +28,6 @@ injectStyle('login-css', loginCss)
 
 const SEO = staticSeo('/login')
 const SUCCESS_HOLD_MS = 1000
-const WAKING_AFTER_MS = 6000
 
 // Each line has a small drawn mark, in one 24px pen style.
 const PERKS = [
@@ -88,18 +89,31 @@ function Login() {
         return () => window.removeEventListener('pageshow', onShow)
     }, [])
 
+    // Back online: the visitor presses the button again, nothing signs in by itself.
+    useReloadWhenOnline(view === 'offline', () => setView('restored'))
+
+    const attemptRef = useRef(null)
+    useEffect(() => () => attemptRef.current?.abort(), [])
+
     const signIn = async () => {
+        const attempt = new AbortController()
+        attemptRef.current = attempt
         setView('opening')
-        const waking = window.setTimeout(() => setView('waking'), WAKING_AFTER_MS)
+        const waking = window.setTimeout(() => setView('waking'), SLOW_AFTER_MS)
         try {
-            const { authorizationUrl } = await startGoogleLogin({ offers })
+            const { authorizationUrl } = await startGoogleLogin({ offers }, { signal: attempt.signal })
             if (!isGoogleAuthorizationUrl(authorizationUrl)) throw new Error('Unexpected sign-in address')
             window.location.assign(authorizationUrl)
-        } catch {
-            setView('unavailable')
+        } catch (error) {
+            if (!attempt.signal.aborted) setView(error?.kind === 'offline' ? 'offline' : 'unavailable')
         } finally {
             window.clearTimeout(waking)
         }
+    }
+
+    const cancelSignIn = () => {
+        attemptRef.current?.abort()
+        setView('idle')
     }
 
     return (
@@ -131,7 +145,7 @@ function Login() {
                     ))}
                 </ul>
             </section>
-            <LoginCard view={view} offers={offers} onOffersChange={setOffers} onSignIn={signIn} />
+            <LoginCard view={view} offers={offers} onOffersChange={setOffers} onSignIn={signIn} onCancel={cancelSignIn} />
         </main>
     )
 }

@@ -21,6 +21,8 @@ import PageSection from '../components/page/PageSection'
 import { Button, Input } from '../components/ui'
 import { categories, getPublishedBlogArchive } from '../data/blogsData'
 import { validateEmail } from '../lib/validate'
+import { request } from '../lib/request'
+import { useSlow } from '../hooks/useConnection'
 import './Blog.css'
 // Page-only CSS ships with this chunk, not the global stylesheet (D-128).
 import blogPageCss from './Blog.page.css?inline'
@@ -35,15 +37,15 @@ const SEO = staticSeo('/blog')
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '')
 
 const postNewsletter = async (action, body) => {
-    const response = await fetch(`${API_URL}/api/newsletter/${action}`, {
+    const data = await request(`${API_URL}/api/newsletter/${action}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
     })
-    const data = await response.json().catch(() => ({}))
-    if (!response.ok) throw new Error(data.message || 'Something went wrong. Please try again.')
-    return data.message
+    return data?.message
 }
+
+const SLOW_NOTE = 'Still working. The server may be waking up, which can take up to a minute.'
 
 const EMAIL_LINKS = {
     confirm: { prompt: 'Confirm that you want new notes by email.', action: 'confirm', label: 'Confirm subscription' },
@@ -55,6 +57,7 @@ function NewsletterLink({ link }) {
     const copy = EMAIL_LINKS[link.purpose]
     const ref = useRef(null)
     const [state, setState] = useState({ status: 'idle', message: copy.prompt })
+    const slow = useSlow(state.status === 'loading')
 
     useEffect(() => {
         // Keep the token out of the address bar, history and shared links.
@@ -69,13 +72,13 @@ function NewsletterLink({ link }) {
             const message = await postNewsletter(copy.action, { token: link.token })
             setState({ status: 'done', message })
         } catch (err) {
-            setState({ status: 'idle', message: err.message || 'Network error. Please try again.' })
+            setState({ status: 'idle', message: err.message })
         }
     }
 
     return (
         <div ref={ref} className="bl-news">
-            <p className="bl-news__done" role="status">{state.message}</p>
+            <p className="bl-news__done" role="status">{slow ? SLOW_NOTE : state.message}</p>
             {state.status !== 'done' && (
                 <Button className="bl-news__go" onClick={run} loading={state.status === 'loading'}>{copy.label}</Button>
             )}
@@ -96,6 +99,7 @@ function Newsletter() {
 function NewsletterForm() {
     const [email, setEmail] = useState('')
     const [state, setState] = useState({ status: 'idle', message: '' })
+    const slow = useSlow(state.status === 'loading')
 
     const submit = async (event) => {
         event.preventDefault()
@@ -110,7 +114,7 @@ function NewsletterForm() {
             setState({ status: 'done', message: message || 'Check your inbox for a confirmation link.' })
             setEmail('')
         } catch (err) {
-            setState({ status: 'error', message: err.message || 'Network error. Please try again.' })
+            setState({ status: 'error', message: err.message })
         }
     }
 
@@ -136,6 +140,7 @@ function NewsletterForm() {
                 required
             />
             <Button type="submit" loading={state.status === 'loading'}>Subscribe</Button>
+            <p className="bl-news__wait" role="status">{slow ? SLOW_NOTE : ''}</p>
         </form>
     )
 }

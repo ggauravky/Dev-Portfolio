@@ -1,36 +1,11 @@
 import { API_BASE as API_URL } from './apiBase'
+import { requestData } from '../lib/request'
 
-const parseJsonSafe = async (response) => {
-    try {
-        return await response.json()
-    } catch {
-        return null
-    }
-}
-
-const requestSupportApi = async (endpoint, options = {}) => {
-    const resolvedHeaders = {
-        'Content-Type': 'application/json',
-    }
-
-    if (options.headers) {
-        Object.assign(resolvedHeaders, options.headers)
-    }
-
-    const response = await fetch(`${API_URL}${endpoint}`, {
-        credentials: 'include',
-        headers: resolvedHeaders,
-        ...options,
-    })
-
-    const payload = await parseJsonSafe(response)
-
-    if (!response.ok || !payload?.success) {
-        throw new Error(payload?.message || 'Support request failed')
-    }
-
-    return payload.data || {}
-}
+const requestSupportApi = (endpoint, options = {}) => requestData(`${API_URL}${endpoint}`, {
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    ...options,
+})
 
 export const fetchSupportStatus = async (slug) => {
     const querySlug = encodeURIComponent(String(slug || '').trim())

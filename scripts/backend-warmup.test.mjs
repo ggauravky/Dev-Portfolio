@@ -69,3 +69,20 @@ test('skipped offline, with Save-Data, or with no API configured; never throws',
     assert.equal(await warmBackend({ fetchImpl, env: {} }), false)
     assert.equal(n, 0)
 })
+
+test('back online, or long after the last answer, a call may ask again (D-198)', async () => {
+    let n = 0
+    let clock = Date.now()
+    const now = () => clock
+    const fetchImpl = async () => { n += 1; return { ok: true } }
+    setNavigator({ onLine: false })
+    await warmBackend({ fetchImpl, env, now })
+    assert.equal(n, 0)
+    setNavigator({ onLine: true })
+    await warmBackend({ fetchImpl, env, now })
+    await warmBackend({ fetchImpl, env, now })
+    assert.equal(n, 1)
+    clock += 20 * 60 * 1000 // asleep again by now
+    await Promise.all([warmBackend({ fetchImpl, env, now }), warmBackend({ fetchImpl, env, now })])
+    assert.equal(n, 2)
+})

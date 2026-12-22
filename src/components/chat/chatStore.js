@@ -7,6 +7,7 @@
 
 const SESSION_KEY = 'gky_chat_session'
 const THREAD_KEY = 'gky_chat_thread_v1'
+const DRAFT_KEY = 'gky_chat_draft_v1'
 const QUOTA_KEY = 'gky_chat_quota_v1'
 export const MAX_TURNS = 30
 
@@ -49,10 +50,8 @@ export function resetSession() {
     return getSessionId()
 }
 
-/** Status patch for a turn cut off mid-stream: kept if it has text, else an error. */
-export const interrupted = (answer) => (answer
-    ? { status: 'stopped', error: undefined }
-    : { status: 'error', error: 'DEFAULT' })
+/** What a turn cut off by the visitor, or by a reload, becomes. The question always stays. */
+export const interrupted = () => ({ status: 'stopped', error: undefined })
 
 export function readThread() {
     try {
@@ -60,7 +59,7 @@ export function readThread() {
         const turns = raw ? JSON.parse(raw) : []
         if (!Array.isArray(turns)) return []
         // A turn left mid-stream by a reload is shown as interrupted, not pending.
-        return turns.map((t) => (t.status === 'streaming' || t.status === 'pending' ? { ...t, ...interrupted(t.a) } : t))
+        return turns.map((t) => (t.status === 'streaming' || t.status === 'pending' ? { ...t, ...interrupted() } : t))
     } catch {
         return []
     }
@@ -74,6 +73,17 @@ export function writeThread(turns) {
 
 export const clearThread = () => {
     try { storage()?.removeItem(THREAD_KEY) } catch { /* ignore */ }
+}
+
+/** A question typed but not sent survives a reload. */
+export const readDraft = () => {
+    try { return storage()?.getItem(DRAFT_KEY) || '' } catch { return '' }
+}
+export const writeDraft = (text) => {
+    try {
+        if (text) storage()?.setItem(DRAFT_KEY, text)
+        else storage()?.removeItem(DRAFT_KEY)
+    } catch { /* blocked storage: the draft just isn't kept */ }
 }
 
 // The allowance belongs to the browser, not the tab (D-134): the last quota the
