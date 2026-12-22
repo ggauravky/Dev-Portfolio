@@ -12,6 +12,7 @@ import toast from 'react-hot-toast'
 import useAuth from '../hooks/useAuth'
 import useSEO from '../hooks/useSEO'
 import LoginCard from '../components/auth/LoginCard'
+import LoginScene from '../components/auth/LoginScene'
 import { staticSeo } from '../lib/seo'
 import { isGoogleAuthorizationUrl, viewFromSearch } from '../lib/loginFlow'
 import { resetOneTapDismissals } from '../lib/oneTapPolicy'
@@ -29,9 +30,9 @@ const WAKING_AFTER_MS = 6000
 
 // Each line has a small drawn mark, in one 24px pen style.
 const PERKS = [
-    { text: 'No new password to remember', mark: 'M14.5 9.5a5 5 0 1 1-10 0a5 5 0 1 1 10 0M13 13l7.5 7.5M17 17l2.5-2.5M9.5 8.5v2' },
-    { text: 'A confirmation email after you sign in', mark: 'M3 6h18v12.5H3ZM3 6.5l9 7 9-7' },
-    { text: 'Offer emails only if you ask for them', mark: 'M4 4h16v16H4ZM8 12.5l3 3 5.5-7' },
+    { text: 'No new password to remember', more: 'Google checks that it is you.', mark: 'M14.5 9.5a5 5 0 1 1-10 0a5 5 0 1 1 10 0M13 13l7.5 7.5M17 17l2.5-2.5M9.5 8.5v2' },
+    { text: 'A confirmation email after you sign in', more: 'So you know when your account is used.', mark: 'M3 6h18v12.5H3ZM3 6.5l9 7 9-7' },
+    { text: 'Offer emails only if you ask for them', more: 'The box stays off until you tick it.', mark: 'M4 4h16v16H4ZM8 12.5l3 3 5.5-7' },
 ]
 
 function Login() {
@@ -103,6 +104,7 @@ function Login() {
 
     return (
         <main className="login page-wrap">
+            <LoginScene />
             <section className="login-intro">
                 <h1 className="login-title">
                     <span>Good to see you.</span>{' '}
@@ -118,10 +120,13 @@ function Login() {
                     Sign in once to use offers, make payments and get your receipts by email. The portfolio itself stays open to everyone.
                 </p>
                 <ul className="login-perks">
-                    {PERKS.map(({ text, mark }) => (
+                    {PERKS.map(({ text, more, mark }) => (
                         <li key={text}>
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={mark} /></svg>
-                            {text}
+                            <span>
+                                {text}
+                                <small>{more}</small>
+                            </span>
                         </li>
                     ))}
                 </ul>

@@ -45,6 +45,8 @@ const BURST = Array.from({ length: 24 }, (_, i) => {
         '--c': `rgb(var(${BURST_COLOURS[i % 3]}))`,
     }
 })
+// A small domed turret behind each shoulder of the arch.
+const TURRET = 'M8 200V92H52V200ZM4 84H56V92H4ZM12 84V62H48V84M10 62C0 42 22 34 30 18 38 34 60 42 50 62ZM30 18V6'
 const RAYS = Array.from({ length: 12 }, (_, i) => i * 30)
 
 const SWAY = { stiffness: 38, damping: 3, mass: 1 } // a hanging weight: a few soft swings, then still
@@ -96,6 +98,10 @@ function LoginGate({ look }) {
                         <path d="M14 3 25 14 14 25 3 14ZM6.2 6.2H21.8V21.8H6.2ZM14 0V3M14 25V28M0 14H3M25 14H28" />
                     </pattern>
                 </defs>
+                <g className="login-turrets">
+                    <path d={TURRET} />
+                    <path d={TURRET} transform="matrix(-1 0 0 1 400 0)" />
+                </g>
                 <path className="login-crown__fill" d={`${EDGE} Z`} />
                 <g clipPath="url(#login-tympanum)">
                     <path className="login-depth login-depth--1" d={`${INNER} Z`} />

@@ -67,7 +67,7 @@ function LoginCard({ view, offers, onOffersChange, onSignIn }) {
 
                 <label className="login-offers">
                     <input type="checkbox" checked={offers} disabled={locked} onChange={(event) => onOffersChange(event.target.checked)} />
-                    <span>Email me offers. You can stop them any time in My Activity.</span>
+                    <span>Email me offers. You can stop them any time in My{'\u00a0'}Activity.</span>
                 </label>
                 <p className="login-fine">
                     I only use your name, email and photo. Read the <Link to="/privacy">privacy policy</Link>.

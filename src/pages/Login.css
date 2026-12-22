@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
  * Source: https://github.com/ggauravky/Dev-Portfolio
  *
- * /login (D-194 to D-196). The page is exactly one screen: the gate is the part
+ * /login (D-194 to D-197). The page is exactly one screen: the gate is the part
  * that gives way when the screen is short, so the words and button never shrink.
  * It scrolls only when the text itself cannot fit (tiny windows, large zoom). The card's edge colour carries its state: quiet, then lime
  * once signed in, then red on a failure. Reduced motion is handled globally
@@ -11,19 +11,92 @@
 
 .login {
   --login-brass: 216 192 146; /* the site's sand tone (HomeHero --hue-notes) */
+  position: relative;
+  isolation: isolate; /* keeps .login-scene above the page background */
   display: grid;
-  grid-template: minmax(0, 1fr) / 1.1fr 1fr;
+  grid-template: minmax(0, 1fr) / minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-6);
+  gap: clamp(32px, 4vw, 64px);
   height: calc(100svh - var(--chrome-h));
   padding-block: clamp(12px, 3.6svh, 40px);
 }
 /* 100vh counts the space under a phone's address bar, which would scroll. */
 :is(html, body, .App):has(.login) { min-height: 100svh; }
 
+/* === Scene === */
+.login-scene {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  z-index: -1;
+  width: 100vw;
+  margin-left: -50vw;
+  overflow: hidden;
+  pointer-events: none;
+}
+.login-skyline {
+  position: absolute;
+  bottom: 0;
+  left: -2%;
+  width: 104%;
+  height: min(42svh, 24vw);
+}
+.login-skyline__far {
+  fill: #13120f;
+  transform: translateX(calc(var(--px, 0) * 0.6px));
+}
+.login-skyline__near {
+  fill: #191714;
+  transform: translateX(calc(var(--px, 0) * 1.4px));
+}
+.login-skyline__window { fill: rgb(var(--login-brass) / 0.16); }
+.login-skyline__window:nth-of-type(4n) {
+  fill: rgb(var(--login-brass) / 0.5);
+  animation: login-window 6400ms var(--ease-breath) infinite;
+}
+.login-skyline__window:nth-of-type(8n) { animation-delay: -3000ms; }
+@keyframes login-window { 50% { opacity: 0.45; } }
+.login-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: rgb(var(--paper) / 0.4);
+  transform: rotate(45deg);
+}
+
+.login-kite {
+  --tone: var(--login-brass);
+  position: absolute;
+  top: 4%;
+  left: 50.5%;
+  width: clamp(46px, 4.6vw, 88px);
+  transform: translateX(calc(var(--px, 0) * -1.6px));
+  transition: transform 900ms var(--ease-enter);
+}
+.login-kite--clay { --tone: 242 166 104; top: 8%; left: 2.4%; width: clamp(34px, 3.4vw, 66px); }
+.login-kite--sky { --tone: 150 170 255; top: 38%; left: 92.5%; width: clamp(34px, 3.2vw, 60px); }
+.login:has([data-look='done']) .login-kite { transform: translateY(-90px); }
+.login-kite svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  transform-origin: 42% 100%;
+  animation: login-fly 7600ms var(--ease-breath) infinite;
+}
+.login-kite--clay svg { animation-duration: 9200ms; animation-delay: -3400ms; }
+.login-kite--sky svg { animation-duration: 8300ms; animation-delay: -5600ms; }
+@keyframes login-fly {
+  0%, 100% { transform: rotate(-1.4deg); }
+  35% { transform: rotate(1.6deg) translateY(-7px); }
+  70% { transform: rotate(0.3deg) translateY(5px); }
+}
+.login-kite__paper { fill: rgb(var(--tone) / 0.85); }
+.login-kite__fold { fill: rgb(var(--ink) / 0.28); }
+.login-kite__stick { fill: none; stroke: rgb(var(--ink) / 0.6); stroke-width: 1.6; }
+.login-kite__string { fill: none; stroke: rgb(var(--tone) / 0.3); stroke-width: 1.2; }
+
 .login-title {
   color: rgb(var(--paper));
-  font: 400 clamp(2.25rem, min(5.4vw, 10svh), 6rem)/1.05 var(--font-serif);
+  font: 400 clamp(2.25rem, min(5.9vw, 11.5svh), 7rem)/1.05 var(--font-serif);
   letter-spacing: -0.03em;
 }
 .login-title span {
@@ -36,9 +109,9 @@
 @keyframes login-rise { from { transform: translate3d(0, var(--enter-y), 0); } }
 
 .login-lede {
-  max-width: 44ch;
+  max-width: 50ch;
   margin-top: var(--space-3);
-  font-size: var(--text-body);
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
 }
 .login-underline {
   position: absolute;
@@ -62,8 +135,7 @@
 .login-underline path + path { stroke-width: 1.6; animation-delay: 900ms; }
 
 .login-perks {
-  max-width: 44ch;
-  margin-top: var(--space-4);
+  margin-top: clamp(16px, 3svh, 32px);
   border-bottom: 1px solid rgb(var(--rule));
   list-style: none;
 }
@@ -74,12 +146,18 @@
   padding: clamp(8px, 1.7svh, 18px) 0;
   border-top: 1px solid rgb(var(--rule));
   color: rgb(var(--paper));
-  font-size: 15px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.login-perks small {
+  display: block;
+  color: rgb(var(--muted));
+  font-size: var(--text-small);
 }
 .login-perks svg {
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   transition: transform var(--dur-release) var(--ease-spring);
 }
 .login-perks path { stroke-width: 1.4; animation-delay: 700ms; }
@@ -95,7 +173,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  width: min(clamp(340px, 54svh, 560px), 100%);
+  width: min(clamp(340px, 58svh, 580px), 100%);
   max-height: 100%;
   margin-inline: auto;
   text-align: center;
@@ -125,6 +203,11 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+}
+
+.login-turrets {
+  fill: #1d1b17;
+  stroke: rgb(var(--login-brass) / 0.45);
 }
 
 /* === Depth === flat, darker steps; the further back, the more it shifts. */
@@ -285,7 +368,6 @@
 }
 [data-look='fail'] .login-heading { color: rgb(var(--danger-text)); }
 .login-text {
-  min-height: 3.2em;
   margin: var(--space-1) 0 var(--space-2);
   font-size: 15px;
 }
@@ -566,7 +648,7 @@
 .login-note {
   position: absolute;
   top: -14px;
-  right: -58px;
+  right: -92px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -585,8 +667,8 @@
 }
 
 @media (min-width: 1200px) {
-  .login { max-width: 1560px; } /* wider than reading pages: it fills the screen */
-  .login-card { max-width: calc(100% - 116px); } /* room for the note */
+  .login { max-width: clamp(1152px, 84vw, 1640px); }
+  .login-card { max-width: calc(100% - 96px); margin-left: 0; } /* room for the note */
 }
 @media (max-width: 1199px) {
   .login-note { display: none; }
@@ -600,6 +682,11 @@
     gap: clamp(26px, 4svh, 40px);
     text-align: center;
   }
+  .login-title { font-size: clamp(1.5rem, min(10.2vw, 7svh), 4.5rem); }
+  .login-skyline { height: 30svh; }
+  .login-kite { top: 3%; left: calc(100% - 50px); width: 40px; }
+  .login-kite--clay { top: 6.5%; left: 12px; width: 32px; }
+  .login-kite--sky { display: none; }
   .login-card { height: 100%; }
   .login-lede,
   .login-perks { display: none; }
@@ -608,14 +695,28 @@
   .login-sill i + i { margin-inline: -10px; }
 }
 
+/* Tall phones have room for the reason to sign in. */
+@media (max-width: 899px) and (min-height: 800px) {
+  .login-lede {
+    display: block;
+    max-width: 34ch;
+    margin: var(--space-2) auto 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
+
 /* === Short screens === spacing goes first, then the steps, then the gate. */
 @media (max-height: 759px) {
-  .login-text { min-height: 0; margin-bottom: 12px; }
+  .login-text { margin-bottom: 12px; }
   .login-steps, .login-offers, .login-fine { margin-top: 12px; }
 }
 @media (max-height: 719px) and (max-width: 899px) {
   .login-title { font-size: clamp(1.5rem, 7.2vw, 2.25rem); }
   .login-title span { display: inline-block; }
+}
+@media (max-height: 679px) {
+  .login-perks small { display: none; }
 }
 @media (max-height: 619px) {
   .login-steps { display: none; }
@@ -648,4 +749,13 @@
   .login-body { padding-block: 6px 8px; }
   .login-text { margin: 0 0 4px; }
   .login-google__button { min-height: 44px; }
+}
+/* Where the greeting takes the full width, kites would sit on the words. */
+@media (max-width: 899px) and (max-height: 719px) {
+  .login-kite { display: none; }
+}
+/* On a phone only the foot of the city shows; lit windows would look like dots. */
+@media (max-width: 599px) {
+  .login-skyline__window,
+  .login-star { display: none; }
 }

@@ -129,6 +129,7 @@ const FINISHED = [
   'src/pages/Login.css',
   'src/components/auth/LoginCard.jsx',
   'src/components/auth/LoginGate.jsx',
+  'src/components/auth/LoginScene.jsx',
   'src/lib/loginFlow.js',
   // D-158 - Recruiter view
   'src/pages/Recruiter.jsx',

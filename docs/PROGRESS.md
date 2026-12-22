@@ -3,6 +3,11 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## /login scene and tighter layout (2026-12-22, D-197): on `main`, uncommitted, awaiting the owner's review
+
+- New `src/components/auth/LoginScene.jsx`; `Login.jsx`, `Login.css`, `LoginGate.jsx` and `LoginCard.jsx` updated. Sign-in logic is unchanged.
+- Measured in headless Chrome at 22 sizes, 320x454 to 2560x1300, idle and failed: no scroll and nothing cut off.
+
 ## /login fits one screen (2026-12-22, D-196): on `main`, uncommitted, awaiting the owner's review
 
 - `App.jsx` leaves the footer out on `/login`; `LoginGate.jsx`, `LoginCard.jsx` and `Login.css` updated. Sign-in logic is unchanged.
