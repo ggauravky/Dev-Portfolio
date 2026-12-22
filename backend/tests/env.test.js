@@ -30,6 +30,7 @@ const ENV_KEYS = [
   "EMAIL_ENABLED",
   "FRONTEND_URL",
   "GOOGLE_CLIENT_ID",
+  "GOOGLE_CLIENT_SECRET",
   "MONGODB_URI",
   "NODE_ENV",
   "PAYMENT_GATEWAY_ENABLED",
@@ -39,6 +40,7 @@ const ENV_KEYS = [
   "RAZORPAY_KEY_SECRET",
   "RAZORPAY_WEBHOOK_SECRET",
   "REDIS_URL",
+  "SITE_PROXY_SECRET",
 ];
 
 const VALID_PRODUCTION_ENV = {
@@ -48,7 +50,8 @@ const VALID_PRODUCTION_ENV = {
   GOOGLE_CLIENT_ID: "123456.apps.googleusercontent.com",
   AUTH_JWT_SECRET: "jwt_9Dk4pL2xQ7mN8vR5sT1yW6zB3cF0hJ",
   ADMIN_KEY: "admin_7Qx4mN9pR2vT8yK5sD1hF6cL3wB0",
-  AUTH_COOKIE_SAME_SITE: "none",
+  GOOGLE_CLIENT_SECRET: "google-test-secret",
+  SITE_PROXY_SECRET: "proxy_4Rk8nM2xQ6vT9yL5sD1hF7cJ3wB0pZ",
   RAZORPAY_ENABLED: "true",
   RAZORPAY_KEY_ID: "rzp_test_regression",
   RAZORPAY_KEY_SECRET: "razorpay-test-secret",
@@ -224,12 +227,12 @@ test("empty AUTH_ALLOWED_ORIGINS still trusts only FRONTEND_URL in production", 
   );
 });
 
-test("production cookie remains HttpOnly, Secure, and SameSite=None", () => {
+test("production cookie is HttpOnly, Secure and SameSite=Lax, whatever the old variable says", () => {
   withEnvironment({ NODE_ENV: "production", AUTH_COOKIE_SAME_SITE: "none" }, () => {
     const options = getSessionCookieOptions();
     assert.equal(options.httpOnly, true);
     assert.equal(options.secure, true);
-    assert.equal(options.sameSite, "none");
+    assert.equal(options.sameSite, "lax");
   });
 });
 

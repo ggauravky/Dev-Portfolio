@@ -12,7 +12,7 @@ import injectStyle from '../../lib/injectStyle'
 injectStyle('activity-css', activityCss)
 
 const ACCEPTED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
-const MAX_FILE_SIZE = 5 * 1024 * 1024
+const MAX_FILE_SIZE = 4 * 1024 * 1024
 
 const validateWebsite = (value) => {
     if (!value) return true
@@ -29,7 +29,7 @@ export default function ProfileEditorDialog({ isOpen, onClose, openerRef }) {
     const titleId = useId()
     const firstInputRef = useRef(null)
     const dialogRef = useRef(null)
-    const [form, setForm] = useState({ displayName: '', bio: '', location: '', website: '' })
+    const [form, setForm] = useState({ displayName: '', bio: '', location: '', website: '', offersOptIn: false })
     const [avatarFile, setAvatarFile] = useState(null)
     const [previewUrl, setPreviewUrl] = useState('')
     const [error, setError] = useState('')
@@ -43,6 +43,7 @@ export default function ProfileEditorDialog({ isOpen, onClose, openerRef }) {
             bio: user?.bio || '',
             location: user?.location || '',
             website: user?.website || '',
+            offersOptIn: Boolean(user?.offersOptIn),
         })
         setAvatarFile(null)
         setPreviewUrl('')
@@ -92,7 +93,7 @@ export default function ProfileEditorDialog({ isOpen, onClose, openerRef }) {
             return
         }
         if (file.size > MAX_FILE_SIZE) {
-            setError('Profile image must be 5 MB or smaller.')
+            setError('Profile image must be 4 MB or smaller.')
             return
         }
         setAvatarFile(file)
@@ -123,7 +124,9 @@ export default function ProfileEditorDialog({ isOpen, onClose, openerRef }) {
         setIsSaving(true)
         setError('')
         try {
-            await updateProfile(clean)
+            // Sent only when it changes, so the saved consent date stays true.
+            const offersChanged = form.offersOptIn !== Boolean(user?.offersOptIn)
+            await updateProfile(offersChanged ? { ...clean, offersOptIn: form.offersOptIn } : clean)
             if (avatarFile) await uploadAvatar(avatarFile)
             toast.success('Profile updated')
             onClose()
@@ -178,7 +181,7 @@ export default function ProfileEditorDialog({ isOpen, onClose, openerRef }) {
                         <img src={previewUrl || user?.picture} alt={`${user?.name || 'User'} profile preview`} className="ac-avatar" referrerPolicy="no-referrer" />
                         <div className="flex-1">
                             <p className="text-paper">Profile image</p>
-                            <p className="mt-1 text-small text-muted">JPEG, PNG, or WebP. Maximum 5 MB. Images are cropped to a square.</p>
+                            <p className="mt-1 text-small text-muted">JPEG, PNG, or WebP. Maximum 4 MB. Images are cropped to a square.</p>
                             <div className="mt-2 flex flex-wrap items-center gap-2">
                                 <label className="ac-file">
                                     {avatarFile ? 'Choose another' : 'Change image'}
@@ -199,6 +202,15 @@ export default function ProfileEditorDialog({ isOpen, onClose, openerRef }) {
                         <Input label="Location" name="location" value={form.location} onChange={handleFieldChange} maxLength={80} placeholder="Lucknow, India" />
                         <Input label="Website" name="website" type="url" value={form.website} onChange={handleFieldChange} maxLength={300} placeholder="https://example.com" />
                         <Input label="Google account email" value={user?.email || ''} readOnly hint="Managed by Google and locked for account security." className="sm:col-span-2" />
+                        <label className="flex min-h-11 items-center gap-2 text-small text-muted sm:col-span-2">
+                            <input
+                                type="checkbox"
+                                checked={form.offersOptIn}
+                                onChange={(event) => setForm((current) => ({ ...current, offersOptIn: event.target.checked }))}
+                                className="h-4 w-4 accent-accent"
+                            />
+                            Email me offers. Untick to stop them.
+                        </label>
                     </div>
 
                     {error ? <p role="alert" className="rounded-control border border-red-400/40 px-4 py-2 text-small text-red-300">{error}</p> : null}

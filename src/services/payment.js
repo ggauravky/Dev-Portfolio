@@ -1,4 +1,4 @@
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '')
+import { API_BASE as API_URL } from './apiBase'
 const RAZORPAY_SDK_URL = 'https://checkout.razorpay.com/v1/checkout.js'
 
 let razorpaySdkPromise = null

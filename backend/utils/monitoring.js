@@ -19,6 +19,9 @@ const scrubEvent = (event) => {
     if (event.request && typeof event.request === "object") {
       delete event.request.data;
       delete event.request.cookies;
+      // The OAuth callback's query string holds a one-time code.
+      delete event.request.query_string;
+      if (event.request.url) event.request.url = String(event.request.url).split("?")[0];
       if (event.request.headers && typeof event.request.headers === "object") {
         event.request.headers = redactSensitiveData(event.request.headers);
       }

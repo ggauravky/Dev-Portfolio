@@ -28,7 +28,8 @@ FRONTEND_URL=http://localhost:5173
 GOOGLE_CLIENT_ID=your_google_oauth_web_client_id.apps.googleusercontent.com
 AUTH_JWT_SECRET=replace_with_at_least_32_random_characters
 AUTH_SESSION_TTL_SECONDS=604800
-AUTH_COOKIE_SAME_SITE=none
+GOOGLE_CLIENT_SECRET=your_google_oauth_client_secret
+SITE_PROXY_SECRET=
 GOOGLE_ONE_TAP_ENABLED=false
 ADMIN_KEY=replace_with_at_least_32_random_characters
 RAZORPAY_ENABLED=false
@@ -70,7 +71,8 @@ npm run dev
 1. Connect your GitHub repository to Vercel.
 2. Select **Vite** preset framework.
 3. Configure Environment Variables:
-   - `VITE_API_URL`: Render backend origin, without a trailing `/api` path.
+   - `VITE_API_URL`: Render backend origin, without a trailing `/api` path. The `/backend` function (D-194) reads it too.
+   - `SITE_PROXY_SECRET`: 32+ random characters, the same value as on Render. Server only.
 4. Deployment Output: Built to `dist/` automatically.
 
 ### Site assistant (`POST /api/chat`, Vercel function)
@@ -118,7 +120,7 @@ The project is on Hobby. [Vercel Skew Protection](https://vercel.com/docs/skew-p
 
 ## 4. Google Identity Services Setup
 
-Create one OAuth 2.0 client with application type **Web application** in Google Cloud. Configure the consent-screen branding and keep only the default authentication scopes (`openid`, `email`, and `profile`). No Google API access, client secret, redirect URI, access token, or refresh token is required for this popup-button flow.
+Create one OAuth 2.0 client with application type **Web application** in Google Cloud. Configure the consent-screen branding and keep only the default authentication scopes (`openid`, `email`, and `profile`). The popup button needs only the client ID. `/login` (below) also needs the client secret and a redirect URI.
 
 Add these exact **Authorized JavaScript origins**:
 
@@ -128,7 +130,21 @@ Add these exact **Authorized JavaScript origins**:
 
 Set the same public web client ID as `GOOGLE_CLIENT_ID` on the Render backend. The frontend fetches it from `GET /api/auth/config`; do not create `VITE_GOOGLE_CLIENT_ID`.
 
-For Render, set `FRONTEND_URL` to the exact Vercel production origin. Add preview/custom origins only as exact comma-separated values in `AUTH_ALLOWED_ORIGINS`; wildcard Vercel origins are intentionally rejected. The current Vercel-to-Render deployment is cross-site, so the production session cookie uses `SameSite=None; Secure`. If both applications later move under the same site, set `AUTH_COOKIE_SAME_SITE=lax`.
+For Render, set `FRONTEND_URL` to the exact Vercel production origin. Add preview/custom origins only as exact comma-separated values in `AUTH_ALLOWED_ORIGINS`; wildcard Vercel origins are intentionally rejected. The browser reaches signed-in API routes through `/backend` on the site's own origin, so the session cookie is always `SameSite=Lax`; `AUTH_COOKIE_SAME_SITE` is no longer read.
+
+### The /login page (D-194)
+
+1. In the same OAuth client, add these **Authorized redirect URIs**:
+   - `https://ggauravky.vercel.app/backend/api/auth/google/callback`
+   - `http://localhost:5173/backend/api/auth/google/callback`
+2. On Render set `GOOGLE_CLIENT_SECRET` and `SITE_PROXY_SECRET`. `FRONTEND_URL` must be exactly the site origin, because the redirect URI is built from it. On Vercel set the same `SITE_PROXY_SECRET`.
+3. Deploy the backend and the frontend from the same commit. Everyone is signed out once, because the old cookie belongs to the Render origin.
+
+Without `SITE_PROXY_SECRET` sign-in still works, but every visitor shares one per-IP rate limit, since Render then sees only Vercel's address.
+
+**Login email.** It goes through the same Brevo account as receipts, so it needs no variable of its own. Render's free plan blocks outbound SMTP on ports 25, 465 and 587, so set `BREVO_SMTP_PORT=2525` there. A failed email never affects sign-in.
+
+**Local.** `npm run dev` proxies `/backend` to `http://127.0.0.1:5000`; `BACKEND_DEV_URL` changes that.
 
 ### One Tap (D-190)
 

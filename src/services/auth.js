@@ -1,4 +1,4 @@
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '')
+import { API_BASE as API_URL } from './apiBase'
 const AUTH_REQUEST_TIMEOUT_MS = 12000
 
 let cachedAuthConfigPromise = null
@@ -73,6 +73,15 @@ export const fetchGoogleNonce = (options = {}) =>
     requestAuthApi('/api/auth/google/nonce', {
         method: 'POST',
         body: JSON.stringify({}),
+        ...options,
+    })
+
+/** /login (D-194): sets the attempt cookie and answers with Google's sign-in URL. */
+export const startGoogleLogin = ({ offers = false } = {}, options = {}) =>
+    requestAuthApi('/api/auth/google/start', {
+        method: 'POST',
+        body: JSON.stringify({ offers }),
+        timeoutMs: 58000, // a sleeping server can take most of a minute
         ...options,
     })
 

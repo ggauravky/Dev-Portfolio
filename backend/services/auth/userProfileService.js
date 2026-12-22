@@ -10,11 +10,12 @@ const PROFILE_SELECT = [
   "bio",
   "location",
   "website",
+  "offersOptIn",
   "createdAt",
   "lastLoginAt",
 ].join(" ");
 
-const EDITABLE_PROFILE_FIELDS = new Set(["displayName", "bio", "location", "website"]);
+const EDITABLE_PROFILE_FIELDS = new Set(["displayName", "bio", "location", "website", "offersOptIn"]);
 const PROTECTED_PROFILE_FIELDS = new Set([
   "_id",
   "id",
@@ -53,6 +54,7 @@ const serializeUser = (user) => {
     bio: normalizeText(user.bio, 180),
     location: normalizeText(user.location, 80),
     website: normalizeText(user.website, 300),
+    offersOptIn: user.offersOptIn === true,
     createdAt: user.createdAt || null,
     lastLoginAt: user.lastLoginAt || null,
     emailLocked: true,
@@ -89,6 +91,17 @@ const buildProfileUpdate = (body = {}) => {
   const limits = { displayName: 80, bio: 180, location: 80, website: 300 };
   const update = {};
   for (const key of keys) {
+    if (key === "offersOptIn") {
+      if (typeof payload[key] !== "boolean") {
+        const error = new Error("Offers preference must be on or off");
+        error.code = "PROFILE_OFFERS_INVALID";
+        error.status = 400;
+        throw error;
+      }
+      update.offersOptIn = payload[key];
+      update[payload[key] ? "offersConsentAt" : "offersWithdrawnAt"] = new Date();
+      continue;
+    }
     const value = String(payload[key] || "").trim();
     if (key === "displayName" && (value.length < 2 || value.length > limits[key])) {
       const error = new Error("Display name must be between 2 and 80 characters");

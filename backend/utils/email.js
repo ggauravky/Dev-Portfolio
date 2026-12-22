@@ -359,7 +359,10 @@ const normalizeAttachments = (attachments) =>
 
 const sanitizeSmtpText = (value, maxLength = 500) => {
   let output = normalizeEnvString(value).replaceAll(/[\r\n]+/g, " ");
-  for (const secret of [process.env.BREVO_SMTP_USER, process.env.BREVO_SMTP_PASS]) {
+  for (const secret of [
+    process.env.BREVO_SMTP_USER,
+    process.env.BREVO_SMTP_PASS,
+  ]) {
     const normalizedSecret = normalizeEnvString(secret);
     if (normalizedSecret) output = output.replaceAll(normalizedSecret, "[REDACTED]");
   }
@@ -584,86 +587,41 @@ const verifyEmailTransport = async () => {
   }
 };
 
-const buildWelcomePayload = (user) => {
-  const displayName = getDisplayName(user);
-
-  const text = [
-    `Hi ${displayName},`,
-    "",
-    "Thanks for signing in to my portfolio.",
-    "You can now keep your bookings, payment receipts, and account activity in one place.",
-    "I created your profile using your Google account, and you can personalize it anytime from My Activity.",
-    "",
-    `Open My Activity: ${EMAIL_HOME_URL}/my-activity`,
-    "",
-    "Thanks,",
-    EMAIL_OWNER_NAME,
-  ].join("\n");
-
-  const html = buildEmailShell({
-    preheader: "Your portfolio profile is ready",
-    heading: "Good to have you here",
-    intro: `Hi ${displayName},`,
-    bodyParagraphs: [
-      "Thanks for signing in to my portfolio.",
-      "You can now keep your bookings, payment receipts, and account activity in one place.",
-      "I created your profile using your Google account, and you can personalize it anytime from My Activity.",
-    ],
-    actionLabel: "Open My Activity",
-    actionHref: `${EMAIL_HOME_URL}/my-activity`,
-    footer: "You received this because you signed in with Google.",
-  });
-
-  return {
-    subject: "Welcome - good to have you here",
-    text,
-    html,
-  };
-};
-
-const buildWelcomeBackPayload = (user) => {
+/** Sent after every sign-in, for new and returning accounts alike (D-194). */
+const buildLoginSuccessPayload = (user) => {
   const displayName = getDisplayName(user);
   const accountEmail = normalizeEnvString(user?.email).toLowerCase();
   const formattedLoginTime = formatIndiaDateTime(user?.loginAt || Date.now());
   const loginTime = formattedLoginTime === "Not available" ? formattedLoginTime : `${formattedLoginTime} IST`;
+  const signedIn = "You signed in to my portfolio with your Google account.";
+  const notYou = "If this wasn't you, check your Google account's recent activity and reply to this email.";
 
   const text = [
     `Hi ${displayName},`,
     "",
-    "A sign-in to your portfolio account was completed successfully.",
+    signedIn,
     "",
     `Account: ${accountEmail}`,
     `Time: ${loginTime}`,
     "",
-    "If this was you, nothing else is needed.",
+    notYou,
     "",
-    "Thanks,",
     EMAIL_OWNER_NAME,
   ].join("\n");
 
   const html = buildEmailShell({
-    preheader: "A successful sign-in to your portfolio account",
-    heading: "Sign-in completed",
+    preheader: signedIn,
+    heading: "Login successful",
     intro: `Hi ${displayName},`,
-    bodyParagraphs: [
-      "A sign-in to your portfolio account was completed successfully.",
-      "If this was you, nothing else is needed.",
-    ],
+    bodyParagraphs: [signedIn, notYou],
     detailRows: [
       { label: "Account", value: accountEmail },
       { label: "Time", value: loginTime },
     ],
-    actionLabel: "View My Activity",
-    actionHref: `${EMAIL_HOME_URL}/my-activity?tab=sign-ins`,
-    footer: "You received this security note after signing in with Google.",
-    statusLabel: "Successful sign-in",
+    footer: "Sent once for each sign-in.",
   });
 
-  return {
-    subject: "You signed in to Gaurav's portfolio",
-    text,
-    html,
-  };
+  return { subject: "Login successful", text, html };
 };
 
 const buildNewsletterPayload = (email, unsubscribeUrl = "") => {
@@ -715,7 +673,7 @@ const sendLifecycleEmail = async ({ type, user, deliveryToken, subjectPrefix = "
     };
   }
 
-  const template = type === "welcome" ? buildWelcomePayload(user) : buildWelcomeBackPayload(user);
+  const template = buildLoginSuccessPayload(user);
   const resolvedDeliveryToken = normalizeEnvString(deliveryToken || `${Date.now()}`);
   const idempotencyKey =
     type === "welcome"
@@ -992,8 +950,7 @@ module.exports = {
     buildEmailButton,
     buildEmailShell,
     buildEmailLayout,
-    buildWelcomeBackPayload,
-    buildWelcomePayload,
+    buildLoginSuccessPayload,
     classifyEmailDeliveryResult,
     classifySmtpError,
     getEmailConfig,

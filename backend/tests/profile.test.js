@@ -151,8 +151,8 @@ test("17. valid WebP is accepted", async () => {
   assert.equal((await runFileFilter("image/webp")).accepted, true);
 });
 
-test("18. avatar larger than 5 MB is rejected", async () => {
-  assert.equal(MAX_AVATAR_BYTES, 5 * 1024 * 1024);
+test("18. avatar larger than 4 MB is rejected", async () => {
+  assert.equal(MAX_AVATAR_BYTES, 4 * 1024 * 1024);
   const app = express();
   app.post("/avatar", handleAvatarUpload, (req, res) => res.json({ success: true }));
   const server = http.createServer(app);

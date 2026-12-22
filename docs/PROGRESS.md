@@ -3,6 +3,14 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## /login page and server-side Google sign-in (2026-12-22, D-194): on `main`, uncommitted, awaiting the owner's review
+
+- `/login` with the arch card, header and mobile "Sign in" links, "Sign out", offers consent, one "Login successful" email, `/backend` proxy, and a cursor made of a dot and a trailing ring.
+- New tests: `backend/tests/google-oauth.test.js`, `scripts/login.test.mjs` (in `npm run test:auth`).
+- Checked in Chrome against an in-memory API with Google stubbed: success, cancel, error, refresh, signed-in redirect, sign-out, keyboard, 375 px, reduced motion.
+- Checked against real services: Google accepts the client secret and both redirect URIs, the button opens Google's real page, and Brevo accepts the login.
+- Not checked yet: finishing a sign-in with a real account, a delivered login email, and `api/backend.js` on Vercel (`vercel dev` can't create symlinks on this PC). Setup steps: DEPLOYMENT.md section 4.
+
 ## Security remediation (2026-12-22, D-191 to D-193): on `main`, uncommitted, awaiting the owner's review
 
 - All 16 items of the security report were checked against the code; confirmed ones are fixed. Status, evidence, manual steps and rollback: `docs/SECURITY.md`.

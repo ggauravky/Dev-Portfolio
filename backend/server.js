@@ -28,6 +28,7 @@ const activityRoutes = require("./routes/activityRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const { RateLimiter, generalRateLimiter } = require("./middleware/rateLimiter");
 const { requestParsing } = require("./middleware/requestParsing");
+const { siteProxy } = require("./middleware/siteProxy");
 const { logger, requestLogger } = require("./utils/logger");
 const { initMonitoring, captureException } = require("./utils/monitoring");
 const { buildPublicErrorPayload } = require("./utils/publicError");
@@ -47,6 +48,7 @@ logger.info(getEmailDiagnostics(), "Transactional email configuration");
 // Initialize express app
 const app = express();
 initMonitoring();
+app.use(siteProxy);
 app.use(requestLogger);
 
 // Connect to MongoDB
@@ -121,11 +123,13 @@ app.use((req, res) => {
 app.use((err, req, res, next) => {
   // req.id is set by requestLogger, which only accepts a well-formed x-request-id.
   const requestId = req.id;
-  logger.error({ err, requestId, path: req.originalUrl }, "Unhandled application error");
+  // No query string: the OAuth callback's holds a one-time code.
+  const [requestPath] = req.originalUrl.split("?");
+  logger.error({ err, requestId, path: requestPath }, "Unhandled application error");
   captureException(err, {
     requestId,
     method: req.method,
-    path: req.originalUrl,
+    path: requestPath,
   });
 
   const publicError = buildPublicErrorPayload(err, {

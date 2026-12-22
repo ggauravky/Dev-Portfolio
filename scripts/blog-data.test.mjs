@@ -236,7 +236,7 @@ test('sitemap advertises canonical portfolio pages and skips checkout, aliases a
   const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => new URL(loc).pathname)
   assert.ok(paths.includes('/frontend-development'))
   assert.ok(paths.includes('/recruiter'))
-  for (const route of ['/booknow', '/support', '/payment-success', '/my-activity', '/my-supports', '/admin',
+  for (const route of ['/booknow', '/support', '/payment-success', '/login', '/my-activity', '/my-supports', '/admin',
     '/services/frontend-development', '/blog/ai-inside-every-tool-future']) {
     assert.ok(!paths.includes(route), `${route} should stay out of the sitemap`)
   }

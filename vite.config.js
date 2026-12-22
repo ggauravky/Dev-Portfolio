@@ -61,16 +61,21 @@ function copyrightBannerPlugin() {
   };
 }
 
+// /backend goes to the local Express API, as api/backend.js does on Vercel (D-194).
+const devProxy = {
+  "/api/chat": "http://localhost:8787",
+  "^/backend/": { // not /backend-development, which is a page
+    target: process.env.BACKEND_DEV_URL || "http://127.0.0.1:5000",
+    rewrite: (path) => path.replace(/^\/backend/, ""),
+  },
+};
+
 // https://vitejs.dev/config/
 export default defineConfig({
   // Dev only: /api/chat goes to the local harness (`npm run chat:dev`, :8787).
   // In production it is the same-origin Vercel function.
-  server: {
-    proxy: { '/api/chat': 'http://localhost:8787' },
-  },
-  preview: {
-    proxy: { '/api/chat': 'http://localhost:8787' },
-  },
+  server: { proxy: devProxy },
+  preview: { proxy: devProxy },
   plugins: [
     // Pre-JS header shells for /projects and /projects/:slug (D-057).
     routeShells(),

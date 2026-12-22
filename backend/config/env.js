@@ -84,9 +84,15 @@ const validateEnvironment = ({ strict = true, environment = process.env.NODE_ENV
     else warnings.push("BREVO_SMTP_PORT is invalid; transactional email will be skipped");
   }
 
-  const cookieSameSite = normalizeEnv(process.env.AUTH_COOKIE_SAME_SITE).toLowerCase();
-  if (cookieSameSite && !["lax", "none", "strict"].includes(cookieSameSite)) {
-    warnings.push("AUTH_COOKIE_SAME_SITE must be lax, none, or strict");
+  // Missing values here switch one feature off; the rest of the API keeps working.
+  if (!hasValue(process.env.GOOGLE_CLIENT_SECRET)) {
+    warnings.push("GOOGLE_CLIENT_SECRET is missing; sign-in on /login will fail");
+  }
+  if (isProduction && normalizeEnv(process.env.SITE_PROXY_SECRET).length < 32) {
+    warnings.push("SITE_PROXY_SECRET is missing or shorter than 32 characters; all visitors share one rate limit");
+  }
+  if (hasValue(process.env.AUTH_COOKIE_SAME_SITE)) {
+    warnings.push("AUTH_COOKIE_SAME_SITE is no longer used and can be removed; cookies are always SameSite=Lax");
   }
 
   const sortedMissingKeys = [...missingKeys].sort((left, right) => left.localeCompare(right));

@@ -151,14 +151,14 @@ const rejected = (result, status = 401) => {
 test("a valid credential signs in, with hardened cookies", async () => {
   const visitor = browser();
   const issued = await visitor.request("/google/nonce", { method: "POST", body: {} });
-  assert.match(issued.setCookies[0], /^__Host-portfolio_auth=.*Max-Age=600; Path=\/;.*HttpOnly; Secure; Partitioned; SameSite=None/);
+  assert.match(issued.setCookies[0], /^__Host-portfolio_auth=.*Max-Age=600; Path=\/;.*HttpOnly; Secure; SameSite=Lax/);
   assert.equal(issued.headers.get("cache-control"), "no-store");
 
   const result = await visitor.signIn(idToken({ nonce: issued.body.data.nonce }));
   assert.equal(result.status, 200);
   assert.equal(result.body.data.user.email, "person@example.test");
   const session = result.setCookies.find((line) => line.startsWith(`${SESSION}=`));
-  assert.match(session, /HttpOnly; Secure; SameSite=None/);
+  assert.match(session, /HttpOnly; Secure; SameSite=Lax/);
   assert.equal(visitor.jar.has(BINDING), false, "attempt cookie is cleared");
   assert.equal((await visitor.request("/me")).body.data.user.email, "person@example.test");
 });

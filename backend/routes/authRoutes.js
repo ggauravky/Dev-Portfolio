@@ -9,6 +9,8 @@ const {
   createGoogleNonce,
   getPublicAuthConfig,
   googleSignIn,
+  startGoogleOAuth,
+  finishGoogleOAuth,
   getCurrentSession,
   getProfile,
   updateProfile,
@@ -18,7 +20,12 @@ const {
   deleteProfileAvatar,
   uploadProfileAvatar,
 } = require("../controllers/profileController");
-const { authNonceRateLimiter, authRateLimiter, avatarUploadRateLimiter } = require("../middleware/rateLimiter");
+const {
+  authCallbackRateLimiter,
+  authNonceRateLimiter,
+  authRateLimiter,
+  avatarUploadRateLimiter,
+} = require("../middleware/rateLimiter");
 const { sharedAvatarLimit, sharedSignInLimit } = require("../middleware/sharedRateLimit");
 const { handleAvatarUpload } = require("../middleware/avatarUpload");
 const { requireJson } = require("../middleware/requireJson");
@@ -45,6 +52,17 @@ router.post(
   validate,
   googleSignIn
 );
+// The /login page (D-194). `start` answers with Google's URL; Google sends the
+// browser back to `callback`, which only ever redirects to /login.
+router.post(
+  "/google/start",
+  authRateLimiter,
+  requireTrustedOrigin,
+  requireJson(),
+  sharedSignInLimit,
+  startGoogleOAuth
+);
+router.get("/google/callback", authCallbackRateLimiter, finishGoogleOAuth);
 router.get("/me", attachOptionalUser, getCurrentSession);
 router.get("/profile", authRateLimiter, requireAuth, asyncHandler(getProfile));
 router.patch(

@@ -52,24 +52,15 @@ const verifySessionToken = (token) =>
     issuer: AUTH_SESSION_ISSUER,
   });
 
-const getCookieSameSite = () => {
-  const configured = String(process.env.AUTH_COOKIE_SAME_SITE || "").trim().toLowerCase();
-  if (["lax", "none", "strict"].includes(configured)) return configured;
-  return process.env.NODE_ENV === "production" ? "none" : "lax";
-};
-
-const getSessionCookieOptions = () => {
-  const isProd = process.env.NODE_ENV === "production";
-  const sameSite = getCookieSameSite();
-
-  return {
-    httpOnly: true,
-    secure: isProd || sameSite === "none",
-    sameSite,
-    path: "/",
-    maxAge: getSessionTtlSeconds() * 1000,
-  };
-};
+// The browser reaches this API through the site's own /backend path (D-194), so
+// the cookie is first-party. Lax is not configurable: nothing needs it weaker.
+const getSessionCookieOptions = () => ({
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax",
+  path: "/",
+  maxAge: getSessionTtlSeconds() * 1000,
+});
 
 const getClearCookieOptions = () => {
   const { maxAge, ...base } = getSessionCookieOptions();

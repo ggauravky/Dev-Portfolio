@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
  * Source: https://github.com/ggauravky/Dev-Portfolio
  *
- * S5 cursor. Difference-blended so it reads on any surface. Transform/opacity only.
+ * S5 cursor: a dot and a trailing ring. Difference-blended so it reads on any surface. Transform/opacity only.
  */
 
 /* !important beats per-element utilities such as Tailwind's cursor-pointer. */
@@ -42,35 +42,55 @@ html:has(dialog[open]) .cursor { opacity: 0; }
   height: 0;
   pointer-events: none;
   mix-blend-mode: difference;
+}
+
+/* The dot and the ring move separately; each layer is a zero-size point. */
+.cursor__layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
   will-change: transform;
 }
 
-.cursor__dot {
+.cursor__dot,
+.cursor__ring {
   position: absolute;
-  left: -16px;
-  top: -16px;
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgb(var(--paper));
-  border-radius: 50%; /* design-allow: cursor dot */
+  border-radius: 50%; /* design-allow: cursor dot and ring */
+}
+
+.cursor__dot {
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
   background: rgb(var(--paper));
-  transform: scale(0.25);
-  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-fast) var(--ease-out), background-color 0s;
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 }
 
-.cursor[data-mode='link'] .cursor__dot {
-  background: transparent;
-  transform: scale(1);
+.cursor__ring {
+  left: -20px;
+  top: -20px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgb(var(--paper) / 0.75);
+  transform: scale(0.7);
+  transition: transform var(--dur-hover-in) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 }
 
-.cursor[data-mode='chip'] .cursor__dot,
-.cursor[data-mode='text'] .cursor__dot {
+.cursor[data-mode='link'] .cursor__ring { transform: scale(1); }
+.cursor[data-pressed='true'] .cursor__ring { transform: scale(0.5); transition-duration: var(--dur-press-in); }
+.cursor[data-mode='link'][data-pressed='true'] .cursor__ring { transform: scale(0.8); }
+
+.cursor:is([data-mode='chip'], [data-mode='text'], [data-mode='heart']) .cursor__ring {
   opacity: 0;
-  transform: scale(0.1);
+  transform: scale(0.4);
 }
-
-.cursor[data-pressed='true'] .cursor__dot { transform: scale(0.18); }
-.cursor[data-mode='link'][data-pressed='true'] .cursor__dot { transform: scale(0.85); }
+.cursor:is([data-mode='chip'], [data-mode='text']) .cursor__dot {
+  opacity: 0;
+  transform: scale(0.4);
+}
 
 .cursor__chip {
   position: absolute;
@@ -104,8 +124,8 @@ html:has(dialog[open]) .cursor { opacity: 0; }
 
 .cursor[data-mode='heart'] .cursor__dot {
   opacity: 0;
-  transform: scale(0.55);
-  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out) 60ms, background-color 0s;
+  transform: scale(3);
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out) 60ms;
 }
 
 .cursor__heart {

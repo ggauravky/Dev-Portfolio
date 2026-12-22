@@ -90,7 +90,7 @@ exports.authProfileUpdateValidationRules = [
       throw new Error("Profile update must be an object");
     }
 
-    const allowed = new Set(["displayName", "bio", "location", "website"]);
+    const allowed = new Set(["displayName", "bio", "location", "website", "offersOptIn"]);
     const protectedFields = new Set([
       "_id",
       "id",
@@ -144,6 +144,10 @@ exports.authProfileUpdateValidationRules = [
     .withMessage("Website must be 300 characters or fewer")
     .isURL({ protocols: ["http", "https"], require_protocol: true })
     .withMessage("Website must start with http:// or https://"),
+  body("offersOptIn")
+    .optional()
+    .isBoolean({ strict: true })
+    .withMessage("Offers preference must be on or off"),
 ];
 
 exports.googleSignInValidationRules = [

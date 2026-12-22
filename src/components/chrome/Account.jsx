@@ -48,7 +48,7 @@ export function ProfileAvatar({ user, size = 28 }) {
 ProfileAvatar.propTypes = { user: PropTypes.object, size: PropTypes.number }
 
 function useAccount() {
-    const { user, isAuthenticated, isAuthenticating, isLoading, sessionResolved, openAuthDialog, signOut } = useAuth()
+    const { user, isAuthenticated, isAuthenticating, isLoading, sessionResolved, signOut } = useAuth()
     const signedIn = isAuthenticated && Boolean(user)
     // A returning browser (hint set) waits for the idle /me answer instead of
     // flashing "Sign in" first; the box stays the same size either way.
@@ -57,21 +57,17 @@ function useAccount() {
     const logOut = useCallback(async () => {
         try {
             // signOut explains a failure itself.
-            if (await signOut()) toast.success('Logged out')
+            if (await signOut()) toast.success('Signed out')
         } catch (error) {
-            toast.error(error?.message || 'Unable to log out right now')
+            toast.error(error?.message || 'Unable to sign out right now')
         }
     }, [signOut])
 
-    // openAuthDialog waits for a pending session check itself and skips the
-    // dialog if the browser turns out to be signed in.
-    const signIn = useCallback(() => openAuthDialog({ reason: 'navbar' }), [openAuthDialog])
-
-    return { user, signedIn, pending, signIn, logOut }
+    return { user, signedIn, pending, logOut }
 }
 
 export function AccountSlot() {
-    const { user, signedIn, pending, signIn, logOut } = useAccount()
+    const { user, signedIn, pending, logOut } = useAccount()
     const [open, setOpen] = useState(false)
     const rootRef = useRef(null)
     const buttonRef = useRef(null)
@@ -106,15 +102,10 @@ export function AccountSlot() {
     if (!signedIn) {
         return (
             <div className="chrome-account">
-                <button
-                    type="button"
-                    className="chrome-action chrome-account__button"
-                    onClick={signIn}
-                    aria-busy={pending || undefined}
-                >
+                <Link to="/login" className="chrome-action chrome-account__button" aria-busy={pending || undefined}>
                     <UserRound size={16} strokeWidth={1.5} aria-hidden="true" />
                     <span className={`chrome-account__name ${pending ? 'is-pending' : ''}`}>Sign in</span>
-                </button>
+                </Link>
             </div>
         )
     }
@@ -148,7 +139,7 @@ export function AccountSlot() {
                         }}
                         className="chrome-menu-item"
                     >
-                        Log out
+                        Sign out
                     </button>
                 </div>
             ) : null}
@@ -157,22 +148,14 @@ export function AccountSlot() {
 }
 
 export function AccountRows({ onNavigate }) {
-    const { user, signedIn, pending, signIn, logOut } = useAccount()
+    const { user, signedIn, pending, logOut } = useAccount()
 
     if (!signedIn) {
         return (
-            <button
-                type="button"
-                className="mnav-tool"
-                onClick={() => {
-                    onNavigate?.()
-                    signIn()
-                }}
-                aria-busy={pending || undefined}
-            >
+            <Link to="/login" className="mnav-tool" onClick={onNavigate} aria-busy={pending || undefined}>
                 <LogIn size={18} strokeWidth={1.5} aria-hidden="true" />
                 <span>Sign in</span>
-            </button>
+            </Link>
         )
     }
 
@@ -198,7 +181,7 @@ export function AccountRows({ onNavigate }) {
                 }}
             >
                 <LogOut size={18} strokeWidth={1.5} aria-hidden="true" />
-                <span>Log out</span>
+                <span>Sign out</span>
             </button>
         </>
     )

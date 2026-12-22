@@ -5,12 +5,14 @@ const { randomUUID } = require("node:crypto");
 const isProd = process.env.NODE_ENV === "production";
 const REDACTED = "[REDACTED]";
 const REQUEST_ID_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
-const SENSITIVE_KEY_PATTERN = /(?:admin[_-]?key|api[_-]?secret|auth[_-]?jwt|authorization|cookie|credential|key[_-]?secret|mongodb[_-]?uri|pass(?:word)?|smtp[_-]?pass|token|webhook[_-]?secret)/i;
+const SENSITIVE_KEY_PATTERN = /(?:admin[_-]?key|api[_-]?secret|auth[_-]?jwt|authorization|client[_-]?secret|cookie|credential|key[_-]?secret|mongodb[_-]?uri|pass(?:word)?|proxy[_-]?secret|smtp[_-]?pass|token|webhook[_-]?secret)/i;
 const SECRET_ENV_KEYS = [
   "ADMIN_KEY",
   "AUTH_JWT_SECRET",
   "MONGODB_URI",
   "BREVO_SMTP_PASS",
+  "GOOGLE_CLIENT_SECRET",
+  "SITE_PROXY_SECRET",
   "RAZORPAY_KEY_SECRET",
   "RAZORPAY_WEBHOOK_SECRET",
   "CLOUDINARY_API_SECRET",
@@ -94,7 +96,8 @@ const requestLogger = pinoHttp({
       return {
         id: req.id,
         method: req.method,
-        url: req.url,
+        // No query string: the OAuth callback's holds a one-time code.
+        url: String(req.url || "").split("?")[0],
       };
     },
     res(res) {

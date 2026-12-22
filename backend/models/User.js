@@ -108,6 +108,19 @@ const userSchema = new mongoose.Schema(
         message: "Website must be a valid http or https URL",
       },
     },
+    // Consent to offer emails: given on /login or in My Activity, withdrawn there.
+    offersOptIn: {
+      type: Boolean,
+      default: false,
+    },
+    offersConsentAt: {
+      type: Date,
+      default: null,
+    },
+    offersWithdrawnAt: {
+      type: Date,
+      default: null,
+    },
     lastLoginAt: {
       type: Date,
       default: Date.now,

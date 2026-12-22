@@ -6,6 +6,7 @@
  * keeps the process alive) clears keys that went idle without another request.
  */
 const { networkOf } = require("../utils/clientNetwork");
+const { redirectToLogin } = require("../utils/loginRedirect");
 
 const DEFAULT_SWEEP_INTERVAL_MS = 5 * 60 * 1000;
 
@@ -18,6 +19,7 @@ class RateLimiter {
     this.maxRequests = maxRequests;
     this.keyGenerator = options.keyGenerator;
     this.message = options.message;
+    this.onLimit = options.onLimit;
     this.ipHits = new Map(); // IP -> Array of timestamps
 
     RateLimiter.instances.add(this);
@@ -82,6 +84,7 @@ class RateLimiter {
           this.ipHits.set(clientIp, timestamps);
         }
         res.setHeader("Retry-After", Math.ceil(this.windowMs / 1000));
+        if (this.onLimit) return this.onLimit(req, res);
         return res.status(429).json({
           error: "Too Many Requests",
           message:
@@ -105,6 +108,10 @@ const generalLimiter = new RateLimiter(60 * 1000, 100);
 const authLimiter = new RateLimiter(60 * 1000, 15);
 // Separate from authLimiter, so a refreshed nonce never uses up a sign-in attempt.
 const authNonceLimiter = new RateLimiter(60 * 1000, 20);
+// The callback is a page load, so a limited visitor goes back to /login, not to JSON.
+const authCallbackLimiter = new RateLimiter(60 * 1000, 15, {
+  onLimit: (req, res) => redirectToLogin(res, "error"),
+});
 const blogSupportLimiter = new RateLimiter(60 * 1000, 20);
 const paymentOrderLimiter = new RateLimiter(60 * 1000, 8);
 const paymentVerificationLimiter = new RateLimiter(60 * 1000, 20);
@@ -122,6 +129,7 @@ module.exports = {
   generalRateLimiter: generalLimiter.middleware(),
   authRateLimiter: authLimiter.middleware(),
   authNonceRateLimiter: authNonceLimiter.middleware(),
+  authCallbackRateLimiter: authCallbackLimiter.middleware(),
   blogSupportRateLimiter: blogSupportLimiter.middleware(),
   paymentOrderRateLimiter: paymentOrderLimiter.middleware(),
   paymentVerificationRateLimiter: paymentVerificationLimiter.middleware(),

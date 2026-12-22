@@ -1,0 +1,343 @@
+/*
+ * Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
+ * Source: https://github.com/ggauravky/Dev-Portfolio
+ *
+ * /login (D-194). The card's edge colour carries its state: quiet, then lime
+ * once signed in, then red on a failure. Reduced motion is handled globally
+ * (index.css): every state lands on its final frame.
+ */
+
+.login {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: calc(100svh - var(--chrome-h));
+  padding-block: var(--space-6);
+}
+
+.login-title {
+  color: rgb(var(--paper));
+  font: 400 clamp(2.5rem, 5.4vw, 4.5rem)/1.05 var(--font-serif);
+  letter-spacing: -0.03em;
+}
+.login-title span {
+  display: block;
+  animation: login-rise var(--dur-enter) var(--ease-enter) both;
+}
+.login-title span + span { animation-delay: var(--stagger); }
+@keyframes login-rise { from { transform: translate3d(0, var(--enter-y), 0); } }
+
+.login-lede {
+  max-width: 44ch;
+  margin-top: var(--space-3);
+  font-size: var(--text-body);
+}
+.login-perks {
+  max-width: 44ch;
+  margin-top: var(--space-4);
+  border-bottom: 1px solid rgb(var(--rule));
+  list-style: none;
+}
+.login-perks li {
+  padding: 12px 0;
+  border-top: 1px solid rgb(var(--rule));
+  color: rgb(var(--paper));
+  font-size: 15px;
+}
+
+/* === Card === */
+.login-card {
+  --edge: rgb(var(--muted) / 0.55);
+  position: relative;
+  width: min(400px, 100%);
+  margin-inline: auto;
+  text-align: center;
+}
+.login-card[data-look='done'] { --edge: rgb(var(--accent)); }
+.login-card[data-look='fail'] {
+  --edge: rgb(var(--danger));
+  animation: login-shake 620ms cubic-bezier(.36, .07, .19, .97);
+}
+@keyframes login-shake {
+  10%, 90% { transform: translate3d(-3px, 0, 0); }
+  20%, 80% { transform: translate3d(6px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-12px, 0, 0) rotate(-1deg); }
+  40%, 60% { transform: translate3d(12px, 0, 0) rotate(1deg); }
+}
+
+.login-crown {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: -1px;
+  overflow: visible;
+}
+.login-crown__fill { fill: rgb(var(--ink-raised)); }
+.login-crown__edge,
+.login-crown__run {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  transition: stroke var(--dur-base) var(--ease-out);
+}
+.login-crown__run {
+  stroke: rgb(var(--accent));
+  stroke-width: 2px;
+  stroke-dasharray: 14 200;
+  stroke-dashoffset: 14;
+  vector-effect: none;
+  opacity: 0;
+}
+[data-look='busy'] .login-crown__run {
+  opacity: 1;
+  animation: login-run 1.4s linear infinite;
+}
+/* design-allow: drawn line, active only while busy */ @keyframes login-run { to { stroke-dashoffset: -100; } }
+
+.login-body {
+  padding: 0 clamp(20px, 7vw, 36px) var(--space-3);
+  border: 1px solid var(--edge);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-dialog) var(--radius-dialog);
+  background: rgb(var(--ink-raised));
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+.login-heading {
+  color: rgb(var(--paper));
+  font: 500 var(--text-h3)/1.2 var(--font-serif);
+}
+[data-look='fail'] .login-heading { color: rgb(var(--danger-text)); }
+.login-text {
+  min-height: 3.2em;
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: 15px;
+}
+
+/* === Seal: a diamond that turns while busy, then a tick or a cross === */
+.login-seal {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+}
+.login-seal svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.login-seal__diamond {
+  transform-origin: center;
+  transition: transform var(--dur-spring) var(--ease-spring);
+}
+[data-look='busy'] .login-seal__diamond { animation: login-turn 1.3s cubic-bezier(.6, 0, .4, 1) infinite; }
+[data-look='done'] .login-seal__diamond { transform: rotate(45deg) scale(1.08); }
+@keyframes login-turn { to { transform: rotate(180deg); } }
+
+.login-seal__tick,
+.login-seal__cross {
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+[data-look='done'] .login-seal__tick {
+  opacity: 1;
+  animation: login-draw var(--dur-check) 160ms var(--ease-out) forwards;
+}
+[data-look='fail'] .login-seal__cross {
+  opacity: 1;
+  animation: login-draw var(--dur-base) 160ms var(--ease-out) forwards;
+}
+[data-look='fail'] .login-seal__cross--second { animation-delay: 360ms; }
+/* design-allow: drawn line, plays once */ @keyframes login-draw { to { stroke-dashoffset: 0; } }
+
+.login-seal i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px;
+  border: 1.5px solid var(--c);
+  animation: login-burst 900ms cubic-bezier(.1, .7, .3, 1) forwards;
+}
+@keyframes login-burst {
+  to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(225deg) scale(0.4); }
+}
+
+/* === Google button === white, dark text and the plain G, as Google asks. The
+   ring takes the four Google colours on hover, focus and while busy. */
+.login-google {
+  position: relative;
+  padding: 5px;
+}
+.login-google__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.login-google__ring rect {
+  x: 1px;
+  y: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  rx: 30px;
+  fill: none;
+  stroke-width: 2px;
+  stroke-dasharray: 25 75;
+  stroke-dashoffset: var(--from);
+}
+.login-google:focus-within .login-google__ring,
+[data-look='busy'] .login-google__ring { opacity: 1; }
+.login-google:focus-within rect,
+[data-look='busy'] .login-google__ring rect { animation: login-orbit 2.6s linear infinite; }
+@media (hover: hover) {
+  .login-google:hover .login-google__ring { opacity: 1; }
+  .login-google:hover rect { animation: login-orbit 2.6s linear infinite; }
+}
+[data-look='done'] .login-google__ring { opacity: 0 !important; }
+/* design-allow: button ring, on hover, focus and while busy */ @keyframes login-orbit { to { stroke-dashoffset: calc(var(--from) - 100); } }
+
+.login-google__button {
+  position: relative; /* above the ring */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--space-2);
+  border: 1px solid #747775;
+  border-radius: 999px; /* design-allow: button */
+  background: #fff;
+  color: #1f1f1f;
+  font: 500 15px/1.2 var(--font-sans);
+  cursor: pointer;
+  transition: transform var(--dur-release) var(--ease-spring);
+}
+.login-google__button:active { transform: scale(0.98); transition-duration: var(--dur-press-in); }
+.login-google__button[aria-disabled] { transform: none; cursor: progress; }
+.login-google__spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #d0d0d0;
+  border-top-color: #1f1f1f;
+  border-radius: 50%; /* design-allow: spinner ring */
+  animation: login-spin 700ms linear infinite;
+}
+@keyframes login-spin { to { transform: rotate(360deg); } }
+
+/* === Steps === */
+.login-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: var(--space-2);
+  font: 400 12px/1.4 var(--font-mono);
+  list-style: none;
+}
+.login-steps li {
+  position: relative;
+  padding-top: 8px;
+  border-top: 1px solid rgb(var(--rule-control));
+}
+.login-steps li::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgb(var(--accent));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.login-steps [data-state]::before { transform: none; }
+.login-steps [data-state='on'] { color: rgb(var(--paper)); }
+.login-steps [data-state='bad'] { color: rgb(var(--danger-text)); }
+.login-steps [data-state='bad']::before { background: rgb(var(--danger)); }
+
+.login-offers {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: var(--space-2);
+  padding: 4px 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+.login-offers input {
+  flex: none;
+  width: 16px;
+  min-width: 0; /* the whole label is the touch target */
+  height: 16px;
+  min-height: 0;
+  margin-top: 3px;
+  accent-color: rgb(var(--accent));
+}
+.login-fine {
+  margin-top: var(--space-2);
+  padding-top: 12px;
+  border-top: 1px solid rgb(var(--rule));
+  font-size: 13px;
+  line-height: 1.5;
+}
+.login-fine a {
+  color: rgb(var(--paper));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* === Handwritten note === */
+.login-note {
+  position: absolute;
+  top: -8px;
+  right: -40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font: 500 21px/1 'Hint Hand', var(--font-serif);
+  transform: rotate(-6deg);
+}
+.login-note svg {
+  width: 44px;
+  height: 34px;
+  fill: none;
+  stroke: rgb(var(--muted));
+  stroke-width: 1.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: login-draw 900ms 600ms var(--ease-out) forwards;
+}
+
+/* The card comes first in reach on small screens: the words above it are short. */
+@media (max-width: 899px) {
+  .login {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    min-height: 0;
+    padding-block: var(--space-4) var(--space-6);
+    text-align: center;
+  }
+  .login-lede,
+  .login-perks,
+  .login-note { display: none; }
+}

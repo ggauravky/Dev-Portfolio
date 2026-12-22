@@ -37,6 +37,7 @@ const ChatSurface = lazy(loadChatSurface)
 // come from src/lib/routeChunks.js (D-057). Projects is prefetched at once, as
 // before; the other secondary routes load lazily.
 void Projects.preload()
+const Login = lazy(() => import('./pages/Login'))
 const ActivityTimeline = lazy(() => import('./pages/ActivityTimeline'))
 const BookNow = lazy(() => import('./pages/BookNow'))
 const Support = lazy(() => import('./pages/Support'))
@@ -194,9 +195,9 @@ function AnalyticsRouteTracker() {
 // sign-in control stay usable; the boundary resets when the path changes.
 function AppLayout({ children }) {
     const { pathname } = useLocation()
-    // The Recruiter view (D-158) is a focused page: no Ask pill, so no room
-    // reserved for it either.
-    const focused = /^\/recruiter\/?$/.test(pathname)
+    // The Recruiter view (D-158) and /login are focused pages: no Ask pill, so
+    // no room reserved for it either.
+    const focused = /^\/(?:recruiter|login)\/?$/.test(pathname)
 
     return (
         <div className="App">
@@ -248,6 +249,7 @@ function AppRoutes() {
             <Route path="/ai-data-science-guidance"   element={<R><ServiceDetail forcedSlug="ai-data-guidance" /></R>} />
             <Route path="/contact"                    element={<R><Contact /></R>} />
             <Route path="/recruiter"                  element={<R><Recruiter /></R>} />
+            <Route path="/login"                      element={<R><Login /></R>} />
             <Route path="/my-activity"               element={<R><ActivityTimeline /></R>} />
             <Route path="/my-supports"                element={<R><ActivityTimeline /></R>} />
             <Route path="/admin"                      element={<R><AdminRedirect /></R>} />

@@ -32,6 +32,8 @@ const {
   issueNonce,
 } = require("../services/auth/authNonceService");
 const { verifyGoogleCredential } = require("../services/auth/googleTokenService");
+const googleOAuth = require("../services/auth/googleOAuthService");
+const { redirectToLogin } = require("../utils/loginRedirect");
 const { endSession } = require("../services/auth/sessionRevocationService");
 const {
   AUTH_COOKIE_NAME,
@@ -56,6 +58,8 @@ const requireGoogleClientId = () => {
 const defaultDependencies = {
   consumeNonce,
   endSession,
+  exchangeCode: googleOAuth.exchangeCode,
+  recordOffersConsent: (input) => recordOffersConsent(input),
   claimLoginEmailEvent: (input) => claimLoginEmailEvent(input),
   markLifecycleEmailSent: (input) => markLifecycleEmailSent(input),
   reconcileGoogleAccount,
@@ -140,6 +144,14 @@ const markLifecycleEmailSent = async ({ userId, type, providerId, loginEventId }
     }
   );
 };
+
+// Ticking the box on /login is consent; leaving it empty changes nothing, so a
+// choice made earlier in My Activity stands.
+const recordOffersConsent = ({ userId }) =>
+  User.updateOne(
+    { _id: userId, offersOptIn: { $ne: true } },
+    { $set: { offersOptIn: true, offersConsentAt: new Date() } }
+  );
 
 const delay = (milliseconds) =>
   new Promise((resolve) => {
@@ -359,6 +371,106 @@ exports.createGoogleNonce = (req, res) => {
   }
 };
 
+/** Everything after Google has vouched for the visitor, shared by both sign-in flows. */
+const openSession = async ({ req, res, googlePayload }) => {
+  const { user, isNewUser } = await authDependencies.reconcileGoogleAccount(googlePayload);
+  const sessionToken = issueSessionToken({ uid: String(user._id) });
+
+  // Always a new session: an ID the browser already held is never carried over.
+  const previousToken = req.cookies?.[AUTH_COOKIE_NAME];
+  if (previousToken) {
+    await authDependencies.endSession(previousToken);
+  }
+
+  res.set("Cache-Control", "no-store");
+  res.cookie(AUTH_COOKIE_NAME, sessionToken, getSessionCookieOptions());
+  return { user, isNewUser };
+};
+
+const logSignIn = ({ req, reqLogger, user, isNewUser }) =>
+  reqLogger.info(
+    {
+      requestId: req.id || req.headers?.["x-request-id"],
+      userId: String(user._id),
+      provider: "google",
+      accountStatus: isNewUser ? "new" : "returning",
+    },
+    "Google sign-in completed"
+  );
+
+const logRejectedSignIn = ({ req, reqLogger, error }) =>
+  reqLogger.warn(
+    {
+      requestId: req.id || req.headers?.["x-request-id"],
+      provider: "google",
+      category: error?.code || error?.name || "GOOGLE_SIGN_IN_FAILED",
+    },
+    "Google sign-in rejected"
+  );
+
+exports.startGoogleOAuth = (req, res) => {
+  res.set("Cache-Control", "no-store");
+  try {
+    return res.status(200).json({
+      success: true,
+      message: "Sign-in request created",
+      data: { authorizationUrl: googleOAuth.beginOAuth(res, { offers: req.body?.offers === true }) },
+    });
+  } catch (error) {
+    const failure = getFailureResponse(error);
+    logRejectedSignIn({ req, reqLogger: req.log || logger, error });
+    return res.status(failure.status).json({ success: false, message: failure.message });
+  }
+};
+
+exports.finishGoogleOAuth = async (req, res) => {
+  const reqLogger = req.log || logger;
+
+  try {
+    // Nothing is trusted, or cleared, until the state matches this browser's cookie.
+    const attempt = googleOAuth.readAttempt(req);
+    googleOAuth.clearAttemptCookie(res);
+
+    if (req.query.error !== undefined) {
+      return redirectToLogin(res, req.query.error === "access_denied" ? "cancelled" : "error");
+    }
+    const { code } = req.query;
+    if (typeof code !== "string" || !code || code.length > 2048) {
+      throw new googleOAuth.OAuthAttemptError("OAUTH_CODE_MISSING");
+    }
+
+    await googleOAuth.spendAttempt(attempt);
+    const idToken = await authDependencies.exchangeCode(attempt.attempt, code);
+    const googlePayload = await authDependencies.verifyGoogleCredential(idToken, requireGoogleClientId());
+    googleOAuth.assertNonce(attempt.attempt, googlePayload?.nonce);
+    const { user, isNewUser } = await openSession({ req, res, googlePayload });
+
+    if (attempt.offers) {
+      // Losing this must not undo the sign-in; the visitor can still opt in later.
+      await Promise.resolve(authDependencies.recordOffersConsent({ userId: user._id })).catch((error) => {
+        reqLogger.warn(
+          { userId: String(user._id), category: error?.code || error?.name || "CONSENT_FAILED" },
+          "Offers consent was not saved"
+        );
+      });
+    }
+
+    redirectToLogin(res, "success");
+    logSignIn({ req, reqLogger, user, isNewUser });
+    schedulePostLoginTasks({
+      user,
+      isNewUser,
+      loginEventId: buildLoginEventId(attempt.attempt),
+      selectBy: "login_page",
+      reqLogger,
+    });
+    return undefined;
+  } catch (error) {
+    logRejectedSignIn({ req, reqLogger, error });
+    return redirectToLogin(res, "error");
+  }
+};
+
 exports.googleSignIn = async (req, res) => {
   const reqLogger = req.log || logger;
 
@@ -374,51 +486,26 @@ exports.googleSignIn = async (req, res) => {
     const clientId = requireGoogleClientId();
     const googlePayload = await authDependencies.verifyGoogleCredential(credential, clientId);
     await authDependencies.consumeNonce(req, googlePayload?.nonce);
-    const { user, isNewUser } = await authDependencies.reconcileGoogleAccount(googlePayload);
-    const sessionToken = issueSessionToken({ uid: String(user._id) });
+    const { user, isNewUser } = await openSession({ req, res, googlePayload });
     const loginEventId = buildLoginEventId(credential, req.body?.loginEventId);
     const selectBy = normalizeText(req.body?.selectBy, 40);
 
-    // Always a new session: an ID the browser already held is never carried over.
-    const previousToken = req.cookies?.[AUTH_COOKIE_NAME];
-    if (previousToken) {
-      await authDependencies.endSession(previousToken);
-    }
-
-    res.set("Cache-Control", "no-store");
     clearBindingCookie(res);
-    res.cookie(AUTH_COOKIE_NAME, sessionToken, getSessionCookieOptions());
     const response = res.status(200).json({
       success: true,
       message: "Signed in successfully",
       data: {
-      user: serializeUser(user),
+        user: serializeUser(user),
         authMessage: buildAuthLifecycleMessage(isNewUser),
       },
     });
 
-    reqLogger.info(
-      {
-        requestId: req.id || req.headers?.["x-request-id"],
-        userId: String(user._id),
-        provider: "google",
-        accountStatus: isNewUser ? "new" : "returning",
-      },
-      "Google sign-in completed"
-    );
-
+    logSignIn({ req, reqLogger, user, isNewUser });
     schedulePostLoginTasks({ user, isNewUser, loginEventId, selectBy, reqLogger });
     return response;
   } catch (error) {
     const failure = getFailureResponse(error);
-    reqLogger.warn(
-      {
-        requestId: req.id || req.headers?.["x-request-id"],
-        provider: "google",
-        category: error?.code || error?.name || "GOOGLE_SIGN_IN_FAILED",
-      },
-      "Google sign-in rejected"
-    );
+    logRejectedSignIn({ req, reqLogger, error });
 
     return res.status(failure.status).json({
       success: false,

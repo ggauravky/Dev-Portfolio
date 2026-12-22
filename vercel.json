@@ -8,9 +8,16 @@
         "api/chat.js": {
             "maxDuration": 30,
             "includeFiles": "lib/chat/corpus-index.json"
+        },
+        "api/backend.js": {
+            "maxDuration": 60
         }
     },
     "rewrites": [
+        {
+            "source": "/backend/(.*)",
+            "destination": "/api/backend?path=$1"
+        },
         {
             "source": "/umami/script.js",
             "destination": "https://cloud.umami.is/script.js"
@@ -110,6 +117,10 @@
         {
             "source": "/ai-data-science-guidance",
             "destination": "/ai-data-science-guidance/index.html"
+        },
+        {
+            "source": "/login",
+            "destination": "/login/index.html"
         },
         {
             "source": "/contact",

@@ -1,0 +1,121 @@
+// Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
+// Source: https://github.com/ggauravky/Dev-Portfolio
+//
+// /login (D-194): one Google button. The button asks the API for Google's URL
+// and opens it; Google returns through the API to /login?status=…, and this page
+// plays the result. The session itself is checked with the server, so a made-up
+// status can't show anyone as signed in.
+
+import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import toast from 'react-hot-toast'
+import useAuth from '../hooks/useAuth'
+import useSEO from '../hooks/useSEO'
+import LoginCard from '../components/auth/LoginCard'
+import { staticSeo } from '../lib/seo'
+import { isGoogleAuthorizationUrl, viewFromSearch } from '../lib/loginFlow'
+import { resetOneTapDismissals } from '../lib/oneTapPolicy'
+import { startGoogleLogin } from '../services/auth'
+import { trackEvent } from '../utils/analytics'
+// Page-only CSS ships with this chunk, not the global stylesheet (D-128).
+import loginCss from './Login.css?inline'
+import injectStyle from '../lib/injectStyle'
+
+injectStyle('login-css', loginCss)
+
+const SEO = staticSeo('/login')
+const SUCCESS_HOLD_MS = 1000
+const WAKING_AFTER_MS = 6000
+
+const PERKS = [
+    'No new password to remember',
+    'A confirmation email after you sign in',
+    'Offer emails only if you ask for them',
+]
+
+function Login() {
+    const navigate = useNavigate()
+    const { user, ensureSession, refreshSession } = useAuth()
+    const [returned] = useState(() => viewFromSearch(window.location.search))
+    const [view, setView] = useState(returned)
+    const [offers, setOffers] = useState(false)
+
+    useSEO({ ...SEO })
+
+    // The status is read once; without it, a refresh is a plain visit again.
+    useEffect(() => {
+        if (window.location.search) window.history.replaceState(window.history.state, '', '/login')
+    }, [])
+
+    // Ask the server who this is: after Google, and on a plain visit too, so a
+    // signed-in visitor goes home.
+    useEffect(() => {
+        let cancelled = false
+        const check = async () => {
+            let current = await ensureSession()
+            // One retry after Google: a slow server is not a failed sign-in.
+            if (!current && !cancelled && returned === 'verifying') current = await refreshSession()
+            if (!current && !cancelled && returned === 'verifying') setView('error')
+        }
+        void check()
+        return () => { cancelled = true }
+        // Once per visit: both functions change identity when the answer lands.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
+
+    useEffect(() => {
+        if (!user) return undefined
+        if (returned !== 'verifying') {
+            navigate('/', { replace: true })
+            return undefined
+        }
+        setView('success')
+        const timer = window.setTimeout(() => {
+            resetOneTapDismissals()
+            void trackEvent('google_login_success', { provider: 'google' })
+            toast.success(`Signed in as ${user.name}`)
+            navigate('/', { replace: true })
+        }, SUCCESS_HOLD_MS)
+        return () => window.clearTimeout(timer)
+    }, [navigate, returned, user])
+
+    // Back from Google's page can restore this one frozen in its busy state.
+    useEffect(() => {
+        const onShow = (event) => { if (event.persisted) setView('idle') }
+        window.addEventListener('pageshow', onShow)
+        return () => window.removeEventListener('pageshow', onShow)
+    }, [])
+
+    const signIn = async () => {
+        setView('opening')
+        const waking = window.setTimeout(() => setView('waking'), WAKING_AFTER_MS)
+        try {
+            const { authorizationUrl } = await startGoogleLogin({ offers })
+            if (!isGoogleAuthorizationUrl(authorizationUrl)) throw new Error('Unexpected sign-in address')
+            window.location.assign(authorizationUrl)
+        } catch {
+            setView('unavailable')
+        } finally {
+            window.clearTimeout(waking)
+        }
+    }
+
+    return (
+        <main className="login page-wrap">
+            <section className="login-intro">
+                <h1 className="login-title">
+                    <span>Good to see you.</span> <span>Come in.</span>
+                </h1>
+                <p className="login-lede">
+                    Sign in once to use offers, make payments and get your receipts by email. The portfolio itself stays open to everyone.
+                </p>
+                <ul className="login-perks">
+                    {PERKS.map((perk) => <li key={perk}>{perk}</li>)}
+                </ul>
+            </section>
+            <LoginCard view={view} offers={offers} onOffersChange={setOffers} onSignIn={signIn} />
+        </main>
+    )
+}
+
+export default Login

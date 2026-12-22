@@ -98,7 +98,8 @@ function Privacy() {
                     <li><strong>Google Analytics:</strong> For understanding visitor behavior and improving content</li>
                     <li><strong>Essential Cookies:</strong> For website functionality (e.g., remembering preferences)</li>
                 </ul>
-                <p>Signing in is optional. On the home page, Google&apos;s sign-in prompt may load if you are signed out; Google then sees that your browser visited this site, and I receive nothing unless you choose an account. While you sign in, a cookie that lasts 10 minutes ties the request to your browser. A session cookie then keeps you signed in for up to 7 days, or until you log out. Neither is readable by page scripts. If you close the prompt or log out, your browser remembers to hold it back for a while.</p>
+                <p>Signing in is optional. On the home page, Google&apos;s sign-in prompt may load if you are signed out; Google then sees that your browser visited this site, and I receive nothing unless you choose an account. While you sign in, a cookie that lasts 10 minutes ties the request to your browser. A session cookie then keeps you signed in for up to 7 days, or until you sign out. Neither is readable by page scripts. If you close the prompt or sign out, your browser remembers to hold it back for a while.</p>
+                <p>After you sign in, you get a short confirmation email. Offer emails are sent only if you tick the box on the sign-in page or turn them on in My Activity. I store that choice and when you made it, and you can turn it off there at any time.</p>
                 <p>You can disable cookies through your browser settings, but some features may not work properly.</p>
             </LegalSection>
 

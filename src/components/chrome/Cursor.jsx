@@ -2,11 +2,12 @@
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
 // S5 cursor language (DESIGN.md). Fine pointers only, never under reduced motion.
-// A small dot follows the pointer on a stiff spring and morphs:
-// - over links/buttons it opens into a ring;
+// A small dot stays on the pointer; a thin ring trails it on a softer spring and
+// shrinks on press (D-194). Together they change with what is underneath:
+// - over links/buttons the ring grows a little;
 // - over [data-cursor="View|Open|Copy|Drag"] (or an external link → "Open") it
 //   becomes a labelled chip;
-// - over text fields it hides, and the system I-beam shows;
+// - over text fields both hide, and the system I-beam shows;
 // - over [data-cursor="heart"] (one collaborator row, D-164) it opens into a
 //   small rose heart that beats gently, and folds back into the dot on leave.
 // Only transform/opacity animate. The system cursor is hidden only while this
@@ -19,7 +20,8 @@ import './Cursor.css'
 
 const INTERACTIVE = 'a[href], button, [role="button"], summary, label, select, [data-cursor]'
 const TEXT_FIELD = 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]), textarea, [contenteditable="true"]'
-const CURSOR_SPRING = { stiffness: 900, damping: 56, mass: 0.6 }
+const DOT_SPRING = { stiffness: 900, damping: 56, mass: 0.6 }
+const RING_SPRING = { stiffness: 240, damping: 26, mass: 0.7 } // just short of critical: trails, never wobbles
 
 function resolveState(target) {
     if (!(target instanceof Element)) return { mode: 'default', label: '' }
@@ -42,6 +44,8 @@ const HEART_PATH = 'M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17.1 3 13.4 3 8.9 3 6.2 5.1 4
 
 function CursorFollower() {
     const rootRef = useRef(null)
+    const leadRef = useRef(null)
+    const ringRef = useRef(null)
     const labelRef = useRef(null)
     // Reset hook for a route change: the element under a still pointer may be
     // gone, and no pointermove arrives to say so (D-164).
@@ -50,15 +54,16 @@ function CursorFollower() {
 
     useEffect(() => {
         const root = rootRef.current
+        const lead = leadRef.current
+        const ring = ringRef.current
         const labelEl = labelRef.current
-        if (!root || !labelEl) return undefined
+        if (!root || !lead || !ring || !labelEl) return undefined
 
         const html = document.documentElement
         html.classList.add('has-cursor')
 
-        const spring = createSpring2D((x, y) => {
-            root.style.transform = `translate3d(${x}px, ${y}px, 0)`
-        }, CURSOR_SPRING)
+        const follow = (el) => (x, y) => { el.style.transform = `translate3d(${x}px, ${y}px, 0)` }
+        const springs = [createSpring2D(follow(lead), DOT_SPRING), createSpring2D(follow(ring), RING_SPRING)]
 
         let seen = false
         let lastTarget = null
@@ -71,10 +76,10 @@ function CursorFollower() {
             if (event.pointerType !== 'mouse') return
             if (!seen) {
                 seen = true
-                spring.jump(event.clientX, event.clientY)
+                springs.forEach((spring) => spring.jump(event.clientX, event.clientY))
                 root.dataset.visible = 'true'
             } else {
-                spring.set(event.clientX, event.clientY)
+                springs.forEach((spring) => spring.set(event.clientX, event.clientY))
             }
             if (event.target !== lastTarget) {
                 lastTarget = event.target
@@ -104,7 +109,7 @@ function CursorFollower() {
         window.addEventListener('pointercancel', reset, { passive: true })
         return () => {
             resetRef.current = null
-            spring.stop()
+            springs.forEach((spring) => spring.stop())
             html.classList.remove('has-cursor')
             window.removeEventListener('pointermove', onMove)
             document.removeEventListener('mouseout', onLeaveWindow)
@@ -121,12 +126,15 @@ function CursorFollower() {
 
     return (
         <div ref={rootRef} className="cursor" data-mode="default" data-visible="false" aria-hidden="true">
-            <span className="cursor__dot" />
-            <span ref={labelRef} className="cursor__chip" />
-            <span className="cursor__heart">
-                <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
-                    <path d={HEART_PATH} />
-                </svg>
+            <span ref={ringRef} className="cursor__layer"><span className="cursor__ring" /></span>
+            <span ref={leadRef} className="cursor__layer">
+                <span className="cursor__dot" />
+                <span ref={labelRef} className="cursor__chip" />
+                <span className="cursor__heart">
+                    <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
+                        <path d={HEART_PATH} />
+                    </svg>
+                </span>
             </span>
         </div>
     )

@@ -91,7 +91,7 @@ test("generic sender supports multiple recipients and configured reply-to", asyn
   assert.equal(sentMessages[0].headers["X-Correlation-ID"], "test-123 ignored");
 });
 
-test("welcome and welcome-back emails retain both content formats", async () => {
+test("every sign-in sends one short Login successful email", async () => {
   await email.sendWelcomeEmail({ user: { _id: "user-1", email: "user@example.test", name: "Test User" } });
   await email.sendWelcomeBackEmail({
     user: { _id: "user-1", email: "user@example.test", name: "Test User" },
@@ -99,8 +99,7 @@ test("welcome and welcome-back emails retain both content formats", async () => 
   });
 
   assert.equal(sentMessages.length, 2);
-  assert.equal(sentMessages[0].subject, "Welcome - good to have you here");
-  assert.equal(sentMessages[1].subject, "You signed in to Gaurav's portfolio");
+  assert.ok(sentMessages.every((message) => message.subject === "Login successful"));
   assert.ok(sentMessages.every((message) => message.text && message.html));
   assert.ok(sentMessages.every((message) => !message.html.includes("linear-gradient")));
 });

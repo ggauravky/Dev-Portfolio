@@ -290,9 +290,9 @@ test("15. production session cookie is Secure", () => {
   assert.equal(getSessionCookieOptions().secure, true);
 });
 
-test("16. cookie SameSite follows cross-site production and local development", () => {
+test("16. the session cookie is SameSite=Lax in production and development", () => {
   process.env.NODE_ENV = "production";
-  assert.equal(getSessionCookieOptions().sameSite, "none");
+  assert.equal(getSessionCookieOptions().sameSite, "lax");
   process.env.NODE_ENV = "development";
   assert.equal(getSessionCookieOptions().sameSite, "lax");
 });

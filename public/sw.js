@@ -24,6 +24,7 @@ const NETWORK_ONLY_PATTERNS = [
   /^\/node_modules\//,
   /^\/src\//,
   /^\/api\//,
+  /^\/backend\//,
   /^\/llms(-full)?\.txt$/,
   /^\/openapi\.json$/,
   /^\/.well-known\//,

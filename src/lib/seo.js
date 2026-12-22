@@ -291,6 +291,7 @@ export const STATIC = {
         description: 'Refund and cancellation policy for the frontend, backend, full-stack and AI or data science services booked through the portfolio of Gaurav Kumar Yadav.',
     },
     // Private or transactional: never indexed.
+    '/login': { name: 'Sign in', noindex: true, title: 'Sign in - Gaurav Kumar Yadav', description: 'Sign in with your Google account to use offers, make payments and get your receipts.' },
     '/my-activity': { name: 'My activity', noindex: true, title: 'My activity - Gaurav Kumar Yadav', description: 'Manage your portfolio profile, payments, receipts, and sign-in history.' },
     '/my-supports': { name: 'My activity', canonicalPath: '/my-activity', noindex: true, title: 'My activity - Gaurav Kumar Yadav', description: 'Manage your portfolio profile, payments, receipts, and sign-in history.' },
     '/payment-success': { name: 'Payment status', noindex: true, title: 'Payment status - Gaurav Kumar Yadav', description: 'View an authenticated payment status and download its receipt.' },

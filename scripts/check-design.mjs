@@ -124,6 +124,11 @@ const FINISHED = [
   'src/pages/Contact.jsx',
   'src/pages/Contact.css',
   'src/pages/NotFound.jsx',
+  // D-194 - /login
+  'src/pages/Login.jsx',
+  'src/pages/Login.css',
+  'src/components/auth/LoginCard.jsx',
+  'src/lib/loginFlow.js',
   // D-158 - Recruiter view
   'src/pages/Recruiter.jsx',
   'src/pages/Recruiter.css',

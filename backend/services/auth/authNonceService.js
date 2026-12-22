@@ -27,15 +27,7 @@ class AuthNonceError extends Error {
 
 const getBindingCookieOptions = () => {
   const { httpOnly, secure, sameSite, path } = getSessionCookieOptions();
-  return {
-    httpOnly,
-    secure,
-    sameSite,
-    path,
-    // Frontend and API are on different sites in production. A partitioned
-    // cookie still works where plain third-party cookies are blocked.
-    ...(secure && sameSite === "none" ? { partitioned: true } : {}),
-  };
+  return { httpOnly, secure, sameSite, path };
 };
 
 // __Host- stops another host from planting this cookie; it requires Secure.
