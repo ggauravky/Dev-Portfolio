@@ -51,6 +51,7 @@ import Arch from '../components/Arch'
 import Reveal from '../components/Reveal'
 import RvIcon from '../components/recruiter/RvIcon'
 import { CopyEmail, LiveDot } from '../components/ui'
+import { copyText } from '../lib/clipboard'
 import './Recruiter.css'
 
 const SHOT_WIDTHS = [480, 768, 1200]
@@ -99,33 +100,6 @@ RvLink.propTypes = {
     arrow: PropTypes.oneOf(['external', 'arrow']),
     children: PropTypes.node.isRequired,
     className: PropTypes.string,
-}
-
-/**
- * Copies text. The async Clipboard API first; where it is missing or refused
- * (an insecure context, an old WebView), a hidden textarea and execCommand.
- * Resolves true only when the text really reached the clipboard.
- */
-async function copyText(text) {
-    try {
-        if (navigator.clipboard?.writeText) {
-            await navigator.clipboard.writeText(text)
-            return true
-        }
-    } catch { /* fall through */ }
-    try {
-        const area = document.createElement('textarea')
-        area.value = text
-        area.setAttribute('readonly', '')
-        area.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none'
-        document.body.append(area)
-        area.select()
-        const ok = document.execCommand('copy')
-        area.remove()
-        return ok
-    } catch {
-        return false
-    }
 }
 
 /**

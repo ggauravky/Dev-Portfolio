@@ -32,7 +32,7 @@ The goal is an ownable design language, not generic effects. Rules:
 - "Currently building".
 - Last GitHub activity or streak, reusing `fetchGitHubContributions` / `getGitHubFallbackData` from `src/utils/githubApi.js`. Fetched after idle, never blocking.
 - Availability status.
-- Copy-email-to-clipboard with a toast.
+- Every displayed contact email uses the shared `CopyEmail` (D-188: `labelled`, `icon` or `inline`), never a bare address.
 - A big wordmark.
 - Back-to-top.
 

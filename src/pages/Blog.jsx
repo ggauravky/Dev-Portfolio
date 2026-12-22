@@ -66,7 +66,7 @@ function Newsletter() {
     }
 
     return (
-        <form className="bl-news" onSubmit={submit} noValidate>
+        <form className="field-row bl-news" onSubmit={submit} noValidate>
             <Input
                 type="email"
                 label="Email"

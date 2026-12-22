@@ -266,7 +266,7 @@ function Home() {
                 </p>
                 <div className="home-contact__actions">
                     <Button to="/contact" arrow>Get in touch</Button>
-                    <TextLink href={`mailto:${siteStatus.email}`} className="home-contact__email" translate="no">{siteStatus.email}</TextLink>
+                    <CopyEmail variant="icon" className="home-contact__email" linkClassName="text-link" labelClassName="text-link__label" />
                 </div>
             </Section>
             {showPreview ? <HoverPreview ref={previewRef} crossfade /> : null}

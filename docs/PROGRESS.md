@@ -3,6 +3,16 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Field and button alignment (2026-12-22, D-189): on `main`, uncommitted, awaiting the owner's review
+
+- Blog's Subscribe button now matches its field's height, and the hero strip's email is level with its neighbours. Controls in shared rows were measured on the main public pages at 1440, 768 and 375px. The signed-in views (profile editor, activity) were not measured.
+
+## Copyable email everywhere (2026-12-22, D-188): on `main`, uncommitted, awaiting the owner's review
+
+- `CopyEmail` gained `icon` and `inline` variants and now covers Home's Contact section, Privacy (two places), Terms, Refund and chat answers, besides its earlier places. Shared clipboard helper: `src/lib/clipboard.js`.
+- The command palette no longer reports a copy that the browser refused.
+- Checked in Chrome: real copies at every placement, keyboard, refused clipboard, `execCommand` fallback, reduced motion, 320-1600px, touch emulation and long addresses. Not checked: Safari, Firefox, a physical phone or a real screen reader.
+
 ## SEO and asset cache release (2026-12-14)
 
 - The canonical sitemap registry emits 46 URLs. `/booknow` and `/support` remain public with `noindex`.

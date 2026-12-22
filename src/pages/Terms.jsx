@@ -7,11 +7,10 @@
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import LegalPage, { LegalSection } from '../components/page/LegalPage'
-import { siteStatus } from '../data/siteStatus'
+import { CopyEmail } from '../components/ui'
 
 const SEO = staticSeo('/terms')
 
-const EMAIL = siteStatus.email
 
 function Terms() {
     useSEO({
@@ -124,7 +123,7 @@ function Terms() {
                 <p>If you have any questions about these terms, please contact:</p>
                 <p>
                     <strong>Gaurav Kumar Yadav</strong><br />
-                    Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br />
+                    Email: <CopyEmail variant="inline" reveal /><br />
                     Location: Lucknow, Uttar Pradesh, India<br />
                     Website: <a href="https://ggauravky.vercel.app">ggauravky.vercel.app</a>
                 </p>

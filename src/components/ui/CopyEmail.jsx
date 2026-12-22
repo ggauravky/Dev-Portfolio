@@ -1,75 +1,61 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// The public email as a mailto link plus a copy button (D-180, D-181: the
-// only one on the site; hero, Home, footer, Contact and recruiter use it). The address
-// always comes from siteStatus.email. The button never changes size: its
-// states ("Copy", "Copied", "Select it") are stacked in one grid cell, so
-// nothing shifts. A failed copy (permission denied, insecure context, no
-// Clipboard API) falls back to execCommand, and if that fails too, the address
-// is selected so Ctrl/⌘+C works, and the button says so. aria-live announces
-// the result once.
+// The public email as a mailto link plus a copy button (D-180, D-181, D-188):
+// the only email copy control on the site. The address defaults to
+// siteStatus.email. Three variants, one behaviour:
+// - labelled: "Copy" in words beside the address (hero, Home's About, footer,
+//   Contact, recruiter);
+// - icon: a square icon button beside the address, for a row that already has
+//   a main action (Home's Contact section);
+// - inline: a small icon at the end of an address in running text (legal pages,
+//   chat answers). Its place in the line is always kept, so showing it never
+//   moves or covers anything; with `reveal` it stays hidden until hover or
+//   keyboard focus, except on touch, where it is always there.
+// The button never changes size: its states are stacked in one grid cell. When
+// copying is refused, the address is selected so it can be copied by hand, and
+// the control says so. aria-live announces each result.
 
 import { useEffect, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
-import { Check, Copy } from 'lucide-react'
+import { Copy, X } from 'lucide-react'
 import { siteStatus } from '../../data/siteStatus'
-
-const RESET_MS = 2200
-
-function legacyCopy(text) {
-    try {
-        const area = document.createElement('textarea')
-        area.value = text
-        area.setAttribute('readonly', '')
-        area.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none'
-        document.body.appendChild(area)
-        area.select()
-        const ok = document.execCommand('copy')
-        area.remove()
-        return ok
-    } catch {
-        return false
-    }
-}
+import { copyText } from '../../lib/clipboard'
+import { COPY } from '../../lib/motion'
+import CheckDraw from './CheckDraw'
 
 const FACES = [
-    ['idle', 'Copy', Copy],
-    ['copied', 'Copied', Check],
-    ['failed', 'Select it', null],
+    ['idle', null],
+    ['copied', 'Copied!'],
+    ['failed', 'Not copied'],
 ]
+const ICON_SIZE = { labelled: 14, icon: 16, inline: 14 }
+
+function FaceIcon({ face, size, on }) {
+    if (face === 'copied') return <CheckDraw on={on} size={size} />
+    const Icon = face === 'failed' ? X : Copy
+    return <Icon size={size} strokeWidth={1.5} />
+}
+
+FaceIcon.propTypes = { face: PropTypes.string.isRequired, size: PropTypes.number.isRequired, on: PropTypes.bool.isRequired }
 
 /**
- * The public email with a copy button. Layout and alignment: ui.css (D-181).
- * `linkClassName` / `buttonClassName` replace the default link and button
- * looks for a page with its own controls (the recruiter view); structure,
- * alignment, faces and behaviour stay shared.
+ * Layout, alignment and motion: ui.css. `linkClassName` / `buttonClassName`
+ * replace the default link and button looks for a page with its own controls;
+ * structure, alignment, faces and behaviour stay shared. `label` is the resting
+ * text of the labelled variant.
  */
-function CopyEmail({ email = siteStatus.email, className = '', linkClassName = '', labelClassName = '', buttonClassName = '', label = 'Copy' }) {
+function CopyEmail({ email = siteStatus.email, variant = 'labelled', reveal = false, className = '', linkClassName = '', labelClassName = '', buttonClassName = '', label = 'Copy' }) {
     const [state, setState] = useState('idle')
     const timer = useRef(0)
     const textRef = useRef(null)
     const at = email.indexOf('@')
+    const labelled = variant === 'labelled'
 
     useEffect(() => () => window.clearTimeout(timer.current), [])
 
-    const settle = (next) => {
-        setState(next)
-        window.clearTimeout(timer.current)
-        timer.current = window.setTimeout(() => setState('idle'), next === 'failed' ? RESET_MS * 2 : RESET_MS)
-    }
-
     const copy = async () => {
-        let ok = false
-        try {
-            if (navigator.clipboard && window.isSecureContext) {
-                await navigator.clipboard.writeText(email)
-                ok = true
-            }
-        } catch {
-            ok = false
-        }
-        if (!ok) ok = legacyCopy(email)
+        const ok = await copyText(email)
         if (!ok && textRef.current) {
             const range = document.createRange()
             range.selectNodeContents(textRef.current)
@@ -77,11 +63,14 @@ function CopyEmail({ email = siteStatus.email, className = '', linkClassName = '
             selection?.removeAllRanges()
             selection?.addRange(range)
         }
-        settle(ok ? 'copied' : 'failed')
+        // One timer, reset by every press, so rapid presses never flicker.
+        setState(ok ? 'copied' : 'failed')
+        window.clearTimeout(timer.current)
+        timer.current = window.setTimeout(() => setState('idle'), ok ? COPY.hold : COPY.failHold)
     }
 
     return (
-        <span className={`copy-email ${className}`.trim()} data-state={state}>
+        <span className={`copy-email copy-email--${variant} ${className}`.trim()} data-state={state} data-reveal={reveal ? '' : undefined}>
             <a href={`mailto:${email}`} className={`copy-email__link ${linkClassName || 'copy-email__link--default'}`} translate="no">
                 <span ref={textRef} className={labelClassName || undefined}>{at > 0 ? <>{email.slice(0, at)}<wbr />{email.slice(at)}</> : email}</span>
             </a>
@@ -89,18 +78,23 @@ function CopyEmail({ email = siteStatus.email, className = '', linkClassName = '
                 type="button"
                 className={`copy-email__btn ${buttonClassName || 'copy-email__btn--default'}`}
                 onClick={copy}
-                data-cursor="Copy"
+                data-cursor={variant === 'inline' ? undefined : 'Copy'}
                 aria-label={`Copy email address ${email}`}
             >
-                {FACES.map(([key, text, Icon]) => (
+                {FACES.map(([key, text]) => (
                     <span key={key} className={`copy-email__face copy-email__face--${key}`} data-show={state === key ? '' : undefined} aria-hidden="true">
-                        {Icon ? <Icon size={14} strokeWidth={1.5} /> : null}
-                        {key === 'idle' ? label : text}
+                        {labelled && key === 'failed' ? null : <FaceIcon face={key} size={ICON_SIZE[variant]} on={state === key} />}
+                        {labelled ? text || label : null}
+                    </span>
+                ))}
+                {labelled ? null : FACES.slice(1).map(([key, text]) => (
+                    <span key={key} className={`copy-email__tip copy-email__tip--${key}`} data-show={state === key ? '' : undefined} aria-hidden="true">
+                        {key === 'failed' ? 'Not copied, address selected' : text}
                     </span>
                 ))}
             </button>
             <span className="sr-only" role="status" aria-live="polite">
-                {state === 'copied' ? 'Email address copied' : state === 'failed' ? 'Copy failed. The address is selected; press Control or Command C.' : ''}
+                {state === 'copied' ? 'Email address copied' : state === 'failed' ? 'Copy failed. The address is selected, so you can copy it yourself.' : ''}
             </span>
         </span>
     )
@@ -108,6 +102,8 @@ function CopyEmail({ email = siteStatus.email, className = '', linkClassName = '
 
 CopyEmail.propTypes = {
     email: PropTypes.string,
+    variant: PropTypes.oneOf(['labelled', 'icon', 'inline']),
+    reveal: PropTypes.bool,
     className: PropTypes.string,
     linkClassName: PropTypes.string,
     labelClassName: PropTypes.string,

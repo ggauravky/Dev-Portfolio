@@ -25,7 +25,8 @@ import { searchCommands } from '../utils/searchEngine'
 import { useRecentSearches } from '../hooks/useRecentSearches'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { siteStatus } from '../data/siteStatus'
-import { DURATION } from '../lib/motion'
+import { COPY, DURATION } from '../lib/motion'
+import { copyText } from '../lib/clipboard'
 import { CHAT_ENABLED, openChat } from './chat/chatEvents'
 import AnimatedNumber from './ui/AnimatedNumber'
 
@@ -352,16 +353,17 @@ EmptyState.propTypes = {
 // ---------------------------------------------------------------------------
 // TOAST NOTIFICATION
 // ---------------------------------------------------------------------------
-function ToastBadge({ message }) {
-    if (!message) return null
+function ToastBadge({ toast }) {
+    if (!toast) return null
+    const Icon = toast.failed ? X : Check
     return (
         <span className="palette-toast" role="status">
-            <Check size={14} strokeWidth={1.5} aria-hidden="true" />
-            {message}
+            <Icon size={14} strokeWidth={1.5} aria-hidden="true" />
+            {toast.message}
         </span>
     )
 }
-ToastBadge.propTypes = { message: PropTypes.string }
+ToastBadge.propTypes = { toast: PropTypes.shape({ message: PropTypes.string.isRequired, failed: PropTypes.bool }) }
 
 // ---------------------------------------------------------------------------
 // MAIN COMPONENT
@@ -369,7 +371,8 @@ ToastBadge.propTypes = { message: PropTypes.string }
 export default function CommandPalette({ isOpen, onClose }) {
     const [search, setSearch] = useState('')
     const [activeFilter, setActiveFilter] = useState('all')
-    const [toastMessage, setToastMessage] = useState('')
+    const [toast, setToast] = useState(null)
+    const toastTimer = useRef(0)
     // Stays true through the close animation, then the dialog unmounts.
     const [rendered, setRendered] = useState(isOpen)
     const navigate = useNavigate()
@@ -430,7 +433,8 @@ export default function CommandPalette({ isOpen, onClose }) {
         const timer = setTimeout(() => {
             setRendered(false)
             setSearch('')
-            setToastMessage('')
+            window.clearTimeout(toastTimer.current)
+            setToast(null)
             setActiveFilter('all')
         }, reduce ? 0 : EXIT_MS)
         return () => clearTimeout(timer)
@@ -537,13 +541,13 @@ export default function CommandPalette({ isOpen, onClose }) {
 
     // Handle selection
     const handleSelectCommand = useCallback((cmd) => {
-        // Show a confirmation, then close; a clipboard failure just closes.
-        const copy = (text, message) => {
-            try {
-                navigator.clipboard.writeText(text)
-                setToastMessage(message)
-                setTimeout(() => onClose(), 1000)
-            } catch (_) { onClose() }
+        // Confirm only what really reached the clipboard, then close; a failure
+        // is said and leaves the palette open.
+        const copy = async (text, message) => {
+            const ok = await copyText(text)
+            setToast({ message: ok ? message : 'Not copied', failed: !ok })
+            window.clearTimeout(toastTimer.current)
+            toastTimer.current = window.setTimeout(() => (ok ? onClose() : setToast(null)), ok ? 1000 : COPY.failHold)
         }
 
         try {
@@ -619,8 +623,8 @@ export default function CommandPalette({ isOpen, onClose }) {
                             maxLength={120}
                             aria-label="Search the site"
                         />
-                        <ToastBadge message={toastMessage} />
-                        {search && !toastMessage && (
+                        <ToastBadge toast={toast} />
+                        {search && !toast && (
                             <button type="button" onClick={() => setSearch('')} className="palette-icon-button" aria-label="Clear search">
                                 <CircleX size={16} strokeWidth={1.5} aria-hidden="true" />
                             </button>

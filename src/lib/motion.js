@@ -59,6 +59,9 @@ export const NUMBER = { duration: 560 }
 export const TRACE = { in: 520, out: 360 }
 export const KEY = { down: 120 }
 
+/** CopyEmail (D-188): how long the result stays before the control resets. */
+export const COPY = { hold: 2000, failHold: 4400 }
+
 /**
  * Recruiter view (D-158), used only on /recruiter: the section-nav indicator
  * slide, the project details open/close, the share/copy confirmation and the

@@ -71,6 +71,7 @@ const FINISHED = [
   'src/components/home/hero/AxisHeadline.jsx',
   'src/components/home/hero/PenNote.jsx',
   'src/components/ui/CopyEmail.jsx',
+  'src/lib/clipboard.js',
   'src/components/about/DocumentList.jsx',
   'src/components/home/hero/Atlas.jsx',
   'src/components/home/hero/Atlas.css',

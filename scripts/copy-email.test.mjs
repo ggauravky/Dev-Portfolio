@@ -37,13 +37,64 @@ test('the faces stack in one cell, so Copy/Copied never changes the width', () =
     assert.match(block('.copy-email__face'), /grid-area:\s*1\s*\/\s*1/)
 })
 
-test('every email copy control on the site is the shared component', () => {
-    for (const file of ['src/components/Footer.jsx', 'src/pages/Contact.jsx', 'src/pages/Recruiter.jsx']) {
+test('every displayed contact email is the shared component', () => {
+    const files = [
+        'src/components/Footer.jsx', 'src/components/home/hero/HomeHero.jsx', 'src/components/chat/ChatSurface.jsx',
+        'src/pages/Home.jsx', 'src/pages/Contact.jsx', 'src/pages/Recruiter.jsx',
+        'src/pages/Privacy.jsx', 'src/pages/Terms.jsx', 'src/pages/Refund.jsx',
+    ]
+    for (const file of files) {
         const src = read(file)
         assert.match(src, /<CopyEmail\b/, `${file} uses CopyEmail`)
-        assert.doesNotMatch(src, /function CopyButton|cta__copy|setCopied\(/, `${file} has no local copy control`)
+        assert.doesNotMatch(src, /function CopyButton\(\{ email|cta__copy/, `${file} has no local email copy control`)
+        assert.doesNotMatch(src, />\{(?:EMAIL|siteStatus\.email|RECRUITER_CONTACT\.email)\}</, `${file} shows no address without a copy control`)
     }
     const comp = read('src/components/ui/CopyEmail.jsx')
+    assert.match(comp, /mailto:/, 'the address stays a mailto link')
     assert.match(comp, /aria-live/, 'result is announced')
-    assert.match(comp, /execCommand|select/, 'has a fallback when the clipboard API fails')
+    assert.match(comp, /copyText/, 'copies through the shared helper')
+})
+
+test('the inline button keeps its place and is hidden only where hover is sure', () => {
+    // D-188: hidden by opacity alone (no display or size change), never on a
+    // device with a touch screen, and shown on keyboard focus.
+    const i = css.indexOf('.copy-email[data-reveal][data-state=')
+    assert.ok(i > 0)
+    const media = css.slice(css.lastIndexOf('@media', i), i)
+    assert.match(media, /hover: hover/)
+    assert.match(media, /not \(any-pointer: coarse\)/)
+    const rule = css.slice(i, css.indexOf('}', i))
+    assert.match(rule, /:focus-visible/)
+    assert.match(rule, /opacity:\s*0/)
+    assert.doesNotMatch(rule, /display|width|position|visibility/)
+})
+
+/** Runs copyText against a fake browser. */
+async function runCopy({ clipboard, exec }) {
+    const { copyText } = await import('../src/lib/clipboard.js')
+    const log = { focused: 0, removed: 0 }
+    const saved = ['navigator', 'document'].map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)])
+    const body = { append() {} }
+    const fake = {
+        navigator: { clipboard },
+        document: {
+            body,
+            activeElement: { closest: () => null, focus: () => { log.focused += 1 } },
+            createElement: () => ({ style: {}, setAttribute() {}, select() {}, remove: () => { log.removed += 1 } }),
+            execCommand: exec,
+        },
+    }
+    for (const k of Object.keys(fake)) Object.defineProperty(globalThis, k, { value: fake[k], configurable: true, writable: true })
+    try { return { ok: await copyText('a@b.co'), ...log } } finally {
+        for (const [k, d] of saved) { if (d) Object.defineProperty(globalThis, k, d); else delete globalThis[k] }
+    }
+}
+
+test('copyText: Clipboard API, then execCommand, and false only when both fail', async () => {
+    const refuse = { writeText: async () => { throw new Error('denied') } }
+    assert.equal((await runCopy({ clipboard: { writeText: async () => {} }, exec: () => assert.fail('not needed') })).ok, true)
+    assert.deepEqual(await runCopy({ clipboard: refuse, exec: () => true }), { ok: true, focused: 1, removed: 1 })
+    assert.equal((await runCopy({ clipboard: undefined, exec: () => true })).ok, true)
+    assert.equal((await runCopy({ clipboard: refuse, exec: () => false })).ok, false)
+    assert.deepEqual(await runCopy({ clipboard: undefined, exec: () => { throw new Error('gone') } }), { ok: false, focused: 1, removed: 1 })
 })

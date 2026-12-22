@@ -16,6 +16,7 @@ import { Link, useLocation } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { prefersReducedMotion } from '../../lib/motion'
+import CopyEmail from '../ui/CopyEmail'
 import { HOME_STARTERS } from './starters'
 import { contextFor, headingFor, startersFor } from './chatContext'
 import { fetchQuota, streamChat } from './chatStream'
@@ -97,6 +98,8 @@ function Inline({ parts, onNavigate, citations, settled }) {
         if (part.t === 'link') {
             return part.internal
                 ? <Link key={i} to={part.href} replace className="chat-link" onClick={onNavigate}>{part.v}</Link>
+                : part.plain && part.href === `mailto:${part.v}`
+                    ? <CopyEmail key={i} variant="inline" email={part.v} linkClassName="chat-link" />
                 : part.plain
                     ? <a key={i} href={part.href} className="chat-link">{part.v}</a>
                     : <a key={i} href={part.href} className="chat-link" target="_blank" rel="noopener noreferrer">{part.v}</a>

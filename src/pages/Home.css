@@ -372,12 +372,6 @@
   margin-top: var(--space-4);
 }
 
-.home-contact__email {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  overflow-wrap: anywhere;
-  font: 400 15px/1.4 var(--font-mono);
-}
+.home-contact__email { font: 400 15px/1.4 var(--font-mono); }
 
 .home-now { margin: 0; }

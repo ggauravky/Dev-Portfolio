@@ -594,6 +594,9 @@
   overflow-wrap: anywhere;
 }
 .hh__strip dd.hh__links { flex-direction: row; flex-wrap: wrap; gap: 4px var(--space-2); }
+/* The email row is taller than a line of text: center it on the first line, so
+   the address reads level with the other columns. */
+.hh__strip .copy-email { margin-block: calc((1.5em - var(--copy-h)) / 2); }
 .hh__strip-sub { font: 400 12px/1.5 var(--font-mono); color: rgb(var(--muted)); }
 
 /* ── Phones ──────────────────────────────────────────────────────────── */

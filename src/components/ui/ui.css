@@ -426,14 +426,21 @@
 }
 
 /* === FIELDS === floating label, focus line, inline validation, success */
+:root { --field-h: 56px; }
 .field { display: grid; gap: var(--space-1); }
+
+/* A field and its button on one line (D-189): the button takes the field's
+   height, and the row stays top-aligned, so an error or hint under the field
+   never moves the button. */
+.field-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-2); }
+.field-row > .btn { height: var(--field-h); }
 
 .field__box { position: relative; }
 
 .field__control {
   display: block;
   width: 100%;
-  height: 56px;
+  height: var(--field-h);
   padding: 24px 40px 8px 16px; /* on the 8 scale (unslop audit X-7) */
   border: 1px solid rgb(var(--rule-control));
   border-radius: var(--radius-control);
@@ -789,8 +796,10 @@
   .ask-about:is(:hover, :focus-visible) .ask-about__icon { translate: none; rotate: none; }
 }
 
-/* CopyEmail (D-180, contract D-181): the one email + copy control, used by the
-   hero strip, Home's About, the footer, Contact and the recruiter view.
+/* CopyEmail (D-180, contract D-181, variants D-188): the one email + copy
+   control. `labelled` (the base rules): hero strip, Home's About, footer,
+   Contact, recruiter. `icon`: Home's Contact section. `inline`: legal pages and
+   chat answers. The variants are at the end of this block.
    Alignment: a centred flex row in which the link box and the button share
    one height (--copy-h), so the address's glyph box and the button are centred
    on the same band at any font size. (Baseline alignment, the old cause of the
@@ -836,7 +845,7 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.copy-email__btn::after { content: ''; position: absolute; inset: -6px -2px; }
+.copy-email__btn::after { content: ''; position: absolute; inset: -7px -2px; }
 /* The site's secondary surface (D-167), compact. */
 .copy-email__btn--default {
   padding-inline: 12px;
@@ -867,10 +876,90 @@
   transition: opacity var(--dur-fast) var(--ease-out), translate var(--dur-base) var(--ease-out);
 }
 .copy-email__face[data-show] { opacity: 1; translate: 0 0; }
-.copy-email__face svg { flex: none; }
+.copy-email__face svg { flex: none; scale: 0.8; transition: scale var(--dur-base) var(--ease-out); }
+.copy-email__face[data-show] svg { scale: 1; }
 .copy-email[data-state='copied'] .copy-email__face--copied svg { color: rgb(var(--accent)); }
 .copy-email[data-state='copied'] .copy-email__btn--default { border-color: rgb(var(--accent-muted)); }
 .copy-email[data-state='failed'] .copy-email__face--failed { color: rgb(var(--danger-text)); }
+.copy-email[data-state='failed'] .copy-email__btn--default { border-color: rgb(var(--danger) / 0.6); }
+
+/* icon and inline: one square button that always stays on the address's line,
+   so a long address breaks before it does. --copy-s is the button's side; the
+   ::after band brings its target to 44px. */
+.copy-email--icon,
+.copy-email--inline { --copy-s: 32px; flex-wrap: nowrap; column-gap: 8px; }
+.copy-email--icon .copy-email__link,
+.copy-email--inline .copy-email__link { flex: 0 1 auto; min-width: 0; }
+.copy-email--icon .copy-email__btn,
+.copy-email--inline .copy-email__btn {
+  width: var(--copy-s);
+  min-width: var(--copy-s);
+  height: var(--copy-s);
+  min-height: var(--copy-s);
+  padding: 0;
+  color: rgb(var(--muted));
+  transition:
+    color var(--dur-hover-out) var(--ease-enter),
+    border-color var(--dur-hover-out) var(--ease-enter),
+    opacity var(--dur-base) var(--ease-out),
+    translate var(--dur-base) var(--ease-out),
+    scale var(--dur-base) var(--ease-out);
+}
+.copy-email--icon .copy-email__btn::after { inset: -7px; }
+.copy-email--icon .copy-email__btn:focus-visible,
+.copy-email--inline .copy-email__btn:focus-visible { color: rgb(var(--paper)); }
+.copy-email--icon .copy-email__btn:active,
+.copy-email--inline .copy-email__btn:active { scale: 0.92; }
+
+/* inline: part of the sentence. The negative margin keeps the line height. */
+.copy-email--inline { --copy-s: 24px; display: inline-flex; column-gap: 6px; vertical-align: baseline; align-items: baseline; }
+.copy-email--inline .copy-email__link { display: inline; min-height: 0; }
+.copy-email--inline .copy-email__btn { align-self: center; margin-block: -4px; }
+.copy-email--inline .copy-email__btn::after { inset: -11px -16px -11px -6px; }
+@media (hover: hover) and (pointer: fine) {
+  .copy-email--icon:hover .copy-email__btn,
+  .copy-email--inline:hover .copy-email__btn { color: rgb(var(--paper)); }
+}
+/* Quiet until wanted. It keeps its place and its tab stop while hidden. Never
+   hidden where there is a touch screen, even beside a mouse. */
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .copy-email[data-reveal][data-state='idle']:not(:hover, :has(:focus-visible)) .copy-email__btn {
+    opacity: 0;
+    translate: -4px 0;
+    scale: 0.92;
+  }
+}
+/* The result in words, for the two buttons that have none. It sits above the
+   button, right-aligned so it stays over the address and on the screen. */
+.copy-email__tip {
+  position: absolute;
+  right: -1px;
+  bottom: calc(100% + 6px);
+  z-index: 2;
+  padding: 5px 8px;
+  border: 1px solid rgb(var(--rule-control));
+  border-radius: var(--radius-control);
+  background-color: rgb(var(--ink));
+  color: rgb(var(--paper));
+  font: 500 12px/1.2 var(--font-sans);
+  white-space: nowrap;
+  opacity: 0;
+  translate: 0 4px;
+  scale: 0.96;
+  transform-origin: right bottom;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    translate var(--dur-base) var(--ease-out),
+    scale var(--dur-base) var(--ease-out);
+}
+.copy-email__tip[data-show] { opacity: 1; translate: 0 0; scale: 1; }
+.copy-email__tip--failed { color: rgb(var(--danger-text)); }
+
 @media (prefers-reduced-motion: reduce) {
-  .copy-email__btn--default, .copy-email__face { transition: none; translate: none; }
+  .copy-email .copy-email__btn,
+  .copy-email__face,
+  .copy-email__face svg,
+  .copy-email__tip { transition: none; translate: none; }
+  .copy-email[data-reveal][data-state] .copy-email__btn.copy-email__btn { translate: none; scale: none; }
 }
