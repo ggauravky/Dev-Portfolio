@@ -1,33 +1,15 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// The arch card on /login (D-194). Its crown is the site's Lucknow arch
-// (src/lib/arch.js). Everything drawn around the text is decoration; the state
-// itself is announced through the status line.
+// The arch card on /login (D-194, D-195): the gateway (LoginGate), the text and
+// the button, standing on two steps. The state itself is announced through the
+// status line; everything drawn around it is decoration.
 
 import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
 import { ARCH_PATH } from '../../lib/arch'
 import { LOGIN_VIEWS, STEPS } from '../../lib/loginFlow'
-
-// The arch from shoulder to shoulder, scaled to a 400 × 150 crown.
-const SHOULDER = 0.46
-const SCALE_Y = 150 / SHOULDER
-const CROWN_CURVE = ARCH_PATH
-    .slice(ARCH_PATH.indexOf('Q'), ARCH_PATH.indexOf(' L1,1'))
-    .replace(/([\d.]+),([\d.]+)/g, (_, x, y) => `${(0.5 + x * 399).toFixed(1)},${(1 + y * (SCALE_Y - 2)).toFixed(1)}`)
-const CROWN_EDGE = `M0.5,150 ${CROWN_CURVE} L399.5,150`
-
-const BURST_COLOURS = ['--accent', '--paper', '--muted']
-const BURST = Array.from({ length: 22 }, (_, i) => {
-    const angle = (i / 22) * Math.PI * 2
-    const reach = 60 + (i % 3) * 28
-    return {
-        '--x': `${Math.round(Math.cos(angle) * reach)}px`,
-        '--y': `${Math.round(Math.sin(angle) * reach)}px`,
-        '--c': `rgb(var(${BURST_COLOURS[i % 3]}))`,
-    }
-})
+import LoginGate from './LoginGate'
 
 const GOOGLE_COLOURS = ['#4285F4', '#EA4335', '#FBBC05', '#34A853']
 
@@ -48,30 +30,22 @@ function LoginCard({ view, offers, onOffersChange, onSignIn }) {
 
     return (
         <section className="login-card" data-look={look || undefined} aria-label="Sign in with Google" aria-busy={look === 'busy' || undefined}>
+            {/* The same arch twice more behind the card, like a gate seen through a gate. */}
+            <svg className="login-echo" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+                <path d={ARCH_PATH} />
+                <path d={ARCH_PATH} />
+            </svg>
+
             <p className="login-note" aria-hidden="true">
                 {note.map((line) => <span key={line}>{line}</span>)}
                 <svg viewBox="0 0 44 34"><path pathLength="1" d="M38 3C36 18 24 27 7 28M15 21l-9 7 10 5" /></svg>
             </p>
 
-            <svg className="login-crown" viewBox="0 0 400 150" aria-hidden="true">
-                <path className="login-crown__fill" d={`${CROWN_EDGE} Z`} />
-                <path className="login-crown__edge" d={CROWN_EDGE} />
-                <path className="login-crown__run" pathLength="100" d={CROWN_EDGE} />
-            </svg>
-
-            <div className="login-seal" aria-hidden="true">
-                <svg viewBox="0 0 58 58">
-                    <path className="login-seal__diamond" d="M29 6 52 29 29 52 6 29Z" />
-                    <path className="login-seal__tick" pathLength="1" d="m20 30 6 6 13-14" />
-                    <path className="login-seal__cross" pathLength="1" d="m22 22 14 14" />
-                    <path className="login-seal__cross login-seal__cross--second" pathLength="1" d="m36 22-14 14" />
-                </svg>
-                {look === 'done' ? BURST.map((style) => <i key={style['--x'] + style['--y']} style={style} />) : null}
-            </div>
+            <LoginGate look={look} />
 
             <div className="login-body">
-                <h2 className="login-heading">{title}</h2>
-                <p className="login-text" role="status">{text}</p>
+                <h2 className="login-heading"><span key={title}>{title}</span></h2>
+                <p className="login-text" role="status"><span key={text}>{text}</span></p>
 
                 <div className="login-google">
                     <svg className="login-google__ring" aria-hidden="true">
@@ -88,12 +62,13 @@ function LoginCard({ view, offers, onOffersChange, onSignIn }) {
                     >
                         {look === 'busy' ? <span className="login-google__spinner" aria-hidden="true" /> : <GoogleMark />}
                         <span>{button}</span>
+                        <svg className="login-google__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg>
                     </button>
                 </div>
 
                 <ol className="login-steps" aria-hidden="true">
                     {STEPS.map((step, i) => (
-                        <li key={step} data-state={i < done ? 'on' : i === bad ? 'bad' : undefined}>{step}</li>
+                        <li key={step} data-state={i < done ? 'on' : i === bad ? 'bad' : look === 'busy' && i === done ? 'now' : undefined}>{step}</li>
                     ))}
                 </ol>
 
@@ -105,6 +80,7 @@ function LoginCard({ view, offers, onOffersChange, onSignIn }) {
                     I only use your name, email and photo. Read the <Link to="/privacy">privacy policy</Link>.
                 </p>
             </div>
+            <div className="login-sill" aria-hidden="true"><i /><i /></div>
         </section>
     )
 }

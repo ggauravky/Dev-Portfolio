@@ -3,6 +3,11 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## /login gateway redesign (2026-12-22, D-195): on `main`, uncommitted, awaiting the owner's review
+
+- New `src/components/auth/LoginGate.jsx`; `LoginCard.jsx`, `Login.jsx` and `Login.css` updated. Sign-in logic is unchanged.
+- Checked in headless Chrome with a Google stand-in: idle, hover, busy, failed, success, reduced motion, and 320 to 1440 px wide with no sideways scroll.
+
 ## /login page and server-side Google sign-in (2026-12-22, D-194): on `main`, uncommitted, awaiting the owner's review
 
 - `/login` with the arch card, header and mobile "Sign in" links, "Sign out", offers consent, one "Login successful" email, `/backend` proxy, and a cursor made of a dot and a trailing ring.

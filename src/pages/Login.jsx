@@ -27,10 +27,11 @@ const SEO = staticSeo('/login')
 const SUCCESS_HOLD_MS = 1000
 const WAKING_AFTER_MS = 6000
 
+// Each line has a small drawn mark, in one 24px pen style.
 const PERKS = [
-    'No new password to remember',
-    'A confirmation email after you sign in',
-    'Offer emails only if you ask for them',
+    { text: 'No new password to remember', mark: 'M14.5 9.5a5 5 0 1 1-10 0a5 5 0 1 1 10 0M13 13l7.5 7.5M17 17l2.5-2.5M9.5 8.5v2' },
+    { text: 'A confirmation email after you sign in', mark: 'M3 6h18v12.5H3ZM3 6.5l9 7 9-7' },
+    { text: 'Offer emails only if you ask for them', mark: 'M4 4h16v16H4ZM8 12.5l3 3 5.5-7' },
 ]
 
 function Login() {
@@ -104,13 +105,25 @@ function Login() {
         <main className="login page-wrap">
             <section className="login-intro">
                 <h1 className="login-title">
-                    <span>Good to see you.</span> <span>Come in.</span>
+                    <span>Good to see you.</span>{' '}
+                    <span>
+                        Come in.
+                        <svg className="login-underline" viewBox="0 0 260 18" preserveAspectRatio="none" aria-hidden="true">
+                            <path pathLength="1" d="M4 11C62 4 150 3 254 7" />
+                            <path pathLength="1" d="M120 15c36-4 72-5 108-3" />
+                        </svg>
+                    </span>
                 </h1>
                 <p className="login-lede">
                     Sign in once to use offers, make payments and get your receipts by email. The portfolio itself stays open to everyone.
                 </p>
                 <ul className="login-perks">
-                    {PERKS.map((perk) => <li key={perk}>{perk}</li>)}
+                    {PERKS.map(({ text, mark }) => (
+                        <li key={text}>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={mark} /></svg>
+                            {text}
+                        </li>
+                    ))}
                 </ul>
             </section>
             <LoginCard view={view} offers={offers} onOffersChange={setOffers} onSignIn={signIn} />

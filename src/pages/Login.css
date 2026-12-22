@@ -2,12 +2,13 @@
  * Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
  * Source: https://github.com/ggauravky/Dev-Portfolio
  *
- * /login (D-194). The card's edge colour carries its state: quiet, then lime
+ * /login (D-194, D-195). The card's edge colour carries its state: quiet, then lime
  * once signed in, then red on a failure. Reduced motion is handled globally
  * (index.css): every state lands on its final frame.
  */
 
 .login {
+  --login-brass: 216 192 146; /* the site's sand tone (HomeHero --hue-notes) */
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   align-items: center;
@@ -22,7 +23,9 @@
   letter-spacing: -0.03em;
 }
 .login-title span {
+  position: relative;
   display: block;
+  width: fit-content;
   animation: login-rise var(--dur-enter) var(--ease-enter) both;
 }
 .login-title span + span { animation-delay: var(--stagger); }
@@ -33,6 +36,27 @@
   margin-top: var(--space-3);
   font-size: var(--text-body);
 }
+.login-underline {
+  position: absolute;
+  bottom: -0.14em;
+  left: 0;
+  width: 100%;
+  height: 0.24em;
+  overflow: visible;
+}
+.login-underline path,
+.login-perks path {
+  fill: none;
+  stroke: rgb(var(--login-brass));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: login-draw var(--dur-enter) 520ms var(--ease-out) forwards;
+}
+.login-underline path { stroke-width: 2.2; }
+.login-underline path + path { stroke-width: 1.6; animation-delay: 900ms; }
+
 .login-perks {
   max-width: 44ch;
   margin-top: var(--space-4);
@@ -40,17 +64,33 @@
   list-style: none;
 }
 .login-perks li {
-  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 14px 0;
   border-top: 1px solid rgb(var(--rule));
   color: rgb(var(--paper));
   font-size: 15px;
+}
+.login-perks svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  transition: transform var(--dur-release) var(--ease-spring);
+}
+.login-perks path { stroke-width: 1.4; animation-delay: 700ms; }
+.login-perks li:nth-child(2) path { animation-delay: 860ms; }
+.login-perks li:nth-child(3) path { animation-delay: 1020ms; }
+@media (hover: hover) {
+  .login-perks li:hover svg { transform: rotate(-8deg) scale(1.12); }
 }
 
 /* === Card === */
 .login-card {
   --edge: rgb(var(--muted) / 0.55);
   position: relative;
-  width: min(400px, 100%);
+  width: min(420px, 100%);
+  isolation: isolate; /* keeps .login-echo above the page background */
   margin-inline: auto;
   text-align: center;
 }
@@ -66,6 +106,37 @@
   40%, 60% { transform: translate3d(12px, 0, 0) rotate(1deg); }
 }
 
+/* Behind the card, leaning a little against the lantern's swing. */
+.login-echo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: rgb(var(--rule-control));
+}
+.login-echo path {
+  vector-effect: non-scaling-stroke;
+  transform-origin: 50% 100%;
+  transform: translateX(calc(var(--lean, 0) * 0.012px)) scale(1.12, 1.07);
+}
+.login-echo path + path {
+  opacity: 0.55;
+  transform: translateX(calc(var(--lean, 0) * 0.026px)) scale(1.26, 1.14);
+}
+[data-look='done'] .login-echo path {
+  stroke: rgb(var(--accent));
+  animation: login-echo 1000ms var(--ease-out) both;
+}
+[data-look='done'] .login-echo path + path { animation-delay: 110ms; }
+@keyframes login-echo {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.4, 1.22); }
+}
+
+.login-gate { position: relative; }
 .login-crown {
   display: block;
   width: 100%;
@@ -74,20 +145,54 @@
   overflow: visible;
 }
 .login-crown__fill { fill: rgb(var(--ink-raised)); }
+.login-crown path,
+.login-crown circle {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .login-crown__edge,
-.login-crown__run {
-  fill: none;
+.login-crown__inner,
+.login-crown__beads,
+.login-crown__capital,
+.login-crown__lintel,
+.login-crown__run { fill: none; }
+.login-crown__edge {
   stroke: var(--edge);
-  stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  animation: login-trace 1100ms var(--ease-enter) backwards;
   transition: stroke var(--dur-base) var(--ease-out);
 }
+.login-crown__inner {
+  stroke: rgb(var(--login-brass) / 0.5);
+  stroke-dasharray: 1;
+  animation: login-trace 1100ms 160ms var(--ease-enter) backwards;
+}
+.login-crown__beads {
+  stroke: rgb(var(--login-brass) / 0.85);
+  stroke-width: 2.6;
+  stroke-dasharray: 0 9.4;
+  animation: login-appear var(--dur-enter) 620ms var(--ease-out) backwards;
+}
+.login-crown__capital,
+.login-crown__lintel { stroke: rgb(var(--login-brass) / 0.5); }
+#login-jali path {
+  fill: none;
+  stroke: rgb(var(--login-brass));
+  stroke-width: 0.8;
+}
+.login-crown__jali {
+  opacity: 0.26;
+  animation: login-appear 900ms 420ms var(--ease-out) backwards;
+}
+@keyframes login-appear { from { opacity: 0; } }
+/* design-allow: the gate draws itself once, on arrival */ @keyframes login-trace { from { stroke-dashoffset: 1; } }
+
 .login-crown__run {
   stroke: rgb(var(--accent));
   stroke-width: 2px;
   stroke-dasharray: 14 200;
   stroke-dashoffset: 14;
-  vector-effect: none;
   opacity: 0;
 }
 [data-look='busy'] .login-crown__run {
@@ -97,13 +202,39 @@
 /* design-allow: drawn line, active only while busy */ @keyframes login-run { to { stroke-dashoffset: -100; } }
 
 .login-body {
-  padding: 0 clamp(20px, 7vw, 36px) var(--space-3);
+  position: relative;
+  padding: 4px clamp(26px, 8vw, 40px) var(--space-4);
   border: 1px solid var(--edge);
   border-top: 0;
   border-radius: 0 0 var(--radius-dialog) var(--radius-dialog);
   background: rgb(var(--ink-raised));
   transition: border-color var(--dur-base) var(--ease-out);
 }
+/* The inner line of the arch carries on down the jambs. */
+.login-body::before {
+  content: '';
+  position: absolute;
+  inset: 0 3.5% 13px;
+  border: 1px solid rgb(var(--login-brass) / 0.3);
+  border-top: 0;
+  pointer-events: none;
+}
+.login-sill i {
+  display: block;
+  height: 9px;
+  margin-inline: -8px;
+  border: 1px solid rgb(var(--rule-control));
+  border-top: 0;
+  background: rgb(var(--ink));
+}
+.login-sill i + i { margin-inline: -16px; }
+
+.login-heading span,
+.login-text span {
+  display: block;
+  animation: login-swap var(--dur-base) var(--ease-out);
+}
+@keyframes login-swap { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
 .login-heading {
   color: rgb(var(--paper));
   font: 500 var(--text-h3)/1.2 var(--font-serif);
@@ -115,55 +246,74 @@
   font-size: 15px;
 }
 
-/* === Seal: a diamond that turns while busy, then a tick or a cross === */
-.login-seal {
-  position: absolute;
-  top: 56px;
-  left: 50%;
-  width: 58px;
-  height: 58px;
-  margin-left: -29px;
-}
-.login-seal svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+/* === Lantern === the group is turned by LoginGate.jsx around its hook. */
+.login-lantern {
+  transform-origin: 200px 14px;
   fill: none;
-  stroke: var(--edge);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke: rgb(var(--login-brass));
+  stroke-width: 1.3;
 }
-.login-seal__diamond {
-  transform-origin: center;
-  transition: transform var(--dur-spring) var(--ease-spring);
+.login-lantern__line { stroke-width: 1; }
+.login-lantern__body { fill: rgb(var(--ink-raised)); }
+.login-lantern__glass {
+  fill: rgb(var(--ink));
+  transform-origin: 200px 101px;
+  transition:
+    transform var(--dur-spring) var(--ease-spring),
+    fill var(--dur-base) var(--ease-out),
+    stroke var(--dur-base) var(--ease-out);
 }
-[data-look='busy'] .login-seal__diamond { animation: login-turn 1.3s cubic-bezier(.6, 0, .4, 1) infinite; }
-[data-look='done'] .login-seal__diamond { transform: rotate(45deg) scale(1.08); }
+.login-lantern__flame {
+  fill: rgb(var(--login-brass));
+  stroke: none;
+  transform-origin: 200px 110px;
+  animation: login-flame 2600ms var(--ease-breath) infinite;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+@keyframes login-flame {
+  0%, 100% { transform: none; }
+  30% { transform: scale(0.9, 1.12) rotate(-3deg); }
+  62% { transform: scale(1.06, 0.92) rotate(3deg); }
+}
+[data-look='busy'] .login-lantern__glass { animation: login-turn 1.3s cubic-bezier(.6, 0, .4, 1) infinite; }
 @keyframes login-turn { to { transform: rotate(180deg); } }
+[data-look='done'] .login-lantern__glass {
+  fill: rgb(var(--accent));
+  stroke: rgb(var(--accent));
+  transform: scale(1.06);
+}
+[data-look='fail'] .login-lantern__glass { stroke: rgb(var(--danger)); }
+:is([data-look='done'], [data-look='fail']) .login-lantern__flame { opacity: 0; }
 
-.login-seal__tick,
-.login-seal__cross {
-  stroke-width: 3;
+.login-lantern__tick,
+.login-lantern__cross,
+.login-lantern__rays path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   opacity: 0;
 }
-[data-look='done'] .login-seal__tick {
+.login-lantern__tick { stroke: rgb(var(--ink)); stroke-width: 3; }
+.login-lantern__cross { stroke: rgb(var(--danger)); stroke-width: 3; }
+[data-look='done'] .login-lantern__tick,
+[data-look='done'] .login-lantern__rays path {
   opacity: 1;
   animation: login-draw var(--dur-check) 160ms var(--ease-out) forwards;
 }
-[data-look='fail'] .login-seal__cross {
+.login-lantern__rays { stroke: rgb(var(--accent)); }
+[data-look='fail'] .login-lantern__cross {
   opacity: 1;
   animation: login-draw var(--dur-base) 160ms var(--ease-out) forwards;
 }
-[data-look='fail'] .login-seal__cross--second { animation-delay: 360ms; }
+[data-look='fail'] .login-lantern__cross--second { animation-delay: 360ms; }
 /* design-allow: drawn line, plays once */ @keyframes login-draw { to { stroke-dashoffset: 0; } }
 
-.login-seal i {
+.login-burst {
   position: absolute;
-  top: 50%;
+  top: 50.5%;
   left: 50%;
+}
+.login-burst i {
+  position: absolute;
   width: 7px;
   height: 7px;
   margin: -3.5px;
@@ -171,6 +321,7 @@
   animation: login-burst 900ms cubic-bezier(.1, .7, .3, 1) forwards;
 }
 @keyframes login-burst {
+  50% { opacity: 1; }
   to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(225deg) scale(0.4); }
 }
 
@@ -241,6 +392,29 @@
 }
 @keyframes login-spin { to { transform: rotate(360deg); } }
 
+/* The arrow waits off to the right and steps in on hover or focus. */
+.login-google__arrow {
+  position: absolute;
+  right: 20px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: translate3d(-10px, 0, 0);
+  transition:
+    transform var(--dur-hover-in) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+.login-google__button:focus-visible .login-google__arrow { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .login-google__button:hover .login-google__arrow { opacity: 1; transform: none; }
+}
+.login-google__button[aria-disabled] .login-google__arrow { opacity: 0; }
+
 /* === Steps === */
 .login-steps {
   display: grid;
@@ -252,7 +426,7 @@
 }
 .login-steps li {
   position: relative;
-  padding-top: 8px;
+  padding-top: 14px;
   border-top: 1px solid rgb(var(--rule-control));
 }
 .login-steps li::before {
@@ -267,7 +441,26 @@
   transform-origin: 0 50%;
   transition: transform var(--dur-slow) var(--ease-out);
 }
+.login-steps li::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgb(var(--muted));
+  background: rgb(var(--ink-raised));
+  transform: rotate(45deg);
+  transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
 .login-steps [data-state]::before { transform: none; }
+.login-steps [data-state='now']::before { transform: scaleX(0.5); }
+.login-steps [data-state='now'] { color: rgb(var(--paper)); }
+.login-steps :is([data-state='on'], [data-state='now'])::after { border-color: rgb(var(--accent)); }
+.login-steps [data-state='on']::after { background: rgb(var(--accent)); }
+.login-steps [data-state='bad']::after { border-color: rgb(var(--danger)); background: rgb(var(--danger)); }
+.login-steps [data-state='now']::after { animation: login-step 1.3s var(--ease-breath) infinite; }
+@keyframes login-step { 50% { transform: rotate(135deg) scale(1.35); } }
 .login-steps [data-state='on'] { color: rgb(var(--paper)); }
 .login-steps [data-state='bad'] { color: rgb(var(--danger-text)); }
 .login-steps [data-state='bad']::before { background: rgb(var(--danger)); }
@@ -291,8 +484,26 @@
   height: 16px;
   min-height: 0;
   margin-top: 3px;
-  accent-color: rgb(var(--accent));
+  display: grid;
+  place-content: center;
+  border: 1px solid rgb(var(--muted));
+  border-radius: var(--radius-control);
+  background: rgb(var(--ink));
+  appearance: none;
+  cursor: pointer;
+  transition: border-color var(--dur-base) var(--ease-out);
 }
+.login-offers input::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: rgb(var(--accent));
+  transform: rotate(45deg) scale(0);
+  transition: transform var(--dur-release) var(--ease-spring);
+}
+.login-offers input:checked { border-color: rgb(var(--accent)); }
+.login-offers input:checked::before { transform: rotate(45deg) scale(0.9); }
+.login-offers:hover input { border-color: rgb(var(--paper)); }
 .login-fine {
   margin-top: var(--space-2);
   padding-top: 12px;
@@ -309,8 +520,8 @@
 /* === Handwritten note === */
 .login-note {
   position: absolute;
-  top: -8px;
-  right: -40px;
+  top: -14px;
+  right: -58px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -329,6 +540,11 @@
 }
 
 /* The card comes first in reach on small screens: the words above it are short. */
+/* No room beside the card for the note or the outer arch. */
+@media (max-width: 1199px) {
+  .login-note,
+  .login-echo path + path { display: none; }
+}
 @media (max-width: 899px) {
   .login {
     grid-template-columns: 1fr;
@@ -339,5 +555,8 @@
   }
   .login-lede,
   .login-perks,
-  .login-note { display: none; }
+  .login-echo { display: none; }
+  .login-title span { margin-inline: auto; }
+  .login-sill i { margin-inline: -5px; }
+  .login-sill i + i { margin-inline: -10px; }
 }
