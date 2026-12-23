@@ -17,6 +17,7 @@ const { contactRateLimiter } = require("../middleware/rateLimiter");
 const { sharedNewsletterLimit } = require("../middleware/sharedRateLimit");
 const { browserMutation } = require("../middleware/browserMutation");
 const { asyncHandler } = require("../utils/asyncHandler");
+const { requireSite } = require("../middleware/requireSite");
 const { requireAdminKey } = require("../middleware/adminAuth");
 
 const emailValidation = [
@@ -49,7 +50,7 @@ const guards = [contactRateLimiter, browserMutation(), sharedNewsletterLimit];
 const emailUnlessToken = (req, res, next) =>
   req.body?.token === undefined ? next() : next("route");
 
-router.post("/subscribe", guards, emailValidation, validate, asyncHandler(subscribe));
+router.post("/subscribe", requireSite, guards, emailValidation, validate, asyncHandler(subscribe));
 router.post("/confirm", guards, asyncHandler(confirmSubscription));
 router.post("/unsubscribe", guards, emailUnlessToken, emailValidation, validate, asyncHandler(unsubscribe));
 router.post("/unsubscribe", asyncHandler(unsubscribe));

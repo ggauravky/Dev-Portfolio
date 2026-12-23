@@ -6,7 +6,8 @@
 // server, a lost connection and a refused request each read the same way
 // everywhere. It never repeats a request: that is the visitor's choice.
 //
-// error.kind: offline | network | timeout | server | http
+// error.kind: offline | network | timeout | server | verify | http
+// (verify: the bot check refused or couldn't run, so nothing was done; D-200)
 // error.message is always fit to show.
 
 /** Long enough for a sleeping Render server; /backend itself gives up at 55 s. */
@@ -68,7 +69,10 @@ export async function request(url, { timeoutMs = COLD_START_MS, signal, read = '
         if (response.ok && read === 'blob') return await response.blob()
         const payload = await readJson(response, controller.signal)
         if (!response.ok) {
-            throw new RequestError([502, 503, 504].includes(response.status) ? 'server' : 'http', {
+            const kind = String(payload?.code || '').startsWith('VERIFY_') ? 'verify'
+                : response.status === 504 ? 'timeout'
+                    : [502, 503].includes(response.status) ? 'server' : 'http'
+            throw new RequestError(kind, {
                 message: payload?.message, status: response.status, code: payload?.code, payload,
             })
         }
@@ -76,6 +80,7 @@ export async function request(url, { timeoutMs = COLD_START_MS, signal, read = '
     } catch (error) {
         if (error instanceof RequestError || signal?.aborted) throw error
         if (timedOut) throw new RequestError('timeout')
+        if (error?.code === 'VERIFY_UNAVAILABLE') throw new RequestError('verify', { message: error.message, code: error.code })
         // onLine is only sure when it says false.
         throw new RequestError(globalThis.navigator?.onLine === false ? 'offline' : 'network')
     } finally {

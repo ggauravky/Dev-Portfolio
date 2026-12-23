@@ -21,7 +21,9 @@ import PageSection from '../components/page/PageSection'
 import { Button, Input } from '../components/ui'
 import { categories, getPublishedBlogArchive } from '../data/blogsData'
 import { validateEmail } from '../lib/validate'
+import { protectedFetch } from '../lib/botCheck'
 import { request } from '../lib/request'
+import { API_BASE } from '../services/apiBase'
 import { useSlow } from '../hooks/useConnection'
 import './Blog.css'
 // Page-only CSS ships with this chunk, not the global stylesheet (D-128).
@@ -36,8 +38,12 @@ const SEO = staticSeo('/blog')
 
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '')
 
+// Signing up is bot-checked, so it goes through the site (D-200). Confirming and
+// unsubscribing carry a signed emailed link and must always work.
 const postNewsletter = async (action, body) => {
-    const data = await request(`${API_URL}/api/newsletter/${action}`, {
+    const signUp = action === 'subscribe'
+    const data = await request(`${signUp ? API_BASE : API_URL}/api/newsletter/${action}`, {
+        ...(signUp ? { fetchImpl: protectedFetch } : {}),
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),

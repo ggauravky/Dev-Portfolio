@@ -89,7 +89,7 @@ const validateEnvironment = ({ strict = true, environment = process.env.NODE_ENV
     warnings.push("GOOGLE_CLIENT_SECRET is missing; sign-in on /login will fail");
   }
   if (isProduction && normalizeEnv(process.env.SITE_PROXY_SECRET).length < 32) {
-    warnings.push("SITE_PROXY_SECRET is missing or shorter than 32 characters; all visitors share one rate limit");
+    warnings.push("SITE_PROXY_SECRET is missing or shorter than 32 characters; all visitors share one rate limit, and the public forms accept posts that skipped the bot check");
   }
   if (hasValue(process.env.AUTH_COOKIE_SAME_SITE)) {
     warnings.push("AUTH_COOKIE_SAME_SITE is no longer used and can be removed; cookies are always SameSite=Lax");

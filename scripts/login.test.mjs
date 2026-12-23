@@ -59,7 +59,7 @@ test('the proxy also reads the path from the rewrite, and passes bodies through'
 })
 
 test('the proxy refuses paths and methods outside the API', async () => {
-    for (const path of ['/backend/health', '/backend/api/contact', '/backend/api/payment/webhook/razorpay', '/backend/api/auth/..%2f..%2fadmin', '/backend/api/auth//evil.test', '/api/backend?path=https://evil.test', '/api/backend']) {
+    for (const path of ['/backend/health', '/backend/api/contact/stats', '/backend/api/payment/webhook/razorpay', '/backend/api/auth/..%2f..%2fadmin', '/backend/api/auth//evil.test', '/api/backend?path=https://evil.test', '/api/backend']) {
         const { response, sent } = await send(path)
         assert.equal(response.status, 404, path)
         assert.equal(sent, undefined)

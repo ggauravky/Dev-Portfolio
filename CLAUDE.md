@@ -9,6 +9,7 @@ Frontend (repo root, ESM):
 - `npm run build` - generates image variants and `public/sitemap.xml`, runs `vite build`, then the CSP-hash check and `scripts/seo-check.mjs` (per-URL head/JSON-LD/share-image check; `npm run check:seo` alone). This is the only CI gate (`.github/workflows/ci.yml`, Node 22).
 - `npm run test:auth` - Google sign-in client: nonce handling, One Tap moments and prompt pauses; `/login` states and the `/backend` proxy
 - `npm run test:blog` - `node --test scripts/blog-data.test.mjs`
+- `npm run test:botid` - bot check: verdict policy, protected routes, browser side (D-200)
 - `npm run test:resilience` - request deadlines and error kinds, sign-in status text, chat stream failures (D-198). Call the API through `src/lib/request.js`, never a bare `fetch`
 - `npm run test:checkout` - one key per checkout, across retries and reloads
 - `npm run test:seo:rendered` - after a build: headless-Chrome check of every sitemap URL after JS (head kept, one h1, internal links resolve). Needs local Chrome (`CHROME_PATH`).

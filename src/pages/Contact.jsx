@@ -28,7 +28,9 @@ import { validateEmail, validateRequired } from '../lib/validate'
 import { useFinePointer } from '../lib/motion'
 import { useSlow } from '../hooks/useConnection'
 import { warmBackend } from '../lib/backendWarmup'
+import { protectedFetch } from '../lib/botCheck'
 import { request } from '../lib/request'
+import { API_BASE } from '../services/apiBase'
 // Page-only CSS ships with this chunk, not the global stylesheet (D-128).
 import contactCss from './Contact.css?inline'
 import injectStyle from '../lib/injectStyle'
@@ -42,8 +44,6 @@ const MESSAGE_MAX = 2000
 const MESSAGE_WARN = Math.floor(MESSAGE_MAX * 0.9)
 const SENT_MS = 2000
 const EMPTY = { name: '', email: '', subject: '', message: '' }
-
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '')
 
 const RULES = {
     name: validateRequired('your name', 2, 100),
@@ -181,7 +181,8 @@ function ContactForm() {
         setStatus('sending')
         setAnnouncement('Sending your message…')
         try {
-            await request(`${API_URL}/api/contact`, {
+            await request(`${API_BASE}/api/contact`, {
+                fetchImpl: protectedFetch,
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data),
@@ -200,7 +201,9 @@ function ContactForm() {
             // Never clear what was typed on failure.
             const fieldErrors = error.payload?.errors
             if (!fieldErrors?.length) {
-                fail(SEND_ERRORS[error.kind] || error.message)
+                fail(error.kind === 'verify'
+                    ? `${error.message} Your message is still here. You can also use WhatsApp or email.`
+                    : SEND_ERRORS[error.kind] || error.message)
                 return
             }
             setStatus('idle')

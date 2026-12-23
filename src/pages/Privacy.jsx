@@ -24,7 +24,7 @@ function Privacy() {
     return (
         <LegalPage
             title="Privacy policy"
-            updated="December 22, 2026"
+            updated="December 23, 2026"
             lede="What this site collects, why, who else handles it, and how to have it removed."
         >
             <LegalSection title="Introduction">
@@ -106,7 +106,7 @@ function Privacy() {
             <LegalSection title="Third-party services">
                 <p>This website uses the following third-party services:</p>
                 <ul>
-                    <li><strong>Vercel:</strong> Website hosting (read their <Ext href="https://vercel.com/legal/privacy-policy" />)</li>
+                    <li><strong>Vercel:</strong> Website hosting, and an automatic check that you are not a bot when you ask the assistant a question, send a contact message or sign up for the newsletter (read their <Ext href="https://vercel.com/legal/privacy-policy" />)</li>
                     <li><strong>Google Analytics:</strong> Website analytics (read their <Ext href="https://policies.google.com/privacy" />)</li>
                     <li><strong>Google Sign-In:</strong> Optional account sign-in. If you use it, your Google account ID, name, email, photo and language are stored (read their <Ext href="https://policies.google.com/privacy" />)</li>
                     <li><strong>MongoDB Atlas:</strong> Database storage (read their <Ext href="https://www.mongodb.com/legal/privacy-policy" />)</li>

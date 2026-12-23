@@ -31,6 +31,8 @@ const NETWORK_ONLY_PATTERNS = [
   /^\/robots\.txt$/,
   /^\/sitemap\.xml$/,
   /^\/umami\//,
+  // Vercel BotID's challenge: a new script every time, never cached (D-200).
+  /^\/149e9513-01fa-4fb0-aad4-566afd725d1b\//,
 ];
 
 // ─────────────────────────────────────────────────────────────

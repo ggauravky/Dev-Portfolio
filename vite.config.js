@@ -149,6 +149,8 @@ export default defineConfig({
           if (/[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/.test(id)) {
             return "vendor";
           }
+          // Loaded with the first protected request only, and not obfuscated (D-200).
+          if (/[\\/]node_modules[\\/]botid[\\/]/.test(id)) return "vendor-botid";
           // framer-motion has no manual chunk: Rollup keeps only what the
           // boot path imports (MotionConfig, LazyMotion, m) and leaves the
           // domMax features and page-only APIs in lazy chunks (D-056).

@@ -7,7 +7,10 @@
 // interrupted ("length"|"interrupted"), and clarify {choices}.
 // Refused before any work, a JSON error: 429 RATE_LIMITED (with retryAt and
 // scope) → onLimit, 429 BUSY → onBusy, 503 UNAVAILABLE → an error with retryAt.
+// 403 VERIFY_FAILED or VERIFY_UNAVAILABLE (the bot check, D-200) → an error; nothing was asked.
 // The server is the authority on limits; this only reports what it says.
+
+import { protectedFetch } from '../../lib/botCheck.js'
 
 export const CHAT_URL = '/api/chat'
 
@@ -55,7 +58,7 @@ export async function streamChat({ signal, silenceMs = SILENCE_MS, ...options })
     }
 }
 
-async function readStream({ sessionId, question, page, signal, alive, onDelta, onDone, onLimit, onBusy, fetchImpl = fetch }) {
+async function readStream({ sessionId, question, page, signal, alive, onDelta, onDone, onLimit, onBusy, fetchImpl = protectedFetch }) {
     const res = await fetchImpl(CHAT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

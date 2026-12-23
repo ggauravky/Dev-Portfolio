@@ -3,6 +3,12 @@
 Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
 Update this file at the end of every session.
 
+## Bot protection (2026-12-23, D-200): on `main`, uncommitted, awaiting the owner's review
+
+- `lib/botid/verify.js` (verdict and policy), `src/lib/botCheck.js` (browser), `backend/middleware/requireSite.js` (no direct posts). Tests: `npm run test:botid`, `backend/tests/require-site.test.js`.
+- Before deploying: the steps in `docs/DEPLOYMENT.md`, "Bot protection". `SITE_PROXY_SECRET` must match on Vercel and Render, or the contact form stops working.
+- Not checked: a real verdict from Vercel, which only exists on a deployment.
+
 ## Lighter home page start on phones (2026-12-23, D-199): on `main`, uncommitted, awaiting the owner's review
 
 - Sections far below the screen and the footer (every page) are laid out only when the reader gets near them.

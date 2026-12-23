@@ -18,6 +18,7 @@ const siteProxy = (req, res, next) => {
 
   if (expected.length >= 32 && received && isIP(clientIp) && timingSafeEqual(digest(received), digest(expected))) {
     Object.defineProperty(req, "ip", { value: clientIp, configurable: true });
+    req.viaSite = true;
   }
   next();
 };

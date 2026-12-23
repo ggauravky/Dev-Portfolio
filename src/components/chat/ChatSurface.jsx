@@ -59,6 +59,8 @@ const ERRORS = {
     TIMEOUT: 'The assistant stopped answering. Your question is still here.',
     DEFAULT: 'Something went wrong on the assistant’s side. Please try again.',
     BUSY: 'Still answering your previous question (maybe in another tab). Try again in a moment.',
+    VERIFY_FAILED: 'We couldn’t verify your request. Please try again.',
+    VERIFY_UNAVAILABLE: 'Verification is temporarily unavailable. Please try again shortly.',
     UNAVAILABLE: 'The assistant is temporarily unavailable. Please try again in a minute.',
 }
 

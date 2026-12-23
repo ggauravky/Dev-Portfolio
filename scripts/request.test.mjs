@@ -24,7 +24,9 @@ test('each failure gets its own kind, and is never repeated', async () => {
     await assert.rejects(request('/x', { fetchImpl: down }), { kind: 'offline' })
     assert.equal(calls, 2)
     await assert.rejects(request('/x', { fetchImpl: hang, timeoutMs: 10 }), { kind: 'timeout' })
-    await assert.rejects(request('/x', { fetchImpl: reply(504, '<html>', 'text/html') }), { kind: 'server', status: 504 })
+    await assert.rejects(request('/x', { fetchImpl: reply(503, '<html>', 'text/html') }), { kind: 'server', status: 503 })
+    // A gateway timeout: the server may still have done the work (D-200).
+    await assert.rejects(request('/x', { fetchImpl: reply(504, '<html>', 'text/html') }), { kind: 'timeout', status: 504 })
     await assert.rejects(request('/x', { fetchImpl: reply(409, { message: 'Paid', code: 'CHECKOUT_ALREADY_PAID', transactionId: 't' }) }),
         (error) => error.kind === 'http' && error.code === 'CHECKOUT_ALREADY_PAID' && error.message === 'Paid.' && error.payload.transactionId === 't')
 })

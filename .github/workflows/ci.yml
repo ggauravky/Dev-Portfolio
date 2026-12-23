@@ -45,6 +45,8 @@ jobs:
       - name: Sign-in, checkout and UI logic tests
         run: |
           npm run test:auth
+          npm run test:botid
+          npm run test:resilience
           npm run test:checkout
           npm run test:ui
 
