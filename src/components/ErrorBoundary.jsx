@@ -5,7 +5,8 @@
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
 import { Component } from 'react'
-import { Button } from './ui'
+import Button from './controls/Button'
+import Page from './layout/Page'
 
 class ErrorBoundary extends Component {
     constructor(props) {
@@ -30,29 +31,27 @@ class ErrorBoundary extends Component {
             // v2 (P6): same layout as the 404 page; plain links/buttons so it
             // still renders if the router itself is what failed.
             return (
-                <main className="pg">
-                    <header className="pg-head page-wrap page-grid">
-                        <p className="page-rail pg-head__rail"><span>Error</span></p>
-                        <div className="page-main">
-                            <h1 className="pg-h1">Something broke</h1>
-                            <p className="pg-lede">This page hit an unexpected error. Reloading usually fixes it.</p>
-                            <div className="pg-actions">
-                                <Button onClick={() => window.location.reload()}>Reload page</Button>
-                                <Button href="/" variant="secondary">Home</Button>
-                            </div>
-                            {import.meta.env.DEV && this.state.error && (
-                                <details className="eb-details">
-                                    <summary>Error details (development only)</summary>
-                                    <pre>
-                                        {this.state.error.toString()}
-                                        {'\n\n'}
-                                        {this.state.errorInfo?.componentStack}
-                                    </pre>
-                                </details>
-                            )}
+                <Page variant="centered">
+                    <header className="ds-page-head ds-inset">
+                        <p className="ds-page-head__count">Error</p>
+                        <h1>Something broke</h1>
+                        <p className="ds-page-head__lead">This page hit an unexpected error. Reloading usually fixes it.</p>
+                        <div className="eb-actions">
+                            <Button kind="solid" onClick={() => window.location.reload()}>Reload page</Button>
+                            <Button href="/">Home</Button>
                         </div>
+                        {import.meta.env.DEV && this.state.error && (
+                            <details className="eb-details">
+                                <summary>Error details (development only)</summary>
+                                <pre>
+                                    {this.state.error.toString()}
+                                    {'\n\n'}
+                                    {this.state.errorInfo?.componentStack}
+                                </pre>
+                            </details>
+                        )}
                     </header>
-                </main>
+                </Page>
             )
         }
 

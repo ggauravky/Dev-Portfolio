@@ -174,4 +174,6 @@ LazyImage.propTypes = {
     onError: PropTypes.func,
 }
 
-export default memo(LazyImage)
+/** @type {import('react').ComponentType<{ src: string, alt: string, sizes?: string, priority?: boolean } & import('react').ImgHTMLAttributes<HTMLImageElement>>} */
+const MemoLazyImage = memo(LazyImage)
+export default MemoLazyImage

@@ -7,70 +7,7 @@
 const Contact = require("../models/Contact");
 const { logger } = require("../utils/logger");
 
-// @desc    Submit contact form
-// @route   POST /api/contact
-// @access  Public
-exports.submitContact = async (req, res) => {
-  const reqLogger = req.log || logger;
-  try {
-    const { name, email, subject, message } = req.body;
-
-    // Get client IP and user agent
-    // req.ip honours `trust proxy`; the raw first X-Forwarded-For entry is client-controlled.
-    const ipAddress = String(req.ip || req.socket?.remoteAddress || "unknown").slice(0, 80);
-    const userAgent = String(req.headers["user-agent"] || "unknown").slice(0, 300);
-
-    // Create contact entry
-    const contact = await Contact.create({
-      name,
-      email,
-      subject,
-      message,
-      ipAddress,
-      userAgent,
-    });
-
-    reqLogger.info({ contactId: contact._id }, "Contact saved successfully");
-
-    res.status(201).json({
-      success: true,
-      message: "Thank you for your message! I will get back to you soon.",
-      data: {
-        id: contact._id,
-        name: contact.name,
-        email: contact.email,
-        createdAt: contact.createdAt,
-      },
-    });
-  } catch (error) {
-    reqLogger.error({ err: error }, "Contact submission error");
-
-    // Handle specific MongoDB errors
-    if (error.name === "ValidationError") {
-      const messages = Object.values(error.errors).map((err) => err.message);
-      reqLogger.warn({ messages }, "Contact validation errors");
-      return res.status(400).json({
-        success: false,
-        message: "Validation error",
-        errors: messages,
-      });
-    }
-
-    // Handle duplicate key errors
-    if (error.code === 11000) {
-      reqLogger.warn({ keyValue: error.keyValue }, "Duplicate contact entry attempted");
-      return res.status(409).json({
-        success: false,
-        message: "A message with similar details already exists.",
-      });
-    }
-
-    res.status(500).json({
-      success: false,
-      message: "Failed to send message. Please try again later.",
-    });
-  }
-};
+// The public contact form was removed (D-207). Messages already saved stay readable.
 
 // @desc    Get all contacts (for admin/personal use)
 // @route   GET /api/contact

@@ -8,7 +8,10 @@
 
 import { mountTriggers } from './triggers.js'
 
-/** Mounts on a 404 page. Returns a cleanup that closes and restores everything. */
+/**
+ * Mounts on a 404 page. Returns a cleanup that closes and restores everything.
+ * @param {{ rail?: Element | null, doc?: Document }} [options]
+ */
 export function mountFound({ rail, doc = document } = {}) {
     let state = 'idle' // idle → loading → open → idle
     let dialog = null

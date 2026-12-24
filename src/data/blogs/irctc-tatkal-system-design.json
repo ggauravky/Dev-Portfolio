@@ -42,15 +42,6 @@
       "scroll": true
     },
     {
-      "id": "itanium-server",
-      "src": "/images/blogs/irctc-tatkal/itanium-server.jpg",
-      "alt": "A grey two-unit HP Integrity rx2600 rack server with three drive bays on the front, photographed on a white background.",
-      "caption": "An HP Integrity rx2600, an Itanium server. The PRS has run on Itanium servers with OpenVMS since 2010 (PIB); the exact hardware CRIS uses is not public. HP is a trademark of its owner. Photo: Thomas Schanz, CC BY-SA 4.0, via Wikimedia Commons.",
-      "credit": "Thomas Schanz / Wikimedia Commons, CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HP-Integrity-RX2600_03.jpg",
-      "usageRights": "CC BY-SA 4.0"
-    },
-    {
       "id": "load-balancing",
       "src": "/images/blogs/irctc-tatkal/load-balancing.svg",
       "alt": "Five stacked layers: DNS or GSLB picks a data centre; anycast edge sites share one IP and the nearest answers; an L4 balancer forwards TCP; an L7 balancer routes static, search and booking paths and rate-limits; read and write server pools, one server removed after failing health checks; all writes squeeze through one connection pool into the ledger.",
@@ -177,10 +168,6 @@
         {
           "type": "paragraph",
           "text": "The split is the key design idea. The front door is stateless, so you scale it by adding identical servers. The ledger holds the single truth about each berth, so you cannot just copy it. Each layer has its own capacity: the front end was reported at about 37,000 bookings a minute after an upgrade (Trak.in), the ledger about 25,000–32,000 (official). The new ledger targets over 1.5 lakh a minute, which could make the front door the next bottleneck (my inference)."
-        },
-        {
-          "type": "image",
-          "imageId": "itanium-server"
         },
         {
           "type": "paragraph",
@@ -656,16 +643,6 @@
       "title": "IRCTC crashes in Deepavali rush (17 Oct 2025)",
       "url": "https://www.dtnext.in/news/national/deepavali-rush-as-irctc-crashes-passengers-rush-to-railway-counters-for-tatkal-bookings-849853",
       "publisher": "DT Next"
-    },
-    {
-      "title": "Photo: Busy workday in Dum Dum Junction railway station, by Projjalm (CC0 1.0)",
-      "url": "https://commons.wikimedia.org/wiki/File:Busy_workday_in_Dum_Dum_Junction_railway_station.jpg",
-      "publisher": "Wikimedia Commons"
-    },
-    {
-      "title": "Photo: HP-Integrity-RX2600 03, by Thomas Schanz (CC BY-SA 4.0)",
-      "url": "https://commons.wikimedia.org/wiki/File:HP-Integrity-RX2600_03.jpg",
-      "publisher": "Wikimedia Commons"
     },
     {
       "title": "Creative Commons Attribution-ShareAlike 4.0 licence",

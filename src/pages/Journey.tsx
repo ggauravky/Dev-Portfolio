@@ -1,0 +1,294 @@
+// Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
+// Unauthorized copying, modification, or distribution of this software,
+// via any medium, is strictly prohibited without the express written
+// consent of the author. See LICENSE for details.
+// Source: https://github.com/ggauravky/Dev-Portfolio
+
+// The journey, newest first and grouped by year. Each entry opens in place; a
+// closed one is `hidden="until-found"`, so the browser's own search still
+// reaches it. The category lives in the address (?category=), and
+// /journey#<id> opens and scrolls to that entry.
+
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type { FocusEvent, PointerEvent, SyntheticEvent } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { ChevronDown } from 'lucide-react'
+import useSEO from '../hooks/useSEO'
+import { staticSeo } from '../lib/seo'
+import { journeyHead } from '../lib/pageHeads'
+import { useFinePointer, useReducedMotion } from '../lib/motion'
+import { previewSrc } from '../lib/projects'
+import { shortDateLabel } from '../lib/dates'
+import { journeyData } from '../data/journeyData'
+import { getBlogBySlug } from '../data/blogsData'
+import ReadingPage from '../components/layout/ReadingPage'
+import Section from '../components/layout/Section'
+import FilterBar from '../components/controls/FilterBar'
+import TextLink from '../components/controls/TextLink'
+import HoverPreview, { preloadPreviewImages } from '../components/projects/HoverPreview'
+import './Journey.css'
+
+type JourneyEntry = {
+    id: string
+    title: string
+    organization: string
+    date: string
+    dateLabel: string
+    category: string
+    status: string
+    location?: string
+    duration?: string
+    mode?: string
+    description?: string
+    whatILearned?: string[]
+    skills?: string[]
+    coverImage?: string
+    images?: string[]
+    projectUrl?: string
+    githubUrl?: string
+    certificateUrl?: string
+    certificateLabel?: string
+    relatedBlogSlug?: string
+}
+type Preview = { show: (content: unknown, x: number, y: number) => void; showBeside: (content: unknown, el: Element) => void; move: (x: number, y: number) => void; hide: () => void }
+
+const SEO = staticSeo('/journey')
+const HEAD = journeyHead(journeyData)
+const ENTRIES = [...(journeyData as JourneyEntry[])].sort((a, b) => (a.date < b.date ? 1 : -1))
+const FILTERS = ['All', ...[...new Set(ENTRIES.map((entry) => entry.category))].sort()].map((id) => ({
+    id, label: id, count: id === 'All' ? ENTRIES.length : ENTRIES.filter((entry) => entry.category === id).length,
+}))
+// Browsers without `hidden="until-found"` get plain `hidden`.
+const UNTIL_FOUND = typeof document !== 'undefined' && 'onbeforematch' in document.documentElement
+
+// A bare domain is a placeholder in the data, not a real link.
+const isRealUrl = (url?: string): url is string => /^(https?:\/\/[^/]+\/.+|\/)/.test(url ?? '')
+const photosOf = (entry: JourneyEntry) => [...new Set([entry.coverImage, ...(entry.images ?? [])].filter((src): src is string => Boolean(src)))]
+const previewOf = (entry: JourneyEntry) => {
+    const [first] = photosOf(entry)
+    return { key: entry.id, src: first ? previewSrc(first) : null, label: entry.category }
+}
+
+function linksOf(entry: JourneyEntry) {
+    const links: { label: string; href: string }[] = []
+    if (isRealUrl(entry.projectUrl)) links.push({ label: 'Live demo', href: entry.projectUrl })
+    if (isRealUrl(entry.githubUrl)) links.push({ label: 'Source', href: entry.githubUrl })
+    if (isRealUrl(entry.certificateUrl) && entry.certificateUrl !== entry.projectUrl) links.push({ label: entry.certificateLabel ?? 'Certificate', href: entry.certificateUrl })
+    return links
+}
+
+// A missing small version falls back to the original once.
+const onPhotoError = (event: SyntheticEvent<HTMLImageElement>) => {
+    const img = event.currentTarget
+    const original = img.dataset.original
+    if (original && img.getAttribute('src') !== original) img.src = original
+}
+
+function Details({ entry }: { entry: JourneyEntry }) {
+    const photos = photosOf(entry)
+    const links = linksOf(entry)
+    // Two entries name posts that are not written yet: link only what exists.
+    const post = entry.relatedBlogSlug ? getBlogBySlug(entry.relatedBlogSlug) : null
+    const facts = [['Where', entry.location], ['Length', entry.duration], ['Mode', entry.mode]].filter(([, value]) => value)
+
+    return (
+        <div className="jn-details">
+            {facts.length ? (
+                <dl className="jn-facts">
+                    {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+                </dl>
+            ) : null}
+            {entry.description ? <p>{entry.description}</p> : null}
+            {entry.whatILearned?.length ? (
+                <div>
+                    <h4 className="rd-label">{entry.category === 'Education' ? 'Areas of study' : 'What I learned'}</h4>
+                    <ul className="rd-list">{entry.whatILearned.map((point) => <li key={point}>{point}</li>)}</ul>
+                </div>
+            ) : null}
+            {entry.skills?.length ? (
+                <div>
+                    <h4 className="rd-label">Skills</h4>
+                    <p>{entry.skills.join(', ')}</p>
+                </div>
+            ) : null}
+            {photos.length ? (
+                <ul className="jn-photos" aria-label={`Photos from ${entry.title}`}>
+                    {photos.map((src, i) => (
+                        <li key={src}>
+                            <a href={src} target="_blank" rel="noopener noreferrer">
+                                <img
+                                    src={previewSrc(src)}
+                                    data-original={src}
+                                    onError={onPhotoError}
+                                    alt={`${entry.title}, photo ${i + 1} of ${photos.length}`}
+                                    loading="lazy"
+                                    decoding="async"
+                                    width="192"
+                                    height="120"
+                                />
+                                <span className="sr-only"> (opens full size in a new tab)</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            ) : null}
+            {links.length || post ? (
+                <p className="jn-links">
+                    {links.map((link) => <TextLink key={link.label} href={link.href} external>{link.label}<span className="sr-only">: {entry.title}</span></TextLink>)}
+                    {post ? <TextLink href={`/blog/${post.slug}`}>Read the post<span className="sr-only">: {entry.title}</span></TextLink> : null}
+                </p>
+            ) : null}
+        </div>
+    )
+}
+
+type EntryProps = {
+    entry: JourneyEntry
+    open: boolean
+    onToggle: (id: string, force?: boolean) => void
+    onEnter: (event: PointerEvent, entry: JourneyEntry) => void
+    onFocus: (event: FocusEvent, entry: JourneyEntry) => void
+    onLeave: () => void
+}
+
+function Entry({ entry, open, onToggle, onEnter, onFocus, onLeave }: EntryProps) {
+    const panel = useRef<HTMLDivElement>(null)
+    const panelId = `journey-panel-${entry.id}`
+
+    useLayoutEffect(() => {
+        if (open) panel.current?.removeAttribute('hidden')
+        else panel.current?.setAttribute('hidden', UNTIL_FOUND ? 'until-found' : '')
+    }, [open])
+
+    // The browser found text inside a closed entry.
+    useEffect(() => {
+        const el = panel.current
+        const onMatch = () => onToggle(entry.id, true)
+        el?.addEventListener('beforematch', onMatch)
+        return () => el?.removeEventListener('beforematch', onMatch)
+    }, [entry.id, onToggle])
+
+    return (
+        <li id={`journey-${entry.id}`} className="jn-entry">
+            <h3>
+                <button
+                    type="button"
+                    className="jn-row ds-inset"
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    onClick={() => onToggle(entry.id)}
+                    onPointerEnter={(event) => onEnter(event, entry)}
+                    onPointerLeave={onLeave}
+                    onFocus={(event) => onFocus(event, entry)}
+                    onBlur={onLeave}
+                >
+                    <span className="jn-row__title">{entry.title}</span>
+                    <span className="jn-row__date">{shortDateLabel(entry.dateLabel)}</span>
+                    <span className="jn-row__note">
+                        {entry.organization}, {entry.category.toLowerCase()}
+                        {entry.status === 'In Progress' ? <span className="jn-row__now"><span className="rd-now">Now</span></span> : null}
+                    </span>
+                    <ChevronDown aria-hidden="true" />
+                </button>
+            </h3>
+            <div ref={panel} id={panelId} className="ds-inset"><Details entry={entry} /></div>
+        </li>
+    )
+}
+
+export default function Journey() {
+    useSEO({ ...SEO })
+    const [params, setParams] = useSearchParams()
+    const navigate = useNavigate()
+    const asked = params.get('category') ?? 'All'
+    const category = FILTERS.some((filter) => filter.id === asked) ? asked : 'All'
+    const [openIds, setOpenIds] = useState<ReadonlySet<string>>(() => new Set())
+
+    const shown = useMemo(() => (category === 'All' ? ENTRIES : ENTRIES.filter((entry) => entry.category === category)), [category])
+    const years = useMemo(() => {
+        const groups = new Map<string, JourneyEntry[]>()
+        // The year from the date string itself, so it cannot shift with the time zone.
+        for (const entry of shown) groups.set(entry.date.slice(0, 4), [...(groups.get(entry.date.slice(0, 4)) ?? []), entry])
+        return [...groups]
+    }, [shown])
+
+    const setCategory = (next: string) => {
+        const changed = new URLSearchParams(params)
+        if (next === 'All') changed.delete('category')
+        else changed.set('category', next)
+        setParams(changed, { replace: true, preventScrollReset: true })
+    }
+
+    const onToggle = useCallback((id: string, force?: boolean) => {
+        setOpenIds((previous) => {
+            const next = new Set(previous)
+            if (force ?? !next.has(id)) next.add(id)
+            else next.delete(id)
+            return next
+        })
+    }, [])
+
+    // The photo beside the pointer, or beside the title on keyboard focus.
+    const preview = useRef<Preview>(null)
+    const finePointer = useFinePointer()
+    const withPreview = !useReducedMotion() && finePointer
+    const hidePreview = useCallback(() => preview.current?.hide(), [])
+    useEffect(hidePreview, [category, hidePreview])
+    useEffect(() => {
+        if (!withPreview) return undefined
+        const id = window.setTimeout(() => preloadPreviewImages(ENTRIES.map((entry) => previewOf(entry).src)), 1200)
+        return () => window.clearTimeout(id)
+    }, [withPreview])
+    const onEnter = useCallback((event: PointerEvent, entry: JourneyEntry) => {
+        if (event.pointerType === 'mouse') preview.current?.show(previewOf(entry), event.clientX, event.clientY)
+    }, [])
+    const onFocus = useCallback((event: FocusEvent, entry: JourneyEntry) => {
+        const title = event.currentTarget.matches(':focus-visible') ? event.currentTarget.querySelector('.jn-row__title') : null
+        if (title) preview.current?.showBeside(previewOf(entry), title)
+    }, [])
+    const onMove = (event: PointerEvent) => {
+        if (event.pointerType === 'mouse') preview.current?.move(event.clientX, event.clientY)
+    }
+
+    // /journey#<id>, or #journey-<id>.
+    useEffect(() => {
+        const openLinked = () => {
+            const { hash, pathname } = window.location
+            const id = decodeURIComponent(hash.slice(1)).replace(/^journey-/, '')
+            if (!ENTRIES.some((entry) => entry.id === id)) return
+            const el = document.getElementById(`journey-${id}`)
+            if (!el) {
+                // Hidden by the category: show everything and keep the link's
+                // hash, so this runs again with the entry on the page.
+                navigate({ pathname, hash }, { replace: true, preventScrollReset: true })
+                return
+            }
+            onToggle(id, true)
+            requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }))
+        }
+        openLinked()
+        window.addEventListener('hashchange', openLinked)
+        return () => window.removeEventListener('hashchange', openLinked)
+    }, [navigate, onToggle, category])
+
+    return (
+        <ReadingPage head={HEAD}>
+            <div className="jn-controls ds-inset">
+                <FilterBar label="Filter by category" options={FILTERS} value={category} onChange={setCategory} />
+                <p role="status" className={category === 'All' ? 'sr-only' : 'rd-label'}>{shown.length} of {ENTRIES.length} entries</p>
+            </div>
+            <div onPointerMove={onMove}>
+                {years.map(([year, entries]) => (
+                    <Section key={year} id={`year-${year}`} label={year}>
+                        <ol className="jn-list">
+                            {entries.map((entry) => (
+                                <Entry key={entry.id} entry={entry} open={openIds.has(entry.id)} onToggle={onToggle} onEnter={onEnter} onFocus={onFocus} onLeave={hidePreview} />
+                            ))}
+                        </ol>
+                    </Section>
+                ))}
+            </div>
+            {withPreview ? <HoverPreview ref={preview} crossfade /> : null}
+        </ReadingPage>
+    )
+}

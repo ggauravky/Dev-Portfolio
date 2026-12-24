@@ -15,10 +15,7 @@ export function allRouteSeo() {
     const routes = Object.keys(STATIC).map((path) => [path, staticSeo(path)])
     for (const project of projectsData) routes.push([`/projects/${project.slug}`, projectSeo(project)])
     for (const service of servicesData) {
-        const seo = serviceSeo(service)
-        routes.push([service.path, seo])
-        // Same page under /services/:slug; it canonicalises to the short path.
-        routes.push([`/services/${service.slug}`, seo])
+        routes.push([service.path, serviceSeo(service)])
     }
     const archived = archivedBlogsData.map((b) => ({ ...b, status: 'archived', publishedDate: b.date }))
     for (const blog of [...blogsData, ...archived]) routes.push([`/blog/${blog.slug}`, blogSeo(blog)])

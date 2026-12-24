@@ -8,19 +8,19 @@
 // page only loads the data it already uses (Contact never loads journeyData).
 // Copy: existing facts only, logged in docs/COPY_REVIEW.md § P5.
 
-import { formatAmount, formatPriceLabel } from './format.js'
+import { formatAmount } from './format.js'
 
 /**
  * /blog shows its category filter and search from this many published notes
  * (unslop audit B-2). Below it the archive is short enough to read whole, and
  * the static route shell paints the rows too, so the first title is not a
- * late LCP. Shared by src/pages/Blog.jsx and scripts/route-shells.js.
+ * late LCP. Shared by src/pages/Blog.tsx and scripts/route-shells.js.
  */
 export const BLOG_CONTROLS_FROM = 6
 
 export const STATIC_HEADS = {
     '/about': {
-        rail: ['Lucknow', 'BCA, 2024 to present'],
+        rail: ['BCA student', 'Lucknow'],
         title: 'About',
         lede: 'Gaurav Kumar Yadav, a BCA student at BBD University, Lucknow. Full-stack developer and AI/ML learner. I build web and AI products: full-stack apps and APIs, RAG systems, automation and machine-learning projects.',
     },
@@ -29,12 +29,29 @@ export const STATIC_HEADS = {
         title: 'Engineering notes',
         lede: 'System design, software engineering, and the things I’ve built.',
     },
-    '/contact': {
-        rail: ['Lucknow, India', 'IST, UTC+5:30'],
-        title: 'Contact',
-        lede: 'Internships, entry-level roles, freelance projects or a collaboration. I read every message and reply personally.',
+    '/privacy': {
+        rail: ['Last updated December 23, 2026'],
+        title: 'Privacy policy',
+        lede: 'What this site collects, why, who else handles it, and how to have it removed.',
+    },
+    '/terms': {
+        rail: ['Last updated December 23, 2026'],
+        title: 'Terms of service',
+        lede: 'The rules for using this site, its AI tools and its content.',
+    },
+    '/refund': {
+        rail: ['Last updated December 23, 2026'],
+        title: 'Refund policy',
+        lede: "When a booked service can be refunded, when it can't, and how to ask.",
     },
 }
+
+const monthYear = (date) => `${date.split(' ')[0]} ${date.slice(-4)}`
+export const updatesHead = (releases) => ({
+    rail: [`${releases.length} releases`, `${monthYear(releases[0].date)} to ${monthYear(releases[releases.length - 1].date)}`],
+    title: 'Updates',
+    lede: 'Follow my journey of building, refining, and scaling this personal portfolio platform.',
+})
 
 export const skillsHead = (groups) => ({
     rail: [`${groups.length} groups`, `${groups.flatMap((g) => g.categories).reduce((n, c) => n + c.skills.length, 0)} skills`],
@@ -53,14 +70,14 @@ export const journeyHead = (entries) => {
 }
 
 export const servicesHead = (services) => ({
-    rail: [`${services.length} services`, `From INR ${formatAmount(Math.min(...services.map((s) => s.amount)))}`],
+    rail: [`${services.length} services`, `From ₹${formatAmount(Math.min(...services.map((s) => s.amount)))}`],
     title: 'Services',
     lede: 'Frontend, backend, full-stack and AI or data science work, done remotely. The price is fixed before you pay, and the server verifies every payment.',
 })
 
 /** One per service page (/frontend-development, …). */
 export const serviceHead = (service) => ({
-    rail: [service.category, formatPriceLabel(service.priceLabel)],
+    rail: [service.category, service.priceLabel],
     title: service.title,
     lede: service.summary,
 })

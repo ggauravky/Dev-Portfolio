@@ -2,7 +2,7 @@
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
 // A tiny shared switch between ScrollManager (App.jsx) and Reveal, kept out of
-// Reveal.jsx so the app shell doesn't pull the reveal chunk in.
+// Reveal.tsx so the app shell doesn't pull the reveal chunk in.
 
 let instantUntil = 0
 

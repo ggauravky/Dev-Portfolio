@@ -5,7 +5,6 @@
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
 import './index.css'
-import './styles/page.css'
 // All CSS ships as one render-blocking file (cssCodeSplit: false, D-046), so the
 // Home hero shell in index.html is styled before the app boots (D-044).
 
@@ -35,9 +34,9 @@ const boot = () => {
     })
 }
 
-// The three faces the hero uses. `document.fonts.ready` isn't enough: it
+// The three faces a shell uses. `document.fonts.ready` isn't enough: it
 // resolves at once if a face hasn't started loading yet.
-const SHELL_FONTS = ['460 56px Fraunces', '400 17px Geist', '400 13px "Geist Mono"']
+const SHELL_FONTS = ['400 48px Newsreader', '400 15px Inter', '400 12px "JetBrains Mono"']
 
 const afterPaint = (fn) => requestAnimationFrame(() => setTimeout(fn, 0))
 
@@ -53,7 +52,10 @@ const ROUTE_CHUNKS = [
     [/^\/journey\/?$/, () => import('./pages/Journey')],
     [/^\/services\/?$/, () => import('./pages/Services')],
     [/^\/blog\/?$/, () => import('./pages/Blog')],
-    [/^\/contact\/?$/, () => import('./pages/Contact')],
+    [/^\/updates\/?$/, () => import('./pages/Updates')],
+    [/^\/privacy\/?$/, () => import('./pages/Privacy')],
+    [/^\/terms\/?$/, () => import('./pages/Terms')],
+    [/^\/refund\/?$/, () => import('./pages/Refund')],
     [/^\/blog\/[^/]+\/?$/, () => import('./pages/BlogPost')],
     [/^\/(services\/[^/]+|frontend-development|backend-development|full-stack-development|ai-data-science-guidance)\/?$/, () => import('./pages/ServiceDetail')],
 ]

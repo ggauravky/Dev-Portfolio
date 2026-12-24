@@ -1,18 +1,16 @@
 import { useId, useRef } from 'react'
 import PropTypes from 'prop-types'
-import { X } from 'lucide-react'
-import { Button } from '../ui'
+import { Download, X } from 'lucide-react'
+import Button from '../controls/Button'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
-// Page-only CSS ships with this chunk, not the global stylesheet (D-128).
-import activityCss from '../../styles/activity.css?inline'
-import injectStyle from '../../lib/injectStyle'
-
-injectStyle('activity-css', activityCss)
+import '../controls/dialog.css'
+import '../layout/reading.css'
+import '../../styles/activity.css'
 
 const Detail = ({ label, value }) => value ? (
-    <div className="ac-dl__row">
-        <dt>{label}</dt>
-        <dd>{value}</dd>
+    <div className="rd-row">
+        <dt className="rd-label">{label}</dt>
+        <dd className="ac-value">{value}</dd>
     </div>
 ) : null
 
@@ -38,14 +36,18 @@ export default function PaymentDetailsDialog({ payment, onClose, onDownload, isD
     const status = String(payment.status || 'pending')
 
     return (
-        <div className="fixed inset-0 z-[115] flex items-end justify-center overflow-y-auto bg-ink/80 sm:items-center sm:px-4 sm:py-6" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-            <section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="relative w-full rounded-t-dialog border border-rule bg-ink-raised p-6 shadow-dialog sm:max-w-xl sm:rounded-dialog sm:p-8">
-                <button ref={closeRef} type="button" onClick={onClose} className="absolute right-2 top-2 inline-flex h-11 w-11 items-center justify-center rounded-control text-muted hover:bg-paper/[0.06] hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" aria-label="Close payment details">
-                    <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                </button>
-                <p className={`pr-12 font-mono text-[13px] ${status === 'failed' ? 'text-red-300' : 'text-muted'}`}>{status.charAt(0).toUpperCase() + status.slice(1)}</p>
-                <h2 id={titleId} className="mt-1 pr-12 font-serif text-h3 text-paper">{payment.title}</h2>
-                <dl className="ac-dl">
+        <div className="ds-dialog-scrim" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+            <section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="ds-dialog ds-dialog--wide">
+                <div className="ds-dialog__head">
+                    <div>
+                        <p className={`ds-dialog__kicker${status === 'failed' ? ' ac-failed' : ''}`}>{status.charAt(0).toUpperCase() + status.slice(1)}</p>
+                        <h2 id={titleId}>{payment.title}</h2>
+                    </div>
+                    <button ref={closeRef} type="button" onClick={onClose} className="ds-icon-button ds-dialog__close" aria-label="Close payment details">
+                        <X strokeWidth={1.5} aria-hidden="true" />
+                    </button>
+                </div>
+                <dl className="ds-dialog__body ac-dl">
                     <Detail label="Amount" value={Number(payment.amount) > 0 ? `INR ${Number(payment.amount).toLocaleString('en-IN')}` : ''} />
                     <Detail label="Type" value={payment.flow === 'support' ? 'Support contribution' : 'Service booking'} />
                     <Detail label="Receipt" value={payment.metadata?.receiptNumber} />
@@ -54,9 +56,11 @@ export default function PaymentDetailsDialog({ payment, onClose, onDownload, isD
                     <Detail label="Transaction" value={payment.transactionId} />
                 </dl>
                 {successful && payment.metadata?.receiptNumber ? (
-                    <Button onClick={() => onDownload(payment)} disabled={isDownloading} loading={isDownloading} className="mt-6 w-full">
-                        {isDownloading ? 'Preparing receipt...' : 'Download receipt'}
-                    </Button>
+                    <div className="ds-dialog__body">
+                        <Button kind="solid" icon={Download} onClick={() => onDownload(payment)} loading={isDownloading}>
+                            {isDownloading ? 'Preparing receipt...' : 'Download receipt'}
+                        </Button>
+                    </div>
                 ) : null}
             </section>
         </div>

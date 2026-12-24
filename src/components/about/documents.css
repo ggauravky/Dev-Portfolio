@@ -1,0 +1,19 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+
+.dc-list { display: grid; gap: var(--s-4); margin-top: var(--s-4); list-style: none; }
+.dc { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--s-4); align-items: start; }
+.dc-thumb { display: grid; width: 72px; height: 72px; overflow: hidden; place-items: center; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--plate); color: var(--meta); font: 400 var(--fs-fact) / 16px var(--font-mono); }
+.dc-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.dc-actions { display: flex; gap: var(--s-4); margin-top: var(--s-1); font-size: 14px; }
+
+.dc-dialog { width: min(920px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-dialog); background: var(--panel); box-shadow: var(--shadow-dialog); color: var(--text); }
+.dc-dialog[open] { display: flex; flex-direction: column; }
+.dc-dialog::backdrop { background: var(--scrim); }
+.dc-dialog__bar { display: flex; flex: none; gap: var(--s-4); align-items: center; justify-content: space-between; padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4); border-bottom: 1px solid var(--line); }
+.dc-dialog__close { display: grid; width: 44px; height: 44px; flex: none; place-items: center; border-radius: var(--r-control); color: var(--muted); transition: color var(--t-fast) var(--ease-ui), background-color var(--t-fast) var(--ease-ui); }
+.dc-dialog__close svg { width: 18px; height: 18px; }
+.dc-dialog__frame { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: var(--s-4); }
+.dc-dialog__frame img { display: block; max-width: 100%; height: auto; margin-inline: auto; border-radius: var(--r-control); }
+@media (hover: hover) {
+  .dc-dialog__close:hover { background: var(--hover); color: var(--ink); }
+}

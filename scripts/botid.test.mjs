@@ -59,56 +59,34 @@ const post = (path, headers = {}, method = 'POST') => new Request(`https://site.
     method, headers: { origin: 'https://site.example.test', 'content-type': 'application/json', 'x-real-ip': '203.0.113.9', ...headers },
     ...(method === 'POST' ? { body: '{"name":"Asha"}' } : {}),
 })
-const viaProxy = async (req, check, over = {}) => {
+const viaProxy = async (req, over = {}) => {
     const calls = []
     const res = await proxyToBackend(req, {
         env: { ...VERCEL, VITE_API_URL: 'https://api.example.test', SITE_PROXY_SECRET: 's' },
-        verify: (o) => refuseBots({ ...o, check, log() {} }),
         fetchImpl: async (url, init) => { calls.push({ url, headers: init.headers, body: Buffer.from(init.body || '').toString() }); return Response.json({ success: true }) },
         ...over,
     })
     return { res, calls }
 }
 
-test('forms: a person reaches the API once, and the proof is not passed on', async () => {
-    for (const path of ['api/contact', 'api/newsletter/subscribe']) {
-        const { res, calls } = await viaProxy(post(path, { 'x-is-human': PROOF }), human)
-        assert.equal(res.status, 200)
-        assert.equal(calls.length, 1)
-        assert.equal(calls[0].url, `https://api.example.test/${path}`)
-        assert.equal(calls[0].body, '{"name":"Asha"}')
+test('the contact form and the newsletter are closed: nothing reaches the API (D-207)', async () => {
+    for (const [path, method] of [['api/contact', 'POST'], ['api/contact', 'GET'], ['api/contact/stats', 'GET'], ['api/newsletter/subscribe', 'POST'], ['api/newsletter/stats', 'GET'], ['api/newsletter/unsubscribe', 'POST']]) {
+        const { res, calls } = await viaProxy(post(path, { 'x-is-human': PROOF }, method))
+        assert.deepEqual([path, res.status, calls.length], [path, 404, 0])
+    }
+})
+
+test('sign-in, the Google callback, payments and activity pass, and the bot proof is not passed on', async () => {
+    for (const [path, method] of [['api/auth/me', 'GET'], ['api/auth/google/callback', 'GET'], ['api/auth/google/nonce', 'POST'], ['api/auth/logout', 'POST'], ['api/payment/verify', 'POST'], ['api/activity/me', 'GET']]) {
+        const { res, calls } = await viaProxy(post(path, { 'x-is-human': PROOF }, method))
+        assert.deepEqual([path, res.status, calls.length], [path, 200, 1])
         assert.equal(calls[0].headers.get('x-site-proxy-secret'), 's')
         assert.equal(calls[0].headers.get('x-is-human'), null)
     }
 })
 
-test('forms: a bot, a direct call and an outage never reach the API', async () => {
-    const cases = [[{ 'x-is-human': PROOF }, bot, 403, 'VERIFY_FAILED'], [{}, human, 403, 'VERIFY_FAILED'], [{ 'x-is-human': PROOF }, down, 503, 'VERIFY_UNAVAILABLE']]
-    for (const [headers, check, status, code] of cases) {
-        const { res, calls } = await viaProxy(post('api/contact', headers), check)
-        const body = await res.json()
-        assert.deepEqual([res.status, body.code, calls.length], [status, code, 0])
-        assert.ok(!/bot|oidc|token/i.test(body.message), body.message)
-    }
-})
-
-test('forms: only these posts were opened; admin reads and other newsletter routes stay closed', async () => {
-    for (const [path, method, status] of [['api/contact', 'GET', 405], ['api/contact/stats', 'GET', 404], ['api/newsletter/stats', 'GET', 404], ['api/newsletter/unsubscribe', 'POST', 404]]) {
-        const { res, calls } = await viaProxy(post(path, { 'x-is-human': PROOF }, method), human)
-        assert.deepEqual([path, res.status, calls.length], [path, status, 0])
-    }
-})
-
-test('sign-in, the Google callback, payments and activity are never checked', async () => {
-    const verify = () => { throw new Error('must not be asked') }
-    for (const [path, method] of [['api/auth/me', 'GET'], ['api/auth/google/callback', 'GET'], ['api/auth/google/nonce', 'POST'], ['api/auth/logout', 'POST'], ['api/payment/verify', 'POST'], ['api/activity/me', 'GET']]) {
-        const { res, calls } = await viaProxy(post(path, {}, method), null, { verify })
-        assert.deepEqual([path, res.status, calls.length], [path, 200, 1])
-    }
-})
-
 test('a slow API is a timeout (it may have done the work); an unreachable one is not', async () => {
-    const failing = (error) => viaProxy(post('api/contact', { 'x-is-human': PROOF }), human, { fetchImpl: async () => { throw error } })
+    const failing = (error) => viaProxy(post('api/payment/verify'), { fetchImpl: async () => { throw error } })
     assert.equal((await failing(Object.assign(new Error('t'), { name: 'TimeoutError' }))).res.status, 504)
     assert.equal((await failing(new TypeError('x'))).res.status, 502)
     const kind = async (status) => request('/x', { fetchImpl: async () => Response.json({ message: 'm' }, { status }) }).catch((e) => e.kind)
@@ -216,7 +194,7 @@ test('the proof is attached, and the page’s own fetch and XHR are left alone',
     assert.equal(b.state.inits, 1)
     assert.ok(b.untouched())
     assert.ok(b.state.protect.every((r) => r.method === 'POST' && r.advancedOptions.checkLevel === 'basic'))
-    assert.deepEqual(PROTECTED.map((r) => r.path), ['/api/chat', '/backend/api/contact', '/backend/api/newsletter/subscribe'])
+    assert.deepEqual(PROTECTED.map((r) => r.path), ['/api/chat'])
 })
 
 test('a challenge that hangs or is blocked ends in an error, sends nothing, and can be tried again', async () => {
@@ -252,7 +230,7 @@ test('Stop works while the proof is being made and while the answer streams', as
 
 test('a slow answer after the proof is not cut off by the challenge limit', async () => {
     const b = await browser({ answer: () => new Promise((r) => setTimeout(() => r(Response.json({ ok: 1 })), 60)) })
-    assert.equal((await b.send('/backend/api/contact', { method: 'POST' }, { timeoutMs: 20 })).status, 200)
+    assert.equal((await b.send('/api/chat', { method: 'POST' }, { timeoutMs: 20 })).status, 200)
 })
 
 test('a refused request gets a new challenge next time, and is not repeated by itself', async () => {
@@ -267,7 +245,7 @@ test('forms and chat tell offline, a failed check and a lost connection apart', 
     const kindOf = async (options, timeoutMs = 20) => {
         const b = await browser(options)
         const fetchImpl = (url, init) => b.send(url, init, { timeoutMs })
-        const form = await request('/backend/api/contact', { method: 'POST', fetchImpl }).catch((e) => e.kind)
+        const form = await request('/api/chat', { method: 'POST', fetchImpl }).catch((e) => e.kind)
         const chat = await streamChat({ sessionId: 's', question: 'q', fetchImpl }).catch((e) => e.code)
         return [form, chat]
     }

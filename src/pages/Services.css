@@ -1,153 +1,21 @@
-/*
- * Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
- * Source: https://github.com/ggauravky/Dev-Portfolio
- */
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* /services and the four service pages. */
 
-/* Services and service pages (P5) on the shared .pg-* primitives
-   (src/styles/page.css). Prices sit in the mono label column and never wrap
-   mid-word (the old stat box clipped "Razorpay"). */
+.sv-body { display: grid; gap: var(--s-2); }
+.sv-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-top: var(--s-1); font-size: 14px; }
+.sv-promise { max-width: calc(var(--measure) + 2 * var(--inset)); margin-top: var(--s-6); color: var(--strong); }
+.sv-scope { display: grid; gap: var(--s-1); list-style: none; }
+.sv-amount { padding-top: var(--s-5); color: var(--ink); font: 400 1.75rem / 1.2 var(--font-serif); letter-spacing: -0.015em; }
+.sv-amount__note { max-width: var(--measure); margin-top: var(--s-2); color: var(--muted); font-size: 14px; line-height: 22px; }
 
-.sv-price {
-  color: rgb(var(--paper));
-  overflow-wrap: normal;
-}
-
-.sv-summary {
-  max-width: 62ch;
-  margin-top: var(--space-1);
-  color: rgb(var(--paper));
-  line-height: var(--leading-body);
-}
-
-.sv-features {
-  margin: var(--space-2) 0 0;
-  padding-left: 0;
-  color: rgb(var(--muted));
-  line-height: var(--leading-body);
-}
-
-/* Text on the summary's left edge; a quiet dash hangs in the gutter (V-3). */
-.sv-features li { position: relative; }
-.sv-features li::before {
-  content: '–';
-  position: absolute;
-  left: calc(var(--space-2) * -1);
-  color: rgb(var(--rule));
-}
-/* Narrow screens have no gutter for the dash: indent the list instead. */
-@media (max-width: 767px) {
-  .sv-features { padding-left: var(--space-2); }
-}
-
-.sv-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-3);
-  margin-top: var(--space-1);
-}
-
-.sv-links .text-link {
-  display: inline-flex;
-  align-items: center;
-  min-width: 44px; /* P6 touch target */
-  min-height: 44px;
-}
-
-.sv-step {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  align-items: baseline;
-  padding-block: var(--space-2);
-  border-bottom: 1px solid rgb(var(--rule));
-  color: rgb(var(--paper));
-  font-size: 18px;
-  line-height: 1.5;
-}
-
-.sv-trust {
-  display: grid;
-  gap: var(--space-3);
-  margin: var(--space-5) 0 0;
-}
-
-.sv-trust__row dd {
-  max-width: 62ch;
-  margin: 4px 0 0;
-  color: rgb(var(--paper));
-  line-height: var(--leading-body);
-}
-
-@media (min-width: 768px) {
-  .sv-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); }
-}
-
-.sv-promise {
-  max-width: 46ch;
-  margin-top: var(--space-2);
-  color: rgb(var(--muted));
-  line-height: var(--leading-body);
-}
-
-.sv-scope {
-  margin: 0;
-  padding-left: 1.1em;
-  color: rgb(var(--paper));
-  line-height: var(--leading-body);
-}
-
-.sv-scope li + li { margin-top: 4px; }
-
-.sv-amount {
-  color: rgb(var(--paper));
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 4vw, 2.5rem);
-  line-height: 1.1;
-}
-
-.sv-amount__note { margin-top: var(--space-2); }
-
-.sv-faq {
-  max-width: 62ch;
-  border-top: 1px solid rgb(var(--rule));
-}
-
-.sv-faq__item { border-bottom: 1px solid rgb(var(--rule)); }
-
-.sv-faq__q {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 56px;
-  padding-right: var(--space-5);
-  color: rgb(var(--paper));
-  list-style: none;
-  cursor: pointer;
-  border-radius: var(--radius-control);
-}
-
-.sv-faq__q::-webkit-details-marker { display: none; }
-.sv-faq__q .pg-toggle { top: 20px; }
-
-.sv-faq__q:focus-visible {
-  outline: 2px solid rgb(var(--accent));
-  outline-offset: 2px;
-}
-
-.sv-faq__a {
-  padding-bottom: var(--space-2);
-  color: rgb(var(--muted));
-  line-height: var(--leading-body);
-}
-
-/* Support link beside "Ask first" (D-149): a hairline separates it from the
-   booking pair on wider screens; on phones it wraps to its own line and the
-   separator would dangle, so it goes. */
-.sv-sep {
-  display: none;
-  width: 1px;
-  height: 20px;
-  background: rgb(var(--rule));
-}
-@media (min-width: 768px) {
-  .sv-sep { display: block; }
-}
+/* === QUESTIONS === native, so they open without the script */
+.sv-faq { margin-top: var(--s-5); border-top: 1px solid var(--line); }
+.sv-faq details { border-bottom: 1px solid var(--line); }
+.sv-faq summary { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: var(--s-4); color: var(--strong); cursor: pointer; list-style: none; }
+.sv-faq summary::-webkit-details-marker { display: none; }
+.sv-faq p { max-width: var(--measure); padding-bottom: 20px; color: var(--muted); font-size: 14px; line-height: 22px; }
+.sv-faq__sign { position: relative; width: 11px; height: 11px; flex: none; color: var(--meta); }
+.sv-faq__sign::before, .sv-faq__sign::after { content: ''; position: absolute; top: 5px; left: 0; width: 11px; height: 1px; background: currentColor; transition: transform var(--t-base) var(--ease-ui); }
+.sv-faq__sign::after { transform: rotate(90deg); }
+.sv-faq details[open] .sv-faq__sign::after { transform: none; }
+@media (hover: hover) { .sv-faq summary:hover { color: var(--ink); } }

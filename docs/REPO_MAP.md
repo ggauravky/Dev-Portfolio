@@ -31,12 +31,11 @@ Tree: `ErrorBoundary → OpeningContext → AppLayout (fixed #site-header Navbar
 | `/projects`, `/projects/:slug` | `Projects`, `ProjectDetail` | 26 projects, case-study template |
 | `/blog`, `/blog/:slug` | `Blog`, `BlogPost` | structured JSON articles |
 | `/updates` | `Updates` | |
-| `/services`, `/services/:slug` + 4 aliases | `Services`, `ServiceDetail` | priced via backend |
+| `/services` + 4 service pages | `Services`, `ServiceDetail` | priced via backend |
 | `/booknow`, `/support`, `/payment-success[/:id]` | booking + Razorpay | backend required |
-| `/my-activity`, `/my-supports` | `ActivityTimeline` | auth required |
+| `/my-activity` | `ActivityTimeline` | auth required |
 | `/contact` | `Contact` | |
 | `/privacy`, `/terms`, `/refund` | legal | |
-| `/admin` | `AdminRedirect` | |
 | `*` | `NotFound` | |
 
 **Sign-in is not a route**: `GoogleAuthDialog` (`src/components/auth/`) is mounted by `src/context/AuthContext.jsx:254`, opened from `Navbar.jsx:330-336` (desktop pill) and `:437-443` (mobile drawer). Every new route also needs a rewrite in `vercel.json`.

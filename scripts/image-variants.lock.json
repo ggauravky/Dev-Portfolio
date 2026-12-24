@@ -241,19 +241,6 @@
       "cover-1200.jpg"
     ]
   },
-  "/images/blogs/irctc-tatkal/itanium-server.jpg": {
-    "hash": "5f84468f50522cae74903b16e6b66c70f0a35d56",
-    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
-    "og": false,
-    "outputs": [
-      "itanium-server-480.webp",
-      "itanium-server-480.avif",
-      "itanium-server-768.webp",
-      "itanium-server-768.avif",
-      "itanium-server-1200.webp",
-      "itanium-server-1200.avif"
-    ]
-  },
   "/images/journey/Kalpathon2025.png": {
     "hash": "21d625523d56559b675601772089527ac19a3be3",
     "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",

@@ -13,15 +13,6 @@ export function isSecretCode(value) {
     return typeof value === 'string' && value.trim().toLowerCase() === SECRET_CODE
 }
 
-/** Khushi is recognised by her portfolio URL, the one stable field a team entry has. */
-export const KHUSHI_PORTFOLIO = 'https://devkhushii.netlify.app/'
-
-const normaliseUrl = (url) => String(url || '').trim().toLowerCase().replace(/\/+$/, '')
-
-export function isKhushi(member) {
-    return Boolean(member) && normaliseUrl(member.portfolio) === normaliseUrl(KHUSHI_PORTFOLIO)
-}
-
 /**
  * Typed-sequence matcher with a bounded buffer (never longer than the code).
  * `push(char)` returns true when the last characters typed spell the code.

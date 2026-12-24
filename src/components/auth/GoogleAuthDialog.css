@@ -1,63 +1,18 @@
-/* Sign-in dialog feedback (D-190). Transform and opacity only; the global
-   reduced-motion rule lands every state at once. */
-.auth-scrim { animation: auth-fade var(--dur-fast) var(--ease-out) both; }
-.auth-panel { animation: auth-in var(--dur-base) var(--ease-out) both; }
-@keyframes auth-fade { from { opacity: 0; } }
-@keyframes auth-in { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
-
-/* The button slot and the status line keep their size in every state (D-198). */
-.auth-stage {
-  display: grid;
-  width: 100%;
-  min-height: 44px;
-}
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* The sign-in button's slot and status line keep their size in every state (D-198). */
+.auth-stage { display: grid; width: 100%; min-height: 44px; }
 .auth-stage:focus { outline: none; }
-.auth-stage > * { grid-area: 1 / 1; min-width: 0; }
-.auth-stage__google {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
+.auth-stage > * { grid-area: 1 / 1; min-width: 0; min-height: 44px; }
+.auth-stage__google { display: flex; align-items: center; justify-content: center; overflow: hidden; color-scheme: light; } /* or Google's frame paints a white box in dark */
 .auth-stage__google.is-off { visibility: hidden; }
 .auth-stage__google.is-busy { opacity: 0.5; pointer-events: none; }
-.auth-stage__box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-inline: 16px 8px;
-  border: 1px solid rgb(var(--rule-control));
-  border-radius: var(--radius-control);
-  color: rgb(var(--paper));
-  font-size: var(--text-small);
-  animation: auth-fade var(--dur-base) var(--ease-out) both;
-}
-.auth-stage__spinner {
-  width: 14px;
-  height: 14px;
-  border: 1.5px solid rgb(var(--rule-control));
-  border-top-color: rgb(var(--paper));
-  border-radius: 50%; /* design-allow: spinner ring */
-  animation: ui-spin calc(var(--dur-base) * 2.5) linear infinite;
-}
-.auth-stage__cancel {
-  min-height: 42px;
-  margin-left: auto;
-  padding-inline: 8px;
-  color: rgb(var(--muted));
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.auth-stage__cancel:hover { color: rgb(var(--paper)); }
-.auth-stage__retry { width: 100%; }
+.auth-stage__box { display: flex; align-items: center; gap: var(--s-2); padding-inline: var(--s-4) var(--s-2); border: 1px solid var(--control); border-radius: var(--r-control); color: var(--strong); font-size: 14px; }
+.auth-stage__box svg { width: 16px; height: 16px; }
+.auth-stage__spinner { width: 14px; height: 14px; border: 1.5px solid var(--control); border-top-color: var(--ink); border-radius: 50%; /* design-allow: spinner ring */ }
+.auth-stage__cancel { min-height: 42px; margin-left: auto; padding-inline: var(--s-2); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (hover: hover) { .auth-stage__cancel:hover { color: var(--ink); } }
 
-.auth-status {
-  min-height: 3em; /* two lines */
-  margin-top: 16px;
-  color: rgb(var(--muted));
-  line-height: 1.5;
-}
-.auth-status[data-tone='ok'] { color: rgb(var(--paper)); }
-.auth-status[data-tone='error'] { color: rgb(var(--danger-text)); }
-.auth-status span { display: block; animation: auth-fade var(--dur-base) var(--ease-out) both; }
-@media (max-width: 479px) { .auth-status { min-height: 4.5em; } }
+.auth-status { min-height: 44px; margin-top: var(--s-4); color: var(--muted); font-size: 14px; line-height: 22px; }
+.auth-status[data-tone='ok'] { color: var(--strong); }
+.auth-status[data-tone='error'] { color: var(--error); }
+@media (max-width: 479px) { .auth-status { min-height: 66px; } }

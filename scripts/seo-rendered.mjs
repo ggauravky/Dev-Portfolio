@@ -77,7 +77,7 @@ function compareShell(shell) {
     const staticMain = new DOMParser().parseFromString(shell, 'text/html').querySelector('main')
     const liveMain = document.querySelector('#root main')
     const selectors = [
-        'h1', '.pg-lede', '.pj-lede', '.case-kicker', '.case-lede', '.hh__lede',
+        'h1', '.pg-lede', '.ds-page-head__lead', '.ds-page-head__count', '.hm-hero__lead',
         '.ar-byline', '.rv-role', '.rv-status', '.rv-facts dt', '.rv-facts dd',
         '.rv-fact__sub', '.rv-intro__links a',
     ]
@@ -92,11 +92,6 @@ function compareShell(shell) {
             ? [`${selector} differs after React mounts (static ${JSON.stringify(before)}, rendered ${JSON.stringify(after)})`]
             : []
     })
-    // The recruiter shell paints the section index before React adds the
-    // sections below the introduction. Check those targets after mounting.
-    for (const link of staticMain?.querySelectorAll('.rv-nav a[href^="#"]') || []) {
-        if (!document.getElementById(link.hash.slice(1))) differences.push(`missing recruiter section ${link.hash} after React mounts`)
-    }
     return differences
 }
 
@@ -111,8 +106,7 @@ const linkTargetExists = (pathname) => {
 async function main() {
     if (!fs.existsSync(path.join(dist, 'index.html'))) throw new Error('seo-rendered: run `npm run build` first')
     const routeHeads = new Map(allRouteSeo())
-    // /admin deliberately leaves the portfolio on mount. Its local head is checked statically.
-    let routes = [...routeHeads.keys()].filter((route) => route !== '/admin')
+    let routes = [...routeHeads.keys()]
     if (process.env.SEO_RENDERED_ROUTES) routes = process.env.SEO_RENDERED_ROUTES.split(',').map((r) => r.trim())
 
     const vite = path.join(root, 'node_modules', 'vite', 'bin', 'vite.js')

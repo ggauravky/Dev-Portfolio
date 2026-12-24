@@ -11,6 +11,10 @@ Frontend (repo root, ESM):
 - `npm run test:blog` - `node --test scripts/blog-data.test.mjs`
 - `npm run test:botid` - bot check: verdict policy, protected routes, browser side (D-200)
 - `npm run test:resilience` - request deadlines and error kinds, sign-in status text, chat stream failures (D-198). Call the API through `src/lib/request.js`, never a bare `fetch`
+- `npm run test:search` - search entries, ranking and typos. In `src/data/commandRegistry.js` the `social-*` entries also feed the assistant's index
+- `npm run test:home` - Home's skill links and GitHub graph squares
+- `npm run test:notfound` - the 404: closest-page matching; the static and in-app pages stay in step
+- `npm run test:services` - shown prices equal checkout's, refund wording is the same everywhere (also a build check, D-208)
 - `npm run test:checkout` - one key per checkout, across retries and reloads
 - `npm run test:seo:rendered` - after a build: headless-Chrome check of every sitemap URL after JS (head kept, one h1, internal links resolve). Needs local Chrome (`CHROME_PATH`).
 - `npm run check:seo:live` - after deployment: read-only GET checks of the production sitemap, raw HTML, same-origin links and static assets, with representative Googlebot user-agent probes. Run with `-- --expect-local` to also require the deployed sitemap to match the current source registry. Runs separately from the offline build.
@@ -33,9 +37,9 @@ There are three deployables:
 
 `api/backend.js` (`/backend/*`) forwards signed-in API calls to Render so cookies are first-party (D-194); use `API_BASE` from `src/services/apiBase.js` for them, and extend its allowlist when adding a route.
 
-`server.js` mounts only the contact, newsletter, auth, blog, activity and payment routers. The backend has no AI chat endpoint (the old one was removed in `0d4b615`; its leftovers were deleted on `fix/backend-hardening`). The site assistant is the Vercel function `api/chat.js`, with its logic in `lib/chat/` (router, memory, structured records, evidence, limits; D-134) and every limit in `lib/chat/config.js`; run `npm run test:chat`. Counts and filters come from the structured `records` in the index, never from a model. Its main source is the owner's knowledge base `lib/chat/knowledge-base.json` (D-109): after editing it or the site data, run `npm run chat:index` (needs `GEMINI_API_KEY` in `.env.local`) so `corpus-index.json` is re-embedded. Express 4 doesn't catch async rejections, so wrap any async handler without its own try/catch in `utils/asyncHandler.js`; an unhandled rejection shuts the production process down.
+`server.js` mounts only the contact and newsletter (saved data: admin reads and unsubscribe only, D-207), auth, blog, activity and payment routers. The backend has no AI chat endpoint (the old one was removed in `0d4b615`; its leftovers were deleted on `fix/backend-hardening`). The site assistant is the Vercel function `api/chat.js`, with its logic in `lib/chat/` (router, memory, structured records, evidence, limits; D-134) and every limit in `lib/chat/config.js`; run `npm run test:chat`. Counts and filters come from the structured `records` in the index, never from a model. Its main source is the owner's knowledge base `lib/chat/knowledge-base.json` (D-109): after editing it or the site data, run `npm run chat:index` (needs `GEMINI_API_KEY` in `.env.local`) so `corpus-index.json` is re-embedded. Express 4 doesn't catch async rejections, so wrap any async handler without its own try/catch in `utils/asyncHandler.js`; an unhandled rejection shuts the production process down.
 
-**Adding a client route:** register it in `src/App.jsx`, add its title/description to `STATIC` in `src/lib/seo.js`, and add an explicit rewrite to `/<route>/index.html` in `vercel.json`. The build (`scripts/route-heads.js`) writes `dist/<route>/index.html` with that route's own head (title, canonical, OG, JSON-LD) for every entry in `src/lib/seoRoutes.js`; dynamic routes (`/projects/:slug`, `/blog/:slug`, `/services/:slug`) rewrite to `/<path>/index.html`, so an unknown slug has no file and returns the real 404. A route without a rewrite returns a 404 in production.
+**Adding a client route:** register it in `src/App.jsx`, add its title/description to `STATIC` in `src/lib/seo.js`, add it to `src/lib/routeChunks.js` and `ROUTE_CHUNKS` in `src/main.jsx` if it has a static shell (D-224), and add an explicit rewrite to `/<route>/index.html` in `vercel.json`. The build (`scripts/route-heads.js`) writes `dist/<route>/index.html` with that route's own head (title, canonical, OG, JSON-LD) for every entry in `src/lib/seoRoutes.js`; dynamic routes (`/projects/:slug`, `/blog/:slug`) rewrite to `/<path>/index.html`, so an unknown slug has no file and returns the real 404. A route without a rewrite returns a 404 in production.
 
 The full payment and auth design is in `docs/ARCHITECTURE.md`. These invariants matter when editing:
 - **Payments:** the price always comes from `backend/data/servicePricing.json`, and amounts sent by the browser are ignored. The checkout callback is not proof of payment. `/api/payment/verify` and the Razorpay webhook (raw-body signature check, idempotent on `x-razorpay-event-id`) both go through the single finalizer in `services/payment/paymentFinalizationService.js`. A failed email must never change the paid state.
@@ -45,26 +49,33 @@ The full payment and auth design is in `docs/ARCHITECTURE.md`. These invariants 
 ## Content and data
 
 - **Blog:** current articles are structured JSON in `src/data/blogs/*.json` (with `sections[].blocks`). Each one is imported into `src/data/blogsData.js` and run through `normalizeStructuredArticle`, which computes `readTime` and `date`. Old posts live in `archivedBlogsData.js`; don't move them back to make old URLs work, because `getBlogBySlug` already resolves them. `status` controls exposure: `preview` is visible but `noindex` and left out of the sitemap, and `published` is indexable. Discovery surfaces (blog index, Home teaser, command palette, related articles, sitemap) must use the selector functions exported from `blogsData.js`, not the raw arrays. See `docs/blog-authoring.md`; its HTML-`content` description predates the structured JSON format. Before publishing, run `npm run sync:blog-registry` (the API accepts support only for articles in it), `npm run test:blog`, `npm run build` and `git diff --check`.
-- **Portfolio JSON copies:** `data/`, `public/data/` and `api/data/` hold identical copies of `portfolioData.json`, while `backend/data/portfolioData.json` has diverged. If you edit one, check whether the others need the same change.
+- **`gauravData.json`** (`public/data/`, `backend/data/`): not site data. It carries the copyright trap that `DMCA.md` relies on. Don't delete or "correct" it.
 - **AI-discovery files:** `public/llms.txt`, `llms-full.txt`, `openapi.json` and `.well-known/` are hand-maintained. Update them when public pages or APIs change.
 - **Build output:** production builds obfuscate our JS chunks and stamp a copyright banner (`vite.config.js`). Keep the `console.log` watermark in `App.jsx`, which is why console output isn't stripped.
 
 ## Conventions
 
 - Conventional Commits (`feat(ui): …`, `fix(navbar): …`). Branches are `feat/…` or `fix/…`.
-- Use Tailwind with the "Obsidian" design tokens: `#070708` background and `#c5f82a` accent. (Being replaced by the v2 tokens in `docs/DESIGN.md`; once Phase A lands, those win.)
+- Use Tailwind with the design tokens in `docs/redesign/01-design-tokens.md`. `npm run check:design` fails on the previous design's colours and fonts.
 
-## Redesign v2 (in progress, branch `redesign/v2`)
+## Redesign (in progress, branch `feat/redesign`)
 
-Before any redesign work, read `docs/REPO_MAP.md`, `docs/DESIGN.md` (direction A - Monograph) and `docs/PROGRESS.md`; the plan is `docs/PLAN.md`. Do one phase per session, run its quality gates, then update `docs/PROGRESS.md` and `docs/DECISIONS.md`.
+The spec is `docs/redesign/`. Before any redesign work, read `01-design-tokens.md` (Part B), `09-build-plan.md` (ordered tasks) and the doc for the part you are building. `docs/DESIGN.md`, `docs/PLAN.md` and the redesign phases in `docs/PROGRESS.md` describe the previous design and are history only (D-201). Where they disagree, `docs/redesign/` wins.
 
-Anti-slop rules:
-- Banned: gradients and gradient text, glassmorphism, glow and coloured shadows, emoji icons, card-in-card, 3-icon feature rows, generic bento, pills (except the dock, buttons and a status dot), `// comment` labels, ALL-CAPS eyebrows, and ghost or marquee text.
-- The lime accent `#C2EE3A` has one job, "live / current" (the current page in the dock, the availability dot, the current role, link hover, focus ring), and covers less than 5% of a screen.
-- Use 1px hairlines, not shadows; there is one shadow token, for dialogs. Radius is `0/4/8`, and spacing is on 8px (`8 16 24 32 48 64 96 128`).
-- Fonts are chosen in P2 from a type specimen (D-032; see DESIGN.md "Type"), self-hosted as woff2. Never use Inter, Roboto, Arial, Space Grotesk, Poppins, Montserrat or Playfair.
-- Use only facts already in the repo data. Don't invent numbers or claims, and remove filler stats.
-- The **Signature layer** (S1–S8 in DESIGN.md) is mandatory. At most 3 motion "moments" per page. Every phase fully converts what it touches and deletes the old styles; never leave a page half-migrated.
-- Motion tokens live only in `src/lib/motion.js` (UI 160/280/520 ms with `cubic-bezier(.22,1,.36,1)`; arrivals `MOTION` 720/680/220/460 ms with `cubic-bezier(.16,1,.3,1)`, D-147). Respect `prefers-reduced-motion`, and animate transform/opacity only. The one exception is the S6 hero-name font axis (D-031). The hero heading and lede (the LCP candidates) paint at full opacity on the first frame and never fade in; they may only rise ≤ 12px (D-147).
-- Reveals: content is visible by default, hidden only under a JS-added class, with a timeout fail-safe; never hide content permanently.
+Do the tasks in order, one at a time. After each one, run its checks, show the owner the result and **wait for a go-ahead**. Record decisions in `docs/DECISIONS.md`.
+
+- **Mechanics:** the design tokens are in `src/styles/tokens.css` (`:root`, and `:root.dark` for dark), the only place they are defined. The previous design is gone (task 14, D-222). The theme rule is in `src/lib/theme.ts` and in the head script in `index.html`: change both, then run `npm run test:theme` and `npm run build:csp`. Inner pages start with `BackRow`. The share image is `scripts/og/template.mjs` (`npm run og:render`).
+- **Colour:** neutral pages in light and dark, following the OS until the visitor chooses. Colour is data: one accent per project, set with `--accent-base`. The navbar, buttons, focus ring and posts stay neutral. No lime.
+- **Type:** Newsreader (titles, post body), Inter (interface), JetBrains Mono (dates, tools, labels, code). Self-hosted woff2 from the official releases, each with its licence file.
+- **Layout:** one 768px column with 1px hairlines and a 4px spacing base. Radius is `7.6 / 9.6 / 12 / 16`. One shadow token, for dialogs.
+- **Signature:** the running stitch (6px on, 4px off) means "live or under your hand". Resting dividers stay solid. No other decorative device.
+- **Motion:** 400ms entrances, 10px rise, 80ms stagger, once, with `cubic-bezier(.22,1,.36,1)`. Tokens live only in `tokens.css` and `src/lib/motion.js`. Animate transform and opacity only, except where `06-animations-interactions.md` says otherwise. `prefers-reduced-motion` covers every animation.
+- **Hero:** the heading and lede (the LCP candidates) paint at full opacity on the first frame and never fade in; they may only rise 12px or less.
+- **Reveals:** content is visible by default, hidden only under a JS-added class, with a timeout fail-safe.
+- **Banned:** gradients as colour, gradient text, glassmorphism, glows, emoji icons, card-in-card, 3-icon feature rows, generic bento, `// comment` labels, ALL-CAPS eyebrows, ghost or marquee text, custom cursors.
+- **The reference site (avichal.me):** use it only for layout, spacing, motion and interaction quality; colours and fonts are shared by the owner's choice. Sections, names, order, content and features come from this website (`12-content-audit.md`). Don't add something because the reference has it, and never copy its text, images, write-ups, code or rocket toggle.
+- **Nothing disappears:** no page, section or feature the site has today is removed or moved unless the owner approved it in `12-content-audit.md`.
+- **Services:** text and prices come only from `src/data/servicesData.js` and `backend/data/servicePricing.json`. Don't invent services, prices, delivery times, clients or testimonials, and don't change how booking, sign-in or payment work.
+- **Content:** use only facts already in the repo data. English only. Don't invent numbers or claims. Drafted project facts are in `11-project-facts.md`; items marked "Check" need the owner's answer before they go live.
+- **Conversion:** each task fully converts what it touches and deletes the old styles; never leave a page half-migrated.
 - Don't reformat `src/data/projectsData.js`, because `scripts/generate-sitemap.js` regex-parses `slug:`.

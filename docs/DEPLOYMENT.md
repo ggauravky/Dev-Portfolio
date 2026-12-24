@@ -79,12 +79,11 @@ npm run dev
 Free Basic level; no key, and no rewrite in `vercel.json`.
 
 1. Vercel > Settings > Security: Secure Backend Access with OIDC Federation is on (the default). Leave BotID Deep Analysis off.
-2. `SITE_PROXY_SECRET` is set on Vercel **and** Render with the same value. If they differ, Render answers 403 `SITE_ONLY` and nobody can use the contact form.
+2. `SITE_PROXY_SECRET` is set on Vercel **and** Render with the same value. If they differ, Render cannot trust the visitor's address for its rate limits.
 3. Optional first deployment: `BOTID_MODE=report` on Vercel logs verdicts and refuses nobody. Remove it and redeploy to enforce. `off` turns the check off.
-4. After deploying, send one contact message, one chat question and one newsletter sign-up, then look for `"event":"botid"` in the Vercel logs. Only refusals and outages are logged; `unavailable` with an OIDC reason means step 1.
-5. `curl -X POST https://<render-host>/api/contact` must answer 403.
+4. After deploying, send one chat question, then look for `"event":"botid"` in the Vercel logs. Only refusals and outages are logged; `unavailable` with an OIDC reason means step 1.
+5. `curl -X POST https://<render-host>/api/contact` must answer 404 (the form was removed, D-207).
 
-Tabs left open from before the deployment are asked to reload when they send a form.
 
 ### Site assistant (`POST /api/chat`, Vercel function)
 Server-only variables, set in Vercel for Production and Preview. None of them is a `VITE_*` variable.

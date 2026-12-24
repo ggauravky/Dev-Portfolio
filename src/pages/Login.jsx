@@ -13,27 +13,22 @@ import useAuth from '../hooks/useAuth'
 import { useReloadWhenOnline } from '../hooks/useConnection'
 import useSEO from '../hooks/useSEO'
 import LoginCard from '../components/auth/LoginCard'
-import LoginScene from '../components/auth/LoginScene'
 import { staticSeo } from '../lib/seo'
 import { isGoogleAuthorizationUrl, viewFromSearch } from '../lib/loginFlow'
 import { resetOneTapDismissals } from '../lib/oneTapPolicy'
 import { SLOW_AFTER_MS } from '../lib/request'
 import { startGoogleLogin } from '../services/auth'
 import { trackEvent } from '../utils/analytics'
-// Page-only CSS ships with this chunk, not the global stylesheet (D-128).
-import loginCss from './Login.css?inline'
-import injectStyle from '../lib/injectStyle'
-
-injectStyle('login-css', loginCss)
+import './Login.css'
 
 const SEO = staticSeo('/login')
 const SUCCESS_HOLD_MS = 1000
 
 // Each line has a small drawn mark, in one 24px pen style.
 const PERKS = [
-    { text: 'No new password to remember', more: 'Google checks that it is you.', mark: 'M14.5 9.5a5 5 0 1 1-10 0a5 5 0 1 1 10 0M13 13l7.5 7.5M17 17l2.5-2.5M9.5 8.5v2' },
-    { text: 'A confirmation email after you sign in', more: 'So you know when your account is used.', mark: 'M3 6h18v12.5H3ZM3 6.5l9 7 9-7' },
-    { text: 'Offer emails only if you ask for them', more: 'The box stays off until you tick it.', mark: 'M4 4h16v16H4ZM8 12.5l3 3 5.5-7' },
+    { text: 'No new password to remember', more: 'Google checks that it is you.' },
+    { text: 'A confirmation email after you sign in', more: 'So you know when your account is used.' },
+    { text: 'Offer emails only if you ask for them', more: 'The box stays off until you tick it.' },
 ]
 
 function Login() {
@@ -117,30 +112,17 @@ function Login() {
     }
 
     return (
-        <main className="login page-wrap">
-            <LoginScene />
-            <section className="login-intro">
-                <h1 className="login-title">
-                    <span>Good to see you.</span>{' '}
-                    <span>
-                        Come in.
-                        <svg className="login-underline" viewBox="0 0 260 18" preserveAspectRatio="none" aria-hidden="true">
-                            <path pathLength="1" d="M4 11C62 4 150 3 254 7" />
-                            <path pathLength="1" d="M120 15c36-4 72-5 108-3" />
-                        </svg>
-                    </span>
-                </h1>
+        <main className="login">
+            <section>
+                <h1>Good to see you. Come&nbsp;in.</h1>
                 <p className="login-lede">
                     Sign in once to use offers, make payments and get your receipts by email. The portfolio itself stays open to everyone.
                 </p>
                 <ul className="login-perks">
-                    {PERKS.map(({ text, more, mark }) => (
+                    {PERKS.map(({ text, more }) => (
                         <li key={text}>
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={mark} /></svg>
-                            <span>
-                                {text}
-                                <small>{more}</small>
-                            </span>
+                            {text}
+                            <small>{more}</small>
                         </li>
                     ))}
                 </ul>

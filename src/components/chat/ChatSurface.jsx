@@ -4,7 +4,7 @@
 // The chat state of the site (P-chat-2, D-104, redesigned in D-114). Opening
 // it wipes an ink-raised panel up from the dock (the route wipe in reverse),
 // the chrome and dock recede, and the page underneath becomes inert.
-// Start screen: one question in Fraunces, the ask box in the middle,
+// Start screen: one question in Newsreader, the ask box in the middle,
 // suggested questions under it. After the first question the ask box glides
 // to the bottom and the conversation reads as flowing text: the visitor's
 // question as a quiet bubble, the answer as plain text with small source
@@ -16,11 +16,12 @@ import { Link, useLocation } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { prefersReducedMotion } from '../../lib/motion'
-import CopyEmail from '../ui/CopyEmail'
+import CopyEmail from '../controls/CopyEmail'
 import { HOME_STARTERS } from './starters'
 import { contextFor, headingFor, startersFor } from './chatContext'
 import { fetchQuota, streamChat } from './chatStream'
 import { useOnline, useSlow } from '../../hooks/useConnection'
+import { emailHref } from '../../data/siteStatus'
 import { clearThread, fromServer, getSessionId, interrupted, newerQuota, onQuotaChange, readDraft, readQuota, readThread, resetSession, writeDraft, writeQuota, writeThread } from './chatStore'
 import { answerPlainText, parseAnswer, parseInline, safeHref } from './answerFormat'
 import { isSecretCode } from '../../lib/easterEggs/secret'
@@ -103,7 +104,7 @@ function Inline({ parts, onNavigate, citations, settled }) {
             return part.internal
                 ? <Link key={i} to={part.href} replace className="chat-link" onClick={onNavigate}>{part.v}</Link>
                 : part.plain && part.href === `mailto:${part.v}`
-                    ? <CopyEmail key={i} variant="inline" email={part.v} linkClassName="chat-link" />
+                    ? <CopyEmail key={i} email={part.v} linkClassName="chat-link" />
                 : part.plain
                     ? <a key={i} href={part.href} className="chat-link">{part.v}</a>
                     : <a key={i} href={part.href} className="chat-link" target="_blank" rel="noopener noreferrer">{part.v}</a>
@@ -386,7 +387,7 @@ function LimitNotice({ until, now, scope, onNavigate }) {
                 <span aria-hidden="true"> · </span>
                 <Link to="/journey" replace className="chat-link" onClick={onNavigate}>Journey</Link>
                 <span aria-hidden="true"> · </span>
-                <Link to="/contact" replace className="chat-link" onClick={onNavigate}>Contact Gaurav</Link>
+                <a href={emailHref()} className="chat-link">Email Gaurav</a>
             </p>
         </section>
     )

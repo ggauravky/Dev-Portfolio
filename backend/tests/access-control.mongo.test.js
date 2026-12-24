@@ -29,13 +29,11 @@ const run = async () => {
     let bob;
     const ActivityEvent = require("../models/ActivityEvent");
     const BlogPost = require("../models/BlogPost");
-    const Contact = require("../models/Contact");
     const Newsletter = require("../models/Newsletter");
     const PaymentTransaction = require("../models/PaymentTransaction");
     const RateLimitCounter = require("../models/RateLimitCounter");
     const SpentAuthToken = require("../models/SpentAuthToken");
     const Support = require("../models/Support");
-    const email = require("../utils/email");
     const { waitForBackgroundTasks } = require("../utils/backgroundTasks");
     const { issueNewsletterToken } = require("../services/newsletter/newsletterTokens");
 
@@ -121,7 +119,7 @@ const run = async () => {
         const statuses = [];
         for (let attempt = 0; attempt < 22; attempt += 1) {
           for (const limiter of RateLimiter.instances) limiter.ipHits.clear();
-          const response = await app.request("/api/newsletter/confirm", { method: "POST", json: { token: "x" } });
+          const response = await app.request("/api/newsletter/unsubscribe", { method: "POST", json: { token: "x" } });
           statuses.push(response.status);
           if (response.status === 429) assert.ok(Number(response.headers.get("retry-after")) > 0);
         }
@@ -131,7 +129,7 @@ const run = async () => {
       test("a made-up X-Forwarded-For entry doesn't buy a new allowance", async () => {
         const statuses = [];
         for (let attempt = 0; attempt < 22; attempt += 1) {
-          const { status } = await app.request("/api/newsletter/confirm", {
+          const { status } = await app.request("/api/newsletter/unsubscribe", {
             method: "POST", json: { token: "x" }, headers: { "X-Forwarded-For": `198.51.100.${attempt}, 203.0.113.7` },
           });
           statuses.push(status);
@@ -140,7 +138,7 @@ const run = async () => {
       });
 
       test("counters hold no address and expire", async () => {
-        await app.request("/api/newsletter/confirm", { method: "POST", json: { token: "x" } });
+        await app.request("/api/newsletter/unsubscribe", { method: "POST", json: { token: "x" } });
         const [counter] = await RateLimitCounter.find().lean();
         assert.doesNotMatch(JSON.stringify(counter), /127\.0\.0\.1/);
         assert.ok(counter.expiresAt > new Date());
@@ -166,7 +164,7 @@ const run = async () => {
 
     describe("browser mutations need a trusted origin and JSON (P1-07)", () => {
       const routes = [
-        "/api/contact", "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe", "/api/blog/support",
+        "/api/newsletter/unsubscribe", "/api/blog/support",
         "/api/payment/create-order", "/api/payment/create-support-order", "/api/payment/verify", "/api/payment/failure", "/api/auth/logout",
       ];
       for (const route of routes) {
@@ -308,94 +306,46 @@ const run = async () => {
       });
     });
 
-    describe("newsletter (P1-11)", () => {
-      let sent;
-      beforeEach(async (t) => {
-        sent = [];
-        await Newsletter.deleteMany({});
-        t.mock?.reset?.();
-      });
-      const withEmail = (t) => {
-        t.mock.method(email, "isEmailConfigured", () => true);
-        t.mock.method(email, "sendNewsletterLinkEmail", async (mail) => { sent.push(mail); return { sent: true }; });
-        t.mock.method(email, "sendNewsletterThankYouEmail", async (mail) => { sent.push({ ...mail, purpose: "welcome" }); return { sent: true }; });
-      };
-      const post = async (action, json) => {
-        const response = await app.request(`/api/newsletter/${action}`, { method: "POST", json });
-        await waitForBackgroundTasks();
-        return response;
-      };
-      const tokenIn = (mail) => mail.url.split("=")[1];
+    describe("closed newsletter and contact form (D-207)", () => {
       const reader = "reader@example.test";
-
-      test("a third party can't subscribe or unsubscribe someone, and learns nothing", async (t) => {
-        withEmail(t);
-        await Newsletter.create({ email: "member@example.test", subscribed: true });
-        const known = await post("subscribe", { email: "member@example.test" });
-        const unknown = await post("subscribe", { email: reader });
-        assert.deepEqual([known.status, known.body], [unknown.status, unknown.body]);
-        assert.equal(await Newsletter.countDocuments({ email: reader }), 0);
-        assert.deepEqual(sent.map((mail) => mail.email), [reader]);
-
-        const leaveKnown = await post("unsubscribe", { email: "member@example.test" });
-        const leaveUnknown = await post("unsubscribe", { email: "nobody@example.test" });
-        assert.deepEqual([leaveKnown.status, leaveKnown.body], [leaveUnknown.status, leaveUnknown.body]);
-        assert.equal((await Newsletter.findOne({ email: "member@example.test" })).subscribed, true);
-        assert.deepEqual(sent.map((mail) => mail.email), [reader, "member@example.test"]);
+      const post = (path, json) => app.request(path, { method: "POST", json });
+      beforeEach(async () => {
+        await Newsletter.deleteMany({});
+        await Newsletter.create({ email: reader, subscribed: true });
       });
 
-      test("confirm, replay, unsubscribe, and an old link can't resubscribe", async (t) => {
-        withEmail(t);
-        await post("subscribe", { email: reader });
-        const token = tokenIn(sent[0]);
-        assert.match(sent[0].url, /^http:\/\/localhost:5173\/blog#newsletter-confirm=/);
-        const both = await Promise.all([post("confirm", { token }), post("confirm", { token })]);
-        assert.deepEqual(both.map((r) => r.status), [200, 200]);
-        assert.equal(await Newsletter.countDocuments({ email: reader, subscribed: true }), 1);
-        assert.equal(sent.filter((mail) => mail.purpose === "welcome").length, 1);
-
-        const leave = sent.find((mail) => mail.purpose === "welcome").unsubscribeUrl.split("=")[1];
-        assert.equal((await post("unsubscribe", { token: leave })).status, 200);
-        assert.equal((await Newsletter.findOne({ email: reader })).subscribed, false);
-        assert.equal((await post("confirm", { token })).status, 400);
-        assert.equal((await Newsletter.findOne({ email: reader })).subscribed, false);
+      test("an unsubscribe link already sent still works, whatever its age", async () => {
+        const token = issueNewsletterToken("unsubscribe", reader, { now: Date.now() - 400 * 24 * 3600 * 1000 });
+        assert.equal((await post("/api/newsletter/unsubscribe", { token })).status, 200);
+        const saved = await Newsletter.findOne({ email: reader });
+        assert.equal(saved.subscribed, false);
+        assert.ok(saved.unsubscribedAt);
       });
 
-      test("tampered, expired, wrong-purpose and non-text tokens are refused", async () => {
-        const good = issueNewsletterToken("confirm", reader);
-        const forged = `${Buffer.from(JSON.stringify({ p: "confirm", e: "victim@example.test", i: 9e9 })).toString("base64url")}.${good.split(".")[1]}`;
-        const bad = [
-          forged, `${good}x`, "", null, { $gt: "" }, [good],
-          issueNewsletterToken("confirm", reader, { now: Date.now() - 49 * 3600 * 1000 }),
-          issueNewsletterToken("unsubscribe", reader),
-        ];
-        for (const token of bad) assert.equal((await post("confirm", { token })).status, 400, JSON.stringify(token));
-        assert.equal((await post("unsubscribe", { token: good })).status, 400);
-        assert.equal(await Newsletter.countDocuments(), 0);
+      test("tampered, wrong-purpose and non-text tokens change nothing", async () => {
+        const good = issueNewsletterToken("unsubscribe", reader);
+        for (const token of [`${good}x`, "", null, { $gt: "" }, [good], undefined, issueNewsletterToken("confirm", reader)]) {
+          assert.equal((await post("/api/newsletter/unsubscribe", { token })).status, 400, JSON.stringify(token));
+        }
+        assert.equal((await Newsletter.findOne({ email: reader })).subscribed, true);
       });
 
-      test("one address gets at most three emails a day", async (t) => {
-        withEmail(t);
-        for (let attempt = 0; attempt < 5; attempt += 1) assert.equal((await post("subscribe", { email: reader })).status, 200);
-        assert.equal(sent.length, 3);
+      test("signing up and sending a message are gone, and what was saved stays", async () => {
+        for (const path of ["/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/contact"]) assert.equal((await post(path, { email: reader })).status, 404, path);
+        assert.equal(await Newsletter.countDocuments(), 1);
       });
 
-      test("without email it says so, and arrays aren't accepted as an address", async (t) => {
-        assert.equal((await post("subscribe", { email: reader })).status, 503);
-        withEmail(t);
-        assert.equal((await post("subscribe", { email: [reader, "b@example.test"] })).status, 400);
-        assert.equal(sent.length, 0);
+      test("saved messages and subscribers need the admin key", async (t) => {
+        const before = process.env.ADMIN_KEY;
+        t.after(() => { if (before === undefined) delete process.env.ADMIN_KEY; else process.env.ADMIN_KEY = before; });
+        for (const [key, status] of [["", 503], ["fixture-admin-key", 401]]) {
+          process.env.ADMIN_KEY = key;
+          for (const path of ["/api/contact", "/api/contact/stats", "/api/newsletter/stats"]) {
+            assert.equal((await app.request(path)).status, status, path);
+            assert.equal((await app.request(path, { headers: { "x-admin-key": "wrong" } })).status, status, path);
+          }
+        }
       });
-    });
-
-    test("a contact message stores the proxy-verified address, not a claimed one", async () => {
-      const response = await app.request("/api/contact", {
-        method: "POST",
-        headers: { "X-Forwarded-For": "1.2.3.4, 203.0.113.7" },
-        json: { name: "Test Person", email: "person@example.test", subject: "A subject", message: "A message that is long enough." },
-      });
-      assert.equal(response.status, 201, JSON.stringify(response.body));
-      assert.equal((await Contact.findOne().lean()).ipAddress, "203.0.113.7");
     });
   });
 };

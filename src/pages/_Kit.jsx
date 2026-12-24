@@ -1,82 +1,162 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
-// Dev-only UI kit sheet (/_kit). Mounted only when import.meta.env.DEV, so it is
-// not in the production bundle and has no vercel.json rewrite.
+// Dev-only preview of the current design (/_kit, docs/redesign). Mounted only when
+// import.meta.env.DEV, so it is not in the production bundle and has no
+// vercel.json rewrite. Each redesign task adds the parts it builds.
 
 import { useState } from 'react'
-import { Button, TextLink, Input, Textarea, Tag, Card, Rule } from '../components/ui'
+import PropTypes from 'prop-types'
+import { FileText } from 'lucide-react'
+import BackRow from '../components/layout/BackRow'
+import Page from '../components/layout/Page'
+import Reveal from '../components/layout/Reveal'
+import SectionHeader from '../components/layout/SectionHeader'
+import Button from '../components/controls/Button'
+import CopyButton from '../components/controls/CopyButton'
+import TextLink from '../components/controls/TextLink'
+import { getThemeChoice, setThemeChoice } from '../lib/theme'
 
-const VARIANTS = ['primary', 'secondary', 'ghost', 'link']
+const CHOICES = [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']]
+const TEXT = [
+    ['ink', 'Headings, filled button'],
+    ['strong', 'Lead, row titles'],
+    ['text', 'Descriptions, post body'],
+    ['muted', 'Body, navbar'],
+    ['meta', 'Labels, dates, tools'],
+    ['faint', 'Row index, separators'],
+]
+const SURFACES = ['bg', 'panel', 'plate', 'selected', 'line', 'control']
+const ACCENTS = [
+    ['#5eead4', 'InsightAudio'],
+    ['#fcd34d', 'RAG-Based AI Teaching Assistant'],
+    ['#7dd3fc', 'Real-Time Chat App'],
+    ['#f9a8d4', 'InstaX'],
+]
+const HEAT = [0, 1, 2, 3, 4]
+const EMAIL = 'gaurav.ky.work@gmail.com'
+
+function Section({ id, title, link, hint, children }) {
+    return (
+        <section aria-labelledby={id} className="pb-12">
+            <Reveal><SectionHeader id={id} label={title} link={link} hint={hint} /></Reveal>
+            <Reveal order={1} className="ds-inset pt-8">{children}</Reveal>
+        </section>
+    )
+}
+
+Section.propTypes = {
+    id: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    link: PropTypes.object,
+    hint: PropTypes.string,
+    children: PropTypes.node.isRequired,
+}
 
 function Kit() {
+    const [choice, setChoice] = useState(getThemeChoice)
     const [loading, setLoading] = useState(false)
-
-    const simulate = () => {
+    const load = () => {
         setLoading(true)
         setTimeout(() => setLoading(false), 1500)
     }
+    const choose = (next) => {
+        setThemeChoice(next)
+        setChoice(next)
+    }
 
     return (
-        <main className="mx-auto max-w-[1200px] space-y-16 px-4 py-16 sm:px-6 lg:px-8">
-            <h1 className="font-serif text-h2 text-paper">UI kit</h1>
-
-            <section aria-labelledby="kit-buttons" className="space-y-6">
-                <h2 id="kit-buttons" className="font-serif text-h3 text-paper">Buttons</h2>
-                {VARIANTS.map((variant) => (
-                    <div key={variant} className="flex flex-wrap items-center gap-4">
-                        <span className="w-24 text-small text-muted">{variant}</span>
-                        <Button variant={variant}>Book a session</Button>
-                        <Button variant={variant} disabled>Disabled</Button>
-                        <Button variant={variant} loading={loading} onClick={simulate}>Send message</Button>
-                        <Button variant={variant} to="/projects" arrow>View projects</Button>
-                        <Button variant={variant} href="/resume.pdf" external arrow>Resume</Button>
-                    </div>
+        <Page>
+            <BackRow href="/" label="home">
+            <div role="group" aria-label="Theme" className="flex gap-1">
+                {CHOICES.map(([value, label]) => (
+                    <button
+                        key={value}
+                        type="button"
+                        aria-pressed={choice === value}
+                        onClick={() => choose(value)}
+                        className={`min-h-[44px] rounded-ds-control px-4 font-mono text-fs-meta ${choice === value ? 'bg-ds-selected text-ds-ink' : 'text-ds-muted hover:text-ds-ink'}`}
+                    >
+                        {label}
+                    </button>
                 ))}
-            </section>
+            </div>
+            </BackRow>
+            <header className="ds-inset pb-8">
+                <h1 className="font-serif text-fs-title text-ds-ink">Design preview</h1>
+                <p className="mt-3 text-fs-body text-ds-muted">Layout parts and controls. The navbar and footer are the site’s own.</p>
+            </header>
 
-            <section aria-labelledby="kit-links" className="space-y-4">
-                <h2 id="kit-links" className="font-serif text-h3 text-paper">Links</h2>
-                <p className="max-w-[60ch] text-body text-muted">
-                    Running text with an <TextLink to="/about" underlined>internal link</TextLink> and an{' '}
-                    <TextLink href="https://github.com/ggauravky" external underlined>external one</TextLink>.
+            <Section id="controls" title="Buttons and links" link={{ label: 'all projects', href: '/projects' }}>
+                <div className="flex flex-wrap items-center gap-3">
+                    <Button kind="solid" href="/resume.pdf" external icon={FileText}>resume</Button>
+                    <Button href="https://github.com/ggauravky" external>github</Button>
+                    <Button icon={FileText} loading={loading} onClick={load}>try loading</Button>
+                    <Button disabled>disabled</Button>
+                </div>
+                <p className="mt-6 max-w-ds-measure text-fs-body text-ds-muted">
+                    A link in a sentence has a quiet solid line. Point at <TextLink href="/projects">the projects page, which has a long enough name to wrap on a phone</TextLink> and the line becomes the stitch.
                 </p>
-                <div className="flex gap-6">
-                    <TextLink to="/blog">Paper link</TextLink>
-                    <TextLink to="/blog" tone="muted">Muted link</TextLink>
-                    <TextLink to="/_kit" tone="muted" aria-current="page">Current page</TextLink>
+                <div className="mt-6"><CopyButton value={EMAIL} label={EMAIL} /></div>
+            </Section>
+
+            <Section id="type" title="Type">
+                <p className="font-serif text-fs-title text-ds-ink">Gaurav Kumar Yadav</p>
+                <p className="mt-4 max-w-ds-measure text-fs-lead text-ds-strong">Full-stack developer working with AI and machine learning.</p>
+                <p className="mt-6 text-fs-row font-medium text-ds-strong">Row title in Inter</p>
+                <p className="mt-1 max-w-ds-measure text-fs-desc text-ds-text">Descriptions use Inter at a slightly smaller size, with enough line spacing to read in short blocks.</p>
+                <p className="mt-6 max-w-ds-measure font-serif text-fs-post text-ds-text">Posts use Newsreader for the body. It stays comfortable over a long read. <em>Italics are for the line under a post title and for the contents list.</em></p>
+                <p className="mt-6 font-mono text-fs-meta text-ds-meta">2026 / python / 12 commits / 0123456789 → ↗</p>
+                <p className="mt-2 font-mono text-fs-fact text-ds-faint">Small facts and row indexes</p>
+            </Section>
+
+            <Section id="text-colours" title="Text colours">
+                <ul className="grid gap-3 sm:grid-cols-2">
+                    {TEXT.map(([token, use]) => (
+                        <li key={token} style={{ color: `var(--${token})` }}>
+                            <span className="font-mono text-fs-meta">{token}</span>
+                            <span className="ml-3 text-fs-desc">{use}</span>
+                        </li>
+                    ))}
+                </ul>
+            </Section>
+
+            <Section id="surfaces" title="Surfaces and activity levels">
+                <ul className="grid grid-cols-3 gap-4 sm:grid-cols-6">
+                    {SURFACES.map((token) => (
+                        <li key={token} className="font-mono text-fs-fact text-ds-meta">
+                            <span className="mb-2 block h-12 rounded-ds-row border border-ds-control" style={{ background: `var(--${token})` }} />
+                            {token}
+                        </li>
+                    ))}
+                </ul>
+                <div className="mt-6 flex gap-1" role="img" aria-label="Five activity levels, from none to most">
+                    {HEAT.map((level) => (
+                        <span key={level} className="h-3 w-3 rounded-sm" style={{ background: `var(--heat-${level})` }} />
+                    ))}
                 </div>
-            </section>
+            </Section>
 
-            <section aria-labelledby="kit-fields" className="grid max-w-xl gap-6">
-                <h2 id="kit-fields" className="font-serif text-h3 text-paper">Fields</h2>
-                <Input label="Name" hint="As you'd like to be addressed." />
-                <Input
-                    label="Email"
-                    type="email"
-                    validate={(value) => (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value) ? '' : 'Enter an email address like name@example.com.')}
-                    hint="Validated when you leave the field."
-                />
-                <Input label="Email (server error)" type="email" defaultValue="not-an-email" error="Enter an email address like name@example.com." />
-                <Input label="Confirmed" defaultValue="Gaurav" success />
-                <Input label="Disabled" disabled defaultValue="Read only" />
-                <Textarea label="Message" />
-            </section>
+            <Section id="accents" title="Project accents" hint="one per project">
+                <ul>
+                    {ACCENTS.map(([accent, name]) => (
+                        <li key={name} style={{ '--accent-base': accent }} className="flex items-center gap-4 border-b border-ds-line py-3 last:border-0">
+                            <span className="h-3 w-3 rounded-sm bg-ds-accent" />
+                            <span className="text-fs-row font-medium text-ds-strong">{name}</span>
+                            <span className="ml-auto font-mono text-fs-meta text-ds-accent">accent text</span>
+                        </li>
+                    ))}
+                </ul>
+            </Section>
 
-            <section aria-labelledby="kit-tags" className="space-y-4">
-                <h2 id="kit-tags" className="font-serif text-h3 text-paper">Tags</h2>
-                <div className="flex flex-wrap gap-2">
-                    {['React', 'Node.js', 'MongoDB', 'Python'].map((tag) => <Tag key={tag}>{tag}</Tag>)}
-                </div>
-            </section>
-
-            <section aria-labelledby="kit-cards">
-                <h2 id="kit-cards" className="mb-6 font-serif text-h3 text-paper">Cards (rows)</h2>
-                <Card meta={<span className="font-mono">2026</span>} title="A titled row" to="/projects">
-                    A card is a hairline row with the meta in a margin column.
-                </Card>
-                <Card meta="No link" title="Row without a link">Body copy in muted text.</Card>
-                <Rule />
-            </section>
-        </main>
+            <Section id="stitch" title="Stitch and corners">
+                <div className="h-px text-ds-ink" style={{ background: 'var(--stitch)' }} />
+                <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                    <li className="grid h-16 place-items-center rounded-ds-control border border-ds-control font-mono text-fs-fact text-ds-meta">control</li>
+                    <li className="grid h-16 place-items-center rounded-ds-row border border-ds-control font-mono text-fs-fact text-ds-meta">row</li>
+                    <li className="grid h-16 place-items-center rounded-ds-card border border-ds-control font-mono text-fs-fact text-ds-meta">card</li>
+                    <li className="grid h-16 place-items-center rounded-ds-dialog border border-ds-control bg-ds-panel font-mono text-fs-fact text-ds-meta shadow-dialog">dialog</li>
+                </ul>
+            </Section>
+        </Page>
     )
 }
 

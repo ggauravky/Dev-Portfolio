@@ -9,14 +9,9 @@
 // address goes along with a secret the API checks (SITE_PROXY_SECRET), so its
 // rate limits still see one visitor, not Vercel.
 
-import { refuseBots } from '../lib/botid/verify.js'
-
 const DEFAULT_BACKEND = 'https://dev-portfolio-ojfs.onrender.com'
 const PREFIX = '/backend/'
 const ALLOWED_PATH = /^api\/(?:auth|activity|blog|payment)(?:\/[A-Za-z0-9_-]+)+$/
-// Public forms: POST only, and only after the bot check (D-200). The API refuses
-// them from anywhere else (backend/middleware/requireSite.js).
-const FORM_PATHS = new Set(['api/contact', 'api/newsletter/subscribe'])
 const BLOCKED_PATH = /^api\/payment\/webhook(?:\/|$)/ // Razorpay calls Render directly
 const OAUTH_CALLBACK = 'api/auth/google/callback'
 const METHODS = new Set(['GET', 'POST', 'PATCH', 'DELETE'])
@@ -28,7 +23,7 @@ const TIMEOUT_MS = 55000 // a sleeping Render instance can take most of a minute
 const json = (status, message, code) =>
     Response.json({ success: false, message, ...(code ? { code } : {}) }, { status, headers: { 'Cache-Control': 'no-store' } })
 
-export async function proxyToBackend(request, { env = process.env, fetchImpl = fetch, verify = refuseBots } = {}) {
+export async function proxyToBackend(request, { env = process.env, fetchImpl = fetch } = {}) {
     const url = new URL(request.url, 'https://site.invalid')
     const path = url.pathname.startsWith(PREFIX)
         ? url.pathname.slice(PREFIX.length)
@@ -36,16 +31,8 @@ export async function proxyToBackend(request, { env = process.env, fetchImpl = f
     // Added by the rewrite in vercel.json, not part of the API's query.
     url.searchParams.delete('path')
 
-    const form = FORM_PATHS.has(path)
-    if ((!form && !ALLOWED_PATH.test(path)) || BLOCKED_PATH.test(path)) return json(404, 'Route not found')
-    if (form ? request.method !== 'POST' : !METHODS.has(request.method)) return json(405, 'Method not allowed')
-
-    if (form) {
-        // Each of these sends an email and has no site-wide cap, so no verdict
-        // means no message; the form keeps its text and shows the address.
-        const refusal = await verify({ headers: request.headers, route: path, failOpen: false, env })
-        if (refusal) return json(refusal.status, refusal.message, refusal.code)
-    }
+    if (!ALLOWED_PATH.test(path) || BLOCKED_PATH.test(path)) return json(404, 'Route not found')
+    if (!METHODS.has(request.method)) return json(405, 'Method not allowed')
 
     const headers = new Headers()
     for (const name of REQUEST_HEADERS) {

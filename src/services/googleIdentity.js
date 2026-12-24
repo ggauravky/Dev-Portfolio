@@ -157,7 +157,7 @@ export const renderGoogleSignInButton = ({ api, container, width }) => {
     container.replaceChildren()
     api.renderButton(container, {
         type: 'standard',
-        theme: 'filled_black',
+        theme: 'outline',
         size: 'large',
         shape: 'rectangular',
         text: 'continue_with',

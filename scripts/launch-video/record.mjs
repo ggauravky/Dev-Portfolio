@@ -187,7 +187,7 @@ async function heroLayout(page) {
         lede: await box(page, '.home-hero__lede'),
         actions: await box(page, '.home-hero__actions'),
         live: await box(page, '.hero-live'),
-        chrome: await box(page, '.chrome-wordmark'),
+        chrome: await box(page, '.ds-nav-link--name'),
     }
 }
 
@@ -252,7 +252,7 @@ const SHOTS = {
             cursor.y = gaurav.y + gaurav.height * 0.4
             await page.mouse.move(cursor.x + 30, cursor.y)
             await glide(page, cursor, [{ x: cursor.x, y: cursor.y }], DURATION.base)
-            await sleep(DURATION.slow * 2) // the dot fades in and the letters settle thin
+            await sleep(DURATION.enter * 2) // the dot fades in and the letters settle thin
         },
         meta: heroLayout,
         async play(page, cursor, mark) {
@@ -304,13 +304,13 @@ const SHOTS = {
                 cursor.y = VIEWPORT.height * 0.22
                 await page.mouse.move(cursor.x, cursor.y)
             }
-            await sleep(DURATION.slow * 2) // scroll-driven row reveals finish
+            await sleep(DURATION.enter * 2) // scroll-driven row reveals finish
         },
         async meta(page) {
             return {
                 rows: await boxes(page, '.pj-group .pj-row__title'),
                 target: await box(page, `.pj-group a[href$="/projects/${SHOTS.projects.target}"] .pj-row__title`),
-                chrome: await box(page, '.chrome-wordmark'),
+                chrome: await box(page, '.ds-nav-link--name'),
             }
         },
         async play(page, cursor, mark) {
@@ -332,18 +332,18 @@ const SHOTS = {
                 const rows = (await boxes(page, '.pj-group .pj-row__title')).filter((r) => r.y < target.y - 1)
                 await mark('hover')
                 for (const [i, row] of rows.entries()) {
-                    await glide(page, cursor, [centre(row, 0.4, 0.55)], i === 0 ? DURATION.slow * 1.5 : DURATION.slow, travel)
+                    await glide(page, cursor, [centre(row, 0.4, 0.55)], i === 0 ? DURATION.enter * 1.5 : DURATION.enter, travel)
                     await sleep(i === 0 ? 650 : 380)
                 }
-                await glide(page, cursor, [centre(target, 0.4, 0.55)], DURATION.slow, travel)
+                await glide(page, cursor, [centre(target, 0.4, 0.55)], DURATION.enter, travel)
                 await sleep(700)
                 await mark('click')
                 await click(page)
             }
             await page.waitForURL(`**/projects/${SHOTS.projects.target}`)
             await page.waitForSelector('.case-frontis__img')
-            await sleep(DURATION.slow + 200)
-            await mark('arrived', { frontis: '.case-frontis', head: '.case-head__main', chrome: '.chrome-wordmark' })
+            await sleep(DURATION.enter + 200)
+            await mark('arrived', { frontis: '.case-frontis', head: '.case-head__main', chrome: '.ds-nav-link--name' })
             await sleep(2600)
         },
     },
@@ -370,12 +370,12 @@ const SHOTS = {
                 await mark('ask')
                 await page.touchscreen.tap(ask.x, ask.y)
             } else {
-                await glide(page, cursor, [ask], DURATION.slow * 2, travel)
+                await glide(page, cursor, [ask], DURATION.enter * 2, travel)
                 await sleep(DURATION.base)
                 await mark('ask')
                 await click(page)
             }
-            await sleep(DURATION.slow + 400)
+            await sleep(DURATION.enter + 400)
             const starter = page.locator('.chat-suggest__item', { hasText: SHOTS.chat.question }).first()
             const at = centre(await starter.boundingBox(), 0.3, 0.5)
             if (PROFILE.mobile) {
@@ -383,7 +383,7 @@ const SHOTS = {
                 await mark('send')
                 await page.touchscreen.tap(at.x, at.y)
             } else {
-                await glide(page, cursor, [at], DURATION.slow * 1.5, travel)
+                await glide(page, cursor, [at], DURATION.enter * 1.5, travel)
                 await sleep(DURATION.base)
                 await mark('send')
                 await click(page)
@@ -423,10 +423,10 @@ const SHOTS = {
             })
             // Start ~1.6 viewports above 2025, so the label changes mid-shot.
             await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), y2025 - VIEWPORT.height * 1.6)
-            await sleep(DURATION.slow * 2)
+            await sleep(DURATION.enter * 2)
         },
         async meta(page) {
-            return { timeline: await box(page, '.jr-timeline'), chrome: await box(page, '.chrome-wordmark') }
+            return { timeline: await box(page, '.jr-timeline'), chrome: await box(page, '.ds-nav-link--name') }
         },
         async play(page, cursor, mark) {
             await sleep(300)

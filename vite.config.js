@@ -4,7 +4,8 @@ import { visualizer } from "rollup-plugin-visualizer";
 import { viteObfuscateFile } from "vite-plugin-obfuscator";
 import routeShells from "./scripts/route-shells.js";
 import routeHeads from "./scripts/route-heads.js";
-import atlasShell from "./scripts/atlas-shell.js";
+import homeData from "./scripts/home-data.js";
+import homeShell from "./scripts/home-shell.js";
 
 // vite-plugin-obfuscator obfuscates every chunk in the bundle. Pass it a view of
 // the bundle without third-party chunks (it mutates the chunk objects in place).
@@ -81,8 +82,9 @@ export default defineConfig({
     routeShells(),
     // Per-route <head> (title, canonical, OG, JSON-LD) prerendered into dist/<route>/index.html.
     routeHeads(),
-    // Home shell: the real <Atlas> rendered beside the hero shell (D-181).
-    atlasShell(),
+    // The first paint of Home, rendered from the real component.
+    homeData(),
+    homeShell(),
     react(),
     visualizer({
       open: false,
@@ -143,17 +145,17 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          // React core shared by every route. Only these packages: a loose
+          // React core and the toast library, shared by every route. Only these packages: a loose
           // `includes("react")` also swept lucide-react, radix and scroll-lock
           // into the boot path (D-056).
-          if (/[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/.test(id)) {
+          if (/[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler|react-hot-toast|goober|prop-types)[\\/]/.test(id)) {
             return "vendor";
           }
+          // Plain text and links that Home shows anyway: scrambling it hid nothing
+          // and doubled its size (D-224).
+          if (id.includes("virtual:home-data")) return "vendor-home-data";
           // Loaded with the first protected request only, and not obfuscated (D-200).
           if (/[\\/]node_modules[\\/]botid[\\/]/.test(id)) return "vendor-botid";
-          // framer-motion has no manual chunk: Rollup keeps only what the
-          // boot path imports (MotionConfig, LazyMotion, m) and leaves the
-          // domMax features and page-only APIs in lazy chunks (D-056).
         },
       },
     },

@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
+import { X } from 'lucide-react'
 import GoogleSignInButton from './GoogleSignInButton'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
+import '../controls/dialog.css'
 import './GoogleAuthDialog.css'
 
 const dialogCopy = {
@@ -32,7 +34,7 @@ function GoogleAuthDialog({ attemptKey, checking, error, isAuthenticating, isOpe
 
     return (
         <div
-            className="auth-scrim fixed inset-0 z-[240] flex items-center justify-center overflow-y-auto bg-ink/80 px-4 py-6"
+            className="ds-dialog-scrim"
             onMouseDown={(event) => {
                 if (event.target === event.currentTarget) onClose()
             }}
@@ -44,28 +46,19 @@ function GoogleAuthDialog({ attemptKey, checking, error, isAuthenticating, isOpe
                 aria-labelledby="google-auth-title"
                 aria-describedby="google-auth-description"
                 aria-busy={isAuthenticating}
-                className="auth-panel relative w-full max-w-md rounded-dialog border border-rule bg-ink-raised p-6 shadow-dialog sm:p-8"
+                className="ds-dialog"
             >
-                <button
-                    ref={closeButtonRef}
-                    type="button"
-                    onClick={onClose}
-                    className="absolute right-2 top-2 inline-flex h-11 w-11 items-center justify-center rounded-control text-muted hover:bg-paper/[0.06] hover:text-paper"
-                    aria-label="Close sign-in dialog"
-                >
-                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-                    </svg>
-                </button>
-
-                <h2 id="google-auth-title" className="pr-12 font-serif text-h3 text-paper">
-                    Sign in
-                </h2>
-                <p id="google-auth-description" className="mt-2 text-small text-muted">
+                <div className="ds-dialog__head">
+                    <h2 id="google-auth-title">Sign in</h2>
+                    <button ref={closeButtonRef} type="button" onClick={onClose} className="ds-icon-button ds-dialog__close" aria-label="Close sign-in dialog">
+                        <X strokeWidth={1.5} aria-hidden="true" />
+                    </button>
+                </div>
+                <p id="google-auth-description" className="ds-dialog__text">
                     {dialogCopy[reason] || dialogCopy.navbar}
                 </p>
 
-                <div className="mt-6 border-t border-rule pt-6">
+                <div className="ds-dialog__body">
                     <GoogleSignInButton
                         attemptKey={attemptKey}
                         checking={checking}
@@ -77,10 +70,10 @@ function GoogleAuthDialog({ attemptKey, checking, error, isAuthenticating, isOpe
                     />
                 </div>
 
-                <p className="mt-4 text-small text-muted">
+                <p className="ds-dialog__text">
                     New here? Continuing with Google creates your account. Google shares your
                     name, email and photo with this site. {/* Outside the router, so a plain link. */}
-                    <a href="/privacy" className="text-link">Privacy policy</a>
+                    <a href="/privacy" className="ds-text-link">Privacy policy</a>
                 </p>
             </section>
         </div>

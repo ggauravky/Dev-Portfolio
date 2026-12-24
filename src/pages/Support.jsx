@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
+import { ArrowRight } from 'lucide-react'
 import useAuth from '../hooks/useAuth'
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
@@ -13,15 +14,13 @@ import {
 } from '../services/payment'
 import { trackEvent } from '../utils/analytics'
 import { CheckoutMessage, CheckoutWait, PENDING_MESSAGE } from '../components/support/CheckoutStatus'
-import PageHead from '../components/page/PageHead'
-import PageSection from '../components/page/PageSection'
-import { Button, Input, Textarea, TextLink } from '../components/ui'
-// Page-only CSS ships with this chunk, not the global stylesheet (D-128).
-import checkoutCss from '../styles/checkout.css?inline'
+import ReadingPage from '../components/layout/ReadingPage'
+import Section from '../components/layout/Section'
+import Button from '../components/controls/Button'
+import ChoiceGroup from '../components/controls/ChoiceGroup'
+import { Input, Textarea } from '../components/controls/Field'
+import '../styles/checkout.css'
 import { finishCheckout, openCheckoutOrder } from '../lib/checkoutKey'
-import injectStyle from '../lib/injectStyle'
-
-injectStyle('checkout-css', checkoutCss)
 
 const SEO = staticSeo('/support')
 
@@ -185,78 +184,52 @@ function Support() {
     else if (!isAuthenticated) checkoutLabel = 'Sign In to Continue'
 
     return (
-        <main className="pg checkout">
-            <PageHead head={HEAD}>
-                <div className="pg-actions">
-                    <TextLink to="/" tone="muted">Back home</TextLink>
-                </div>
-            </PageHead>
+        <ReadingPage head={HEAD}>
+            <Section id="contribute" label="Contribute">
+                <div className="ds-inset ck-body">
+                    <p className="ck-summary">Your contribution supports new portfolio projects, technical writing, and practical learning resources.</p>
 
-            <PageSection
-                id="contribute"
-                index={1}
-                title="Contribute"
-                intro="Your contribution supports new portfolio projects, technical writing, and practical learning resources."
-            >
-                <CheckoutMessage message={paymentMessage} />
+                    <CheckoutMessage message={paymentMessage} />
 
-                <form onSubmit={handleSubmit} className="ck-form">
-                    <fieldset className="pj-seg ck-amounts">
-                        <legend className="pj-seg__legend">Amount</legend>
-                        <div className="pj-seg__options">
-                            {QUICK_AMOUNTS.map((amount) => (
-                                <label key={amount} className="pj-seg__option">
-                                    <input
-                                        type="radio"
-                                        name="support-quick-amount"
-                                        value={amount}
-                                        checked={Number(form.amount) === amount}
-                                        onChange={() => setForm((previous) => ({ ...previous, amount: String(amount) }))}
-                                    />
-                                    <span>INR {amount}</span>
-                                </label>
-                            ))}
-                        </div>
-                    </fieldset>
-
-                    <div className="ck-pair">
+                    <form onSubmit={handleSubmit} className="ds-form">
+                        <ChoiceGroup
+                            label="Amount"
+                            options={QUICK_AMOUNTS.map((amount) => ({ value: amount, label: `INR ${amount}` }))}
+                            value={Number(form.amount)}
+                            onChange={(amount) => setForm((previous) => ({ ...previous, amount: String(amount) }))}
+                        />
                         <Input id="support-amount" label="Custom amount" name="amount" value={form.amount} onChange={updateField} inputMode="numeric" min="5" max="100000" placeholder="₹5 or more" required hint="Whole rupees, ₹5 to ₹1,00,000" />
-                        <Input label="Account email" value={user?.email || 'Sign in to continue'} readOnly aria-label="Account email" />
-                    </div>
-
-                    <div className="ck-pair">
-                        <Input label="Name" name="name" value={form.name} onChange={updateField} minLength="2" maxLength="80" required autoComplete="name" />
+                        <Input label="Account email" value={user?.email || 'Sign in to continue'} readOnly />
+                        <Input label="Name" name="name" value={form.name} onChange={updateField} minLength={2} maxLength={80} required autoComplete="name" />
                         <Input label="Phone" name="phone" value={form.phone} onChange={updateField} inputMode="numeric" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" required autoComplete="tel" />
-                    </div>
+                        <Textarea wide label="Message (optional)" rows={4} name="message" value={form.message} onChange={updateField} maxLength={300} placeholder="Leave a short note..." />
+                        <div>
+                            <Button type="submit" kind="solid" icon={ArrowRight} disabled={isLoading} loading={isSubmitting}>
+                                {checkoutLabel}
+                            </Button>
+                        </div>
+                        <CheckoutWait stage={stage} onCancel={() => startRef.current?.abort()} />
+                    </form>
+                </div>
+            </Section>
 
-                    <Textarea label="Message (optional)" rows={4} name="message" value={form.message} onChange={updateField} maxLength="300" placeholder="Leave a short note..." />
-
-                    <div className="pg-actions">
-                        <Button type="submit" disabled={isSubmitting || isLoading} loading={isSubmitting}>
-                            {checkoutLabel}
-                        </Button>
-                    </div>
-                    <CheckoutWait stage={stage} onCancel={() => startRef.current?.abort()} />
-                </form>
-            </PageSection>
-
-            <PageSection id="how" index={2} title="How payment works">
-                <ul className="pg-rows">
-                    <li className="pg-row">
-                        <p className="pg-row__label">Verification</p>
-                        <p className="pg-row__body">The server verifies every Razorpay payment before confirmation.</p>
+            <Section id="how" label="How payment works">
+                <ul className="rd-rows ds-inset">
+                    <li className="rd-row">
+                        <p className="rd-label">Verification</p>
+                        <p className="rd-note">The server verifies every Razorpay payment before confirmation.</p>
                     </li>
-                    <li className="pg-row">
-                        <p className="pg-row__label">Checkout</p>
-                        <p className="pg-row__body">Card, UPI, and bank details stay inside hosted checkout.</p>
+                    <li className="rd-row">
+                        <p className="rd-label">Checkout</p>
+                        <p className="rd-note">Card, UPI, and bank details stay inside hosted checkout.</p>
                     </li>
-                    <li className="pg-row">
-                        <p className="pg-row__label">Receipt</p>
-                        <p className="pg-row__body">Confirmed payments receive a downloadable PDF receipt.</p>
+                    <li className="rd-row">
+                        <p className="rd-label">Receipt</p>
+                        <p className="rd-note">Confirmed payments receive a downloadable PDF receipt.</p>
                     </li>
                 </ul>
-            </PageSection>
-        </main>
+            </Section>
+        </ReadingPage>
     )
 }
 

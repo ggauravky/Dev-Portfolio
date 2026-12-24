@@ -11,6 +11,9 @@ export const projectsData = [
     {
         id: 1,
         slug: "smartmess",
+        year: 2026,
+        short: "hostel mess management",
+        language: "javascript",
         isCollaborative: true,
         team: [
             {
@@ -88,6 +91,9 @@ export const projectsData = [
     {
         id: 2,
         slug: "dev-portfolio-admin-panel",
+        year: 2026,
+        short: "admin for this portfolio",
+        language: "javascript",
         featured: true,
         title: "Dev Portfolio Admin Panel",
         description: "Blazing-fast admin panel for managing portfolio backend data - contact messages, newsletter subscriptions - with JWT auth, smart filtering, full CRUD operations, and a professional analytics dashboard.",
@@ -117,6 +123,10 @@ export const projectsData = [
     {
         id: 3,
         slug: "real-time-chat-app",
+        year: 2025,
+        short: "live chat with presence",
+        language: "javascript",
+        accent: "#7dd3fc",
         featured: true,
         title: "Real-Time Chat App",
         description: "Full-stack chat application with JWT authentication, Socket.IO for real-time messaging, online/offline status, and Cloudinary image uploads. Features modern UI with theme customization.",
@@ -173,6 +183,9 @@ export const projectsData = [
     {
         id: 4,
         slug: "mern-product-store",
+        year: 2025,
+        short: "product management app",
+        language: "javascript",
         title: "MERN Product Store",
         description: "Modern e-commerce product management system with CRUD operations, dark/light mode toggle, smooth Framer Motion animations, and responsive design using Chakra UI.",
         techStack: ["React", "Node.js", "MongoDB", "Express", "Chakra UI", "Framer Motion"],
@@ -199,6 +212,9 @@ export const projectsData = [
     {
         id: 5,
         slug: "notes-app",
+        year: 2025,
+        short: "simple notes app",
+        language: "javascript",
         title: "Notes App",
         description: "Full-featured notes application with add, edit, delete functionality. Shows updated timestamps with complete backend integration and MongoDB database for secure storage.",
         techStack: ["React", "Node.js", "Express", "MongoDB", "REST API"],
@@ -224,26 +240,32 @@ export const projectsData = [
     {
         id: 6,
         slug: "aireel-studio",
+        year: 2025,
+        short: "images and text to narrated video",
+        language: "python",
         title: "AIReel Studio",
-        description: "AI-powered video editing platform for content creators. Features automatic caption generation, smart video edits, and optimization for social media using advanced AI algorithms.",
-        techStack: ["Python", "Flask", "ffmpeg", "ElevenLabs API", "AI/ML"],
+        description: "Turns uploaded images and a short text into a vertical video with a spoken voiceover. Built with Flask, ElevenLabs for the speech and ffmpeg for the video.",
+        techStack: [
+            "Python",
+            "Flask",
+            "ffmpeg",
+            "ElevenLabs API"
+        ],
         categories: ["Python", "AI/ML"],
-        github: "https://github.com/ggauravky/My-all-Python-Projects-",
+        github: "https://github.com/ggauravky/Python-Projects/tree/main/001%20AI%20Reel-Studio",
         demo: "#",
         image: "/images/projects/aireelstp.png",
         screenshots: ["/images/projects/aireelstp.png"],
-        problem: "Content creators spend hours manually adding captions, trimming clips, and formatting videos for different social platforms. This repetitive work kills creativity and productivity.",
-        solution: "Used Python + ffmpeg for automated video processing (trimming, format conversion, resolution adjustment). Integrated ElevenLabs API for speech synthesis and a Whisper-based approach for automatic caption generation, then burned captions into video using ffmpeg subtitle filter.",
-        architecture: "Flask REST API receives video upload → ffmpeg pipeline processes video (trim, resize, caption burn) → ElevenLabs API handles TTS → Output video returned to client. All processing is sync/async via Python threading to prevent request timeouts on large files.",
+        problem: "A short narrated video needs a voiceover, pictures timed to it and a vertical format. Doing each part by hand is slow.",
+        solution: "You upload images and type the text on one page. ElevenLabs reads the text aloud, and ffmpeg shows each image for one second over that audio in a 1080 × 1920 video. A gallery page lists the finished videos.",
+        architecture: "Flask saves the images and text in a folder per video → a worker script looks for new folders every 4 seconds → ElevenLabs turns the text into audio → ffmpeg joins the images and audio → the gallery page lists the video",
         keyDecisions: [
-            "ffmpeg over MoviePy - ffmpeg is faster, more stable, and has native subtitle burn support",
-            "ElevenLabs API for TTS - significantly more natural-sounding output than gTTS or pyttsx3",
-            "Python threading to handle long video processing without blocking Flask's main thread",
-            "Whisper model for transcription accuracy - markedly outperforms other open-source STT tools"
+            "Separate worker script - the web page does not wait for the speech or the video to finish",
+            "Finished folders are listed in a text file - the worker does not make the same video twice",
+            "Images are scaled and padded, not cropped - any shape fits the vertical frame"
         ],
         lessonsLearned: [
-            "ffmpeg subprocess calls need careful timeout handling - large video processing can hang indefinitely",
-            "Temp file cleanup is critical; each unprocessed video file can be 100–500 MB",
+            "ffmpeg subprocess calls need careful timeout handling - processing can hang indefinitely",
             "API rate limits on ElevenLabs require queuing logic when processing multiple audio segments",
             "Video processing is CPU-intensive; a task queue (Celery) would be needed for production scale"
         ]
@@ -251,11 +273,14 @@ export const projectsData = [
     {
         id: 7,
         slug: "glass-morphism-calculator",
+        year: 2025,
+        short: "browser calculator",
+        language: "javascript",
         title: "Glass-Morphism Calculator",
         description: "A beautiful, responsive calculator with glass-morphism design and full functionality. Features backdrop blur effects, smooth animations, keyboard support, and complete mathematical operations. Built with vanilla HTML, CSS, and JavaScript, showcasing advanced CSS techniques.",
         techStack: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
         categories: ["Frontend"],
-        github: "https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/calculator",
+        github: "https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/002%20calculator",
         demo: "https://gkycalculator.netlify.app/",
         image: "/images/projects/calculator.png",
         screenshots: ["/images/projects/calculator.png"],
@@ -277,11 +302,14 @@ export const projectsData = [
     {
         id: 8,
         slug: "custom-captcha-generator",
+        year: 2025,
+        short: "captcha demo",
+        language: "javascript",
         title: "Custom CAPTCHA Generator",
         description: "A secure and interactive CAPTCHA generator with random character generation and real-time verification. Creates secure 6-character verification codes with textured background overlay, reload functionality, and instant verification feedback.",
         techStack: ["HTML5", "CSS3", "JavaScript", "FontAwesome"],
         categories: ["Frontend"],
-        github: "https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/captcha-generator",
+        github: "https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/003%20captcha-generator",
         demo: "https://gcapcha.netlify.app/",
         image: "/images/projects/captcha.png",
         screenshots: ["/images/projects/captcha.png"],
@@ -303,11 +331,14 @@ export const projectsData = [
     {
         id: 9,
         slug: "taskmaster-pro",
+        year: 2025,
+        short: "todo list with focus timer",
+        language: "javascript",
         title: "TaskMaster Pro - Advanced Todo App",
         description: "A comprehensive, modern todo list application with dark mode, focus timer, and AI-inspired features. Features natural language input processing, drag-and-drop task management, focus timer (Pomodoro technique), advanced filtering, search, and comprehensive statistics tracking.",
         techStack: ["HTML5", "CSS3", "JavaScript", "Local Storage", "Responsive Design"],
         categories: ["Frontend"],
-        github: "https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/Todo%20List%20-%20Advanced",
+        github: "https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/009%20Todo%20List%20-%20Advanced",
         demo: "https://gtodolista.netlify.app/",
         image: "/images/projects/todo-advanced.png",
         screenshots: ["/images/projects/todo-advanced.png"],
@@ -329,11 +360,14 @@ export const projectsData = [
     {
         id: 10,
         slug: "flappy-bird-game",
+        year: 2025,
+        short: "browser game",
+        language: "javascript",
         title: "Flappy Bird Game",
         description: "A fun browser-based Flappy Bird clone built using HTML, CSS, and JavaScript. Features smooth gameplay, gravity mechanics, collision detection, score tracking, and a restart option.",
         techStack: ["HTML5", "CSS3", "JavaScript", "Canvas API"],
         categories: ["Frontend"],
-        github: "https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/flappy-bird",
+        github: "https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/005%20flappy-bird",
         demo: "https://flappy-bird-game-gaurav.netlify.app/",
         image: "/images/projects/flappy-bird.png",
         screenshots: ["/images/projects/flappy-bird.png"],
@@ -355,11 +389,14 @@ export const projectsData = [
     {
         id: 11,
         slug: "pdf-to-audio-book",
+        year: 2025,
+        short: "PDF to speech",
+        language: "python",
         title: "PDF to Audio Book",
         description: "A Python tool that converts PDF documents into audiobooks using text-to-speech. Extracts text from PDF files and converts it into natural-sounding speech, making reading more accessible and convenient.",
         techStack: ["Python", "PyPDF2", "pyttsx3", "gTTS"],
         categories: ["Python"],
-        github: "https://github.com/ggauravky/My-all-Python-Projects-/tree/main/PDF_to_Audio_Book_using_Python",
+        github: "https://github.com/ggauravky/Python-Projects/tree/main/002%20PDF_to_Audio_Book_using_Python",
         demo: "#",
         image: "/images/projects/pdf-audio.png",
         screenshots: ["/images/projects/pdf-audio.png"],
@@ -381,11 +418,14 @@ export const projectsData = [
     {
         id: 12,
         slug: "shopease",
+        year: 2025,
+        short: "shopping site front end",
+        language: "javascript",
         title: "ShopEase",
         description: "A responsive e-commerce shopping website with product browsing, cart management, and modern UI/UX design. Features a clean homepage with product categories, promotional banner, newsletter subscription popup, and intuitive cart management.",
         techStack: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
         categories: ["Frontend"],
-        github: "https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/ecommerce-website-master",
+        github: "https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/004%20ecommerce-website-master",
         demo: "https://gshoppingweb.netlify.app/",
         image: "/images/projects/shopease.png",
         screenshots: ["/images/projects/shopease.png"],
@@ -407,11 +447,14 @@ export const projectsData = [
     {
         id: 13,
         slug: "dishdash",
+        year: 2025,
+        short: "food delivery front end",
+        language: "javascript",
         title: "DishDash",
         description: "A responsive and animated food delivery website with seamless UI/UX and interactivity. Features an interactive meal catalog, add-to-cart functionality, animated navigation, and a secure login/registration system.",
         techStack: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
         categories: ["Frontend"],
-        github: "https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/food-delivery",
+        github: "https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/006%20food%20delivery%20website",
         demo: "https://gfooddelievery.netlify.app/",
         image: "/images/projects/dishdash.png",
         screenshots: ["/images/projects/dishdash.png"],
@@ -433,32 +476,36 @@ export const projectsData = [
     {
         id: 14,
         slug: "python-grocery-store",
+        year: 2025,
+        short: "grocery store management",
+        language: "python",
         title: "Python Grocery Store Application",
-        description: "A full-stack grocery store management system built using Python, Flask, and MySQL with frontend integration. Follows a three-tier architecture with database, business logic, and presentation layers.",
+        description: "A grocery store app for managing products and taking orders, built with Python, Flask and MySQL. Its pages, server and database are kept apart.",
         techStack: ["Python", "Flask", "MySQL", "HTML5", "CSS3", "JavaScript"],
         categories: ["Full Stack", "Python"],
-        github: "https://github.com/ggauravky/python-grocery-store",
+        github: "https://github.com/ggauravky/Python-Projects/tree/main/004%20Grocery%20Store%20Application",
         demo: "https://gauravky.pythonanywhere.com/static/index.html",
         image: "/images/projects/grocery-store.png",
         screenshots: ["/images/projects/grocery-store.png"],
-        problem: "Small grocery stores often use manual spreadsheets for inventory and orders, leading to stockouts, data loss, and no transaction history. Building a web-based management system makes operations trackable and scalable.",
-        solution: "Built a Flask REST API with a MySQL relational database for product inventory, customer records, and orders. The three-tier architecture separates concerns cleanly: presentation (HTML/CSS/JS frontend), business logic (Flask routes), and data (MySQL via mysql-connector-python). Hosted for free on PythonAnywhere.",
-        architecture: "Frontend (HTML/CSS/JS static files) ↔ Flask REST API (/api/products, /api/orders, /api/customers) ↔ MySQL database (products, customers, orders tables with foreign keys). SQLAlchemy considered but raw mysql-connector used for explicit SQL learning. Deployed on PythonAnywhere free tier.",
+        problem: "A small shop that keeps products and orders in a notebook or spreadsheet can lose records and has no simple order history.",
+        solution: "Three pages: a dashboard with total products, orders and revenue; a page to add, edit and delete products with a unit and a price; and a page to place an order under a customer name. Flask answers the pages with JSON, and MySQL stores the data.",
+        architecture: "HTML, CSS and JavaScript pages → Flask server with routes such as /getProducts and /insertOrder → MySQL tables for products, units, orders and order details",
         keyDecisions: [
-            "MySQL over MongoDB - relational data (products, customers, orders with foreign keys) naturally fits a relational model",
-            "Raw SQL over ORM (SQLAlchemy) - deliberate choice to learn and control SQL query construction directly",
-            "PythonAnywhere for deployment - free Python hosting with MySQL included, ideal for a student project demo",
-            "Three-tier architecture pattern explicitly enforced - no business logic in routes, no SQL in templates"
+            "MySQL over MongoDB - products, units, orders and order details refer to each other, which fits related tables",
+            "Raw SQL over an ORM - the queries are written by hand with mysql-connector",
+            "SQL in its own files - products, orders and units each have one, separate from the Flask routes"
         ],
         lessonsLearned: [
-            "MySQL connection pooling is essential - opening a new connection per request causes serious performance degradation at scale",
-            "SQL injection is trivially easy without parameterized queries - learned to always use %s placeholders, never string formatting",
-            "PythonAnywhere's free tier CPU quota resets daily - long-running queries can trigger throttling unexpectedly"
+            "Connection pooling matters - opening a new database connection for every request is slow",
+            "SQL injection is easy without parameterized queries - use %s placeholders, never string formatting"
         ]
     },
     {
         id: 15,
         slug: "buildmyteam",
+        year: 2026,
+        short: "hackathon team building",
+        language: "javascript",
         featured: true,
         title: "BuildMyTeam",
         description: "Production-oriented collaboration platform for colleges to manage hackathons, team formation, join requests, and team workspaces with secure role-based access.",
@@ -488,6 +535,9 @@ export const projectsData = [
     {
         id: 16,
         slug: "focusguard",
+        year: 2026,
+        short: "phone distraction alert",
+        language: "python",
         featured: true,
         title: "FocusGuard",
         description: "AI-powered real-time attention monitor that detects sustained phone-looking behavior from webcam input and triggers alerts to reduce distraction and mindless scrolling.",
@@ -517,6 +567,9 @@ export const projectsData = [
     {
         id: 17,
         slug: "truecert",
+        year: 2026,
+        short: "certificate issue and verification",
+        language: "javascript",
         featured: true,
         title: "TrueCert",
         description: "Secure digital certificate issuance and verification platform with QR-based public validation, tamper detection, analytics, and issuer dashboard workflows.",
@@ -546,6 +599,9 @@ export const projectsData = [
     {
         id: 18,
         slug: "fire-detection-alert-system",
+        year: 2026,
+        short: "webcam fire alarm",
+        language: "python",
         featured: true,
         title: "Fire Detection Alert System",
         description: "Real-time computer-vision fire detection pipeline that analyzes webcam streams and triggers instant audio alerts using multi-stage confirmation logic.",
@@ -575,6 +631,9 @@ export const projectsData = [
     {
         id: 19,
         slug: "ziplink",
+        language: "python",
+        year: 2026,
+        short: "URL shortener with visit counts",
         featured: true,
         title: "ZipLink",
         description: "A full-stack URL shortener project built with Flask, SQLite, Tailwind CSS, and Jinja2. Automatically generates collision-resistant short codes, redirects users to target destinations, and tracks click counts via a unified dashboard.",
@@ -602,6 +661,10 @@ export const projectsData = [
     {
         id: 20,
         slug: "instax",
+        year: 2026,
+        short: "social media app",
+        language: "typescript",
+        accent: "#f9a8d4",
         featured: true,
         title: "InstaX",
         description: "High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM, Neon PostgreSQL, Clerk OAuth, and UploadThing edge storage. Features optimistic client updates, drag-and-drop media uploads, and real-time-like notifications.",
@@ -631,6 +694,10 @@ export const projectsData = [
     {
         id: 21,
         slug: "rag-ai-teaching-assistant",
+        year: 2026,
+        short: "answers with lecture timestamps",
+        language: "python",
+        accent: "#fcd34d",
         featured: true,
         title: "RAG-Based AI Teaching Assistant",
         description: "A high-performance Retrieval-Augmented Generation (RAG) system built specifically for video course lecture processing. Turns long video lectures into an intelligent, queryable AI knowledge base delivering grounded explanations with exact video numbers, titles, and precise timestamps (MM:SS).",
@@ -683,6 +750,9 @@ export const projectsData = [
     {
         id: 22,
         slug: "mern-linkedin-clone",
+        year: 2026,
+        short: "professional network clone",
+        language: "javascript",
         isCollaborative: true,
         team: [
             {
@@ -698,8 +768,8 @@ export const projectsData = [
         ],
         featured: true,
         title: "LinkedIn Clone (MERN Stack)",
-        description: "Comprehensive professional networking platform built with the MERN stack. Features secure JWT authentication, user profile setup, connection requests, rich feed posts with image attachments, real-time Socket.io notifications, Mailtrap email delivery, Zod schema validation, AWS S3 image storage, and analytics tracking.",
-        techStack: ["React", "Node.js", "Express", "MongoDB", "Mongoose", "JWT", "Socket.io", "Redux", "Mailtrap", "AWS S3", "Zod", "Tailwind CSS"],
+        description: "Professional networking app built with the MERN stack. It has JWT sign-in, editable profiles, connection requests, a feed with image posts, likes and comments, in-app notifications and email alerts.",
+        techStack: ["React", "React Query", "Node.js", "Express", "MongoDB", "Mongoose", "JWT", "Cloudinary", "Nodemailer", "Tailwind CSS"],
         categories: ["Full Stack"],
         github: "https://github.com/ggauravky/MERN-LinkedIn-Clone",
         demo: "https://mern-linkedin-clone-cnbw.onrender.com/",
@@ -709,50 +779,31 @@ export const projectsData = [
             "/images/projects/linkedin2.png",
             "/images/projects/linkedin3.png"
         ],
-        problem: "Building a professional networking platform requires handling complex multi-user interactions-ranging from asynchronous connection management to real-time notification streams, secure media uploads, schema validation across form inputs, and transactional email notifications-without compromising speed or UI responsiveness.",
-        solution: "Engineered a production-ready MERN LinkedIn Clone. Users can build rich profiles (banner, avatar, work history, skills), connect with professionals via connection request pipelines, publish image-rich feed posts, interact through likes & comments, receive instant Socket.io and Mailtrap email alerts, and track engagement metrics on a unified dashboard.",
-        architecture: "React SPA with Redux State Management ↔ Express REST API with JWT Auth & Socket.io WebSockets ↔ MongoDB Atlas via Mongoose ORM. Media assets stored on AWS S3, form validation handled via Zod, and transactional email alerts delivered via Mailtrap.",
-        diagrams: {
-            system: `graph TD
-    Client[React + Redux Client] -->|REST API & JWT| Gateway[Express API Gateway]
-    Client -->|WebSockets| Socket[Socket.io Real-Time Engine]
-    Gateway -->|ORM Pipeline| DB[(MongoDB Atlas)]
-    Gateway -->|Media Storage| S3[AWS S3 Cloud Bucket]
-    Gateway -->|Email Pipeline| Mail[Mailtrap Email Platform]
-    Gateway -->|Schema Guard| Zod[Zod Input Validation]`,
-            flow: `sequenceDiagram
-    autonumber
-    UserA->>React Client: Send Connection Request to UserB
-    React Client->>Express API: POST /api/connections/request (JWT Token)
-    Express API->>Zod: Validate Request Payload
-    Express API->>MongoDB: Create Connection Record (Status: Pending)
-    Express API->>Socket.io: Dispatch Real-Time Notification to UserB
-    Express API->>Mailtrap: Queue & Send Connection Alert Email
-    Socket.io-->>UserB: Show Live Notification Badge
-    Mailtrap-->>UserB: Send Email Notification`
-        },
+        problem: "A professional network has to keep profiles, connection requests, posts, images and notifications consistent across many users.",
+        solution: "Users build a profile with a banner, photo, experience, education, skills and certifications. They send, accept or reject connection requests, publish posts with images, like and comment, and search for people. Likes, comments and accepted requests appear as notifications, and emails go out for a new account, connection requests and comments.",
+        architecture: "React app with React Query ↔ Express REST API with JWT auth ↔ MongoDB through Mongoose. Images are stored on Cloudinary, and Nodemailer sends the emails over SMTP.",
         keyDecisions: [
-            "JWT Session Authentication: Multi-tier token validation securing user routes and session state",
-            "Dynamic Profile Builder: Custom profile editing supporting banner uploads, avatar cropping, work experience, education, and skills tags",
-            "Connection Request Lifecycle: Complete workflow for sending, accepting, rejecting, and managing professional connections",
-            "Rich Feed & Media Posts: Create and interact with text and image posts, powered by likes, comments, and engagement tracking",
-            "Real-Time & Email Notifications: Instant in-app alerts via Socket.io combined with transactional email delivery via Mailtrap",
-            "Zod Validation & Global Error Handling: Strict schema validation across form inputs preventing malformed requests",
-            "AWS S3 Storage Integration: Secure cloud storage for high-resolution profile avatars and post attachments"
+            "JWT in an HttpOnly cookie: Sessions last three days and page scripts cannot read the token",
+            "Profile sections: Experience, education, skills and certifications are edited separately on one page",
+            "Connection request states: A request is pending, accepted or rejected, and only an accepted one joins two people",
+            "Server data in React Query: The feed, profile and notifications are fetched and cached without a separate global store",
+            "Notifications in the database: Each like, comment and accepted request is saved, so it can be read later or deleted"
         ],
         lessonsLearned: [
-            "WebSocket connections need heartbeat mechanisms and fallback polling to gracefully handle mobile network reconnects",
-            "Zod validation on both frontend forms and backend controllers prevents silent data corruption across complex relational schemas",
-            "AWS S3 presigned URLs simplify direct client-to-cloud uploads while keeping storage keys secure"
+            "Connection requests need their own record with a clear state, separate from the finished connection",
+            "Saving notifications in the database means nothing is lost when a user is offline"
         ]
     },
     {
         id: 23,
         slug: "spotify-clone",
+        language: "typescript",
+        year: 2026,
+        short: "music streaming clone",
         featured: true,
         title: "Spotify Clone",
-        description: "Full-featured audio streaming and social music platform built with React, Node.js, Express, MongoDB, Socket.io, Cloudinary CDN, and Redux. Includes custom audio playback controls, queue management, live multi-user listening activity tracking, built-in real-time chat, and an admin analytics dashboard.",
-        techStack: ["React", "Node.js", "Express", "MongoDB", "Mongoose", "Socket.io", "Cloudinary", "Redux", "JWT", "Tailwind CSS"],
+        description: "Music streaming app built with React, TypeScript, Node.js, Express, MongoDB, Socket.io and Cloudinary. It has its own playback controls and queue, live listening activity, real-time chat and an admin dashboard.",
+        techStack: ["TypeScript", "React", "Zustand", "Node.js", "Express", "MongoDB", "Mongoose", "Socket.io", "Clerk", "Cloudinary", "Tailwind CSS"],
         categories: ["Full Stack"],
         github: "https://github.com/ggauravky/Spotify-clone",
         demo: "https://spotify-clone-2wyv.onrender.com/",
@@ -762,40 +813,27 @@ export const projectsData = [
             "/images/projects/spotify2.png",
             "/images/projects/spotify3.png"
         ],
-        problem: "Standard web audio players lack synchronization between multi-user social features and low-latency playback controls. Building a music streaming service requires smooth track transitions, custom audio buffering, real-time friend activity feeds ('listening now'), and high-speed audio delivery without UI lag.",
-        solution: "Architected a full-stack Spotify Clone with custom-built HTML5 audio playback engines. Users can play, pause, seek, loop, adjust volume, and auto-play queued tracks. Features real-time multi-user chat, live friend listening activity streams via WebSockets, Cloudinary audio/image CDN delivery, and an admin dashboard tracking total songs and user interactions.",
-        architecture: "React Client with Redux Audio State ↔ Express API with JWT Auth & Socket.io ↔ MongoDB Atlas. High-bitrate audio tracks and cover art hosted on Cloudinary CDN for instant streaming.",
-        diagrams: {
-            system: `graph TD
-    Client[React SPA + Redux Audio Engine] -->|Stream Requests| CDN[Cloudinary Audio & Image CDN]
-    Client -->|REST API| API[Express API Gateway]
-    Client -->|Live Activity & Chat| Socket[Socket.io WebSocket Server]
-    API -->|Data Modeling| DB[(MongoDB Atlas)]
-    Socket -->|Broadcast Stream| Friends[Connected Friends Activity Feed]`,
-            flow: `sequenceDiagram
-    autonumber
-    User->>React Audio Engine: Select Song & Play
-    React Audio Engine->>Cloudinary CDN: Stream Audio Track & Album Art
-    React Audio Engine->>Socket.io: Broadcast "User is listening to [Track Name]"
-    Socket.io-->>Connected Friends: Update Real-time Friend Activity Bar
-    React Audio Engine->>MongoDB: Log Track Play Interaction Count`
-        },
+        problem: "A music app has to keep the player, the queue, other people's listening activity and chat in step without interrupting playback.",
+        solution: "Users browse albums and songs, play, pause, seek, change the volume and move through a queue that advances by itself. Signed-in users see who is online and what they are playing, and can message each other in real time. An admin adds and removes songs and albums and sees the catalog totals.",
+        architecture: "React client with Zustand stores ↔ Express API with Clerk sign-in, plus Socket.io ↔ MongoDB. Audio files and cover art are stored on Cloudinary.",
         keyDecisions: [
-            "Custom Audio Playback Engine: Handcrafted playback controls (play/pause, seek slider, volume control, track skip, shuffle, loop) without external player libraries",
-            "Smart Track Queue System: Sequential queue execution that automatically advances tracks until queue depletion",
-            "Real-Time Friend Activity & Chat: Live WebSockets broadcasting current playing tracks and enabling instant messaging between listeners",
-            "Admin Analytics Dashboard: Metrics monitoring total songs, play counts, active users, and system interaction data",
-            "Cloudinary Media CDN: Distributed audio and image hosting ensuring fast buffer-free playback across devices"
+            "Own playback controls: Play, pause, seek, volume, next and previous work on the browser's audio element, without a player library",
+            "Song queue: When a song ends, the next one starts, until the queue is finished",
+            "Live activity and chat: Socket.io shares who is online and what they are playing, and delivers messages",
+            "Admin dashboard: Shows total songs, albums, artists and users, and manages the catalog",
+            "Clerk for sign-in: Accounts and sessions are handled by Clerk, and the API checks each protected request"
         ],
         lessonsLearned: [
-            "Custom HTML5 Audio API state management requires strict sync between DOM audio elements and Redux store playback time",
-            "Cloudinary audio streaming requires proper MIME header configuration to allow fast byte-range seeking",
-            "WebSocket payload optimization is critical when broadcasting real-time playback timestamps across active connections"
+            "The audio element and the player store have to agree on what is playing, so one component keeps them in step",
+            "Sending an activity update only when the song or play state changes keeps socket traffic small"
         ]
     },
     {
         id: 24,
         slug: "kanoon-mate",
+        year: 2026,
+        short: "plain-language legal help",
+        language: "javascript",
         isCollaborative: true,
         team: [
             {
@@ -866,6 +904,9 @@ export const projectsData = [
     {
         id: 25,
         slug: "smart-lms",
+        year: 2026,
+        short: "online course platform",
+        language: "javascript",
         isCollaborative: true,
         team: [
             {
@@ -891,56 +932,41 @@ export const projectsData = [
         ],
         featured: true,
         title: "Smart LMS (SaaS Platform)",
-        description: "Full-stack SaaS Learning Management System built with React, Redux Toolkit, Tailwind CSS, Node.js, Express, MongoDB, Google OAuth 2.0, Razorpay payment gateway, and Gemini AI-powered smart search.",
-        techStack: ["React", "Tailwind CSS", "Redux Toolkit", "Node.js", "Express", "MongoDB", "Mongoose", "Google OAuth 2.0", "Razorpay", "Google Gemini API"],
-        categories: ["Full Stack", "AI/ML"],
+        description: "Course platform built by a team of four with React, Redux Toolkit, Tailwind CSS, Node.js, Express and MongoDB. Educators create courses and upload lectures; students sign up by email or Google, browse the catalog and filter it by category.",
+        techStack: ["React", "Tailwind CSS", "Redux Toolkit", "Node.js", "Express", "MongoDB", "Mongoose", "JWT", "Firebase", "Cloudinary", "Nodemailer"],
+        categories: ["Full Stack"],
         github: "https://github.com/ggauravky/smart-lms-mern",
         demo: "#",
         image: "/images/projects/smart-lms.png",
         screenshots: [
             "/images/projects/smart-lms.png"
         ],
-        problem: "Traditional online course management systems suffer from rigid search, complex checkout flows, fragmented student/instructor management, and lack of AI-assisted course exploration.",
-        solution: "Engineered Smart LMS, a production-level SaaS e-learning platform. Instructors can publish and manage courses while students browse with Gemini AI-powered smart search, authenticate securely via Google OAuth 2.0, purchase enrollments through Razorpay payment gateway, and manage learning progress on personalized dashboards.",
-        architecture: "React Client with Redux Toolkit ↔ Express REST API Gateway ↔ MongoDB Atlas via Mongoose ORM. Integrated Razorpay Webhooks for secure payment processing, Google OAuth 2.0 for single sign-on, and Gemini AI for intelligent course semantic search.",
-        diagrams: {
-            system: `graph TD
-    Client[React + Redux Toolkit SPA] -->|Auth & Routing| OAuth[Google OAuth 2.0]
-    Client -->|Course Search| Gemini[Gemini AI Smart Search]
-    Client -->|Checkout Flow| Razorpay[Razorpay Payment Gateway]
-    Client -->|REST API Requests| Gateway[Express API Gateway]
-    Gateway -->|ORM Data Sync| DB[(MongoDB Atlas)]
-    Razorpay -->|Payment Webhooks| Gateway`,
-            flow: `sequenceDiagram
-    autonumber
-    Student->>React Client: Select Course & Click Enroll
-    React Client->>Razorpay: Initialize Checkout Session
-    Razorpay-->>Student: Present Secure Payment Modal
-    Student->>Razorpay: Complete Payment
-    Razorpay->>Express API: Dispatch Payment Webhook Signature
-    Express API->>MongoDB: Grant Student Course Access & Update Instructor Revenue
-    Express API-->>React Client: Redirect to Student Learning Dashboard`
-        },
+        problem: "Educators need one place to write a course, add its lectures and decide when it goes public, while students need a simple catalog to browse.",
+        solution: "Smart LMS has two roles. Educators create, edit, publish and remove courses, and add video lectures that can be marked as free previews. Students browse the published courses, filter them by category and open a course page. Both can sign up with email or Google, reset a password with an emailed code, and edit their profile.",
+        architecture: "React client with Redux Toolkit ↔ Express REST API ↔ MongoDB through Mongoose. Firebase handles the Google sign-in window, the API issues a JWT in an HttpOnly cookie, Cloudinary stores uploads, and Nodemailer sends password reset codes.",
         keyDecisions: [
-            "Gemini AI Smart Search: Semantic course search allowing students to find courses based on concept descriptions rather than exact titles",
-            "Google OAuth 2.0 Authentication: Seamless single sign-on onboarding for students and instructors",
-            "Razorpay Payment Gateway: Secure checkout workflow with webhook verification for automated course enrollment",
-            "Redux Toolkit State Management: Centralized store managing course catalog, cart, user session, and dashboard metrics",
-            "Dual Student & Instructor Dashboards: Dedicated analytics, course authoring tools, and enrollment tracking panels"
+            "Two roles: Every account is a student or an educator, and course tools sit in the educator pages",
+            "Drafts before publishing: A course stays out of the public catalog until its educator publishes it",
+            "Google sign-in through Firebase: The browser signs in with Firebase, then the API creates its own session",
+            "Session in an HttpOnly cookie: Page scripts cannot read the JWT",
+            "Redux Toolkit slices: Separate slices hold the user, courses and lectures"
         ],
         lessonsLearned: [
-            "Razorpay webhook signature verification is mandatory to prevent unauthorized course access via spoofed client calls",
-            "Redux Toolkit query caching prevents duplicate REST API requests when switching between instructor and student views",
-            "AI-assisted search indexing drastically improves course discoverability compared to standard SQL/MongoDB regex search"
+            "Google sign-in and email sign-up have to end in the same kind of session, so the rest of the app needs only one check",
+            "Keeping courses, lectures and the user in separate slices keeps each page's data easy to follow"
         ]
     },
     {
         id: 26,
         slug: "insightaudio",
+        year: 2026,
+        short: "meeting and video summaries",
+        language: "python",
+        accent: "#5eead4",
         featured: true,
         title: "InsightAudio",
-        description: "Autonomous AI Meeting Assistant & Video Intelligence Platform. Converts YouTube links and local media recordings into structured executive summaries, actionable task trackers, and conversational RAG memory - 100% self-hosted, private, and cost-free.",
-        techStack: ["Python", "Streamlit", "OpenAI Whisper", "Sarvam AI API", "LangChain", "Mistral AI", "ChromaDB", "Sentence-Transformers", "yt-dlp", "FFmpeg", "PyTorch", "ReportLab"],
+        description: "AI meeting assistant in Python. It turns a YouTube link or a local recording into a transcript, a summary, action items and decisions, then answers questions about it.",
+        techStack: ["Python", "Streamlit", "OpenAI Whisper", "Sarvam AI API", "LangChain", "Google Gemini API", "ChromaDB", "Sentence-Transformers", "yt-dlp", "FFmpeg", "PyTorch"],
         categories: ["AI/ML", "Python"],
         github: "https://github.com/ggauravky/InsightAudio",
         demo: "https://insightaudio.streamlit.app/",
@@ -951,65 +977,20 @@ export const projectsData = [
             "/images/projects/insight3.png",
             "/images/projects/insight4.png"
         ],
-        problem: "Modern knowledge workers and engineering teams spend hundreds of hours in virtual meetings, lectures, and video presentations. Existing commercial transcription tools charge steep monthly subscriptions ($20–$50/seat/month), enforce strict recording caps, compromise data privacy by sending proprietary meetings to third-party clouds, and struggle heavily with regional dialects such as Hindi and Hinglish.",
-        solution: "InsightAudio is a free, open-source, production-ready AI Meeting Assistant engineered entirely in Python. It provides an end-to-end pipeline that ingests any YouTube video or local media file (audio/video), performs high-fidelity speech-to-text with bilingual routing (Whisper for English & Sarvam AI for Hindi/Hinglish), synthesizes comprehensive structured intelligence using LangChain & Mistral/Gemini, indexes embeddings in ChromaDB, and delivers an interactive Streamlit dashboard with a citation-backed conversational RAG chat engine and one-click executive PDF export.",
-        architecture: "Streamlit UI ↔ Media Ingestion & Chunking Engine (yt-dlp / FFmpeg / pydub) ↔ Dual STT Router (OpenAI Whisper on GPU/CPU & Sarvam AI API) ↔ LangChain LCEL LLM Orchestrator (Mistral AI & Google Gemini) ↔ ChromaDB Local Vector Store (all-MiniLM-L6-v2 Embeddings) ↔ ReportLab PDF & Markdown Exporter.",
-        diagrams: {
-            system: `graph TD
-    User[User / Engineering Team] -->|YouTube URL or Local Media| UI[Streamlit Interactive Dashboard]
-    UI -->|Media Download & Extraction| Ingest[yt-dlp & FFmpeg Audio Processor]
-    Ingest -->|16kHz Mono Normalization & Chunking| Audio[pydub Audio Chunker]
-    Audio -->|English / Global Speech| Whisper[Local OpenAI Whisper Engine]
-    Audio -->|Hindi / Indic / Hinglish Speech| Sarvam[Sarvam AI Indic STT API]
-    Whisper -->|Combined Transcript| LCEL[LangChain LCEL Orchestration]
-    Sarvam -->|Combined Transcript| LCEL
-    LCEL -->|Structured Extraction| LLM[Mistral AI & Gemini Intelligence]
-    LLM -->|Executive Summaries, Actions & Decisions| UI
-    LCEL -->|Transcript Chunk Embeddings| Embed[Sentence-Transformers all-MiniLM-L6-v2]
-    Embed -->|Vector Embeddings| VDB[(ChromaDB Vector Store)]
-    UI -->|Conversational RAG Queries| RAG[RAG Retrieval Engine]
-    VDB -->|Context Citations & Evidence| RAG
-    RAG -->|Grounded Answers| UI
-    LLM -->|Formatted Executive Reports| PDF[ReportLab PDF & Markdown Exporter]
-    PDF -->|Downloadable Summaries| User`,
-            flow: `sequenceDiagram
-    autonumber
-    actor User as User
-    participant Streamlit as Streamlit Dashboard
-    participant Processor as Audio Processor (yt-dlp/FFmpeg)
-    participant STT as Dual STT Engine (Whisper/Sarvam)
-    participant LLM as LangChain & Mistral/Gemini
-    participant Chroma as ChromaDB Vector Store
-    participant Export as ReportLab Exporter
-
-    User->>Streamlit: Submit YouTube URL or Upload Local Media
-    Streamlit->>Processor: Normalize Audio to 16kHz Mono & Chunk
-    Processor->>STT: Dispatch Chunks (Whisper Local / Sarvam Indic)
-    STT-->>Streamlit: Unified Accurate Transcript
-    Streamlit->>LLM: Run LCEL Summary & Action Extraction Chains
-    LLM-->>Streamlit: Executive Summary, Decisions & Action Trackers
-    Streamlit->>Chroma: Generate Embeddings & Index Vectors (all-MiniLM-L6-v2)
-    User->>Streamlit: Ask Contextual Meeting Question (RAG)
-    Streamlit->>Chroma: Perform Similarity Search for Top-K Chunks
-    Chroma-->>Streamlit: Citation-Backed Context Evidence
-    Streamlit->>LLM: Generate Evidence-Grounded Answer
-    LLM-->>User: Display Hallucination-Free Response
-    User->>Streamlit: Click Export PDF Summary
-    Streamlit->>Export: Compile Styled Executive Report
-    Export-->>User: Deliver Formatted PDF & Markdown File`
-        },
+        problem: "Taking notes from long meetings, lectures and videos is slow, and recordings that mix Hindi and English are harder to transcribe.",
+        solution: "InsightAudio takes a YouTube link or an audio or video file and transcribes it with Whisper for English or Sarvam AI for Hindi and Hinglish. Gemini, called through LangChain, writes the summary and lists action items, decisions and open questions. The transcript is indexed in ChromaDB, so a chat can answer from it, and the results download as a Markdown report or a plain transcript.",
+        architecture: "Streamlit app ↔ audio preparation (yt-dlp, FFmpeg, pydub) ↔ speech to text (Whisper or Sarvam AI) ↔ LangChain with Google Gemini ↔ ChromaDB with all-MiniLM-L6-v2 embeddings ↔ Markdown and text downloads.",
         keyDecisions: [
-            "Dual-Engine Speech Routing: Uses local OpenAI Whisper for zero-cost, private English/global transcription, combined with Sarvam AI API for accurate Hindi and code-mixed Hinglish dialect transcription",
-            "16kHz Mono Preprocessing: Automatically downmixes multi-channel media and chunks audio into 10-minute blocks via FFmpeg and pydub to prevent GPU/RAM memory overflows",
-            "Local Vector Store with ChromaDB: Embedded ChromaDB paired with HuggingFace all-MiniLM-L6-v2 embeddings keeps the entire RAG pipeline local, low-latency, and zero-egress",
-            "LangChain Expression Language (LCEL) Chains: Modular, production-ready prompt templates enforcing structured JSON outputs for action items, deadlines, and decision logs",
-            "Executive PDF Generation: Formatted multi-page PDF reporting with ReportLab, including priority badges, assignee checklists, and timestamped transcripts for leadership distribution"
+            "Two speech engines: Whisper runs locally for English, and the Sarvam AI API handles Hindi and Hinglish",
+            "Audio prepared first: Every recording becomes 16kHz mono and is split into 10-minute parts to limit memory use",
+            "Local vector search: ChromaDB and all-MiniLM-L6-v2 embeddings run on the same machine as the app",
+            "LangChain chains: Separate prompts write the summary, action items, decisions and questions",
+            "Answers from the transcript only: The chat is told to say so when the transcript does not contain the answer"
         ],
         lessonsLearned: [
-            "Audio chunking at natural silence boundaries significantly reduces transcription word-boundary clipping compared to rigid fixed-interval slicing",
-            "Dual STT routing solves regional accent and Hinglish code-switching inaccuracies that standalone global models frequently misinterpret",
-            "Strict transcript context windowing and citation grounding in RAG queries completely eliminates LLM hallucinations during executive Q&A",
-            "Streaming audio extraction directly with yt-dlp cuts bandwidth usage by over 80% compared to downloading full high-definition video files"
+            "One speech model does not suit every language, so the user picks the engine before processing",
+            "Long transcripts have to be split and summarised in parts before a final summary is written",
+            "Speech to text and search can run locally, but the summary and chat still need the Gemini API"
         ]
     }
 ]

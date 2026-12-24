@@ -9,8 +9,8 @@
 - Professional Title: AI/ML and Full Stack Developer
 - Experience: Full-stack Developer Intern at Ashoksoft Technologies (August 2026 to November 2026, remote, completed)
 - Availability: Open to internships, roles and freelance work
-- Degree / Institution: BCA Student at BBD University (BBDU), Lucknow, Uttar Pradesh, India (in progress, expected March 2027)
-- Credential: Minor in Artificial Intelligence - IIT Mandi × NSDC × Masai School (completed March 2025)
+- Degree / Institution: BCA Student at BBD University (BBDU), Lucknow, Uttar Pradesh, India (in progress, expected September 2027)
+- Minor: Minor in Artificial Intelligence - IIT Mandi × NSDC × Masai School (in progress since March 2025, expected September 2027)
 - Portfolio Website: https://ggauravky.vercel.app
 - GitHub: https://github.com/ggauravky
 - LinkedIn: https://www.linkedin.com/in/gauravky/
@@ -79,54 +79,62 @@
 
 ### 6. AIReel Studio
 - URL: https://ggauravky.vercel.app/projects/aireel-studio
-- GitHub: https://github.com/ggauravky/My-all-Python-Projects-
-- Description: AI-powered video editing platform for content creators. Features automatic caption generation, smart video edits, and optimization for social media using advanced AI algorithms.
-- Tech Stack: Python, Flask, ffmpeg, ElevenLabs API, AI/ML
+- GitHub: https://github.com/ggauravky/Python-Projects/tree/main/001%20AI%20Reel-Studio
+- Description: Turns uploaded images and a short text into a vertical video with a spoken voiceover. Built with Flask, ElevenLabs for the speech and ffmpeg for the video.
+- Tech Stack: Python, Flask, ffmpeg, ElevenLabs API
 
 ### 7. Glass-Morphism Calculator
 - URL: https://ggauravky.vercel.app/projects/glass-morphism-calculator
+- GitHub: https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/002%20calculator
 - Demo: https://gkycalculator.netlify.app/
 - Description: A beautiful, responsive calculator with glass-morphism design and full functionality. Features backdrop blur effects, smooth animations, keyboard support, and complete mathematical operations. Built with vanilla HTML, CSS, and JavaScript, showcasing advanced CSS techniques.
 - Tech Stack: HTML5, CSS3, JavaScript, Responsive Design
 
 ### 8. Custom CAPTCHA Generator
 - URL: https://ggauravky.vercel.app/projects/custom-captcha-generator
+- GitHub: https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/003%20captcha-generator
 - Demo: https://gcapcha.netlify.app/
 - Description: A secure and interactive CAPTCHA generator with random character generation and real-time verification. Creates secure 6-character verification codes with textured background overlay, reload functionality, and instant verification feedback.
 - Tech Stack: HTML5, CSS3, JavaScript, FontAwesome
 
 ### 9. TaskMaster Pro - Advanced Todo App
 - URL: https://ggauravky.vercel.app/projects/taskmaster-pro
+- GitHub: https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/009%20Todo%20List%20-%20Advanced
 - Demo: https://gtodolista.netlify.app/
 - Description: A comprehensive, modern todo list application with dark mode, focus timer, and AI-inspired features. Features natural language input processing, drag-and-drop task management, focus timer (Pomodoro technique), advanced filtering, search, and comprehensive statistics tracking.
 - Tech Stack: HTML5, CSS3, JavaScript, Local Storage, Responsive Design
 
 ### 10. Flappy Bird Game
 - URL: https://ggauravky.vercel.app/projects/flappy-bird-game
+- GitHub: https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/005%20flappy-bird
 - Demo: https://flappy-bird-game-gaurav.netlify.app/
 - Description: A fun browser-based Flappy Bird clone built using HTML, CSS, and JavaScript. Features smooth gameplay, gravity mechanics, collision detection, score tracking, and a restart option.
 - Tech Stack: HTML5, CSS3, JavaScript, Canvas API
 
 ### 11. PDF to Audio Book
 - URL: https://ggauravky.vercel.app/projects/pdf-to-audio-book
+- GitHub: https://github.com/ggauravky/Python-Projects/tree/main/002%20PDF_to_Audio_Book_using_Python
 - Description: A Python tool that converts PDF documents into audiobooks using text-to-speech. Extracts text from PDF files and converts it into natural-sounding speech, making reading more accessible and convenient.
 - Tech Stack: Python, PyPDF2, pyttsx3, gTTS
 
 ### 12. ShopEase
 - URL: https://ggauravky.vercel.app/projects/shopease
+- GitHub: https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/004%20ecommerce-website-master
 - Demo: https://gshoppingweb.netlify.app/
 - Description: A responsive e-commerce shopping website with product browsing, cart management, and modern UI/UX design. Features a clean homepage with product categories, promotional banner, newsletter subscription popup, and intuitive cart management.
 - Tech Stack: HTML5, CSS3, JavaScript, Responsive Design
 
 ### 13. DishDash
 - URL: https://ggauravky.vercel.app/projects/dishdash
+- GitHub: https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/006%20food%20delivery%20website
 - Demo: https://gfooddelievery.netlify.app/
 - Description: A responsive and animated food delivery website with seamless UI/UX and interactivity. Features an interactive meal catalog, add-to-cart functionality, animated navigation, and a secure login/registration system.
 - Tech Stack: HTML5, CSS3, JavaScript, Responsive Design
 
 ### 14. Python Grocery Store Application
 - URL: https://ggauravky.vercel.app/projects/python-grocery-store
-- Description: A full-stack grocery store management system built using Python, Flask, and MySQL with frontend integration. Follows a three-tier architecture with database, business logic, and presentation layers.
+- GitHub: https://github.com/ggauravky/Python-Projects/tree/main/004%20Grocery%20Store%20Application
+- Description: A grocery store app for managing products and taking orders, built with Python, Flask and MySQL. Its pages, server and database are kept apart.
 - Tech Stack: Python, Flask, MySQL, HTML5, CSS3, JavaScript
 
 ### 15. BuildMyTeam
@@ -177,15 +185,15 @@
 - URL: https://ggauravky.vercel.app/projects/mern-linkedin-clone
 - GitHub: https://github.com/ggauravky/MERN-LinkedIn-Clone
 - Demo: https://mern-linkedin-clone-cnbw.onrender.com/
-- Description: Comprehensive professional networking platform built with the MERN stack. Features secure JWT authentication, user profile setup, connection requests, rich feed posts with image attachments, real-time Socket.io notifications, Mailtrap email delivery, Zod schema validation, AWS S3 image storage, and analytics tracking.
-- Tech Stack: React, Node.js, Express, MongoDB, Mongoose, JWT, Socket.io, Redux, Mailtrap, AWS S3, Zod, Tailwind CSS
+- Description: Professional networking app built with the MERN stack. It has JWT sign-in, editable profiles, connection requests, a feed with image posts, likes and comments, in-app notifications and email alerts.
+- Tech Stack: React, React Query, Node.js, Express, MongoDB, Mongoose, JWT, Cloudinary, Nodemailer, Tailwind CSS
 
 ### 23. Spotify Clone
 - URL: https://ggauravky.vercel.app/projects/spotify-clone
 - GitHub: https://github.com/ggauravky/Spotify-clone
 - Demo: https://spotify-clone-2wyv.onrender.com/
-- Description: Full-featured audio streaming and social music platform built with React, Node.js, Express, MongoDB, Socket.io, Cloudinary CDN, and Redux. Includes custom audio playback controls, queue management, live multi-user listening activity tracking, built-in real-time chat, and an admin analytics dashboard.
-- Tech Stack: React, Node.js, Express, MongoDB, Mongoose, Socket.io, Cloudinary, Redux, JWT, Tailwind CSS
+- Description: Music streaming app built with React, TypeScript, Node.js, Express, MongoDB, Socket.io and Cloudinary. It has its own playback controls and queue, live listening activity, real-time chat and an admin dashboard.
+- Tech Stack: TypeScript, React, Zustand, Node.js, Express, MongoDB, Mongoose, Socket.io, Clerk, Cloudinary, Tailwind CSS
 
 ### 24. Kanoon-Mate AI Legal Assistance Platform
 - URL: https://ggauravky.vercel.app/projects/kanoon-mate
@@ -197,14 +205,14 @@
 ### 25. Smart LMS (SaaS Platform)
 - URL: https://ggauravky.vercel.app/projects/smart-lms
 - GitHub: https://github.com/ggauravky/smart-lms-mern
-- Description: Full-stack SaaS Learning Management System built with React, Redux Toolkit, Tailwind CSS, Node.js, Express, MongoDB, Google OAuth 2.0, Razorpay payment gateway, and Gemini AI-powered smart search.
-- Tech Stack: React, Tailwind CSS, Redux Toolkit, Node.js, Express, MongoDB, Mongoose, Google OAuth 2.0, Razorpay, Google Gemini API
+- Description: Course platform built by a team of four with React, Redux Toolkit, Tailwind CSS, Node.js, Express and MongoDB. Educators create courses and upload lectures; students sign up by email or Google, browse the catalog and filter it by category.
+- Tech Stack: React, Tailwind CSS, Redux Toolkit, Node.js, Express, MongoDB, Mongoose, JWT, Firebase, Cloudinary, Nodemailer
 
 ### 26. InsightAudio
 - URL: https://ggauravky.vercel.app/projects/insightaudio
 - GitHub: https://github.com/ggauravky/InsightAudio
-- Description: Autonomous AI Meeting Assistant & Video Intelligence Platform. Converts YouTube links and local media recordings into structured executive summaries, actionable task trackers, and conversational RAG memory - 100% self-hosted, private, and cost-free.
-- Tech Stack: Python, Streamlit, OpenAI Whisper, Sarvam AI API, LangChain, Mistral AI, ChromaDB, Sentence-Transformers, yt-dlp, FFmpeg, PyTorch, ReportLab
+- Description: AI meeting assistant in Python. It turns a YouTube link or a local recording into a transcript, a summary, action items and decisions, then answers questions about it.
+- Tech Stack: Python, Streamlit, OpenAI Whisper, Sarvam AI API, LangChain, Google Gemini API, ChromaDB, Sentence-Transformers, yt-dlp, FFmpeg, PyTorch
 
 ## Blog Articles
 
@@ -230,8 +238,7 @@
 - Services: https://ggauravky.vercel.app/services
 - Blog: https://ggauravky.vercel.app/blog
 - Updates: https://ggauravky.vercel.app/updates
-- Contact: https://ggauravky.vercel.app/contact
-- Recruiter view: https://ggauravky.vercel.app/recruiter
+- Contact: gaurav.ky.work@gmail.com
 - Support Jar: https://ggauravky.vercel.app/support
 - Privacy Policy: https://ggauravky.vercel.app/privacy
 - Terms of Service: https://ggauravky.vercel.app/terms

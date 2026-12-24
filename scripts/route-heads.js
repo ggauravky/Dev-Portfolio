@@ -16,6 +16,7 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import { projectDiagrams } from '../src/data/projectDiagrams.ts'
 import {
     AUTHOR_BIO,
     DEFAULT_OG,
@@ -31,9 +32,10 @@ import {
     staticSeo,
 } from '../src/lib/seo.js'
 import { allRouteSeo } from '../src/lib/seoRoutes.js'
+import { runModule } from './build-server.js'
 import { STATIC_SHELL_MARK, routeShellMarkup } from './route-shells.js'
 import { variantWidths } from '../src/lib/imageVariants.js'
-import { FRONTIS_SIZES, FRONTIS_WIDTHS, RANKED_PROJECTS, hasRealImage, hasUrl, projectSummary } from '../src/lib/projects.js'
+import { FIGURE_SIZES, RANKED_PROJECTS, hasRealImage, hasUrl, projectSummary } from '../src/lib/projects.js'
 import { projectsData } from '../src/data/projectsData.js'
 import { getBlogBySlug, getPublishedBlogs } from '../src/data/blogsData.js'
 import { servicesData } from '../src/data/servicesData.js'
@@ -58,26 +60,25 @@ const meta = (attr, key, content) => (content == null || content === ''
 // Same origin as the dns-prefetch in index.html; keep the route list in step
 // with BackendWarmup in src/App.jsx.
 const API_ORIGIN = 'https://dev-portfolio-ojfs.onrender.com'
-const BACKEND_ROUTE = /^\/(contact|booknow|support|payment-success|my-activity|my-supports|blog(\/[^/]+)?)\/?$/ // blog posts load support-status
+const BACKEND_ROUTE = /^\/(contact|booknow|support|payment-success|my-activity|blog(\/[^/]+)?)\/?$/ // blog posts load support-status
 
 let PUBLIC_DIR = path.resolve('public') // set from Vite's publicDir in configResolved
 
-// LCP: a project page's frontispiece (ProjectDetail's arch image, the mobile
-// LCP element) is rendered by React, so the browser only finds it after the JS
-// runs. Preload the exact AVIF candidates LazyImage will pick (FRONTIS_WIDTHS
-// and FRONTIS_SIZES from src/lib/projects.js); the route shell paints it.
+// LCP: a project page's main screenshot is rendered by React, so the browser
+// would only find it after the JS runs. Preload the AVIF candidates LazyImage
+// will pick; the route shell paints it. A page with a diagram has no such image.
 
-function frontisPreload(routePath) {
+function coverPreload(routePath) {
     const slug = routePath.match(/^\/projects\/([^/]+)$/)?.[1]
     const project = slug && projectsData.find((p) => p.slug === slug)
-    if (!project || !hasRealImage(project.image)) return ''
+    if (!project || projectDiagrams[slug] || !hasRealImage(project.image)) return ''
     const base = project.image.match(/^(\/.*)\.(png|jpe?g)$/i)?.[1]
     if (!base) return ''
-    const widths = variantWidths(project.image, FRONTIS_WIDTHS)
+    const widths = variantWidths(project.image)
     const files = widths.map((w) => `${base}-${w}.avif`)
     if (!files.length || !files.every((f) => fs.existsSync(path.join(PUBLIC_DIR, f)))) return ''
     const srcset = files.map((f, i) => `${f} ${widths[i]}w`).join(', ')
-    return `    <link rel="preload" as="image" type="image/avif" imagesrcset="${esc(srcset)}" imagesizes="${FRONTIS_SIZES}" fetchpriority="high" />
+    return `    <link rel="preload" as="image" type="image/avif" imagesrcset="${esc(srcset)}" imagesizes="${FIGURE_SIZES}" fetchpriority="high" />
 `
 }
 
@@ -97,7 +98,7 @@ export function renderHead(seo) {
         + meta('name', 'description', seo.description)
         + meta('name', 'robots', robotsContent(seo.noindex))
         + `    <link rel="canonical" href="${esc(url)}" />\n`
-        + frontisPreload(seo.path)
+        + coverPreload(seo.path)
         // Only routes that call the Render API on load get a preconnect (D-126);
         // elsewhere it would be an unused connection. Two pools: credentialed
         // (/api/auth/me) and anonymous CORS (/health, forms).
@@ -140,7 +141,7 @@ export function renderHead(seo) {
 // list and the home <noscript> in index.html). Labels are each page's name.
 const NAV = [
     ['/', 'Home'], ['/projects', 'Projects'], ['/about', 'About'], ['/skills', 'Skills'],
-    ['/journey', 'Journey'], ['/blog', 'Engineering Notes'], ['/contact', 'Contact'], ['/services', 'Services'],
+    ['/journey', 'Journey'], ['/blog', 'Engineering Notes'], ['/services', 'Services'],
 ]
 
 // The footer's secondary links (src/components/Footer.jsx) plus /support. All
@@ -212,7 +213,7 @@ function articleText(blog) {
  * It lives in <noscript>, so it adds no script (CSP hashes are unaffected) and
  * is never shown when JS runs.
  */
-function routeContent(seo) {
+function routeContent(seo, textShown) {
     const p = seo.path
     if (p === '/projects') {
         return section('All projects', RANKED_PROJECTS.map((project) => `${link(`/projects/${project.slug}`, project.title)}: ${esc(projectSummary(project))}`))
@@ -251,7 +252,8 @@ function routeContent(seo) {
         if (!blog) return ''
         const byline = `<p>By ${esc(NAME)}${blog.publishedDate ? `, ${esc(blog.publishedDate)}` : ''}.</p>`
         return byline
-            + `<article>${articleText(blog)}</article>`
+            // Already on the page when the shell holds the article.
+            + (textShown ? '' : `<article>${articleText(blog)}</article>`)
             + `<h2>About the author</h2><p>${link('/about', NAME)}, ${esc(AUTHOR_BIO)}</p>`
             + section('More Engineering Notes', getPublishedBlogs()
                 .filter((b) => b.slug !== blog.slug)
@@ -284,14 +286,14 @@ function routeContent(seo) {
 }
 
 /** Fallback for clients without JS: the route's heading, summary, own content and the main links. */
-function renderNoscript(seo, shellHasHeading = false) {
+function renderNoscript(seo, shellHasHeading = false, textShown = false) {
     const heading = seo.crumbs?.length ? seo.crumbs[seo.crumbs.length - 1].name : seo.title
     // A baked route shell (D-182) already shows the page's h1 without JS.
     const tag = shellHasHeading ? 'p' : 'h1'
     return '<noscript>'
         + `<${tag}>${esc(heading)}</${tag}>`
         + `<p>${esc(seo.description)}</p>`
-        + (seo.noindex ? '' : routeContent(seo))
+        + (seo.noindex ? '' : routeContent(seo, textShown))
         + `<ul>${NAV.map(([href, label]) => `<li><a href="${absoluteUrl(href)}">${label}</a></li>`).join('')}</ul>`
         + `<ul>${SECONDARY_NAV.map(([href, label]) => `<li><a href="${absoluteUrl(href)}">${label}</a></li>`).join('')}</ul>`
         + '</noscript>'
@@ -311,10 +313,17 @@ function removeDiv(html, open) {
     throw new Error(`route-heads: unbalanced ${open}`)
 }
 
-function routeDocument(baseHtml, seo, route) {
+const HEADER_END = '</header></article>'
+
+/** `article`: the text of a post, added under its header (postShell.tsx, D-224). */
+function routeDocument(baseHtml, seo, route, article) {
     const head = baseHtml.replace(new RegExp(`${START}[\\s\\S]*?${END}`), renderHead(seo))
-    const shell = routeShellMarkup(route)
-    const body = head.replace(/<noscript>[\s\S]*?<\/noscript>/, () => renderNoscript(seo, /<h1[\s>]/.test(shell)))
+    let shell = routeShellMarkup(route)
+    if (article) {
+        if (!shell.includes(HEADER_END)) throw new Error(`route-heads: no post header for ${route}`)
+        shell = shell.replace(HEADER_END, () => `</header><div>${article}</div></article>`)
+    }
+    const body = head.replace(/<noscript>[\s\S]*?<\/noscript>/, () => renderNoscript(seo, /<h1[\s>]/.test(shell), Boolean(article)))
         // Inside #root, as the dev script puts it, so React's mount replaces it.
         .replace(STATIC_SHELL_MARK, '')
         .replace('<div id="root">', () => `<div id="root">${shell}`)
@@ -338,18 +347,19 @@ export default function routeHeads() {
                 return html.replace(MARKER, renderHead(staticSeo('/')))
             },
         },
-        closeBundle() {
+        async closeBundle() {
             const indexPath = path.join(outDir, 'index.html')
             if (!fs.existsSync(indexPath)) return
             const base = fs.readFileSync(indexPath, 'utf8')
             if (!base.includes(START)) throw new Error('route-heads: dist/index.html lost its seo markers')
             const routes = allRouteSeo()
+            const articles = await runModule(null, '/src/components/post/postShell.tsx', (module) => module.renderPostBodies())
             let count = 0
             for (const [route, seo] of routes) {
                 if (route === '/') continue
                 const file = path.join(outDir, route, 'index.html')
                 fs.mkdirSync(path.dirname(file), { recursive: true })
-                fs.writeFileSync(file, routeDocument(base, seo, route))
+                fs.writeFileSync(file, routeDocument(base, seo, route, articles[route]))
                 count += 1
             }
             // Home needs no route shell: it has #home-shell (D-182).

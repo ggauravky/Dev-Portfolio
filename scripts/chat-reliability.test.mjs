@@ -476,7 +476,7 @@ test('FAQ decision: direct only for an equivalent question', () => {
     const tiny = prepareIndex({
         chunks: [
             faqChunk('faq:a', 'Where has Gaurav worked?', 'He interned at CodSoft and AshokSoft.'),
-            faqChunk('faq:b', 'Is he available for internships or work?', 'Yes, see the Contact page.'),
+            faqChunk('faq:b', 'Is he available for internships or work?', 'Yes, email him.'),
         ].map((c) => ({ ...c, vec: vec([1, 0, 0]) })),
         faqKeys: [
             { chunkId: 'faq:a', text: 'Where has Gaurav worked?', vec: vec([1, 0, 0]) },

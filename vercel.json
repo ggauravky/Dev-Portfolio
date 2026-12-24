@@ -13,6 +13,43 @@
             "maxDuration": 60
         }
     },
+    "redirects": [
+        {
+            "source": "/contact",
+            "destination": "/about#contact",
+            "permanent": true
+        },
+        {
+            "source": "/recruiter",
+            "destination": "/about",
+            "permanent": true
+        },
+        {
+            "source": "/my-supports",
+            "destination": "/my-activity",
+            "permanent": true
+        },
+        {
+            "source": "/services/frontend-development",
+            "destination": "/frontend-development",
+            "permanent": true
+        },
+        {
+            "source": "/services/backend-development",
+            "destination": "/backend-development",
+            "permanent": true
+        },
+        {
+            "source": "/services/fullstack-development",
+            "destination": "/full-stack-development",
+            "permanent": true
+        },
+        {
+            "source": "/services/ai-data-guidance",
+            "destination": "/ai-data-science-guidance",
+            "permanent": true
+        }
+    ],
     "rewrites": [
         {
             "source": "/backend/(.*)",
@@ -83,10 +120,6 @@
             "destination": "/services/index.html"
         },
         {
-            "source": "/services/:slug",
-            "destination": "/services/:slug/index.html"
-        },
-        {
             "source": "/booknow",
             "destination": "/booknow/index.html"
         },
@@ -123,24 +156,8 @@
             "destination": "/login/index.html"
         },
         {
-            "source": "/contact",
-            "destination": "/contact/index.html"
-        },
-        {
-            "source": "/recruiter",
-            "destination": "/recruiter/index.html"
-        },
-        {
             "source": "/my-activity",
             "destination": "/my-activity/index.html"
-        },
-        {
-            "source": "/my-supports",
-            "destination": "/my-supports/index.html"
-        },
-        {
-            "source": "/admin",
-            "destination": "/admin/index.html"
         },
         {
             "source": "/privacy",
@@ -408,7 +425,7 @@
                 },
                 {
                     "key": "Content-Security-Policy",
-                    "value": "default-src 'self'; script-src 'self' 'sha256-6A+0r/XKrfrP7FS5eF9YGXG0f85qelYM+kq9nDHy7LY=' 'sha256-JuSr49Je8651SJkqHDjVyJWpSrxNsnbpu/QrmMmqOH8=' https://accounts.google.com/gsi/client https://checkout.razorpay.com https://cloud.umami.is/script.js; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://res.cloudinary.com https://*.googleusercontent.com https://*.razorpay.com; font-src 'self'; connect-src 'self' https://dev-portfolio-ojfs.onrender.com https://alfa-leetcode-api.onrender.com https://leetcode.com https://accounts.google.com/gsi/ https://*.razorpay.com; frame-src https://accounts.google.com/gsi/ https://api.razorpay.com https://checkout.razorpay.com; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+                    "value": "default-src 'self'; script-src 'self' 'sha256-6A+0r/XKrfrP7FS5eF9YGXG0f85qelYM+kq9nDHy7LY=' 'sha256-XP1/8TtZH2Apjd5cSxsBmKK+gD0+q2joG3QP26LY12g=' 'sha256-j7mipGDVyVtWxMiIcJlsiPpFEiQBuJqu3gtrcRhj3f8=' https://accounts.google.com/gsi/client https://checkout.razorpay.com https://cloud.umami.is/script.js; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://res.cloudinary.com https://*.googleusercontent.com https://*.razorpay.com; font-src 'self'; connect-src 'self' https://dev-portfolio-ojfs.onrender.com https://alfa-leetcode-api.onrender.com https://leetcode.com https://accounts.google.com/gsi/ https://*.razorpay.com; frame-src https://accounts.google.com/gsi/ https://api.razorpay.com https://checkout.razorpay.com; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
                 },
                 {
                     "key": "X-XSS-Protection",

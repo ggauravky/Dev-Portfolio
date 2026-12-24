@@ -23,14 +23,14 @@
      frontis crop) is kept and multiplied, never replaced. */
   scale: 1.02;
   transition:
-    opacity var(--dur-enter) var(--ease-enter),
-    scale var(--dur-enter) var(--ease-enter);
+    opacity var(--t-enter) var(--ease-enter),
+    scale var(--t-enter) var(--ease-enter);
 }
 
 .lazy-image-loaded {
   opacity: 1;
   scale: 1;
   transition:
-    opacity var(--dur-enter) var(--ease-enter),
-    scale calc(var(--dur-enter) * 1.5) var(--ease-enter);
+    opacity var(--t-enter) var(--ease-enter),
+    scale calc(var(--t-enter) * 1.5) var(--ease-enter);
 }

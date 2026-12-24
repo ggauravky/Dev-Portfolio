@@ -20,7 +20,6 @@ const sharedRateLimit = ({ name, windowMs, limit, subject = byNetwork }) => asyn
 // Per-network limits are loose on purpose: a campus can share one address.
 module.exports = {
   sharedRateLimit,
-  sharedContactLimit: sharedRateLimit({ name: "contact", windowMs: 10 * MINUTE, limit: 20 }),
   sharedNewsletterLimit: sharedRateLimit({ name: "newsletter", windowMs: 60 * MINUTE, limit: 20 }),
   sharedSignInLimit: sharedRateLimit({ name: "sign-in", windowMs: 10 * MINUTE, limit: 100 }),
   sharedPaymentOrderLimit: sharedRateLimit({ name: "payment-order", windowMs: 60 * MINUTE, limit: 30, subject: byUser }),

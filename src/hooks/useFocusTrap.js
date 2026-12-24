@@ -22,7 +22,11 @@ const stack = []
 /**
  * Keeps Tab inside `containerRef` while `active`, closes on Escape, and returns
  * focus to whatever was focused when it opened (or `returnFocusTo`).
- * Used by the mobile drawer, the ⌘K palette and the sign-in dialog.
+ * Used by the search dialog, the assistant and the sign-in dialog.
+ *
+ * @param {{ current: HTMLElement | null }} containerRef
+ * @param {boolean} active
+ * @param {{ onEscape?: () => void, initialFocusRef?: { current: HTMLElement | null }, returnFocusTo?: HTMLElement | null, deferFocus?: boolean }} [options]
  */
 export function useFocusTrap(containerRef, active, { onEscape, initialFocusRef, returnFocusTo, deferFocus = false } = {}) {
     // Latest callbacks without re-running the effect on every render.

@@ -1,0 +1,73 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* An address inside a sentence, with a small copy button on the same line. */
+.copy-email {
+  --copy-s: 24px;
+  display: inline-flex;
+  align-items: baseline;
+  column-gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+/* Two classes, so a page's own link styles cannot undo the shape. */
+.copy-email .copy-email__link { display: inline; flex: 0 1 auto; min-width: 0; min-height: 0; max-width: 100%; overflow-wrap: anywhere; }
+.copy-email__link--default { color: var(--ink); text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 4px; transition: text-decoration-color var(--t-fast) var(--ease-ui); }
+/* The negative margin keeps the line height; ::after brings the target to 44px. */
+.copy-email .copy-email__btn {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  align-self: center;
+  width: var(--copy-s);
+  min-width: var(--copy-s);
+  height: var(--copy-s);
+  min-height: var(--copy-s);
+  margin-block: -4px;
+  padding: 0;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--t-base) var(--ease-ui), opacity var(--t-base) var(--ease-enter), translate var(--t-base) var(--ease-enter), scale var(--t-base) var(--ease-enter);
+}
+.copy-email__btn::after { content: ''; position: absolute; inset: -11px -16px -11px -6px; }
+.copy-email .copy-email__btn:focus-visible { color: var(--ink); }
+.copy-email .copy-email__btn:active { scale: 0.92; }
+@media (hover: hover) and (pointer: fine) {
+  .copy-email__link--default:hover { text-decoration-color: var(--ink); }
+  .copy-email:hover .copy-email__btn { color: var(--ink); }
+}
+/* The three icons share one cell, so nothing moves when the state changes. */
+.copy-email__face { grid-area: 1 / 1; display: inline-flex; opacity: 0; translate: 0 4px; transition: opacity var(--t-fast) var(--ease-enter), translate var(--t-base) var(--ease-enter); }
+.copy-email__face[data-show] { opacity: 1; translate: 0 0; }
+.copy-email[data-state='failed'] .copy-email__face { color: var(--error); }
+/* Quiet until wanted. It keeps its place and its tab stop while hidden, and is
+   never hidden where there is a touch screen, even beside a mouse. */
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .copy-email[data-reveal][data-state='idle']:not(:hover, :has(:focus-visible)) .copy-email__btn { opacity: 0; translate: -4px 0; scale: 0.92; }
+}
+/* The result in words, above the button and right-aligned so it stays on screen. */
+.copy-email__tip {
+  position: absolute;
+  right: -1px;
+  bottom: calc(100% + 6px);
+  z-index: 2;
+  padding: 5px 8px;
+  border: 1px solid var(--control);
+  border-radius: var(--r-control);
+  background-color: var(--panel);
+  color: var(--ink);
+  font: 500 12px/1.2 var(--font-sans);
+  white-space: nowrap;
+  opacity: 0;
+  translate: 0 4px;
+  pointer-events: none;
+  transition: opacity var(--t-fast) var(--ease-enter), translate var(--t-base) var(--ease-enter);
+}
+.copy-email__tip[data-show] { opacity: 1; translate: 0 0; }
+.copy-email__tip--failed { color: var(--error); }
+@media (prefers-reduced-motion: reduce) {
+  .copy-email .copy-email__btn,
+  .copy-email__face,
+  .copy-email__tip { transition: none; translate: none; }
+  .copy-email[data-reveal][data-state] .copy-email__btn.copy-email__btn { translate: none; scale: none; }
+}

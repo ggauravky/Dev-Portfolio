@@ -38,17 +38,17 @@ test('summarise: count from total, last active day, ignores future days', () => 
     assert.throws(() => summarise([], 5))
 })
 
-test('summarise: heatmap days are consecutive, oldest first, at most 26 weeks', () => {
+test('summarise: heatmap days are consecutive, oldest first, at most 53 weeks', () => {
     // Out of order, with a skipped day (counted as none).
     const gappy = [{ date: '2026-11-14', count: 3 }, { date: '2026-11-11', count: 5 }, { date: '2026-11-13', count: 1 }]
     assert.deepEqual(summarise(gappy, 9, '2026-11-14').days, [5, 0, 1, 3])
-    const year = Array.from({ length: 365 }, (_, i) => ({
+    const year = Array.from({ length: 400 }, (_, i) => ({
         date: new Date(Date.UTC(2025, 10, 15) + i * 86_400_000).toISOString().slice(0, 10),
         count: i % 3,
     }))
     const s = summarise(year, 100, '2026-12-31')
     assert.equal(s.days.length, HEATMAP_DAYS)
-    assert.equal(s.days.at(-1), 364 % 3)
+    assert.equal(s.days.at(-1), 399 % 3)
 })
 
 test('client: days are optional, validated and kept with the value', () => {

@@ -17,8 +17,9 @@ const STORAGE_KEY = 'gh_activity_lkg_v1'
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
 
 const MAX_DAYS = 371
+const TIMEOUT_MS = 10_000
 
-/** Daily counts for the footer heatmap (D-175): oldest first, ending on `asOf`. */
+/** Daily counts for the Home graph: oldest first, ending on `asOf`. */
 export const isValidDays = (days) => Array.isArray(days)
     && days.length > 0 && days.length <= MAX_DAYS
     && days.every((n) => Number.isInteger(n) && n >= 0)
@@ -64,10 +65,12 @@ export function readLastKnownGood({ storage = globalThis.localStorage, fallback 
  * One background refresh. Resolves to the value to keep: the fresh one on
  * success, otherwise `current` unchanged. Never rejects; `onError` hears a
  * failure so a surface can say so (D-175).
+ * @param {any} current
+ * @param {{ fetchImpl?: typeof fetch, storage?: Storage, endpoint?: string, onError?: (error: unknown) => void }} [options]
  */
 export async function refreshActivity(current, { fetchImpl = globalThis.fetch, storage = globalThis.localStorage, endpoint = ENDPOINT, onError } = {}) {
     try {
-        const res = await fetchImpl(endpoint, { headers: { Accept: 'application/json' } })
+        const res = await fetchImpl(endpoint, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(TIMEOUT_MS) })
         if (res.status === 304) return current
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         const body = await res.json()

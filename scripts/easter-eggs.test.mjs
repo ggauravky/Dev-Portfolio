@@ -4,7 +4,7 @@
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { SECRET_CODE, createSequenceMatcher, createTapCounter, isKhushi, isSecretCode } from '../src/lib/easterEggs/secret.js'
+import { SECRET_CODE, createSequenceMatcher, createTapCounter, isSecretCode } from '../src/lib/easterEggs/secret.js'
 import { CHAT_NOTE } from '../src/lib/easterEggs/notes.js'
 import { registerUnlock } from '../src/lib/easterEggs/console.js'
 import { projectsData } from '../src/data/projectsData.js'
@@ -59,18 +59,6 @@ test('taps: five do nothing, the sixth opens, five seconds idle starts over', ()
     assert.equal(tap(), true)
     c.reset()
     assert.equal(c.taps, 0)
-})
-
-// ── Khushi's row ───────────────────────────────────────────────────────────
-
-test('Khushi is found on every project she is credited on, and nobody else is', () => {
-    const rows = projectsData.flatMap((p) => (p.team || []).map((member) => ({ slug: p.slug, member })))
-    const hers = rows.filter(({ member }) => isKhushi(member)).map(({ slug }) => slug).sort()
-    assert.deepEqual(hers, ['mern-linkedin-clone', 'smart-lms'])
-    assert.ok(rows.filter(({ member }) => !isKhushi(member)).every(({ member }) => !/khushi/i.test(member.name)))
-    assert.equal(isKhushi({ portfolio: 'https://devkhushii.netlify.app' }), true, 'trailing slash ignored')
-    assert.equal(isKhushi({ portfolio: 'https://example.com/devkhushii.netlify.app/' }), false)
-    assert.equal(isKhushi(null), false)
 })
 
 // ── unlock() ───────────────────────────────────────────────────────────────

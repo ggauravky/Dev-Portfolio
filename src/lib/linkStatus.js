@@ -10,18 +10,9 @@
 //
 // The data files keep the original strings (the owner may restore a repo).
 // Remove an entry once its link works again, then run `npm run chat:index`.
-// Last checked live: 2026-12-04 (docs/SEO_FINAL_REPORT.md).
+// Demos last checked live: 2026-12-04; GitHub links: 2026-12-24.
 
 export const UNAVAILABLE_LINKS = new Set([
-    // GitHub 404: private, renamed or moved repositories.
-    'https://github.com/ggauravky/My-all-Python-Projects-/tree/main/PDF_to_Audio_Book_using_Python',
-    'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/Todo%20List%20-%20Advanced',
-    'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/calculator',
-    'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/captcha-generator',
-    'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/ecommerce-website-master',
-    'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/flappy-bird',
-    'https://github.com/ggauravky/My-all-Web-Dev-Projects/tree/main/food-delivery',
-    'https://github.com/ggauravky/python-grocery-store',
     // Demo 404.
     'https://gauravky.pythonanywhere.com/static/index.html',
     // Streamlit app sends anonymous visitors to a sign-in gate (private app).

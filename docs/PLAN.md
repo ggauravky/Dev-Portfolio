@@ -1,3 +1,5 @@
+> **REPLACED on 23 December 2026 (D-201).** The current plan is [`docs/redesign/09-build-plan.md`](redesign/09-build-plan.md). Everything below is history.
+
 # Redesign v2 - Build plan
 
 > Approved 2026-11-12 (Phase 2). Branch `redesign/v2`. One phase per session; track status in `docs/PROGRESS.md`, decisions in `docs/DECISIONS.md`.

@@ -4,67 +4,57 @@
 // consent of the author. See LICENSE for details.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
-import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
+import { Navigate, Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
-import { MotionConfig } from 'framer-motion'
 import PropTypes from 'prop-types'
 
 import { Toaster, ToastBar } from 'react-hot-toast'
-import './App.css'
-import Footer from './components/Footer'
+import Footer from './components/layout/Footer'
 import ErrorBoundary from './components/ErrorBoundary'
-import TopChrome from './components/chrome/TopChrome'
-import FloatingAsk from './components/chrome/FloatingAsk'
-import ScrollProgress from './components/chrome/ScrollProgress'
-import Cursor from './components/chrome/Cursor'
-import RouteEnter from './components/chrome/RouteEnter'
+import Navbar from './components/layout/Navbar'
 import Router from './components/chrome/ViewTransitionRouter'
 import { revealInstantFor } from './lib/revealGate'
+import { followSystemTheme } from './lib/theme'
 import NetworkStatusBanner from './components/NetworkStatusBanner'
 import { scheduleBackendWarmup } from './lib/backendWarmup'
 import { initializeAnalytics, trackPageView } from './utils/analytics'
 import { OPEN_CHAT_EVENT, loadChatSurface } from './components/chat/chatEvents'
-import { About, Blog, BlogPost, Contact, Journey, Projects, ProjectDetail, Recruiter, ServiceDetail, Services, Skills } from './lib/routeChunks'
+import {
+    About, Blog, BlogPost, Journey, Privacy, Projects, ProjectDetail, Refund, ServiceDetail, Services, Skills, Terms, Updates,
+} from './lib/routeChunks'
 
 import Home from './pages/Home'
 
-const loadCommandPalette = () => import('./components/CommandPalette')
-const CommandPalette = lazy(loadCommandPalette)
+const loadSearchDialog = () => import('./components/search/SearchDialog')
+const SearchDialog = lazy(loadSearchDialog)
 // The chat surface is its own lazy chunk, fetched on intent (P-chat-2, D-104).
 const ChatSurface = lazy(loadChatSurface)
 
-// Routes with a static header shell (Projects, case studies and the P5 pages)
-// come from src/lib/routeChunks.js (D-057). Projects is prefetched at once, as
-// before; the other secondary routes load lazily.
-void Projects.preload()
+// The Projects page is the likeliest next click: fetched once this page is done
+// loading, so it never competes with it (D-224).
+const preloadProjects = () => {
+    const load = () => { Projects.preload().catch(() => {}) }
+    if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 5000 })
+    else window.setTimeout(load, 2000)
+}
+if (document.readyState === 'complete') preloadProjects()
+else window.addEventListener('load', preloadProjects, { once: true })
 const Login = lazy(() => import('./pages/Login'))
 const ActivityTimeline = lazy(() => import('./pages/ActivityTimeline'))
 const BookNow = lazy(() => import('./pages/BookNow'))
 const Support = lazy(() => import('./pages/Support'))
 const PaymentSuccess = lazy(() => import('./pages/PaymentSuccess'))
-const Updates = lazy(() => import('./pages/Updates'))
-const Privacy = lazy(() => import('./pages/Privacy'))
-const Terms = lazy(() => import('./pages/Terms'))
-const Refund = lazy(() => import('./pages/Refund'))
 const NotFound = lazy(() => import('./pages/NotFound'))
-const AdminRedirect = lazy(() => import('./pages/AdminRedirect'))
 // Dev-only UI kit sheet; the DEV check removes it (and its chunk) from production builds.
 const Kit = import.meta.env.DEV ? lazy(() => import('./pages/_Kit')) : null
 
 // Per-route loading fallback (P6): a quiet skeleton of the page head (rail,
 // h1, lede) in hairline blocks, announced to screen readers. It fades in only
-// after 150 ms (page.css), so fast route loads never flash it.
+// after 150 ms (layout.css), so fast route loads never flash it.
 const PageLoader = () => (
-    <div className="pg-skel min-h-screen" role="status">
+    <div className="page-loading ds-page" role="status">
         <span className="sr-only">Loading page…</span>
-        <div className="pg-head page-wrap page-grid" aria-hidden="true">
-            <span className="pg-skel__bar pg-skel__bar--rail" />
-            <div className="page-main">
-                <span className="pg-skel__bar pg-skel__bar--h1" />
-                <span className="pg-skel__bar pg-skel__bar--lede" />
-                <span className="pg-skel__bar pg-skel__bar--lede pg-skel__bar--short" />
-            </div>
-        </div>
+        <div className="ds-inset" aria-hidden="true"><span /><span /><span /></div>
     </div>
 )
 
@@ -88,7 +78,10 @@ const readPositions = () => {
 function ScrollManager() {
     const location = useLocation()
     const navType = useNavigationType()
-    const { key, hash } = location
+    const { key, hash, pathname } = location
+    // Every full page load has the key "default", so it also needs its path:
+    // otherwise one page opens at the position saved on another.
+    const positionKey = key === 'default' ? `default:${pathname}` : key
 
     useEffect(() => {
         if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
@@ -103,7 +96,7 @@ function ScrollManager() {
         const save = () => {
             timer = 0
             const positions = readPositions()
-            positions[key] = window.scrollY
+            positions[positionKey] = window.scrollY
             try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify(positions)) } catch { /* private mode */ }
         }
         const onScroll = () => {
@@ -119,7 +112,7 @@ function ScrollManager() {
             // A pending save belongs to this entry: write it before the key changes.
             onHide()
         }
-    }, [key])
+    }, [positionKey])
 
     useEffect(() => {
         // An in-page `#hash` link makes a history entry the router didn't create,
@@ -127,7 +120,7 @@ function ScrollManager() {
         // that key would cut the anchor's scroll short; let the hash scroll win.
         const inPageAnchor = hash && key === 'default'
         if (navType === 'POP' && !inPageAnchor) {
-            const target = readPositions()[key]
+            const target = readPositions()[positionKey]
             if (typeof target === 'number') {
                 // The restored screen appears whole, without replaying reveals.
                 revealInstantFor(1200)
@@ -148,14 +141,24 @@ function ScrollManager() {
             }
         }
         if (hash) {
-            const timer = setTimeout(() => {
-                document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-            }, 0)
+            // A lazy page may not have its target yet: look for it for up to 3 s.
+            const id = decodeURIComponent(hash.slice(1))
+            let tries = 0
+            let timer = 0
+            const find = () => {
+                const target = document.getElementById(id)
+                if (!target) {
+                    if (tries++ < 60) timer = setTimeout(find, 50)
+                    return
+                }
+                target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+            }
+            timer = setTimeout(find, 0)
             return () => clearTimeout(timer)
         }
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
         return undefined
-    }, [key, hash, navType])
+    }, [key, positionKey, hash, navType])
 
     return null
 }
@@ -186,37 +189,30 @@ function AnalyticsRouteTracker() {
     return null
 }
 
-// One persistent shell on every route (D-139, D-141): the fixed top bar (name,
-// section pill or menu, search, Resume, account), the footer, and the floating
-// Ask pill at the bottom centre, which stays put (D-144).
-// --chrome-h pads the top; [data-dock] marks pages with the fixed Ask pill,
-// whose room (--dock-space) the footer keeps under its last line (D-177).
+// One persistent shell on every route: the fixed navbar and the footer, both in
+// the current design (D-205). --chrome-h keeps the navbar's room at the top.
 // A page that throws is caught inside the shell, so the navigation and the
 // sign-in control stay usable; the boundary resets when the path changes.
 function AppLayout({ children }) {
     const { pathname } = useLocation()
-    // The Recruiter view (D-158) and /login are focused pages: no Ask pill, so
-    // no room reserved for it either.
     const login = /^\/login\/?$/.test(pathname) // one screen, no footer (D-196)
-    const focused = login || /^\/recruiter\/?$/.test(pathname)
+
+    useEffect(() => followSystemTheme(), [])
 
     return (
         <div className="App">
             <a href="#main-content" className="skip-link">Skip to content</a>
-            <TopChrome />
-            <ScrollProgress />
+            <Navbar />
             <div
                 id="main-content"
                 tabIndex={-1}
                 style={{ paddingTop: 'var(--chrome-h)' }}
-                data-dock={focused ? undefined : ''}
             >
                 <ErrorBoundary key={pathname}>
                     {children}
                 </ErrorBoundary>
                 {login ? null : <Footer />}
             </div>
-            {focused ? null : <FloatingAsk />}
         </div>
     )
 }
@@ -248,12 +244,12 @@ function AppRoutes() {
             <Route path="/backend-development"        element={<R><ServiceDetail forcedSlug="backend-development" /></R>} />
             <Route path="/full-stack-development"     element={<R><ServiceDetail forcedSlug="fullstack-development" /></R>} />
             <Route path="/ai-data-science-guidance"   element={<R><ServiceDetail forcedSlug="ai-data-guidance" /></R>} />
-            <Route path="/contact"                    element={<R><Contact /></R>} />
-            <Route path="/recruiter"                  element={<R><Recruiter /></R>} />
+            {/* Removed pages (D-207). vercel.json redirects a direct visit; these catch links inside the app. */}
+            <Route path="/contact"                    element={<Navigate to="/about#contact" replace />} />
+            <Route path="/recruiter"                  element={<Navigate to="/about" replace />} />
             <Route path="/login"                      element={<R><Login /></R>} />
             <Route path="/my-activity"               element={<R><ActivityTimeline /></R>} />
-            <Route path="/my-supports"                element={<R><ActivityTimeline /></R>} />
-            <Route path="/admin"                      element={<R><AdminRedirect /></R>} />
+            <Route path="/my-supports"                element={<Navigate to="/my-activity" replace />} />
             <Route path="/privacy"                    element={<R><Privacy /></R>} />
             <Route path="/terms"                      element={<R><Terms /></R>} />
             <Route path="/refund"                     element={<R><Refund /></R>} />
@@ -264,22 +260,25 @@ function AppRoutes() {
 }
 
 function App() {
-    const [isPaletteOpen, setIsPaletteOpen] = useState(false)
-    // The palette (and its search index over every data file) is a lazy chunk:
-    // mounted on first open, prefetched on intent (D-056, D-125).
-    const [paletteMounted, setPaletteMounted] = useState(false)
+    // Search (and its entries from every data file) is a lazy chunk, prefetched
+    // on intent (D-056, D-125) and mounted only while open.
+    const [searchOpen, setSearchOpen] = useState(false)
+    const closeSearch = useCallback(() => setSearchOpen(false), [])
 
-    // ⌘/Ctrl+K toggles; the dock and other components open it with an event.
+    // The static 404 has no search of its own: its Find link is /#find.
     useEffect(() => {
-        const open = () => {
-            setPaletteMounted(true)
-            setIsPaletteOpen(true)
-        }
+        if (window.location.hash !== '#find') return
+        window.history.replaceState(window.history.state, '', window.location.pathname)
+        setSearchOpen(true)
+    }, [])
+
+    // ⌘/Ctrl+K toggles; the navbar, footer and other parts open it with an event.
+    useEffect(() => {
+        const open = () => setSearchOpen(true)
         const onKeyDown = (e) => {
             if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
                 e.preventDefault()
-                setPaletteMounted(true)
-                setIsPaletteOpen((wasOpen) => !wasOpen)
+                setSearchOpen((wasOpen) => !wasOpen)
             }
         }
         window.addEventListener('open-command-palette', open)
@@ -308,14 +307,14 @@ function App() {
     const closeChat = useCallback(() => setChat((c) => ({ ...c, open: false, question: '' })), [])
 
     // Prefetch on intent, not at idle (D-125): holding ⌘/Ctrl (the K follows)
-    // or hovering the dock's Search item. The keydown above still opens it on
+    // or hovering a Find button. The keydown above still opens it on
     // the first ⌘K even if the chunk has not arrived; Suspense covers the gap.
     useEffect(() => {
         let fetched = false
         const prefetch = () => {
             if (fetched) return
             fetched = true
-            loadCommandPalette().catch(() => { fetched = false })
+            loadSearchDialog().catch(() => { fetched = false })
         }
         const onKeyDown = (e) => {
             if (e.key === 'Meta' || e.key === 'Control') prefetch()
@@ -336,85 +335,78 @@ function App() {
     return (
         <>
             <Router>
-                {/* framer-motion follows the OS reduced-motion setting everywhere */}
-                <MotionConfig reducedMotion="user">
-                <ScrollManager />
-                <AnalyticsRouteTracker />
-                <BackendWarmup />
-                {paletteMounted ? (
-                    <Suspense fallback={null}>
-                        <CommandPalette isOpen={isPaletteOpen} onClose={() => setIsPaletteOpen(false)} />
-                    </Suspense>
-                ) : null}
-                {chat.mounted ? (
-                    <Suspense fallback={null}>
-                        <ChatSurface open={chat.open} question={chat.question} context={chat.context} opened={chat.opened} onClose={closeChat} returnFocusTo={chat.opener} />
-                    </Suspense>
-                ) : null}
-                <NetworkStatusBanner />
-                <RouteEnter />
-                <Cursor />
-                <Toaster
-                    position="top-center"
-                    reverseOrder={false}
-                    // D-167: toasts settle just under the bar, never over the navigation.
-                    containerStyle={{ top: 'calc(var(--chrome-h) + env(safe-area-inset-top, 0px) + 8px)' }}
-                    toastOptions={{
-                        duration: 4000,
-                        // v2 tokens: ink-raised surface, a firmer hairline and the
-                        // float shadow, so a toast sits over moving content (D-167)
-                        style: {
-                            background: 'rgb(var(--ink-raised))',
-                            color: 'rgb(var(--paper))',
-                            border: '1px solid rgb(var(--rule-control))',
-                            borderRadius: 'var(--radius-dialog)',
-                            boxShadow: 'var(--shadow-float)',
-                            padding: '16px',
-                            fontSize: '14px',
-                            fontWeight: '500',
+            <ScrollManager />
+            <AnalyticsRouteTracker />
+            <BackendWarmup />
+            {searchOpen ? (
+                <Suspense fallback={null}>
+                    <SearchDialog onClose={closeSearch} />
+                </Suspense>
+            ) : null}
+            {chat.mounted ? (
+                <Suspense fallback={null}>
+                    <ChatSurface open={chat.open} question={chat.question} context={chat.context} opened={chat.opened} onClose={closeChat} returnFocusTo={chat.opener} />
+                </Suspense>
+            ) : null}
+            <NetworkStatusBanner />
+            <Toaster
+                position="top-center"
+                reverseOrder={false}
+                // D-167: toasts settle just under the bar, never over the navigation.
+                containerStyle={{ top: 'calc(var(--chrome-h) + env(safe-area-inset-top, 0px) + 8px)' }}
+                toastOptions={{
+                    duration: 4000,
+                    style: {
+                        background: 'var(--panel)',
+                        color: 'var(--strong)',
+                        border: '1px solid var(--control)',
+                        borderRadius: 'var(--r-card)',
+                        boxShadow: 'none',
+                        padding: '12px 16px',
+                        fontSize: '14px',
+                        fontWeight: '400',
+                    },
+                    success: {
+                        iconTheme: {
+                            primary: 'var(--ink)',
+                            secondary: 'var(--panel)',
                         },
-                        success: {
-                            iconTheme: {
-                                primary: 'rgb(var(--paper))',
-                                secondary: 'rgb(var(--ink))',
-                            },
+                    },
+                    error: {
+                        iconTheme: {
+                            primary: 'var(--error)',
+                            secondary: 'var(--panel)',
                         },
-                        error: {
-                            iconTheme: {
-                                primary: 'rgb(var(--danger))',
-                                secondary: 'rgb(var(--ink))',
-                            },
+                    },
+                    loading: {
+                        iconTheme: {
+                            primary: 'var(--ink)',
+                            secondary: 'var(--line)',
                         },
-                        loading: {
-                            iconTheme: {
-                                primary: 'rgb(var(--paper))',
-                                secondary: 'rgb(var(--rule))',
-                            },
-                        },
-                    }}
-                >
-                    {/* D-148: the site's own arrival and exit (index.css toast-in /
-                        toast-out), not the library's default bounce. */}
-                    {(t) => (
-                        <ToastBar
-                            toast={t}
-                            style={{
-                                ...t.style,
-                                animation: t.visible
-                                    ? 'toast-in var(--dur-enter) var(--ease-enter) both'
-                                    : 'toast-out var(--dur-page-out) var(--ease-exit) both',
-                            }}
-                        />
-                    )}
-                </Toaster>
-                {/* Last resort if the shell itself fails; pages have their own
-                    boundary inside AppLayout. */}
-                <ErrorBoundary>
-                    <AppLayout>
-                        <AppRoutes />
-                    </AppLayout>
-                </ErrorBoundary>
-                </MotionConfig>
+                    },
+                }}
+            >
+                {/* D-148: the site's own arrival and exit (index.css toast-in /
+                    toast-out), not the library's default bounce. */}
+                {(t) => (
+                    <ToastBar
+                        toast={t}
+                        style={{
+                            ...t.style,
+                            animation: t.visible
+                                ? 'toast-in var(--t-enter) var(--ease-enter) both'
+                                : 'toast-out var(--t-fast) var(--ease-ui) both',
+                        }}
+                    />
+                )}
+            </Toaster>
+            {/* Last resort if the shell itself fails; pages have their own
+                boundary inside AppLayout. */}
+            <ErrorBoundary>
+                <AppLayout>
+                    <AppRoutes />
+                </AppLayout>
+            </ErrorBoundary>
 
             </Router>
         </>

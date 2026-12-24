@@ -1,0 +1,40 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* The reading pages: About, Skills, Journey, Updates and the legal pages. */
+
+.rd-section { margin-top: 56px; }
+.rd-actions { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); align-items: center; margin-top: var(--s-5); }
+.rd-text { max-width: var(--measure); padding-top: var(--s-5); color: var(--muted); }
+
+/* A label beside its content, one hairline per row. */
+.rd-rows { list-style: none; }
+.rd-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2) var(--s-5); padding-block: 20px; border-bottom: 1px solid var(--line); }
+.rd-label { color: var(--meta); font: 400 var(--fs-fact) / 24px var(--font-mono); }
+.rd-title { color: var(--strong); font-size: var(--fs-body); font-weight: 500; line-height: 24px; text-wrap: pretty; }
+.rd-note { color: var(--muted); font-size: 14px; line-height: 22px; }
+.rd-list { display: grid; gap: var(--s-2); padding-left: 18px; color: var(--muted); list-style: disc; }
+.rd-list li::marker { color: var(--meta); }
+.rd-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; }
+.rd-chip { display: inline-flex; min-height: 34px; align-items: center; padding-inline: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-control); color: var(--muted); font: 400 13px / 16px var(--font-mono); }
+
+/* Happening now: the running stitch, and only there. */
+.rd-now { padding-bottom: 3px; background: var(--stitch) bottom left / 100% 1px no-repeat; color: var(--strong); }
+
+/* Long text. */
+.rd-prose { padding-top: var(--s-5); color: var(--muted); overflow-wrap: break-word; }
+.rd-prose > * { max-width: var(--measure); }
+.rd-prose > * + * { margin-top: var(--s-4); }
+.rd-prose h3 { margin-top: var(--s-6); color: var(--strong); font-size: var(--fs-body); font-weight: 500; }
+.rd-prose > h3:first-child { margin-top: 0; }
+.rd-prose ul { display: grid; gap: var(--s-2); padding-left: 18px; list-style: disc; }
+.rd-prose li::marker { color: var(--meta); }
+.rd-prose strong { color: var(--strong); font-weight: 500; }
+.rd-prose a { min-width: 0; min-height: 0; color: var(--strong); text-decoration: underline 1px var(--underline); text-underline-offset: 4px; }
+.rd-prose .lg-note { color: var(--meta); font-size: 14px; }
+
+@media (min-width: 640px) {
+  .rd-section { margin-top: 72px; }
+  .rd-row { grid-template-columns: 136px minmax(0, 1fr); }
+}
+@media (hover: hover) {
+  .rd-prose a:hover { color: var(--ink); text-decoration-color: currentColor; }
+}

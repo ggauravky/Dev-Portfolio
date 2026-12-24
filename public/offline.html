@@ -5,52 +5,50 @@
   Never served for HTTP 4xx/5xx responses (those pass through unchanged).
   No external network dependencies: the self-hosted fonts are used when the
   browser has them cached, otherwise the system fallbacks render.
-  v2 Monograph styling (P6); keep in step with public/404.html.
+  Colours and fonts are a copy of src/styles/tokens.css, like public/404.html.
 -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#0E0D0B" />
+    <meta name="theme-color" content="#FBFAF9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0C0C0C" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <title>You're offline - Gaurav Kumar Yadav</title>
+    <!-- The visitor's theme, before the first paint: the same rule as src/lib/theme.ts. -->
+    <script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}d.classList.toggle('dark',t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))})(document.documentElement)</script>
     <style>
-      @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/fraunces-var.woff2') format('woff2'); }
-      @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/geist-var.woff2') format('woff2'); }
-      @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/geist-mono-var.woff2') format('woff2'); }
-      :root { --ink: #0E0D0B; --rule: #2A2824; --paper: #EDEAE3; --muted: #9C978C; --accent: #C6F432; }
+      @font-face { font-family: 'Newsreader'; font-weight: 200 800; font-display: swap; src: url('/fonts/newsreader-var.woff2') format('woff2'); }
+      @font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url('/fonts/inter-var.woff2') format('woff2'); }
+      @font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; font-display: swap; src: url('/fonts/jetbrains-mono-var.woff2') format('woff2'); }
+      :root { color-scheme: light; --bg: #FBFAF9; --ink: #171717; --strong: #262626; --text: #404040; --muted: #525252; --meta: #6B6B6B; --underline: rgb(0 0 0 / 0.25); --mono: 'JetBrains Mono', 'Courier New', monospace; }
+      :root.dark { color-scheme: dark; --bg: #0C0C0C; --ink: #F5F5F5; --strong: #E5E5E5; --text: #D4D4D4; --muted: #A1A1A1; --meta: #858585; --underline: rgb(255 255 255 / 0.25); }
       *, *::before, *::after { box-sizing: border-box; }
-      html, body { margin: 0; background: var(--ink); color: var(--paper); }
-      body { font: 400 17px/1.6 'Geist', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+      html, body, h1, p { margin: 0; padding: 0; }
+      body { background: var(--bg); color: var(--text); font: 400 15px / 1.625 'Inter', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
       a { color: inherit; }
-      a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
-      .wrap { max-width: 1200px; margin: 0 auto; padding: 96px 16px 128px; }
-      .rail { margin: 0 0 16px; color: var(--muted); font: 400 13px/1.5 'Geist Mono', 'Courier New', monospace; }
-      h1 { margin: 0; font: 400 clamp(3rem, 8vw, 6rem)/0.95 'Fraunces', Georgia, serif; letter-spacing: -0.02em; }
-      .lede { max-width: 46ch; margin: 24px 0 0; font-size: 20px; line-height: 1.5; }
-      .note { max-width: 56ch; margin: 16px 0 0; color: var(--muted); }
-      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
-      .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 4px; background: var(--paper); color: var(--ink); font: 500 15px/1 'Geist', Arial, sans-serif; cursor: pointer; }
-      .btn:hover { background: #fff; }
+      a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+      main { max-width: 768px; margin: 0 auto; padding: 100px 24px 64px; }
+      .count, .status, .machine { color: var(--meta); font: 400 12px / 1.6 var(--mono); }
+      h1 { margin-top: 12px; color: var(--ink); font: 400 clamp(2.25rem, 7vw, 3rem) / 1.1 'Newsreader', Georgia, serif; letter-spacing: -0.025em; }
+      .lede { max-width: 576px; margin-top: 24px; color: var(--strong); font-size: 18px; line-height: 1.5; }
+      .note { max-width: 576px; margin-top: 12px; color: var(--muted); }
+      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px; }
+      .btn { min-height: 44px; padding: 0 16px; border: 0; border-radius: 7.6px; background: var(--ink); color: var(--bg); font: 500 12px / 1 var(--mono); cursor: pointer; }
       .btn:disabled { opacity: .6; cursor: progress; }
-      .link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
-      .link:hover { text-decoration-color: var(--accent); }
-      .status { min-height: 1.6em; margin: 16px 0 0; color: var(--muted); font: 400 13px/1.6 'Geist Mono', 'Courier New', monospace; }
-      .status[data-tone="ok"] { color: var(--paper); }
-      .machine { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--rule); color: var(--muted); font: 400 13px/1.6 'Geist Mono', 'Courier New', monospace; }
+      .link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 4px; }
+      .link:hover { color: var(--ink); }
+      .status { min-height: 1.6em; margin-top: 16px; }
+      .status[data-tone="ok"] { color: var(--ink); }
+      .machine { margin-top: 64px; }
       .machine a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 16px; }
-      @media (min-width: 1024px) {
-        .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 128px 32px; }
-        .rail { grid-column: 1 / span 2; padding-top: 22px; }
-        .main { grid-column: 3 / span 8; }
-      }
     </style>
   </head>
   <body>
-    <main class="wrap">
-      <p class="rail">Offline</p>
-      <div class="main">
+    <main>
+      <div>
+        <p class="count">Offline</p>
         <h1>You&rsquo;re offline</h1>
         <p class="lede">Your internet connection dropped. Check it and try again.</p>
         <p class="note">Pages you&rsquo;ve visited recently may still open from the cache, so try going back to them.</p>

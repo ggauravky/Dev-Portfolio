@@ -7,7 +7,7 @@
 // route's prerendered HTML at build time, so crawlers that never run JS still
 // get the right page. Plain data and functions only: this file runs in Node.
 //
-// Facts come from the repo data. Keep `SAME_AS` in step with the Contact page.
+// Facts come from the repo data. Keep `SAME_AS` in step with the profiles in search.
 
 // No page-data imports here: this module ships in the client's useSEO chunk.
 // The full route list lives in seoRoutes.js (build only).
@@ -63,7 +63,7 @@ export const DEFAULT_OG = {
  */
 const shareImage = (source) => (source ? { ...DEFAULT_OG, source } : DEFAULT_OG)
 
-/** The Contact page's profile links (WhatsApp excluded: not a profile). */
+/** Public profiles. */
 export const SAME_AS = [
     'https://github.com/ggauravky',
     'https://www.linkedin.com/in/gauravky/',
@@ -71,7 +71,7 @@ export const SAME_AS = [
     'https://www.kaggle.com/kgauravky',
     'https://www.geeksforgeeks.org/profile/gauravky',
     'https://x.com/xgauravky',
-    'https://www.instagram.com/the_gau_rav/',
+    'https://www.instagram.com/ggauravky/',
 ]
 
 const BBDU = {
@@ -91,21 +91,17 @@ export const PERSON = {
     '@id': PERSON_ID,
     name: NAME,
     alternateName: ['Gaurav BBDU', 'ggauravky'],
+    telephone: '+918542036499',
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/images/profile.jpg`,
     jobTitle: 'AI/ML and Full Stack Developer',
-    description: 'Gaurav Kumar Yadav is an AI/ML and Full Stack Developer from Lucknow, India, and a BCA student at BBD University (BBDU).',
-    // The BCA at BBDU is in progress (journeyData: Sep 2024 – Mar 2027), so the
+    description: 'Gaurav Kumar Yadav is an AI/ML and Full Stack Developer from Lucknow, India, and a BCA student at BBD University (BBDU) who is also studying for a Minor in Artificial Intelligence through IIT Mandi. Both are in progress and expected to finish around September 2027.',
+    // The BCA at BBDU is in progress (journeyData: Sep 2024 to Sep 2027), so the
     // university is an affiliation, not alumniOf, and the degree is no credential.
     // Add alumniOf and a degree credential only once the degree is awarded.
     affiliation: BBDU,
-    // Completed programme (journeyData 'iitmandi-ai-minor-2025', March 2025).
-    hasCredential: {
-        '@type': 'EducationalOccupationalCredential',
-        name: 'Minor in Artificial Intelligence',
-        credentialCategory: 'certificate',
-        recognizedBy: { '@type': 'Organization', name: 'IIT Mandi × NSDC × Masai School' },
-    },
+    // The IIT Mandi minor is in progress too (journeyData 'iitmandi-ai-minor-2025'):
+    // it becomes hasCredential only once it is awarded.
     address: BBDU.address,
     knowsAbout: ['Machine Learning', 'Artificial Intelligence', 'Web Development', 'Full Stack Development', 'React', 'Python', 'MERN Stack', 'Data Science'],
     knowsLanguage: 'en',
@@ -113,7 +109,7 @@ export const PERSON = {
 }
 
 /**
- * The author bio under every article (BlogPost.jsx) and in its no-JS copy
+ * The author bio under every article (BlogPost.tsx) and in its no-JS copy
  * (route-heads.js): the same facts as PERSON, in one place.
  */
 export const AUTHOR_BIO = 'AI/ML and Full Stack Developer from Lucknow, India, and a BCA student at BBD University, writing about software architecture, AI and practical engineering.'
@@ -243,21 +239,6 @@ export const STATIC = {
         description: 'Engineering notes by Gaurav Kumar Yadav on system design, software engineering and practical lessons from building web applications and AI-powered products.',
         socialDescription: 'Notes on system design, software engineering and lessons from building web applications and AI-powered products.',
     },
-    '/contact': {
-        name: 'Contact',
-        page: 'ContactPage',
-        title: 'Contact - Gaurav Kumar Yadav',
-        description: 'Contact Gaurav Kumar Yadav about internships, entry-level roles, freelance projects or collaborations. Python, AI/ML and web developer based in Lucknow, India.',
-        socialTitle: 'Contact Gaurav Kumar Yadav',
-        socialDescription: 'Open to internships, entry-level roles, freelance projects and collaborations. Based in Lucknow, India.',
-    },
-    '/recruiter': {
-        name: 'Recruiter view',
-        page: 'ProfilePage',
-        title: 'Recruiter view - Gaurav Kumar Yadav',
-        description: 'Recruiter view of Gaurav Kumar Yadav: full-stack and AI/ML developer, BCA at BBDU Lucknow. Experience, selected projects, skills, education and resume.',
-        socialDescription: 'Full stack and AI & ML developer, BCA at BBD University, Lucknow. Experience, selected projects, skills, education and resume on one page.',
-    },
     '/updates': {
         name: 'Updates',
         title: 'Updates and changelog - Gaurav Kumar Yadav',
@@ -293,9 +274,7 @@ export const STATIC = {
     // Private or transactional: never indexed.
     '/login': { name: 'Sign in', noindex: true, title: 'Sign in - Gaurav Kumar Yadav', description: 'Sign in with your Google account to use offers, make payments and get your receipts.' },
     '/my-activity': { name: 'My activity', noindex: true, title: 'My activity - Gaurav Kumar Yadav', description: 'Manage your portfolio profile, payments, receipts, and sign-in history.' },
-    '/my-supports': { name: 'My activity', canonicalPath: '/my-activity', noindex: true, title: 'My activity - Gaurav Kumar Yadav', description: 'Manage your portfolio profile, payments, receipts, and sign-in history.' },
     '/payment-success': { name: 'Payment status', noindex: true, title: 'Payment status - Gaurav Kumar Yadav', description: 'View an authenticated payment status and download its receipt.' },
-    '/admin': { name: 'Admin', noindex: true, title: 'Admin - Gaurav Kumar Yadav', description: 'Administration.' },
 }
 
 export const NOT_FOUND_SEO = {
@@ -312,7 +291,7 @@ export function staticSeo(path) {
     const entry = STATIC[path]
     if (!entry) return null
     return {
-        path: entry.canonicalPath || path,
+        path: path,
         title: entry.title,
         description: entry.description,
         socialTitle: entry.socialTitle,
@@ -399,7 +378,7 @@ export function serviceSeo(service) {
         title: `${service.title} services - Gaurav Kumar Yadav`,
         description: fitDescription(service.summary, [
             ['Offered remotely by Gaurav Kumar Yadav from Lucknow, India.', 'Offered by Gaurav Kumar Yadav, Lucknow.', 'By Gaurav Kumar Yadav.'],
-            [`Priced ${String(service.priceLabel).replace(' - ', ' to ')}.`],
+            [`${service.priceLabel}.`],
         ]),
         crumbs: [crumb('Services', '/services'), crumb(service.title, service.path)],
         nodes: [{
@@ -460,5 +439,5 @@ export const robotsContent = (noindex) => (noindex
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
 
 /** Markdown alternate for AI agents: the full knowledge base, linked from the key pages. */
-export const MARKDOWN_ALTERNATE_PATHS = ['/', '/about', '/projects', '/skills', '/journey', '/services', '/contact']
+export const MARKDOWN_ALTERNATE_PATHS = ['/', '/about', '/projects', '/skills', '/journey', '/services']
 export const MARKDOWN_ALTERNATE_HREF = `${SITE_URL}/llms-full.txt`

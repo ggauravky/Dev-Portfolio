@@ -1,0 +1,142 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+
+/* === DESIGN TOKENS (docs/redesign/01-design-tokens.md) ===
+   The only place colours, type, spacing, radii and timings are defined.
+   .dark on <html> picks the dark theme (src/lib/theme.ts). */
+:root {
+  color-scheme: light;
+
+  --bg: #FBFAF9;
+  --panel: #FFFFFF;
+  --plate: #FFFFFF;
+  --ink: #171717;
+  --strong: #262626;
+  --text: #404040;
+  --muted: #525252;
+  --meta: #6B6B6B;
+  --faint: #707070;
+  --on-ink: #FFFFFF;
+  --line: rgb(0 0 0 / 0.05);
+  --control: rgb(0 0 0 / 0.10);
+  --underline: rgb(0 0 0 / 0.25);
+  --hover-row: rgb(0 0 0 / 0.012);
+  --hover: rgb(0 0 0 / 0.02);
+  --selected: rgb(0 0 0 / 0.07);
+  --dot: rgb(23 23 23 / 0.07);
+  --scrim: rgb(0 0 0 / 0.7);
+  --error: #B42318;
+  --accent: var(--strong);
+
+  --heat-0: #EBEDF0;
+  --heat-1: #9BE9A8;
+  --heat-2: #40C463;
+  --heat-3: #30A14E;
+  --heat-4: #216E39;
+
+  --font-serif: "Newsreader", "Newsreader Fallback", Georgia, serif;
+  --font-text: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --font-sans: var(--font-text);
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
+
+  --fs-title: 2.25rem;
+  --fs-lead: 1.125rem;
+  --fs-body: 0.9375rem;
+  --fs-row: 1rem;
+  --fs-desc: 0.90625rem;
+  --fs-label: 0.875rem;
+  --fs-meta: 0.75rem;
+  --fs-fact: 0.6875rem;
+  --fs-post: 1.125rem;
+  --fs-post-h2: 1.75rem;
+  --fs-post-h3: 1.3125rem;
+  --lh-title: 1.1;
+  --lh-body: 1.625;
+  --lh-post: 1.75;
+  --track-title: -0.025em;
+
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  --column: 768px;
+  --chrome-h: 60px; /* the fixed navbar, on every width */
+  --inset: 8px;
+  --column-post: 1200px;
+  --measure: 576px;
+  --measure-post: 672px;
+
+  --r-control: 7.6px;
+  --r-row: 9.6px;
+  --r-card: 12px;
+  --r-dialog: 16px;
+  --shadow-dialog: 0 25px 50px -12px rgb(0 0 0 / 0.7);
+
+  --t-fast: 150ms;
+  --t-base: 300ms;
+  --t-enter: 400ms;
+  --t-theme: 900ms;
+  --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --rise: 10px;
+  --stagger: 80ms;
+
+  /* Hard-edged dashes, not a colour gradient. */
+  --stitch: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px); /* design-allow: stitch */
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  --bg: #0C0C0C;
+  --panel: #111111;
+  --plate: #151515;
+  --ink: #F5F5F5;
+  --strong: #E5E5E5;
+  --text: #D4D4D4;
+  --muted: #A1A1A1;
+  --meta: #858585;
+  --faint: #7F7F7F;
+  --on-ink: #000000;
+  --line: rgb(255 255 255 / 0.05);
+  --control: rgb(255 255 255 / 0.10);
+  --underline: rgb(255 255 255 / 0.25);
+  --hover-row: rgb(255 255 255 / 0.012);
+  --hover: rgb(255 255 255 / 0.02);
+  --selected: rgb(255 255 255 / 0.07);
+  --dot: rgb(255 255 255 / 0.07);
+  --error: #FCA5A5;
+
+  --heat-0: #161B22;
+  --heat-1: #0E4429;
+  --heat-2: #006D32;
+  --heat-3: #26A641;
+  --heat-4: #39D353;
+}
+
+/* Set style="--accent-base: #7dd3fc" on a project row or page. */
+[style*="--accent-base"] { --accent: color-mix(in oklab, var(--accent-base) 55%, #000); }
+.dark [style*="--accent-base"] { --accent: var(--accent-base); }
+
+@media (min-width: 640px) {
+  :root {
+    --inset: 24px;
+    --fs-title: 3rem;
+    --fs-post: 1.1875rem;
+    --fs-post-h2: 2rem;
+    --fs-post-h3: 1.4375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-base: 0ms; --t-enter: 0ms; --t-theme: 0ms; --rise: 0px; --stagger: 0ms; }
+}
+
+/* === BASE === */
+:root body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+::selection { background: var(--ink); color: var(--bg); }
+:root :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }

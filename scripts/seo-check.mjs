@@ -326,13 +326,13 @@ for (const loc of locs) {
 }
 
 // robots.txt: a crawler obeys only the most specific group naming it (RFC 9309),
-// so every group must carry the same /api/ and /admin rules.
+// so every group must carry the same /api/ rules.
 const robotsTxt = fs.readFileSync(path.join(root, 'public', 'robots.txt'), 'utf8')
 if (!robotsTxt.split(/\r?\n/).some((line) => line.trim() === `Sitemap: ${SITE}/sitemap.xml`)) fail('robots.txt', 'missing canonical sitemap declaration')
 const robotGroups = robotsTxt.split(/\r?\n(?:\s*\r?\n)+/).filter((g) => /^User-agent:/im.test(g))
 for (const group of robotGroups) {
     const agents = [...group.matchAll(/^User-agent:\s*(\S+)/gim)].map((m) => m[1]).join(', ')
-    for (const rule of ['Disallow: /api/', 'Disallow: /admin', 'Allow: /api/content']) {
+    for (const rule of ['Disallow: /api/', 'Allow: /api/content']) {
         if (!new RegExp(`^${rule.replace(/[/]/g, '\\/')}\\s*$`, 'im').test(group)) fail('robots.txt', `group "${agents}" lacks "${rule}"`)
     }
 }

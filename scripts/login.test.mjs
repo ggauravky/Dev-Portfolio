@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { proxyToBackend } from '../api/backend.js'
-import { LOGIN_VIEWS, isGoogleAuthorizationUrl, viewFromSearch } from '../src/lib/loginFlow.js'
+import { isGoogleAuthorizationUrl, viewFromSearch } from '../src/lib/loginFlow.js'
 
 test('the status in the URL picks the first view, and nothing else does', () => {
     assert.equal(viewFromSearch(''), 'idle')
@@ -18,10 +18,6 @@ test('the button only opens Google', () => {
     for (const url of ['https://accounts.google.com.evil.test/o/oauth2/v2/auth', 'https://evil.test/o/oauth2/', 'javascript:alert(1)', 'http://accounts.google.com/o/oauth2/v2/auth', '/login', undefined]) {
         assert.equal(isGoogleAuthorizationUrl(url), false)
     }
-})
-
-test('handwritten notes use only letters the font has', () => {
-    for (const { note } of Object.values(LOGIN_VIEWS)) assert.match(note.join(''), /^[a-z .,'?!-]+$/)
 })
 
 const env = { VITE_API_URL: 'https://api.example.test/', SITE_PROXY_SECRET: 'proxy-secret' }

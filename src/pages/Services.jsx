@@ -8,23 +8,18 @@
 // with its price in the label column. Display prices come from servicesData;
 // the amount actually charged is always set by the backend
 // (backend/data/servicePricing.json) when /booknow creates the order.
-// Motion moments: (1) line-masked section headings.
 
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
-import PageHead from '../components/page/PageHead'
+import ReadingPage from '../components/layout/ReadingPage'
+import Section from '../components/layout/Section'
+import Button from '../components/controls/Button'
+import TextLink from '../components/controls/TextLink'
 import { servicesHead } from '../lib/pageHeads'
-import PageSection from '../components/page/PageSection'
-import { Button, RowArrow, TextLink } from '../components/ui'
-import { servicesData } from '../data/servicesData'
-import { siteStatus } from '../data/siteStatus'
-import SupportLink from '../components/support/SupportLink'
-import { displayRanges, formatPriceLabel } from '../lib/format'
-// Page-only CSS ships with this chunk, not the global stylesheet (D-128).
-import servicesCss from './Services.css?inline'
-import injectStyle from '../lib/injectStyle'
-
-injectStyle('services-css', servicesCss)
+import { PRICE_RULE, REFUND_RULE, servicesData } from '../data/servicesData'
+import { siteStatus, emailHref } from '../data/siteStatus'
+import { displayRanges } from '../lib/format'
+import './Services.css'
 
 const SEO = staticSeo('/services')
 
@@ -38,7 +33,8 @@ const STEPS = [
 ]
 
 const TRUST = [
-    ['Price', 'The server sets the price and verifies the captured payment before confirming a booking.'],
+    ['Price', `${PRICE_RULE} The server sets the price and verifies the captured payment before confirming a booking.`],
+    ['Refunds', REFUND_RULE],
     ['Card data', 'Razorpay Checkout handles payment details; this site stores only the identifiers needed to verify the transaction.'],
     ['Your data', 'Booking details are used only for booking and delivery communication.'],
     ['Proof', 'Projects and GitHub repositories are public, so you can check the work before booking.'],
@@ -71,7 +67,7 @@ function Services() {
                     name: 'What do Gaurav Kumar Yadav services cost?',
                     acceptedAnswer: {
                         '@type': 'Answer',
-                        text: 'Frontend and Backend Development start at INR 1499, Full Stack Development starts at INR 3499, and AI & Data Science Guidance starts at INR 499. Final project pricing depends on the agreed scope. All prices are in Indian Rupees (INR).'
+                        text: 'Frontend and Backend Development start at INR 1499, Full Stack Development starts at INR 3499, and AI & Data Science Guidance starts at INR 499. Any extra is agreed with the client before work starts. All prices are in Indian Rupees (INR).'
                     }
                 },
                 {
@@ -87,7 +83,7 @@ function Services() {
                     name: 'What technologies does Gaurav Kumar Yadav work with?',
                     acceptedAnswer: {
                         '@type': 'Answer',
-                        text: 'Gaurav Kumar Yadav specialises in Python, React, Node.js, Express.js, MongoDB (MERN stack), Machine Learning, and AI/ML projects. He has completed the AI and Machine Learning Program through IIT Mandi x Masai School.'
+                        text: 'Gaurav Kumar Yadav specialises in Python, React, Node.js, Express.js, MongoDB (MERN stack), Machine Learning, and AI/ML projects. He is studying for a Minor in Artificial Intelligence through IIT Mandi x Masai School, expected to finish around September 2027.'
                     }
                 }
             ]
@@ -95,67 +91,66 @@ function Services() {
     })
 
     return (
-        <main className="pg services">
-            <PageHead head={HEAD}>
-                <div className="pg-actions">
-                    <Button to={BOOK_DEFAULT} arrow>Book a service</Button>
-                    <TextLink to="/contact">Ask first</TextLink>
-                    <span className="sv-sep" aria-hidden="true" />
-                    <SupportLink />
-                </div>
-            </PageHead>
-
-            <PageSection id="list" index={1} title="Price list">
-                <ul className="pg-rows">
+        <ReadingPage
+            head={HEAD}
+            actions={(
+                <>
+                    <Button href={BOOK_DEFAULT} kind="solid">Book a service</Button>
+                    <TextLink href={emailHref('Question about your services')}>Email a question first</TextLink>
+                    <TextLink href="/support">Support my work</TextLink>
+                </>
+            )}
+        >
+            <Section id="list" label="Price list">
+                <ul className="rd-rows ds-inset">
                     {servicesData.map((service) => (
-                        <li key={service.slug} className="pg-row sv-row row-live">
-                            <p className="pg-row__label sv-price">{formatPriceLabel(service.priceLabel)}</p>
-                            <div className="pg-row__body">
-                                <h3 className="pg-row__title">{service.title}</h3>
-                                <p className="sv-summary">{service.summary}</p>
-                                <ul className="sv-features">
+                        <li key={service.slug} className="rd-row">
+                            <p className="rd-label">{service.priceLabel}</p>
+                            <div className="sv-body">
+                                <h3 className="rd-title">{service.title}</h3>
+                                <p className="rd-note">{service.summary}</p>
+                                <ul className="rd-list rd-note">
                                     {service.features.map((f) => <li key={f}>{f}</li>)}
                                 </ul>
-                                <p className="pg-row__meta">{displayRanges(service.timeline)}</p>
+                                <p className="rd-label">{displayRanges(service.timeline)}</p>
                                 <p className="sv-links">
-                                    <TextLink to={service.path} className="sv-link">Details<span className="sr-only">: {service.title}</span> <RowArrow /></TextLink>
-                                    <TextLink to={`/booknow?service=${service.slug}`}>Book<span className="sr-only">: {service.title}</span></TextLink>
+                                    <TextLink href={service.path}>Details<span className="sr-only">: {service.title}</span></TextLink>
+                                    <TextLink href={`/booknow?service=${service.slug}`}>Book<span className="sr-only">: {service.title}</span></TextLink>
                                 </p>
                             </div>
                         </li>
                     ))}
                 </ul>
-            </PageSection>
+            </Section>
 
-            <PageSection id="booking" index={2} title="How booking works">
-                <ol className="pg-rows sv-steps">
+            <Section id="booking" label="How booking works">
+                <ol className="rd-rows ds-inset">
                     {STEPS.map((step, i) => (
-                        <li key={step} className="sv-step">
-                            <span className="pg-row__label" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                            <span>{step}</span>
+                        <li key={step} className="rd-row">
+                            <span className="rd-label" aria-hidden="true">Step {i + 1}</span>
+                            <span className="rd-note">{step}</span>
                         </li>
                     ))}
                 </ol>
-                <dl className="sv-trust">
+                <dl className="rd-rows ds-inset">
                     {TRUST.map(([term, text]) => (
-                        <div key={term} className="sv-trust__row">
-                            <dt className="pg-row__label">{term}</dt>
-                            <dd>{text}</dd>
+                        <div key={term} className="rd-row">
+                            <dt className="rd-label">{term}</dt>
+                            <dd className="rd-note">{text}</dd>
                         </div>
                     ))}
                 </dl>
-            </PageSection>
+            </Section>
 
             {/* The title says "look first", so the work leads and booking follows (V-5). */}
-            <PageSection id="start" index={3} title="Check the work first">
-                <div className="pg-actions sv-close">
-                    <Button to="/projects" arrow>View projects</Button>
+            <Section id="start" label="Check the work first">
+                <div className="rd-actions ds-inset">
+                    <Button href="/projects">View projects</Button>
                     <TextLink href={siteStatus.links.github} external>GitHub</TextLink>
-                    <TextLink to={BOOK_DEFAULT}>Book a service</TextLink>
-                    <TextLink to="/support" tone="muted">Support my work</TextLink>
+                    <TextLink href={BOOK_DEFAULT}>Book a service</TextLink>
                 </div>
-            </PageSection>
-        </main>
+            </Section>
+        </ReadingPage>
     )
 }
 

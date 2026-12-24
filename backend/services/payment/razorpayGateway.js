@@ -195,13 +195,18 @@ const createGatewayOrder = async ({ amountPaise, currency, receipt, notes }) => 
 const fetchGatewayPayment = async (paymentId) =>
   callGateway(() => getRazorpayClient().payments.fetch(normalize(paymentId)));
 
-const fetchCapturedPaymentForOrder = async (orderId) => {
+const fetchPaymentsForOrder = async (orderId) => {
   const response = await callGateway(() =>
     getRazorpayClient().orders.fetchPayments(normalize(orderId))
   );
-  const items = Array.isArray(response?.items) ? response.items : [];
-  return items.find((payment) => payment?.captured === true || payment?.status === "captured") || null;
+  return Array.isArray(response?.items) ? response.items : [];
 };
+
+const findCapturedPayment = (payments) =>
+  payments.find((payment) => payment?.captured === true || payment?.status === "captured") || null;
+
+const fetchCapturedPaymentForOrder = async (orderId) =>
+  findCapturedPayment(await fetchPaymentsForOrder(orderId));
 
 module.exports = {
   assertOrderMatchesRequest,
@@ -210,6 +215,8 @@ module.exports = {
   createHmacSignature,
   fetchCapturedPaymentForOrder,
   fetchGatewayPayment,
+  fetchPaymentsForOrder,
+  findCapturedPayment,
   getGatewayDiagnostics,
   getKeyMode,
   getRazorpayClient,

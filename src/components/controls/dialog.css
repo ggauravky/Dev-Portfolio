@@ -1,0 +1,42 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* Sign-in, payment details and profile editor. A sheet from the bottom on phones. */
+
+.ds-dialog-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow-y: auto;
+  background: var(--scrim);
+  animation: ds-dialog-fade var(--t-base) var(--ease-enter) both;
+}
+.ds-dialog {
+  position: relative;
+  width: 100%;
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: var(--s-5);
+  border: 1px solid var(--control);
+  border-radius: var(--r-dialog) var(--r-dialog) 0 0;
+  background: var(--panel);
+  box-shadow: var(--shadow-dialog);
+  color: var(--text);
+  animation: ds-dialog-rise var(--t-enter) var(--ease-enter) both;
+}
+.ds-dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-4); }
+.ds-dialog__kicker { margin-bottom: var(--s-1); color: var(--meta); font: 400 var(--fs-meta) / 16px var(--font-mono); }
+.ds-dialog h2 { color: var(--ink); font: 400 1.5rem / 1.2 var(--font-serif); letter-spacing: -0.015em; text-wrap: balance; }
+.ds-dialog__text { margin-top: var(--s-2); color: var(--muted); font-size: 14px; line-height: 22px; }
+.ds-dialog__body { margin-top: var(--s-5); }
+.ds-dialog__foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s-2); }
+.ds-dialog__close { margin: -2px -6px 0 0; }
+
+@media (min-width: 640px) {
+  .ds-dialog-scrim { align-items: center; padding: var(--s-5) var(--s-4); }
+  .ds-dialog { max-width: 440px; padding: var(--s-6); border-radius: var(--r-dialog); }
+  .ds-dialog--wide { max-width: 640px; }
+}
+@keyframes ds-dialog-fade { from { opacity: 0; } }
+@keyframes ds-dialog-rise { from { opacity: 0; transform: translateY(var(--rise)); } }

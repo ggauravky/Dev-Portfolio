@@ -1,10 +1,10 @@
 <!doctype html>
 <!--
   Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
-  Custom 404 page, served by Vercel with HTTP 404 status for unmatched routes.
-  Fully static (P5): it no longer boots the SPA, because /src/main.jsx does not
-  exist in a production build. Same Monograph tokens and self-hosted fonts as
-  the site; keep it in step with src/pages/NotFound.jsx.
+  The 404 page. Vercel serves it with a real 404 status for an address that has
+  no page. It does not load the app: colours, fonts and markup are its own copy
+  of src/pages/NotFound.tsx and src/styles/tokens.css, so keep them in step.
+  The build adds one script and the page list (scripts/build-404-egg.mjs).
   Portfolio: https://ggauravky.vercel.app
 -->
 <html lang="en">
@@ -12,82 +12,97 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>404 - Page Not Found | Gaurav Kumar Yadav</title>
-    <meta name="title" content="404 - Page Not Found | Gaurav Kumar Yadav" />
-    <meta
-      name="description"
-      content="Oops! The page you're looking for doesn't exist. Navigate back to Gaurav Kumar Yadav's developer portfolio - AI/ML Developer & Web Developer from Lucknow, India."
-    />
+    <title>Page not found - Gaurav Kumar Yadav</title>
+    <meta name="description" content="This page does not exist. Go back to the portfolio of Gaurav Kumar Yadav." />
     <meta name="robots" content="noindex, follow" />
 
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#0E0D0B" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#FBFAF9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0C0C0C" media="(prefers-color-scheme: dark)" />
 
     <!-- Agent-friendly discovery links -->
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs Text Specification" />
 
-    <link rel="preload" href="/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- The visitor's theme, before the first paint: the same rule as src/lib/theme.ts. -->
+    <script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}d.classList.toggle('dark',t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))})(document.documentElement)</script>
+    <link rel="preload" href="/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-      @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/fraunces-var.woff2') format('woff2'); }
-      @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/geist-var.woff2') format('woff2'); }
-      @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/geist-mono-var.woff2') format('woff2'); }
-      :root { --ink: #0E0D0B; --rule: #2A2824; --paper: #EDEAE3; --muted: #9C978C; --accent: #C6F432; }
+      @font-face { font-family: 'Newsreader'; font-weight: 200 800; font-display: swap; src: url('/fonts/newsreader-var.woff2') format('woff2'); }
+      @font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url('/fonts/inter-var.woff2') format('woff2'); }
+      @font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; font-display: swap; src: url('/fonts/jetbrains-mono-var.woff2') format('woff2'); }
+      :root { color-scheme: light; --bg: #FBFAF9; --ink: #171717; --strong: #262626; --text: #404040; --muted: #525252; --meta: #6B6B6B; --underline: rgb(0 0 0 / 0.25); --mono: 'JetBrains Mono', 'Courier New', monospace; }
+      :root.dark { color-scheme: dark; --bg: #0C0C0C; --ink: #F5F5F5; --strong: #E5E5E5; --text: #D4D4D4; --muted: #A1A1A1; --meta: #858585; --underline: rgb(255 255 255 / 0.25); }
       *, *::before, *::after { box-sizing: border-box; }
-      html, body { margin: 0; background: var(--ink); color: var(--paper); }
-      body { font: 400 17px/1.6 'Geist', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-      a { color: inherit; }
-      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
-      .wrap { max-width: 1200px; margin: 0 auto; padding: 96px 16px 128px; }
-      .rail { margin: 0 0 16px; color: var(--muted); font: 400 13px/1.5 'Geist Mono', 'Courier New', monospace; }
-      h1 { margin: 0; font: 400 clamp(3rem, 8vw, 6rem)/0.95 'Fraunces', Georgia, serif; letter-spacing: -0.02em; }
-      .lede { max-width: 46ch; margin: 24px 0 0; font-size: 20px; line-height: 1.5; }
-      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
-      .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 4px; background: var(--paper); color: var(--ink); font-weight: 500; font-size: 15px; text-decoration: none; }
-      .btn:hover { background: #fff; }
-      .link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
-      .link:hover { text-decoration-color: var(--accent); }
-      .list { margin: 64px 0 0; padding: 24px 0 0; border-top: 1px solid var(--rule); list-style: none; display: flex; flex-wrap: wrap; gap: 0 24px; }
-      .machine { margin-top: 48px; color: var(--muted); font: 400 13px/1.6 'Geist Mono', 'Courier New', monospace; }
-      .machine a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 16px; }
-      @media (min-width: 1024px) {
-        .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 128px 32px; }
-        .rail { grid-column: 1 / span 2; padding-top: 22px; }
-        .main { grid-column: 3 / span 8; }
-      }
+      html, body, h1, p, ul { margin: 0; padding: 0; }
+      body { background: var(--bg); color: var(--text); font: 400 15px / 1.6 'Inter', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+      a { color: inherit; text-decoration: none; }
+      a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
+      main { max-width: 768px; margin: 0 auto; padding: 100px 16px 64px; }
+      .inset { padding-inline: 8px; }
+      .quiet { position: relative; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font: 400 12px / 16px var(--mono); }
+      .quiet::after { content: ''; position: absolute; inset: -14px -8px; }
+      .quiet:hover { color: var(--ink); }
+      .back { display: flex; min-height: 28px; align-items: center; margin-bottom: 40px; }
+      .thread { display: flex; height: 40px; align-items: flex-start; margin-bottom: 32px; color: var(--strong); }
+      .thread span { width: 50%; height: 1px; margin-top: 8px; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px); }
+      .thread svg { flex: none; }
+      .thread path { fill: none; stroke: currentColor; stroke-dasharray: 6 4; }
+      .rail { width: fit-content; color: var(--meta); font: 400 12px / 16px var(--mono); }
+      h1 { margin-top: 16px; color: var(--ink); font: 400 2.25rem / 1.1 'Newsreader', Georgia, serif; letter-spacing: -0.025em; }
+      .path { margin-top: 24px; color: var(--strong); font: 400 14px / 24px var(--mono); overflow-wrap: anywhere; }
+      .path:empty { display: none; }
+      .closest { margin-top: 8px; color: var(--muted); }
+      .closest a { padding-bottom: 2px; border-bottom: 1px solid var(--underline); }
+      .closest a:hover { color: var(--ink); }
+      .links { display: grid; gap: 32px; margin-top: 48px; }
+      ul { display: flex; flex-wrap: wrap; gap: 28px 24px; list-style: none; }
+      .machine { margin-top: 64px; color: var(--meta); font: 400 12px / 16px var(--mono); }
+      .machine ul { margin-top: 24px; }
+      @media (min-width: 640px) { main { padding-top: 124px; } .inset { padding-inline: 24px; } h1 { font-size: 3rem; } }
     </style>
   </head>
   <body>
-    <main class="wrap">
-      <p class="rail">404</p>
-      <div class="main">
-        <h1>Not found</h1>
-        <p class="lede">There&rsquo;s no page at this address. It may have moved, or the link has a typo.</p>
-        <p class="actions">
-          <a class="btn" href="/">Home &rarr;</a>
-          <a class="link" href="/projects">Projects</a>
-          <a class="link" href="/contact">Contact</a>
-        </p>
-        <ul class="list" aria-label="Other pages">
-          <li><a class="link" href="/about">About</a></li>
-          <li><a class="link" href="/journey">Journey</a></li>
-          <li><a class="link" href="/skills">Skills</a></li>
-          <li><a class="link" href="/services">Services</a></li>
-          <li><a class="link" href="/blog">Notes</a></li>
+    <main>
+      <nav class="back inset" aria-label="Back">
+        <a class="quiet" href="/"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>Home</a>
+      </nav>
+      <div class="thread" aria-hidden="true"><span></span><svg viewBox="0 0 64 40" width="64" height="40"><path d="M0 8h8c18 0 34 4 34 15s-16 11-16 2 14-11 24-2 8 14 12 15" /></svg></div>
+      <header class="inset">
+        <p class="rail">404</p>
+        <h1>No page at this address.</h1>
+        <p class="path" translate="no"></p>
+        <p class="closest">It may have moved, or the link has a typo.</p>
+      </header>
+      <nav class="links inset" aria-label="Other pages">
+        <ul>
+          <li><a class="quiet" href="/">Home</a></li>
+          <li><a class="quiet" href="/projects">Projects</a></li>
+          <li><a class="quiet" href="/blog">Blog</a></li>
+          <li><a class="quiet" href="/#find">Find</a></li>
         </ul>
-        <p class="machine">
-          Machine-readable:
-          <a href="/sitemap.xml">/sitemap.xml</a>
-          <a href="/llms.txt">/llms.txt</a>
-          <a href="/llms-full.txt">/llms-full.txt</a>
-          <a href="/openapi.json">/openapi.json</a>
-          <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>
-        </p>
+        <ul>
+          <li><a class="quiet" href="/services">Services</a></li>
+          <li><a class="quiet" href="/journey">Journey</a></li>
+          <li><a class="quiet" href="/about">About</a></li>
+          <li><a class="quiet" href="/skills">Skills</a></li>
+          <li><a class="quiet" href="mailto:gaurav.ky.work@gmail.com">Email me</a></li>
+        </ul>
+      </nav>
+      <div class="machine inset">
+        <p>Machine-readable</p>
+        <ul>
+          <li><a class="quiet" href="/sitemap.xml">/sitemap.xml</a></li>
+          <li><a class="quiet" href="/llms.txt">/llms.txt</a></li>
+          <li><a class="quiet" href="/llms-full.txt">/llms-full.txt</a></li>
+          <li><a class="quiet" href="/openapi.json">/openapi.json</a></li>
+          <li><a class="quiet" href="/.well-known/mcp.json">/.well-known/mcp.json</a></li>
+        </ul>
       </div>
     </main>
+    <script type="application/json" id="pages">[]</script>
   </body>
 </html>

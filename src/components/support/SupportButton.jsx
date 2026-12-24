@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// "Support this article" (P5 restyle). Signing in is triggered here for
+// "Support this article". Signing in is triggered here for
 // signed-out readers (D-002); the count and the support call are unchanged.
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -10,7 +10,8 @@ import toast from 'react-hot-toast'
 import useAuth from '../../hooks/useAuth'
 import { fetchSupportStatus, supportBlogPost } from '../../services/blogSupport'
 import { trackEvent } from '../../utils/analytics'
-import { Button } from '../ui'
+import { Heart } from 'lucide-react'
+import Button from '../controls/Button'
 import { useReloadWhenOnline } from '../../hooks/useConnection'
 
 function SupportButton({ slug, title, content = '' }) {
@@ -109,19 +110,14 @@ function SupportButton({ slug, title, content = '' }) {
     }
 
     return (
-        <div className="ar-support">
-            <p className="ar-support__text">
+        <div className="po-support">
+            <p>
                 Did this help? Support the article.
-                <span className="ar-support__count" aria-live="polite">
+                <span className="po-support__count" aria-live="polite">
                     {supportCount === null ? '\u00a0' : `${supportCount} ${supportCount === 1 ? 'supporter' : 'supporters'}`}
                 </span>
             </p>
-            <Button
-                variant={supported ? 'secondary' : 'primary'}
-                loading={isSubmitting}
-                disabled={isLoading}
-                onClick={onSupportClick}
-            >
+            <Button icon={Heart} kind={supported ? 'outline' : 'solid'} loading={isSubmitting} disabled={isLoading} onClick={onSupportClick}>
                 {supported ? 'Supported' : 'Support this article'}
             </Button>
         </div>

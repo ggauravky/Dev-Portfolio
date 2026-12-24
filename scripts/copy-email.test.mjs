@@ -7,30 +7,23 @@ import fs from 'node:fs'
 import test from 'node:test'
 
 const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
-const css = read('src/components/ui/ui.css')
+const css = read('src/components/controls/copyEmail.css')
 const block = (sel) => {
     const i = css.indexOf(`${sel} {`)
     assert.ok(i >= 0, `${sel} rule exists`)
     return css.slice(i, css.indexOf('}', i))
 }
 
-test('the row centres its items and wraps instead of shrinking', () => {
-    const b = block('.copy-email')
-    assert.match(b, /display:\s*flex/)
-    assert.match(b, /align-items:\s*center/)
-    assert.match(b, /flex-wrap:\s*wrap/)
-    assert.match(b, /--copy-h:\s*\d+px/)
-    // The old bug: baseline alignment mixed with a centred button.
-    assert.doesNotMatch(b, /align-items:\s*baseline/)
-})
-
-test('address box and button share one height token, at two-class specificity', () => {
-    const link = block('.copy-email .copy-email__link')
+test('the button sits on the address line without stretching it', () => {
+    const row = block('.copy-email')
+    assert.match(row, /display:\s*inline-flex/)
+    assert.match(row, /align-items:\s*baseline/)
     const btn = block('.copy-email .copy-email__btn')
-    assert.match(link, /min-height:\s*var\(--copy-h\)/)
-    assert.match(link, /align-items:\s*center/)
-    assert.match(btn, /height:\s*var\(--copy-h\)/)
+    assert.match(btn, /align-self:\s*center/)
     assert.match(btn, /flex:\s*none/)
+    assert.match(btn, /height:\s*var\(--copy-s\)/)
+    assert.match(btn, /margin-block:\s*-4px/)
+    assert.match(block('.copy-email__btn::after'), /inset:\s*-11px -16px -11px -6px/, 'the target reaches 44px')
 })
 
 test('the faces stack in one cell, so Copy/Copied never changes the width', () => {
@@ -39,17 +32,24 @@ test('the faces stack in one cell, so Copy/Copied never changes the width', () =
 
 test('every displayed contact email is the shared component', () => {
     const files = [
-        'src/components/Footer.jsx', 'src/components/home/hero/HomeHero.jsx', 'src/components/chat/ChatSurface.jsx',
-        'src/pages/Home.jsx', 'src/pages/Contact.jsx', 'src/pages/Recruiter.jsx',
-        'src/pages/Privacy.jsx', 'src/pages/Terms.jsx', 'src/pages/Refund.jsx',
+        'src/components/chat/ChatSurface.jsx',
+        'src/pages/Privacy.tsx', 'src/pages/Terms.tsx', 'src/pages/Refund.tsx',
     ]
     for (const file of files) {
         const src = read(file)
         assert.match(src, /<CopyEmail\b/, `${file} uses CopyEmail`)
         assert.doesNotMatch(src, /function CopyButton\(\{ email|cta__copy/, `${file} has no local email copy control`)
-        assert.doesNotMatch(src, />\{(?:EMAIL|siteStatus\.email|RECRUITER_CONTACT\.email)\}</, `${file} shows no address without a copy control`)
+        assert.doesNotMatch(src, />\{(?:EMAIL|siteStatus\.email)\}</, `${file} shows no address without a copy control`)
     }
-    const comp = read('src/components/ui/CopyEmail.jsx')
+    const footer = read('src/components/layout/Footer.tsx')
+    assert.match(footer, /mailto:\$\{siteStatus\.email\}/, 'the footer opens the mail app')
+    assert.match(footer, /<CopyButton value=\{siteStatus\.email\}/, 'and copies the address')
+    for (const file of ['src/components/home/HomeContact.tsx', 'src/pages/About.tsx']) {
+        const src = read(file)
+        assert.match(src, /href=\{emailHref\(\)\}/, `${file} opens the mail app`)
+        assert.match(src, /<CopyButton value=\{siteStatus\.email\}/, `${file} copies the address`)
+    }
+    const comp = read('src/components/controls/CopyEmail.tsx')
     assert.match(comp, /mailto:/, 'the address stays a mailto link')
     assert.match(comp, /aria-live/, 'result is announced')
     assert.match(comp, /copyText/, 'copies through the shared helper')

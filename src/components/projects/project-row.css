@@ -1,0 +1,61 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* One project, on Home and on /projects: year | title and text | language */
+.pr-row {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  column-gap: var(--s-3);
+  align-items: baseline;
+  padding-block: 24px;
+  transition: background-color var(--t-base) var(--ease-ui);
+}
+.pr-row__year, .pr-row__language { font: 400 var(--fs-fact) / 16px var(--font-mono); color: var(--meta); }
+.pr-row__year { transition: color var(--t-base) var(--ease-ui); }
+.pr-row__title { color: var(--strong); font-size: var(--fs-row); font-weight: 500; transition: color var(--t-fast) var(--ease-ui); }
+.pr-row__short { color: var(--meta); font-size: 14px; }
+.pr-row__language { display: inline-flex; align-items: center; gap: var(--s-2); }
+.pr-row__language svg { width: 14px; height: 14px; opacity: 0; transform: translateX(-4px); transition: opacity var(--t-base) var(--ease-ui), transform var(--t-base) var(--ease-ui); }
+.pr-row__text {
+  display: -webkit-box;
+  max-width: var(--measure);
+  grid-column: 2 / -1;
+  margin-top: var(--s-1);
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-desc);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.pr-row__tools { display: flex; flex-wrap: wrap; grid-column: 2 / -1; gap: var(--s-1) var(--s-3); margin-top: var(--s-3); color: var(--accent); font: 400 var(--fs-fact) / 16px var(--font-mono); }
+.pr-row:focus-visible { outline-offset: -2px; }
+.pr-row:focus-visible .pr-row__title { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (hover: hover) {
+  .pr-row:hover { background: var(--hover-row); }
+  .pr-row:hover .pr-row__title { color: var(--ink); }
+}
+.pr-row:is(:hover, :focus-visible) .pr-row__year { color: var(--accent); }
+.pr-row:is(:hover, :focus-visible) .pr-row__language svg { opacity: 1; transform: none; }
+
+/* On /projects: the whole tool list, a longer text, and Ask beside the link. */
+.pr-row--full .pr-row__text { -webkit-line-clamp: 3; }
+@media (max-width: 639px) { .pr-row--full .pr-row__text { -webkit-line-clamp: 5; } }
+.pr-row--full .pr-row__tools { padding-right: 72px; color: var(--meta); }
+.pr-row--full:is(:hover, :focus-visible) .pr-row__tools { color: var(--accent); }
+.pr-ask {
+  position: absolute;
+  right: calc(var(--inset) - var(--s-2));
+  bottom: 14px;
+  display: inline-flex;
+  min-height: 36px;
+  gap: 6px;
+  align-items: center;
+  padding-inline: var(--s-2);
+  border-radius: var(--r-control);
+  color: var(--muted);
+  font: 400 var(--fs-meta) / 16px var(--font-mono);
+  transition: color var(--t-fast) var(--ease-ui);
+}
+.pr-ask svg { width: 14px; height: 14px; }
+@media (hover: hover) { .pr-ask:hover { color: var(--ink); } }
+@media (hover: none) { .pr-ask { bottom: 10px; min-height: 44px; } }

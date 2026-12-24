@@ -28,8 +28,8 @@ export const CACHE_FAIL = 'no-store'
 // Warm-instance memory for conditional requests to the no-auth upstream.
 let jogruberMemo = null // { etag, days, total }
 
-/** Daily counts the footer heatmap draws: the last 26 weeks, ending on `asOf`. */
-export const HEATMAP_DAYS = 182
+/** Daily counts the Home graph draws: the last 53 weeks, ending on `asOf`. */
+export const HEATMAP_DAYS = 371
 const DAY_MS = 86_400_000
 const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10)
 

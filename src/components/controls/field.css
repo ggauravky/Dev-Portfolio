@@ -1,0 +1,71 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+
+/* === FIELD === 44px tall; 16px text on touch, so iOS does not zoom */
+.ds-field { display: grid; min-width: 0; gap: 6px; align-content: start; }
+.ds-field label, .ds-choice legend { color: var(--muted); font-size: 13px; line-height: 20px; }
+.ds-field :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px var(--s-3);
+  border: 1px solid var(--control);
+  border-radius: var(--r-control);
+  background: var(--panel);
+  color: var(--ink);
+  font: 400 var(--fs-body) / 20px var(--font-sans);
+  appearance: none;
+  transition: border-color var(--t-fast) var(--ease-ui);
+}
+.ds-field textarea { min-height: 112px; line-height: 24px; resize: vertical; }
+.ds-field :is(input, textarea)::placeholder { color: var(--meta); opacity: 1; }
+.ds-field input[readonly] { background: transparent; color: var(--muted); cursor: default; }
+.ds-field option { background: var(--panel); color: var(--ink); }
+.ds-field__select { position: relative; display: block; }
+.ds-field__select select { padding-right: 36px; cursor: pointer; text-overflow: ellipsis; }
+.ds-field__select svg { position: absolute; top: 15px; right: 12px; width: 14px; height: 14px; color: var(--meta); pointer-events: none; }
+.ds-field__hint { color: var(--meta); font-size: 13px; line-height: 20px; }
+
+/* === FORM === */
+.ds-form { display: grid; gap: 20px var(--s-4); }
+.ds-form__message { padding: var(--s-3) var(--s-4); border: 1px solid var(--control); border-radius: var(--r-control); color: var(--strong); font-size: 14px; line-height: 22px; }
+.ds-form__error { border-color: var(--error); color: var(--error); }
+.ds-form__status { min-height: 22px; color: var(--muted); font-size: 14px; line-height: 22px; }
+
+/* === CHECKBOX === the whole label is the target */
+.ds-check { display: flex; min-height: 44px; align-items: flex-start; gap: 10px; padding-block: 10px; color: var(--muted); font-size: 14px; line-height: 24px; cursor: pointer; }
+.ds-check input { width: 16px; min-width: 0; height: 16px; min-height: 0; flex: none; margin-top: 4px; accent-color: var(--ink); }
+
+/* === CHOICE === */
+.ds-choice { min-width: 0; border: 0; }
+.ds-choice legend { padding: 0 0 6px; }
+.ds-choice > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.ds-choice label { position: relative; }
+.ds-choice input { position: absolute; inset: 0; width: 100%; min-width: 0; height: 100%; min-height: 0; opacity: 0; cursor: pointer; }
+.ds-choice span {
+  display: inline-flex;
+  min-height: 32px;
+  gap: 6px;
+  align-items: center;
+  padding-inline: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  color: var(--muted);
+  font: 400 var(--fs-meta) / 16px var(--font-mono);
+  transition: color var(--t-fast) var(--ease-ui), border-color var(--t-fast) var(--ease-ui), background-color var(--t-fast) var(--ease-ui);
+}
+.ds-choice small { color: var(--meta); font-size: inherit; }
+.ds-choice input:checked + span { background: var(--selected); color: var(--ink); }
+.ds-choice input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+@media (min-width: 640px) {
+  .ds-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-form > :not(.ds-field), .ds-field--wide { grid-column: 1 / -1; }
+}
+@media (hover: hover) {
+  .ds-field :is(input:not([readonly]), select, textarea):hover { border-color: var(--underline); }
+  .ds-choice label:hover span { border-color: var(--control); color: var(--ink); }
+}
+@media (hover: none) {
+  .ds-field :is(input, select, textarea) { font-size: 1rem; }
+  .ds-choice span { min-height: 44px; }
+}

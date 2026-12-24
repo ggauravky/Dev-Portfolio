@@ -171,7 +171,7 @@ test('IRCTC Tatkal article is published with local, credited images', () => {
   assert.ok(article.seoTitle.length + ' - Gaurav Kumar Yadav'.length <= 60)
   assert.ok(article.excerpt.length >= 150 && article.excerpt.length <= 160)
   assert.equal(new Set(imageIds).size, imageIds.length)
-  assert.deepEqual(bodyImageIds, ['architecture', 'itanium-server', 'load-balancing', 'spike-funnel', 'ledger-partitions', 'booking-sequence'])
+  assert.deepEqual(bodyImageIds, ['architecture', 'load-balancing', 'spike-funnel', 'ledger-partitions', 'booking-sequence'])
   assert.match(article.readTime, /^(9|10|11) min read$/)
 
   // Table blocks need a caption, headers and rows as wide as the headers.
@@ -235,8 +235,7 @@ test('sitemap advertises canonical portfolio pages and skips checkout, aliases a
   const sitemap = fs.readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
   const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => new URL(loc).pathname)
   assert.ok(paths.includes('/frontend-development'))
-  assert.ok(paths.includes('/recruiter'))
-  for (const route of ['/booknow', '/support', '/payment-success', '/login', '/my-activity', '/my-supports', '/admin',
+  for (const route of ['/contact', '/recruiter', '/booknow', '/support', '/payment-success', '/login', '/my-activity', '/my-supports', '/admin',
     '/services/frontend-development', '/blog/ai-inside-every-tool-future']) {
     assert.ok(!paths.includes(route), `${route} should stay out of the sitemap`)
   }

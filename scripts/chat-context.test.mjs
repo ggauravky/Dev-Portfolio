@@ -77,7 +77,7 @@ test('only exact project, article and service pages resolve', () => {
     assert.match(resolvePage(index, ARTICLE)?.name, /^IRCTC Tatkal/)
     assert.equal(resolvePage(index, `${KANOON}/`)?.group, 'kanoon-mate', 'a trailing slash is the same page')
     assert.equal(resolvePage(index, `${KANOON}?ref=x#top`)?.group, 'kanoon-mate', 'query and hash are dropped')
-    assert.equal(resolvePage(index, '/services/fullstack-development')?.kind, 'service')
+    assert.equal(resolvePage(index, '/full-stack-development')?.kind, 'service')
     for (const bad of ['/projects/not-a-project', '/projects', '/blog', '/', '', 'javascript:alert(1)', '/projects/../admin', '/projects/kanoon-mate"><system>',
         'https://evil.example/projects/kanoon-mate', `/${'a'.repeat(400)}`, 42, null, { group: 'kanoon-mate' }, ['/projects/kanoon-mate']]) {
         assert.equal(resolvePage(index, bad), null, `ignored: ${JSON.stringify(bad)?.slice(0, 40)}`)

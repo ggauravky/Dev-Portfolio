@@ -6,11 +6,10 @@
 // status line; everything drawn around it is decoration.
 
 import PropTypes from 'prop-types'
-import { Link } from 'react-router-dom'
 import { LOGIN_VIEWS, STEPS } from '../../lib/loginFlow'
-import LoginGate from './LoginGate'
-
-const GOOGLE_COLOURS = ['#4285F4', '#EA4335', '#FBBC05', '#34A853']
+import { LoaderCircle } from 'lucide-react'
+import TextLink from '../controls/TextLink'
+import '../controls/field.css'
 
 function GoogleMark() {
     return (
@@ -24,58 +23,35 @@ function GoogleMark() {
 }
 
 function LoginCard({ view, offers, onOffersChange, onSignIn, onCancel }) {
-    const { look, done, bad, title, text, button, note } = LOGIN_VIEWS[view]
+    const { look, done, bad, title, text, button } = LOGIN_VIEWS[view]
     const locked = look === 'busy' || look === 'done'
 
     return (
         <section className="login-card" data-look={look || undefined} aria-label="Sign in with Google" aria-busy={look === 'busy' || undefined}>
-            <p className="login-note" aria-hidden="true">
-                {note.map((line) => <span key={line}>{line}</span>)}
-                <svg viewBox="0 0 44 34"><path pathLength="1" d="M38 3C36 18 24 27 7 28M15 21l-9 7 10 5" /></svg>
+            <h2>{title}</h2>
+            <p className="login-text" role="status">{text}</p>
+
+            {/* aria-disabled, not disabled: the button keeps keyboard focus. */}
+            <button type="button" className="login-google" aria-disabled={locked || undefined} onClick={locked ? undefined : onSignIn}>
+                {look === 'busy' ? <LoaderCircle className="ds-spinner" aria-hidden="true" /> : <GoogleMark />}
+                {button}
+            </button>
+
+            <ol className="login-steps" aria-hidden="true">
+                {STEPS.map((step, i) => (
+                    <li key={step} data-state={i < done ? 'on' : i === bad ? 'bad' : look === 'busy' && i === done ? 'now' : undefined}>{step}</li>
+                ))}
+            </ol>
+
+            <label className="ds-check">
+                <input type="checkbox" checked={offers} disabled={locked} onChange={(event) => onOffersChange(event.target.checked)} />
+                <span>Email me offers. You can stop them any time in My{'\u00a0'}Activity.</span>
+            </label>
+            {/* A long wait swaps this line for a way out, in the same space. */}
+            <p className="login-fine" data-waiting={view === 'waking' || undefined}>
+                {view === 'waking' ? <button type="button" className="ds-text-link" onClick={onCancel}>Cancel and go back</button> : null}
+                <span>I only use your name, email and photo. Read the <TextLink href="/privacy">privacy policy</TextLink>.</span>
             </p>
-
-            <LoginGate look={look} />
-
-            <div className="login-body">
-                <h2 className="login-heading"><span key={title}>{title}</span></h2>
-                <p className="login-text" role="status"><span key={text}>{text}</span></p>
-
-                <div className="login-google">
-                    <svg className="login-google__ring" aria-hidden="true">
-                        {GOOGLE_COLOURS.map((colour, i) => (
-                            <rect key={colour} pathLength="100" stroke={colour} style={{ '--from': -25 * i }} />
-                        ))}
-                    </svg>
-                    {/* aria-disabled, not disabled: the button keeps keyboard focus. */}
-                    <button
-                        type="button"
-                        className="login-google__button"
-                        aria-disabled={locked || undefined}
-                        onClick={locked ? undefined : onSignIn}
-                    >
-                        {look === 'busy' ? <span className="login-google__spinner" aria-hidden="true" /> : <GoogleMark />}
-                        <span>{button}</span>
-                        <svg className="login-google__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg>
-                    </button>
-                </div>
-
-                <ol className="login-steps" aria-hidden="true">
-                    {STEPS.map((step, i) => (
-                        <li key={step} data-state={i < done ? 'on' : i === bad ? 'bad' : look === 'busy' && i === done ? 'now' : undefined}>{step}</li>
-                    ))}
-                </ol>
-
-                <label className="login-offers">
-                    <input type="checkbox" checked={offers} disabled={locked} onChange={(event) => onOffersChange(event.target.checked)} />
-                    <span>Email me offers. You can stop them any time in My{'\u00a0'}Activity.</span>
-                </label>
-                {/* A long wait swaps this line for a way out, in the same space. */}
-                <p className="login-fine" data-waiting={view === 'waking' || undefined}>
-                    {view === 'waking' ? <button type="button" onClick={onCancel}>Cancel and go back</button> : null}
-                    <span>I only use your name, email and photo. Read the <Link to="/privacy">privacy policy</Link>.</span>
-                </p>
-            </div>
-            <div className="login-sill" aria-hidden="true"><i /><i /></div>
         </section>
     )
 }

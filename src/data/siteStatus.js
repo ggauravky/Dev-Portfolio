@@ -21,7 +21,7 @@ export const siteStatus = {
      */
     currentlyBuilding: null, // ⚠ PLACEHOLDER - owner skipped in P3; hidden everywhere
 
-    // Existing facts (from the contact page, ⌘K registry and footer).
+    // Existing facts (also used by search and the footer).
     email: 'gaurav.ky.work@gmail.com',
     resumeUrl: '/resume.pdf',
     links: {
@@ -30,7 +30,11 @@ export const siteStatus = {
         leetcode: 'https://leetcode.com/u/gauravky/',
         // From the owner's knowledge base (lib/chat/knowledge-base.json).
         codechef: 'https://www.codechef.com/users/ggauravky',
+        kaggle: 'https://www.kaggle.com/kgauravky',
     },
 }
+
+/** A mail link to Gaurav, with an optional subject line. */
+export const emailHref = (subject) => `mailto:${siteStatus.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`
 
 export const isAvailable = () => siteStatus.availability?.available === true

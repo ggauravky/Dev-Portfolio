@@ -97,8 +97,7 @@ const defaultHomeUrl =
 const EMAIL_APP_NAME = normalizeEnvString(process.env.EMAIL_APP_NAME) || "Gaurav Kumar Portfolio";
 const EMAIL_HOME_URL = defaultHomeUrl;
 const EMAIL_SUPPORT_URL =
-  normalizeEnvString(process.env.EMAIL_SUPPORT_URL) || `${defaultHomeUrl}/contact`;
-const EMAIL_BLOG_URL = normalizeEnvString(process.env.EMAIL_BLOG_URL) || `${defaultHomeUrl}/blog`;
+  normalizeEnvString(process.env.EMAIL_SUPPORT_URL) || "gaurav.ky.work@gmail.com";
 let smtpTransporter = null;
 let smtpTransporterFingerprint = "";
 let testTransporter = null;
@@ -624,43 +623,6 @@ const buildLoginSuccessPayload = (user) => {
   return { subject: "Login successful", text, html };
 };
 
-const buildNewsletterPayload = (email, unsubscribeUrl = "") => {
-  const displayName = getDisplayName({ email });
-
-  const text = [
-    `Hi ${displayName},`,
-    "",
-    `Thanks for subscribing to ${EMAIL_APP_NAME}.`,
-    "You will receive updates whenever new blog posts are published.",
-    "",
-    `Read the latest posts: ${EMAIL_BLOG_URL}`,
-    `Need support? ${EMAIL_SUPPORT_URL}`,
-    ...(unsubscribeUrl ? [`Unsubscribe: ${unsubscribeUrl}`] : []),
-    "",
-    "Thanks,",
-    "Gaurav Kumar",
-  ].join("\n");
-
-  const html = buildEmailLayout({
-    preheader: "Newsletter subscription confirmed",
-    heading: "Subscription Confirmed",
-    intro: `Hi ${displayName}, thanks for subscribing.`,
-    bodyParagraphs: [
-      "You are now on the list for blog updates, learning notes, and new content announcements.",
-      "No spam. Only meaningful updates.",
-    ],
-    actionLabel: "Read Blog",
-    actionHref: EMAIL_BLOG_URL,
-    footer: `Need support? Reach us at ${EMAIL_SUPPORT_URL}`,
-  });
-
-  return {
-    subject: `Thanks for subscribing to ${EMAIL_APP_NAME}`,
-    text,
-    html,
-  };
-};
-
 const sendLifecycleEmail = async ({ type, user, deliveryToken, subjectPrefix = "" }) => {
   const email = normalizeEnvString(user?.email).toLowerCase();
   const userId = normalizeEnvString(user?._id || user?.id || email);
@@ -700,66 +662,6 @@ const sendWelcomeBackEmail = async ({ user, loginEventId, subjectPrefix }) =>
     deliveryToken: loginEventId,
     subjectPrefix,
   });
-
-const sendNewsletterThankYouEmail = async ({ email, unsubscribeUrl = "" }) => {
-  const normalizedEmail = normalizeEnvString(email).toLowerCase();
-  if (!normalizedEmail) {
-    return {
-      sent: false,
-      skipped: true,
-      reason: "missing_recipient",
-    };
-  }
-
-  const template = buildNewsletterPayload(normalizedEmail, unsubscribeUrl);
-
-  return sendTransactionalEmail({
-    to: [{ email: normalizedEmail }],
-    subject: template.subject,
-    htmlContent: template.html,
-    textContent: template.text,
-    tags: ["newsletter", "subscription", EMAIL_APP_NAME],
-    idempotencyKey: buildIdempotencyKey("newsletter", normalizedEmail, String(Date.now()).slice(0, 10)),
-  });
-};
-
-const NEWSLETTER_LINK_EMAILS = {
-  confirm: {
-    subject: `Confirm your subscription to ${EMAIL_APP_NAME}`,
-    heading: "Confirm your subscription",
-    body: "Someone, hopefully you, asked to get new blog posts at this address. Confirm it to start. The link works for 48 hours.",
-    action: "Confirm subscription",
-    footer: "Didn't ask for this? Ignore this email and nothing will be sent.",
-  },
-  unsubscribe: {
-    subject: `Unsubscribe from ${EMAIL_APP_NAME}`,
-    heading: "Unsubscribe",
-    body: "Use this link to stop getting new blog posts at this address.",
-    action: "Unsubscribe",
-    footer: "Didn't ask for this? Ignore this email and nothing will change.",
-  },
-};
-
-/** Carries the signed link that proves the reader owns the address. */
-const sendNewsletterLinkEmail = async ({ email, purpose, url }) => {
-  const copy = NEWSLETTER_LINK_EMAILS[purpose];
-  return sendTransactionalEmail({
-    to: [{ email }],
-    subject: copy.subject,
-    htmlContent: buildEmailLayout({
-      preheader: copy.heading,
-      heading: copy.heading,
-      intro: "Hi,",
-      bodyParagraphs: [copy.body],
-      actionLabel: copy.action,
-      actionHref: url,
-      footer: copy.footer,
-    }),
-    textContent: ["Hi,", "", copy.body, "", `${copy.action}: ${url}`, "", copy.footer].join("\n"),
-    tags: ["newsletter", purpose, EMAIL_APP_NAME],
-    idempotencyKey: buildIdempotencyKey(`newsletter-${purpose}`, email, String(Date.now()).slice(0, 10)),
-  });
-};
 
 const formatPaymentAmount = (amount) =>
   new Intl.NumberFormat("en-IN", {
@@ -942,8 +844,6 @@ module.exports = {
   sendPaymentReceiptEmail,
   sendWelcomeEmail,
   sendWelcomeBackEmail,
-  sendNewsletterLinkEmail,
-  sendNewsletterThankYouEmail,
   verifyEmailTransport,
   _test: {
     buildDetailTable,

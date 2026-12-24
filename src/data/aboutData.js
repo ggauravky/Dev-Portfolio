@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// The About page facts, shared by src/pages/About.jsx and its no-JS copy
+// The About page facts, shared by src/pages/About.tsx and its no-JS copy
 // (scripts/route-heads.js) so the two never disagree.
 
 export const NOW = [
@@ -9,15 +9,17 @@ export const NOW = [
         label: 'Education',
         title: 'Bachelor of Computer Applications',
         org: 'Babu Banarasi Das University',
-        meta: '2024 to present · Lucknow',
+        meta: '2024 to September 2027 (expected) · Lucknow',
         status: 'In progress',
     },
     {
         label: 'Specialisation',
         title: 'Minor in AI & Data Science',
         org: 'IIT Mandi × Masai',
-        meta: 'Machine learning, deep learning, data science',
+        meta: 'Machine learning, deep learning, data science · 2025 to September 2027 (expected)',
         status: 'In progress',
+        // It confirms enrolment from 29 March 2025, not completion.
+        certificateLabel: 'Admission certificate',
         certificate: '/images/about/mandi_cert.png',
     },
     {

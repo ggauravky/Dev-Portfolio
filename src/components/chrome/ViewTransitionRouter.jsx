@@ -14,26 +14,23 @@
 // - Back/Forward (POP): ScrollManager restores the position at once;
 // - only the hash or query changes (same page);
 // - the S7 shared-element morph is already driving the transition;
-// - reduced motion, a hidden tab or no View Transitions API (RouteEnter then
-//   plays an entrance on the new page instead).
+// - reduced motion, a hidden tab or no View Transitions API (the new
+//   page simply appears).
 
 import { startTransition, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import PropTypes from 'prop-types'
 import { Router, UNSAFE_createBrowserHistory as createBrowserHistory } from 'react-router-dom'
-import { canViewTransition, isViewTransitionNavigation } from '../../lib/viewTransition'
+import { canViewTransition } from '../../lib/viewTransition'
 
 const PAGE_CLASS = 'vt-page'
 const WAIT_FOR_PAGE_MS = 800
 
-let pageTransition = false
 let sequence = 0
-/** True while a page transition runs (RouteEnter skips its fallback entrance). */
-export const isPageTransition = () => pageTransition
 
 const currentPage = () => {
     const page = document.getElementById('main-content')?.firstElementChild
-    return page && !page.classList.contains('colophon') ? page : null
+    return page && !page.classList.contains('ds-footer') ? page : null
 }
 
 // Wait (≤ 800 ms) for the new route to replace the old page and its loading
@@ -44,7 +41,7 @@ function waitForPage(previous) {
         const start = performance.now()
         const tick = () => {
             const page = currentPage()
-            const ready = page && page !== previous && !page.classList.contains('pg-skel')
+            const ready = page && page !== previous && !page.classList.contains('page-loading')
             if (ready || performance.now() - start > WAIT_FOR_PAGE_MS) resolve()
             else window.setTimeout(tick, 16)
         }
@@ -66,7 +63,6 @@ function ViewTransitionRouter({ basename, children }) {
         pathRef.current = next.location.pathname
         const animate = next.action !== 'POP'
             && !samePage
-            && !isViewTransitionNavigation()
             && document.visibilityState === 'visible'
             && canViewTransition()
         if (!animate) {
@@ -77,7 +73,6 @@ function ViewTransitionRouter({ basename, children }) {
         const root = document.documentElement
         const previous = currentPage()
         const id = ++sequence
-        pageTransition = true
         root.classList.add(PAGE_CLASS)
         const transition = document.startViewTransition(async () => {
             // Sync, so ScrollManager's scroll-to-top also lands before the new
@@ -87,7 +82,6 @@ function ViewTransitionRouter({ basename, children }) {
         })
         transition.finished.catch(() => {}).finally(() => {
             if (id !== sequence) return // a newer navigation owns the flags
-            pageTransition = false
             root.classList.remove(PAGE_CLASS)
         })
     }, [])

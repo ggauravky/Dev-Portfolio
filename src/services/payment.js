@@ -117,7 +117,7 @@ export const openRazorpayCheckout = async ({ order, onOpen }) => {
                 description: order.flowType === 'support' ? "Support Gaurav's Work" : order.serviceName,
                 order_id: order.razorpayOrderId,
                 prefill: order.prefill,
-                theme: { color: '#9fc51d' },
+                theme: { color: '#171717' },
                 handler: (response) => settle({ type: 'success', response }),
                 modal: { ondismiss: () => settle({ type: 'dismissed' }), escape: true },
             })

@@ -7,6 +7,10 @@
 // Centralized blog data - single source of truth
 // To feature a blog on the home page, set featured: true
 
+import { emailHref } from './siteStatus.js'
+
+const EMAIL = emailHref()
+
 export const archivedBlogsData = [
   {
     id: 1,
@@ -91,7 +95,7 @@ export const archivedBlogsData = [
     <li>Is this AI-powered future exciting or risky?</li>
     <li>Have you already tried tools that feel like a glimpse of it?</li>
   </ul>
-  <p>👉 <strong>Share your thoughts below and let's shape the role AI will play in our everyday tools.</strong></p>
+  <p>👉 <strong><a href="${EMAIL}">Email me</a> your thoughts, and let's shape the role AI will play in our everyday tools.</strong></p>
 </div>
     `,
     category: "Artificial Intelligence",
@@ -99,6 +103,7 @@ export const archivedBlogsData = [
     author: "Gaurav Kumar Yadav",
     date: "2025-09-21",
     publishedDate: "2025-09-21T10:00:00Z",
+    updatedDate: "2026-12-24",
     readTime: "5 min read",
     image: "/images/blogs/blog1.png",
     ogImage: "https://ggauravky.vercel.app/images/blogs/blog1.png",
@@ -110,27 +115,27 @@ export const archivedBlogsData = [
     title:
       "The Hidden AI War: How Cybercriminals Are Using AI Against You in 2025",
     excerpt:
-      "🚨 The AI on your desk might be working for a cybercriminal right now - and you'd never know until it's too late. 74% of companies are already under attack from AI-powered threats in 2025.",
+      "🚨 The AI on your desk might be working for a cybercriminal right now - and you'd never know until it's too late. In a 2024 survey, 74% of security professionals called AI-powered threats a significant issue.",
     content: `
 <div class="blog-content">
   <h2>🚨 Introduction</h2>
   <p><strong>The AI on your desk might be working for a cybercriminal right now - and you'd never know until it's too late.</strong></p>
-  <p>74% of companies are already under attack from AI-powered threats in 2025. While the world celebrates AI's productivity, hackers are weaponizing it into silent digital assassins.</p>
+  <p>In <a href="https://darktrace.com/blog/the-state-of-ai-in-cybersecurity-how-ai-will-impact-the-cyber-threat-landscape-in-2024" target="_blank" rel="noopener noreferrer">Darktrace's 2024 survey</a>, 74% of security professionals said AI-powered threats were already a significant issue. While the world celebrates AI's productivity, hackers are weaponizing it into silent digital assassins.</p>
 
   <hr />
 
   <h2>💥 The $25M Deepfake Wake-Up Call</h2>
-  <p>In 2024, <strong>Arup lost $25M</strong> when their CFO was tricked by a flawless AI-generated Zoom call. Faces, voices, everything looked real - but it was all fake.</p>
+  <p>In 2024, <strong><a href="https://www.cnn.com/2024/05/16/tech/arup-deepfake-scam-loss-hong-kong-intl-hnk" target="_blank" rel="noopener noreferrer">Arup lost about $25M</a></strong> after a finance employee was tricked by a video call with a fake CFO and colleagues. Faces, voices, everything looked real - but it was all fake.</p>
 
   <hr />
 
   <h2>⚡ The Hidden AI War You Don't See</h2>
   <ul>
-    <li><strong>🎭 AI-Phishing:</strong> +1,265% surge in phishing emails, now perfect and personalized.</li>
+    <li><strong>🎭 AI-Phishing:</strong> <a href="https://www.prnewswire.com/news-releases/slashnexts-2023-state-of-phishing-report-reveals-a-1-265-increase-in-phishing-emails-since-the-launch-of-chatgpt-in-november-2022--signaling-a-new-era-of-cybercrime-fueled-by-generative-ai-301971557.html" target="_blank" rel="noopener noreferrer">SlashNext reported</a> a 1,265% increase in phishing emails in the year after ChatGPT's launch in November 2022.</li>
     <li><strong>💡 Dark Web Tools:</strong> WormGPT & FraudGPT creating scam scripts without ethics.</li>
-    <li><strong>💉 Prompt Injection:</strong> #1 AI risk of 2025. Malicious sites trick AIs into leaking data.</li>
+    <li><strong>💉 Prompt Injection:</strong> First on <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP's 2025 list</a> of risks for LLM applications. Malicious sites trick AIs into leaking data.</li>
     <li><strong>🧬 Model Poisoning:</strong> Corrupted training data reduces fraud detection and healthcare accuracy.</li>
-    <li><strong>👻 Shadow AI:</strong> Employees using unapproved AI tools, costing $670K more per breach.</li>
+    <li><strong>👻 Shadow AI:</strong> Employees using unapproved AI tools. For organizations with high levels of it, a breach cost an average of $670,000 more, <a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls" target="_blank" rel="noopener noreferrer">IBM found in 2025</a>.</li>
   </ul>
 
   <hr />
@@ -139,16 +144,12 @@ export const archivedBlogsData = [
   <ul>
     <li><strong>Remoteli.io</strong> bot hijacked via prompt injection.</li>
     <li><strong>Copilot-style AI</strong> poisoned with malicious data.</li>
-    <li><strong>Fraud detection AI</strong> accuracy dropped from 97% → 74%.</li>
   </ul>
 
   <hr />
 
   <h2>🌍 The Global Attack Landscape</h2>
-  <ul>
-    <li>93% of businesses expect <strong>DAILY AI attacks</strong> by end of 2025.</li>
-    <li>AI/ML security now makes up <strong>21% of cybersecurity budgets.</strong></li>
-  </ul>
+  <p>In <a href="https://netacea.com/reports/cyber-security-in-the-age-of-offensive-ai/" target="_blank" rel="noopener noreferrer">Netacea's 2024 survey</a>, 93% of respondents expected to face <strong>daily AI attacks</strong> within six months.</p>
 
   <hr />
 
@@ -180,15 +181,14 @@ export const archivedBlogsData = [
   <hr />
 
   <h2>🏁 We're in an AI Arms Race</h2>
-  <p>✅ Companies with strong AI defenses save <strong>$1.9M per breach.</strong></p>
-  <p>⚠ 93% of businesses expect daily AI attacks in 2025.</p>
+  <p>✅ Using AI and automation in security saves an average of <strong>USD 1.93 million per breach</strong>, according to <a href="https://www.ibm.com/think/x-force/2026-cost-of-a-data-breach-ai-adversaries-enterprise-risk" target="_blank" rel="noopener noreferrer">IBM's 2026 report</a>.</p>
   <p><strong>Adapt now - or become the next statistic.</strong></p>
 
   <hr />
 
   <h2>💬 Join the Conversation</h2>
   <ul>
-    <li>What's your biggest AI security concern? Share below.</li>
+    <li>What's your biggest AI security concern? <a href="${EMAIL}">Email me</a>.</li>
     <li>🔁 Repost to protect your network.</li>
     <li>🚀 Follow for more AI & cybersecurity insights.</li>
   </ul>
@@ -199,6 +199,7 @@ export const archivedBlogsData = [
     author: "Gaurav Kumar Yadav",
     date: "2025-08-10",
     publishedDate: "2025-08-10T10:00:00Z",
+    updatedDate: "2026-12-24",
     readTime: "6 min read",
     image: "/images/blogs/blog2.png",
     ogImage: "https://ggauravky.vercel.app/images/blogs/blog2.png",
@@ -210,11 +211,11 @@ export const archivedBlogsData = [
     title:
       "Is Traditional Cybersecurity Dead? Welcome to the AI-Powered Digital Defense Revolution",
     excerpt:
-      "⚠️ In 2025, 93% of business leaders expect DAILY AI-based cyberattacks. Are we prepared? Or are we still using outdated tools to fight futuristic threats?",
+      "⚠️ In a 2024 survey, 93% of respondents expected daily AI attacks within six months. Are we prepared? Or are we still using outdated tools to fight futuristic threats?",
     content: `
 <div class="blog-content">
   <h2>💀 Is Traditional Cybersecurity Dead?</h2>
-  <p>⚠️ In 2025, <strong>93% of business leaders expect DAILY AI-based cyberattacks.</strong> Are we prepared? Or are we still using outdated tools to fight futuristic threats?</p>
+  <p>⚠️ In <a href="https://netacea.com/reports/cyber-security-in-the-age-of-offensive-ai/" target="_blank" rel="noopener noreferrer">Netacea's 2024 survey</a>, <strong>93% of respondents expected daily AI attacks</strong> within six months. Are we prepared? Or are we still using outdated tools to fight futuristic threats?</p>
 
   <hr />
 
@@ -222,7 +223,7 @@ export const archivedBlogsData = [
   
   <h3>🚨 The AI Arms Race:</h3>
   <ul>
-    <li>🔺 AI-driven phishing attacks have a <strong>60% success rate</strong></li>
+    <li>🔺 AI-automated phishing <strong>fooled 60% of participants</strong> in a <a href="https://www.schneier.com/academic/archives/2024/06/ai-will-increase-the-quantity-and-quality-of-phishing-scams.html" target="_blank" rel="noopener noreferrer">study published in 2024</a></li>
     <li>📉 Signature-based detection? Often failing silently</li>
     <li>💣 Deepfake scams, AI-generated malware, synthetic identities – attackers are automating at scale</li>
   </ul>
@@ -230,31 +231,15 @@ export const archivedBlogsData = [
   <hr />
 
   <h2>🛡️ The AI Defense Revolution</h2>
-  <ul>
-    <li>🛑 AI systems now block <strong>95% of phishing attacks</strong></li>
-    <li>⚡ Incident response times slashed by <strong>35–60%</strong></li>
-    <li>💰 <strong>$1.76 million</strong> average breach cost reduction with AI-enhanced security</li>
-  </ul>
+  <p>AI isn't just the problem - it's our strongest weapon.</p>
+  <p>💰 Using AI and automation in security saves an average of <strong>USD 1.93 million per breach</strong>, according to <a href="https://www.ibm.com/think/x-force/2026-cost-of-a-data-breach-ai-adversaries-enterprise-risk" target="_blank" rel="noopener noreferrer">IBM's 2026 report</a>.</p>
 
   <hr />
 
   <h2>📊 By the Numbers</h2>
   <ul>
-    <li>💸 <strong>$13.82 Trillion:</strong> Projected global cybercrime cost by 2028</li>
-    <li>🧩 <strong>76–89%</strong> of organizations are adopting AI-powered defenses</li>
-    <li>🚀 AI Security Certifications doubled from <strong>17% in 2022 → 35% in 2024</strong></li>
-  </ul>
-
-  <hr />
-
-  <h2>🛡️ AI Isn't Just the Problem – It's Our Strongest Weapon</h2>
-  
-  <h3>The Defense Revolution is Real:</h3>
-  <ul>
-    <li>✅ 95% of phishing attacks blocked by AI</li>
-    <li>✅ 35–60% faster incident response</li>
-    <li>✅ $1.76 million average savings with AI defense</li>
-    <li>✅ 76–89% of organizations already integrating AI security</li>
+    <li>💸 <strong>$13.82 Trillion:</strong> Projected global cybercrime cost by 2028 (<a href="https://www.statista.com/chart/28878/expected-cost-of-cybercrime-until-2027/" target="_blank" rel="noopener noreferrer">Statista</a>)</li>
+    <li>🚀 <strong>17% in 2022 → 35% in 2024:</strong> IT certification candidates planning to earn one in AI and machine learning (<a href="https://plc.pearson.com/en-GB/news-and-insights/news/pearson-releases-the-2025-value-of-it-certification-candidate-report" target="_blank" rel="noopener noreferrer">Pearson VUE</a>)</li>
   </ul>
 
   <hr />
@@ -286,7 +271,7 @@ export const archivedBlogsData = [
     <li>📌 Can AI outsmart AI?</li>
     <li>💬 Are we ready for AI-generated cyberattacks becoming the new normal?</li>
   </ul>
-  <p><strong>Drop your thoughts, tools, or personal experiences below!</strong> 👇</p>
+  <p><strong><a href="${EMAIL}">Email me</a> your thoughts, tools, or personal experiences.</strong></p>
   <p>Let's build a smarter cyber future - together. 🤝</p>
 </div>
     `,
@@ -295,6 +280,7 @@ export const archivedBlogsData = [
     author: "Gaurav Kumar Yadav",
     date: "2025-07-21",
     publishedDate: "2025-07-21T10:00:00Z",
+    updatedDate: "2026-12-24",
     readTime: "9 min read",
     image: "/images/blogs/blog3.png",
     ogImage: "https://ggauravky.vercel.app/images/blogs/blog3.png",
@@ -325,10 +311,9 @@ export const archivedBlogsData = [
   <h2>📊 The Certificate Reality Check</h2>
   <p>Let's talk numbers that speak volumes 📢:</p>
   <ul>
-    <li>🧠 <strong>97%</strong> of IT managers say certified professionals deliver up to <strong>50% more value</strong></li>
-    <li>💸 Certified pros earn <strong>₹6.5 Lakh/year more</strong> than non-certified peers</li>
-    <li>🚀 <strong>82%</strong> said certifications gave them the confidence to pursue better opportunities</li>
-    <li>🏆 <strong>63%</strong> landed a promotion or were on track for one after certification</li>
+    <li>🧠 <strong>97%</strong> of IT decision-makers say certified staff add value to their organization (<a href="https://investor.skillsoft.com/news-events/press-releases/detail/413/skillsofts-new-it-skills-salary-report-highlights-trends" target="_blank" rel="noopener noreferrer">Skillsoft, 2024</a>)</li>
+    <li>🚀 <strong>82%</strong> said certifications gave them the confidence to pursue new job opportunities (<a href="https://plc.pearson.com/en-GB/news-and-insights/news/pearson-releases-the-2025-value-of-it-certification-candidate-report" target="_blank" rel="noopener noreferrer">Pearson VUE, 2025</a>)</li>
+    <li>🏆 <strong>63%</strong> got a promotion or expected one after certification (same report)</li>
   </ul>
   <p>These are not just numbers - they're stories of <strong>real growth and career momentum</strong> 🌍</p>
 
@@ -340,10 +325,7 @@ export const archivedBlogsData = [
   <p>Every student faces this problem:</p>
   <p><em>"You need experience to get a job... but you need a job to get experience."</em> 😵‍💫</p>
   <p><strong>Certificates are your shortcut.</strong></p>
-  <ul>
-    <li>🔐 <strong>96%</strong> of HR managers use certifications as a filter during hiring</li>
-  </ul>
-  <p>It shows them:</p>
+  <p>They show employers:</p>
   <ul>
     <li>✅ You've got the skills</li>
     <li>✅ You're serious about learning</li>
@@ -362,8 +344,8 @@ export const archivedBlogsData = [
     <li>📊 Data Science</li>
     <li>🖥️ Full Stack Development</li>
   </ul>
-  <p>From 2022 to 2024, the number of people planning to earn AI certifications doubled <strong>17% → 35%</strong> 📈</p>
-  <p><strong>69%</strong> of employers invested in AI in 2024 - and they're looking for certified candidates to match!</p>
+  <p>From 2022 to 2024, the share of IT certification candidates planning to earn one in AI and machine learning doubled: <strong>17% → 35%</strong> 📈</p>
+  <p><strong>69%</strong> of candidates said their employers had started or increased investment in AI. Both figures are from <a href="https://plc.pearson.com/en-GB/news-and-insights/news/pearson-releases-the-2025-value-of-it-certification-candidate-report" target="_blank" rel="noopener noreferrer">Pearson VUE's 2025 report</a>.</p>
 
   <hr />
 
@@ -390,7 +372,7 @@ export const archivedBlogsData = [
 
   <h2>💬 What's Your Take?</h2>
   <p>Have certificates helped you? Or do you think projects matter more?</p>
-  <p>👉 <strong>Share your experience in the comments</strong> 👇</p>
+  <p>👉 <strong><a href="${EMAIL}">Email me</a> about your experience.</strong></p>
 </div>
     `,
     category: "Career & Education",
@@ -398,6 +380,7 @@ export const archivedBlogsData = [
     author: "Gaurav Kumar Yadav",
     date: "2025-07-05",
     publishedDate: "2025-07-05T10:00:00Z",
+    updatedDate: "2026-12-24",
     readTime: "8 min read",
     image: "/images/blogs/blog4.png",
     ogImage: "https://ggauravky.vercel.app/images/blogs/blog4.png",
@@ -460,7 +443,7 @@ export const archivedBlogsData = [
   <hr />
 
   <h2>💬 Let's Engage</h2>
-  <p>Comment one small project idea (like <em>"todo app"</em> or <em>"image resizer"</em>) and I'll suggest a 7-day micro-plan for it.</p>
+  <p><a href="${EMAIL}">Email me</a> one small project idea (like <em>"todo app"</em> or <em>"image resizer"</em>).</p>
   <p>🤝 <strong>If you're building in public, tag me - I'll cheer you on!</strong></p>
 
   <hr />
@@ -485,6 +468,7 @@ export const archivedBlogsData = [
     author: "Gaurav Kumar Yadav",
     date: "2026-01-05",
     publishedDate: "2026-01-05T10:00:00Z",
+    updatedDate: "2026-12-24",
     readTime: "7 min read",
     image: "/images/blogs/blog5.png",
     ogImage: "https://ggauravky.vercel.app/images/blogs/blog5.png",
@@ -565,7 +549,7 @@ export const archivedBlogsData = [
     <li>Functions and data structures</li>
     <li>Algorithms and problem-solving</li>
   </ul>
-  <p>You can learn ANY language in 2-3 weeks. That's not an exaggeration.</p>
+  <p>Every new language gets easier. In my experience, someone who already knows how to program can learn a new language in <strong>2-3 weeks</strong>.</p>
 
   <hr />
 
@@ -657,7 +641,7 @@ export const archivedBlogsData = [
   <p>👉 <strong>What made you choose it?</strong></p>
   <p>👉 <strong>What advice would you give to complete beginners?</strong></p>
   
-  <p>Drop your answers in the comments below 👇 Let's build a helpful resource for everyone starting their coding journey! 🤝</p>
+  <p><a href="${EMAIL}">Email me</a> your answers. 🤝</p>
 
   <hr />
 
@@ -680,6 +664,7 @@ export const archivedBlogsData = [
     author: "Gaurav Kumar Yadav",
     date: "2026-01-18",
     publishedDate: "2026-01-18T10:00:00Z",
+    updatedDate: "2026-12-24",
     readTime: "8 min read",
     image: "/images/blogs/blog6.png",
     ogImage: "https://ggauravky.vercel.app/images/blogs/blog6.png",
@@ -846,7 +831,7 @@ export const archivedBlogsData = [
     <li>Should students focus more on research & products?</li>
   </ul>
   
-  <p><strong>Let's discuss 👇</strong></p>
+  <p><strong><a href="${EMAIL}">Email me</a> what you think.</strong></p>
   <p>Because big change starts with honest questions 🚀🇮🇳</p>
 </div>
     `,
@@ -865,6 +850,7 @@ export const archivedBlogsData = [
     author: "Gaurav Kumar Yadav",
     date: "2026-01-26",
     publishedDate: "2026-01-26T10:00:00Z",
+    updatedDate: "2026-12-24",
     readTime: "7 min read",
     image: "/images/blogs/blog7.png",
     ogImage: "https://ggauravky.vercel.app/images/blogs/blog7.png",

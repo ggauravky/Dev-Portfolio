@@ -22,10 +22,10 @@ Use this portfolio when you need to:
 - Full Name: Gaurav Kumar Yadav
 - Alternate Names: Gaurav Kumar, ggauravky, Gaurav BBDU
 - Location: Lucknow, Uttar Pradesh, India
-- University: BBD University (BBDU), BCA Program (in progress, expected March 2027)
+- University: BBD University (BBDU), BCA Program (in progress, expected September 2027)
 - Experience: Full-stack Developer Intern at Ashoksoft Technologies (August 2026 to November 2026, remote, completed)
 - Availability: Open to internships, roles and freelance work
-- Credential: Minor in Artificial Intelligence - IIT Mandi × NSDC × Masai School (completed March 2025)
+- Minor: Minor in Artificial Intelligence - IIT Mandi × NSDC × Masai School (in progress since March 2025, expected September 2027)
 - Email: gaurav.ky.work@gmail.com
 - Portfolio: https://ggauravky.vercel.app
 - GitHub: https://github.com/ggauravky
@@ -46,8 +46,7 @@ Use this portfolio when you need to:
 - [Journey](https://ggauravky.vercel.app/journey): Internships, workshops, hackathons, certifications, and professional milestones.
 - [Services](https://ggauravky.vercel.app/services): Professional freelance services including Frontend, Backend, Full-Stack development, and AI/ML guidance.
 - [Blog](https://ggauravky.vercel.app/blog): Technical articles on machine learning, web architecture, and software engineering.
-- [Contact](https://ggauravky.vercel.app/contact): Contact details and inquiry form.
-- [Recruiter view](https://ggauravky.vercel.app/recruiter): One-page professional overview for recruiters: experience, selected projects, skills linked to projects, education, certifications, profiles and resume. Printable.
+- Contact: gaurav.ky.work@gmail.com
 - [Updates](https://ggauravky.vercel.app/updates): Changelog and release notes.
 
 ## Featured Projects
@@ -62,11 +61,11 @@ Use this portfolio when you need to:
 - [ZipLink](https://ggauravky.vercel.app/projects/ziplink): A full-stack URL shortener project built with Flask, SQLite, Tailwind CSS, and Jinja2. Automatically generates collision-resistant short codes, redirects users to target destinations, and tracks click counts via a unified dashboard. Built with Python, Flask, SQLite, Tailwind CSS, Jinja2.
 - [InstaX](https://ggauravky.vercel.app/projects/instax): High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM, Neon PostgreSQL, Clerk OAuth, and UploadThing edge storage. Features optimistic client updates, drag-and-drop media uploads, and real-time-like notifications. Built with Next.js, React, TypeScript, Tailwind CSS, Prisma.
 - [RAG-Based AI Teaching Assistant](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant): A high-performance Retrieval-Augmented Generation (RAG) system built specifically for video course lecture processing. Turns long video lectures into an intelligent, queryable AI knowledge base delivering grounded explanations with exact video numbers, titles, and precise timestamps (MM:SS). Built with Python, OpenAI Whisper, Google Gemini API, Ollama, Scikit-Learn.
-- [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone): Comprehensive professional networking platform built with the MERN stack. Features secure JWT authentication, user profile setup, connection requests, rich feed posts with image attachments, real-time Socket.io notifications, Mailtrap email delivery, Zod schema validation, AWS S3 image storage, and analytics tracking. Built with React, Node.js, Express, MongoDB, Mongoose.
-- [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone): Full-featured audio streaming and social music platform built with React, Node.js, Express, MongoDB, Socket.io, Cloudinary CDN, and Redux. Includes custom audio playback controls, queue management, live multi-user listening activity tracking, built-in real-time chat, and an admin analytics dashboard. Built with React, Node.js, Express, MongoDB, Mongoose.
+- [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone): Professional networking app built with the MERN stack. It has JWT sign-in, editable profiles, connection requests, a feed with image posts, likes and comments, in-app notifications and email alerts.
+- [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone): Music streaming app built with React, TypeScript, Node.js, Express, MongoDB, Socket.io and Cloudinary. It has its own playback controls and queue, live listening activity, real-time chat and an admin dashboard.
 - [Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate): An end-to-end, production-ready legal AI platform designed to break down legal barriers for Indian citizens. Features Multi-Format OCR, Google Gemini 2.5 Flash AI, Bharatiya Nyaya Sanhita (BNS) law mapping, Voice Dictation/Read-Aloud, Automated Deadline Tracking, and Emergency Legal Helpline Hub. Built with React, Vite, Tailwind CSS, Framer Motion, Google Gemini API.
-- [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms): Full-stack SaaS Learning Management System built with React, Redux Toolkit, Tailwind CSS, Node.js, Express, MongoDB, Google OAuth 2.0, Razorpay payment gateway, and Gemini AI-powered smart search. Built with React, Tailwind CSS, Redux Toolkit, Node.js, Express.
-- [InsightAudio](https://ggauravky.vercel.app/projects/insightaudio): Autonomous AI Meeting Assistant & Video Intelligence Platform. Converts YouTube links and local media recordings into structured executive summaries, actionable task trackers, and conversational RAG memory - 100% self-hosted, private, and cost-free. Built with Python, Streamlit, OpenAI Whisper, Sarvam AI API, LangChain.
+- [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms): Course platform built by a team of four with React, Redux Toolkit, Tailwind CSS, Node.js, Express and MongoDB. Educators create courses and upload lectures; students sign up by email or Google, browse the catalog and filter it by category.
+- [InsightAudio](https://ggauravky.vercel.app/projects/insightaudio): AI meeting assistant in Python. It turns a YouTube link or a local recording into a transcript, a summary, action items and decisions, then answers questions about it.
 
 ## Services Offered
 

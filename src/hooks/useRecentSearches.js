@@ -51,16 +51,12 @@ export function useRecentSearches() {
         const trimmed = query.trim().slice(0, MAX_QUERY_LENGTH)
         if (trimmed.length < 2) return // Ignore single-character queries
 
-        setRecents((prev) => {
-            // Deduplicate - remove existing same entry (case-insensitive)
-            const filtered = prev.filter(
-                (item) => item.query.toLowerCase() !== trimmed.toLowerCase()
-            )
-            // Prepend new entry
-            const updated = [{ query: trimmed, ts: Date.now() }, ...filtered].slice(0, MAX_RECENTS)
-            writeStorage(updated)
-            return updated
-        })
+        // Written straight away, not in a state updater: choosing a result closes
+        // the dialog, and React drops updates to a component that is gone.
+        const others = readStorage().filter((item) => item.query.toLowerCase() !== trimmed.toLowerCase())
+        const updated = [{ query: trimmed, ts: Date.now() }, ...others].slice(0, MAX_RECENTS)
+        writeStorage(updated)
+        setRecents(updated)
     }, [])
 
     const removeRecent = useCallback((query) => {

@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// Skills page data (moved verbatim from src/pages/Skills.jsx in P5).
+// Skills page data (moved verbatim from src/pages/Skills.tsx in P5).
 
 export const skillGroups = [
     {

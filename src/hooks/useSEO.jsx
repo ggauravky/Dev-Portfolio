@@ -55,6 +55,7 @@ const setLink = (selector, attrs) => {
  * `path` is the canonical path (defaults to the current one); `additionalJsonLd`
  * adds page-only nodes (ItemList, FAQ) to the shared @graph.
  */
+/** @type {(options?: Record<string, unknown>) => void} */
 const useSEO = ({
     path,
     title,

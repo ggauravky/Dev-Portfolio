@@ -1,422 +1,67 @@
-/*
- * Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
- * Unauthorized copying, modification, or distribution of this software,
- * via any medium, is strictly prohibited without the express written
- * consent of the author. See LICENSE for details.
- * Source: https://github.com/ggauravky/Dev-Portfolio
- */
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* One project. Page heading: components/layout/layout.css. */
 
-/* Case study - P4. Title page with an S3 arch frontispiece, a margin rail of
-   facts, numbered chapters separated by hairlines. Grid, rail, arch and
-   line-mask come from src/styles/page.css. */
+.pd-head .ds-page-head__lead { font-size: var(--fs-lead); font-weight: 300; }
+.pd-facts { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin-top: var(--s-5); color: var(--meta); font: 400 var(--fs-meta) / 16px var(--font-mono); list-style: none; }
+.pd-facts li:first-child { color: var(--accent); }
+.pd-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
+.pd-missing { margin-top: var(--s-5); }
 
-.case {
-  overflow-x: clip;
-}
+/* === FIGURE === the diagram, or the main screenshot */
+.pd-figure { margin-top: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-card); }
+.pd-figure__scroll { overflow-x: auto; padding: var(--s-4); background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 16px 16px; scrollbar-width: none; } /* design-allow: dot grid, doc 01 */
+/* More of the drawing to the right. */
+.pd-figure__scroll[data-more] { mask-image: linear-gradient(to left, transparent, #000 40px); } /* design-allow: edge fade, doc 02 */
+.pd-figure__scroll[data-paused] .pd-edge--live { animation-play-state: paused; }
+.pd-figure--diagram { animation: pd-rise var(--t-enter) var(--ease-enter) var(--stagger) backwards; }
+@keyframes pd-rise { from { opacity: 0; transform: translateY(var(--rise)); } }
+.pd-figure__scroll::-webkit-scrollbar { display: none; }
+.pd-figure__scroll:focus-visible { outline-offset: -2px; }
+.pd-figure figcaption { padding: 10px var(--s-4); border-top: 1px solid var(--line); color: var(--meta); font: 400 var(--fs-fact) / 16px var(--font-mono); }
+.pd-figure__image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 
-/* ── Title page ───────────────────────────────────────────── */
-.case-head {
-  padding-block: var(--space-5) var(--space-6);
-}
+.pd-diagram { display: block; width: 100%; min-width: 520px; height: auto; }
+.pd-diagram marker path { fill: none; stroke: var(--meta); }
+.pd-edge { fill: none; stroke: var(--meta); stroke-opacity: 0.6; }
+.pd-edge--live { stroke: var(--accent); stroke-opacity: 1; stroke-dasharray: 6 4; animation: pd-flow 1.2s linear infinite; }
+.pd-node rect { fill: var(--panel); stroke: var(--control); }
+.pd-node text { fill: var(--strong); font: 500 12px var(--font-sans); text-anchor: middle; }
+.pd-node .pd-node__role { fill: var(--meta); font: 400 10px var(--font-mono); }
+.pd-node--key rect { fill: var(--accent); stroke: var(--accent); }
+.pd-node--key text, .pd-node--key .pd-node__role { fill: var(--bg); }
+@keyframes pd-flow { to { stroke-dashoffset: -20; } } /* design-allow: diagram flow, doc 05 */
+@media (prefers-reduced-motion: reduce) { .pd-edge--live, .pd-figure--diagram { animation: none; } }
 
-.case-back {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: -10px;
-}
+/* === CHAPTERS === */
+.pd-chapter { margin-top: var(--s-5); }
+.pd-chapter__body { padding-top: var(--s-5); color: var(--text); font-size: var(--fs-body); line-height: var(--lh-body); }
+.pd-chapter__body > p { max-width: var(--measure-post); }
+.pd-chapter__body ul, .pd-chapter__body ol { list-style: none; }
+.pd-steps { display: grid; gap: var(--s-4); counter-reset: step; }
+.pd-steps li { display: grid; max-width: var(--measure-post); grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--s-3); align-items: baseline; counter-increment: step; }
+.pd-steps li::before { content: counter(step); color: var(--accent); font: 400 var(--fs-meta) / 16px var(--font-mono); }
+.pd-points { display: grid; gap: var(--s-5); max-width: var(--measure-post); }
+.pd-points dt { color: var(--strong); font-weight: 500; }
+.pd-points dd { margin-top: var(--s-1); color: var(--muted); font-size: 14px; }
+.pd-dashes { display: grid; gap: var(--s-3); max-width: var(--measure-post); font-size: 14px; }
+.pd-dashes li { position: relative; padding-left: 24px; }
+.pd-dashes li::before { content: ''; position: absolute; top: 0.8em; left: 0; width: 12px; height: 1px; background: var(--accent); }
+.pd-team { display: grid; gap: var(--s-3); }
+.pd-team li { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); justify-content: space-between; }
+.pd-team li > span:last-child { color: var(--meta); font-size: 14px; }
+.pd-stack { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.pd-stack li { padding: 5px 10px; border: 1px solid var(--line); border-radius: var(--r-control); color: var(--muted); font: 400 var(--fs-fact) / 16px var(--font-mono); }
+.pd-screens { display: grid; gap: var(--s-4); }
+.pd-screens__image { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-card); aspect-ratio: 16 / 10; object-fit: contain; background: var(--panel); }
 
-.case-head__main {
-  min-width: 0;
-}
-
-.case-kicker {
-  color: rgb(var(--muted));
-  font: 400 13px/1.5 var(--font-mono);
-}
-
-.case-title {
-  margin: var(--space-2) 0 0;
-  color: rgb(var(--paper));
-  font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-  view-transition-name: project-title;
-}
-
-.case-lede {
-  max-width: 60ch;
-  margin-top: var(--space-3);
-  color: rgb(var(--paper));
-  font-size: 18px;
-  line-height: 1.55;
-}
-
-/* "Ask about this project" (D-156): under the lede, before the actions. */
-.case-ask {
-  margin-top: var(--space-2);
-}
-
-.case-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-}
-
-.case-frontis {
-  width: min(100%, 240px);
-  margin: var(--space-5) 0 0;
-}
-
-.case-frontis .arch {
-  view-transition-name: project-media;
-}
-
-.case-frontis__img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* Per-project horizontal focus (frontisFocus, C-1). The scale trims the
-     browser tab bar and OS taskbar that every full-window capture carries. */
-  object-position: var(--focus-x, 50%) 50%;
-  transform: scale(1.16);
-  transform-origin: var(--focus-x, 50%) 65%;
-}
-
-@media (min-width: 1024px) {
-  .case-head { padding-block: var(--space-6) var(--space-7); }
-  .case-head__main { grid-column: 3 / span 7; }
-  .case-frontis {
-    grid-column: 10 / span 3;
-    align-self: end;
-    width: 100%;
-    margin: 0;
-  }
-}
-
-/* ── Margin rail: facts ───────────────────────────────────── */
-.case-body {
-  border-top: 1px solid rgb(var(--rule));
-  padding-top: var(--space-5);
-}
-
-.case-meta dl {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: var(--space-2) var(--space-3);
-}
-
-.case-meta dt {
-  color: rgb(var(--muted));
-  font: 400 12px/var(--leading-body) var(--font-mono);
-}
-
-.case-meta dd {
-  margin: 4px 0 0;
-  color: rgb(var(--paper));
-  font: 400 13px/var(--leading-body) var(--font-mono);
-}
-
-.case-meta__stack li + li { margin-top: 2px; }
-
-.case-meta__links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.case-meta__links .text-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-@media (min-width: 1024px) {
-  .case-body { padding-top: var(--space-6); }
-  .case-meta dl { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-  .case-meta { padding-top: 10px; }
-}
-
-/* ── Chapters ─────────────────────────────────────────────── */
-.case-chapters {
-  margin-top: var(--space-4);
-}
-
-@media (min-width: 1024px) {
-  .case-chapters { margin-top: 0; }
-}
-
-.case-chapter + .case-chapter {
-  margin-top: var(--space-6);
-  padding-top: var(--space-5);
-  border-top: 1px solid rgb(var(--rule));
-}
-
-.case-h2 {
-  display: grid;
-  gap: var(--space-1);
-  margin: 0 0 var(--space-3);
-  color: rgb(var(--paper));
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 4vw, 2.5rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-}
-
-.case-h2__no {
-  color: rgb(var(--muted));
-  font: 400 13px/1.5 var(--font-mono);
-  letter-spacing: 0;
-}
-
-.case-prose {
-  max-width: 62ch;
-  color: rgb(var(--paper));
-  font-size: var(--text-body);
-  line-height: 1.65;
-}
-
-/* Architecture as a numbered flow (presentation of the data's "A ↔ B" string). */
-.case-flow {
-  max-width: 62ch;
-  border-top: 1px solid rgb(var(--rule));
-}
-
-.case-flow__step {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  gap: var(--space-2);
-  padding-block: 12px;
-  border-bottom: 1px solid rgb(var(--rule));
-  color: rgb(var(--paper));
-  font-size: 16px;
-  line-height: 1.55;
-}
-
-.case-flow__no,
-.case-list__no {
-  color: rgb(var(--muted));
-  font: 400 13px/1.9 var(--font-mono);
-}
-
-/* Decisions and lessons */
-.case-list {
-  max-width: 62ch;
-  display: grid;
-  gap: var(--space-3);
-}
-
-.case-list__item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  color: rgb(var(--paper));
-  font-size: 16px;
-  line-height: var(--leading-body);
-}
-
-ol.case-list .case-list__item {
-  grid-template-columns: 32px minmax(0, 1fr);
-  gap: var(--space-2);
-}
-
-.case-list__lead {
-  display: block;
-  margin-bottom: 4px;
-  color: rgb(var(--paper));
-  font-weight: 500;
-}
-
-.case-list__item p { color: rgb(var(--muted)); }
-.case-list__item p .case-list__lead { color: rgb(var(--paper)); }
-.case-list__item p.case-list__plain { color: rgb(var(--paper)); }
-
-/* Team */
-.case-team {
-  max-width: 62ch;
-  border-top: 1px solid rgb(var(--rule));
-}
-
-.case-team__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 var(--space-3);
-  padding-block: 4px;
-  border-bottom: 1px solid rgb(var(--rule));
-}
-
-.case-team__name {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: rgb(var(--paper));
-}
-
-.case-team__role {
-  color: rgb(var(--muted));
-  font: 400 13px/var(--leading-body) var(--font-mono);
-}
-
-/* Parallax (D-163): the frontispiece image drifts inside its arch as the page
-   scrolls, a plane behind the title. Scroll-driven (no JS, off the main
-   thread where supported); laptops and desktops with a mouse only. The image
-   is already scaled 1.16 inside the mask, so the drift never shows an edge.
-   The timeline belongs to the figure: the mask clips (overflow), which would
-   make it the image's own, never-scrolling scroll container. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 1024px) {
-    .case-frontis { view-timeline: --case-frontis block; }
-    .case-frontis__img {
-      animation: case-frontis-drift linear both;
-      animation-timeline: --case-frontis;
-      animation-range: cover 0% cover 100%;
-    }
-  }
-}
-@keyframes case-frontis-drift {
-  from { transform: translate3d(0, -4%, 0) scale(1.16); }
-  to { transform: translate3d(0, 4%, 0) scale(1.16); }
-}
-
-/* Screens: full screenshots, uncropped, hairline frame */
-.case-screens {
-  display: grid;
-  gap: var(--space-4);
-}
-
-.case-screen {
-  margin: 0;
-}
-
-.case-screen .lazy-image-picture-wrapper,
-.case-screen__img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.case-screen__img {
-  border: 1px solid rgb(var(--rule));
-  background: rgb(var(--ink-raised));
-}
-
-.case-screen__cap {
-  margin-top: var(--space-1);
-  color: rgb(var(--muted));
-  font: 400 12px/1.5 var(--font-mono);
-}
-
-/* ── Next chapter ─────────────────────────────────────────── */
-.case-next {
-  margin-top: var(--space-7);
-  padding-top: var(--space-5);
-  border-top: 1px solid rgb(var(--rule));
-}
-
-.case-next__link {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 24px;
-  gap: var(--space-2);
-  align-items: baseline;
-  padding-block: var(--space-2);
-  color: rgb(var(--paper));
-  text-decoration: none;
-}
-
-.case-next__no {
-  color: rgb(var(--muted));
-  font: 400 13px/1.5 var(--font-mono);
-}
-
-.case-next__title {
-  position: relative;
-  justify-self: start;
-  font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  line-height: 1.15;
-  text-wrap: balance;
-}
-
-/* Underline, wash and arrow: the shared row motion (D-148). */
-.case-next__arrow { font-size: 24px; }
-
-.case-next__all {
-  margin-top: var(--space-2);
-  font-size: 15px;
-}
-
-.case-next__all .text-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-/* ── Not found ────────────────────────────────────────────── */
-/* Full height so the footer doesn't jump when the redirect to /projects lands. */
-.case--missing {
-  min-height: 100vh;
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: var(--space-2);
-  padding-block: var(--space-7);
-}
-
-.case-missing__title {
-  color: rgb(var(--paper));
-  font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 400;
-  line-height: 1;
-}
-
-.case-missing__text { color: rgb(var(--muted)); }
-
-.case-missing__link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-/* ── Shared-element transition (S7, src/lib/viewTransition.js) ── */
-/* While the old page is captured its own names are off, so leaving one case
-   study for the next never has two elements with the same name. */
-.vt-leaving .case-title,
-.vt-leaving .case-frontis .arch {
-  view-transition-name: none;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: var(--dur-base);
-  animation-timing-function: var(--ease-out);
-}
-
-::view-transition-group(project-title),
-::view-transition-group(project-media) {
-  animation-duration: var(--dur-slow);
-  animation-timing-function: var(--ease-out);
-}
-
-/* Keep text snapshots in proportion and anchored left while they scale. */
-::view-transition-old(project-title),
-::view-transition-new(project-title) {
-  width: auto;
-  height: 100%;
-  left: 0;
-}
-
-::view-transition-old(project-media),
-::view-transition-new(project-media) {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+/* === PREVIOUS AND NEXT === the list goes round at both ends */
+.pd-turn { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--s-7); border-block: 1px solid var(--line); }
+.pd-turn a { display: grid; align-content: start; gap: var(--s-1); padding-block: 24px; transition: background-color var(--t-base) var(--ease-ui); }
+.pd-turn a + a { border-left: 1px solid var(--line); text-align: right; }
+.pd-turn a:focus-visible { outline-offset: -2px; }
+.pd-turn span { display: inline-flex; gap: 6px; align-items: center; color: var(--meta); font: 400 var(--fs-meta) / 16px var(--font-mono); }
+.pd-turn a + a span { justify-content: flex-end; }
+.pd-turn svg { width: 14px; height: 14px; }
+.pd-turn strong { color: var(--strong); font-size: var(--fs-row); font-weight: 500; overflow-wrap: anywhere; }
+.pd-turn small { color: var(--meta); font-size: 14px; }
+@media (hover: hover) { .pd-turn a:hover { background: var(--hover-row); } }
