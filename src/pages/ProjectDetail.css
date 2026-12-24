@@ -23,6 +23,12 @@
 .pd-figure__image--whole { aspect-ratio: 16 / 10; object-fit: contain; background: var(--panel); }
 
 .pd-diagram { display: block; width: 100%; min-width: 520px; height: auto; }
+/* Drawn twice when it fits a phone: across, and in two columns. */
+.pd-diagram--narrow { display: none; min-width: 0; max-width: 340px; margin-inline: auto; }
+@media (max-width: 639px) {
+  .pd-figure--fits .pd-diagram { display: none; }
+  .pd-figure--fits .pd-diagram--narrow { display: block; }
+}
 .pd-diagram marker path { fill: none; stroke: var(--meta); }
 .pd-edge { fill: none; stroke: var(--meta); stroke-opacity: 0.6; }
 .pd-edge--live { stroke: var(--accent); stroke-opacity: 1; stroke-dasharray: 6 4; animation: pd-flow 1.2s linear infinite; }
@@ -43,6 +49,7 @@
 .pd-steps { display: grid; gap: var(--s-4); counter-reset: step; }
 .pd-steps li { display: grid; max-width: var(--measure-post); grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--s-3); align-items: baseline; counter-increment: step; }
 .pd-steps li::before { content: counter(step); color: var(--accent); font: 400 var(--fs-meta) / 16px var(--font-mono); }
+.pd-source { margin-top: var(--s-4); font-size: 14px; }
 .pd-points { display: grid; gap: var(--s-5); max-width: var(--measure-post); }
 .pd-points dt { color: var(--strong); font-weight: 500; }
 .pd-points dd { margin-top: var(--s-1); color: var(--muted); font-size: 14px; }

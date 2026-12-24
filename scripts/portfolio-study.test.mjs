@@ -4,39 +4,49 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { DEFAULT_PROVIDER_ORDER } from '../lib/chat/config.js'
-import { loadIndex } from '../lib/chat/handler.js'
-import { analyse } from '../lib/chat/router.js'
-import { chat, studyPieces, system, walks } from '../src/data/portfolioStudy.ts'
+import { chapters, chat, parts, studyPieces, tested } from '../src/data/portfolioStudy.ts'
 
-const stepIds = chat.steps.map(({ id }) => id)
+const words = (text) => text.trim().split(/\s+/).length
+const key = ([from, to]) => `${from}-${to}`
 
-test('every sample question follows real steps, in order, to an answer', () => {
-    for (const { id, path } of walks) {
-        const places = path.map(([step]) => stepIds.indexOf(step))
-        assert.ok(!places.includes(-1), id)
-        assert.deepEqual(places, [...places].sort((a, b) => a - b), id)
-        assert.equal(path.at(-1)[0], 'answer', id)
+test('a drawing is small, whole, and the same on a phone', () => {
+    for (const { id, diagram } of chapters) {
+        const names = Object.keys(diagram.nodes)
+        assert.ok(names.length <= 8, `${id}: ${names.length} boxes`)
+        assert.ok(diagram.nodes[diagram.key], id)
+        assert.ok(diagram.text.length > 80, id)
+        for (const edges of [diagram.edges, diagram.narrow.edges]) for (const [from, to] of edges) assert.ok(diagram.nodes[from] && diagram.nodes[to], `${id}: ${from}-${to}`)
+        assert.deepEqual(diagram.narrow.edges.map(key).sort(), diagram.edges.map(key).sort(), id)
+        assert.deepEqual(Object.keys(diagram.narrow.places).sort(), names.sort(), id)
+        for (const dashed of diagram.dashed ?? []) assert.ok(diagram.edges.map(key).includes(dashed), `${id}: ${dashed}`)
+        // Every box is on some arrow.
+        for (const name of names) assert.ok(diagram.edges.flatMap(([from, to]) => [from, to]).includes(name), `${id}: ${name}`)
     }
 })
 
-test('the assistant really takes the path the page shows', () => {
-    const index = loadIndex()
-    const op = { data: 'structured', model: 'answer', refused: 'reply' }
-    for (const { id, question } of walks) {
-        assert.equal(analyse({ question, turns: [], index, now: Date.now(), page: null }).op, op[id], question)
+test('the notes under a drawing stay short', () => {
+    for (const { id, points } of chapters) {
+        assert.ok(points.length <= 3, id)
+        for (const point of points) assert.ok(words(point) < 15, `${id}: ${point}`)
     }
+})
+
+test('the numbers are real counts', () => {
+    for (const { count, label } of tested.numbers) assert.ok(Number.isInteger(count) && count > 0, `${label}: run npm run study:counts`)
+})
+
+test('every item in "Why I built it" has a place to go', () => {
+    assert.equal(parts.length, 5)
+    for (const { href, title } of parts) assert.match(href, /^(\/|#)/, title)
 })
 
 test('the first AI provider is the one the page names', () => {
     assert.deepEqual([...DEFAULT_PROVIDER_ORDER], ['groq', 'gemini'])
-})
-
-test('every part of the system drawing exists', () => {
-    for (const { through, ends } of system.paths) for (const id of [...through, ...ends]) assert.ok(system.nodes[id], id)
+    assert.match(JSON.stringify(chat.diagram.nodes), /Groq[\s\S]*Gemini/)
 })
 
 test('the public text gives away no limit, key, setting or private address', () => {
-    const text = JSON.stringify([studyPieces(), walks])
+    const text = JSON.stringify([studyPieces(), chapters])
     assert.doesNotMatch(text, /\b\d+\s*(?:\/|per|a)\s*(?:minute|hour|day)|[A-Z]{3,}_[A-Z]|\/api\/|\/backend|onrender|webhook|x-[a-z]+-/)
 })
 

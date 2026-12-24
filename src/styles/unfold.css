@@ -1,0 +1,11 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* A section that opens and closes (D-245). States: lib/unfold.ts. Without the
+   script nothing is shut. Closing takes 220ms of the 300. */
+.ds-unfold { display: grid; grid-template-rows: minmax(0, 1fr); transition: grid-template-rows var(--t-base) var(--ease-enter); }
+.ds-unfold > * { min-width: 0; min-height: 0; transition: opacity var(--t-base) var(--ease-enter), transform var(--t-base) var(--ease-enter); }
+.ds-unfold[data-shut] { grid-template-rows: minmax(0, 0fr); transition: grid-template-rows calc(var(--t-base) * 0.733) var(--ease-ui); }
+.ds-unfold[data-shut] > * { opacity: 0; transform: translateY(6px); transition: opacity calc(var(--t-base) * 0.733) var(--ease-ui), transform calc(var(--t-base) * 0.733) var(--ease-ui); }
+/* Cut off only while it moves, so focus rings are whole once it is open. */
+.ds-unfold[data-shut], .ds-unfold[data-moving] { overflow: hidden; overflow: clip; }
+.ds-unfold[data-instant], .ds-unfold[data-instant] > * { transition: none; }
+.ds-unfold[hidden]:not([hidden="until-found"]) { display: none; }

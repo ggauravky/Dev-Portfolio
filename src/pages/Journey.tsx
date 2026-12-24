@@ -10,7 +10,7 @@
 // /journey#<id> opens and scrolls to that entry.
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { FocusEvent, PointerEvent, SyntheticEvent } from 'react'
+import type { FocusEvent, PointerEvent, SyntheticEvent, MutableRefObject } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import useSEO from '../hooks/useSEO'
@@ -19,6 +19,7 @@ import { journeyHead } from '../lib/pageHeads'
 import { useFinePointer, useReducedMotion } from '../lib/motion'
 import { documentOf } from '../data/documents'
 import { shortDateLabel } from '../lib/dates'
+import { unfold } from '../lib/unfold'
 import { journeyData } from '../data/journeyData'
 import POSTS from 'virtual:post-index'
 import ReadingPage from '../components/layout/ReadingPage'
@@ -27,6 +28,7 @@ import FilterBar from '../components/controls/FilterBar'
 import TextLink from '../components/controls/TextLink'
 import DocumentLink from '../components/documents/DocumentLink'
 import HoverPreview, { preloadPreviewImages } from '../components/projects/HoverPreview'
+import '../styles/unfold.css'
 import './Journey.css'
 
 type JourneyEntry = {
@@ -152,28 +154,44 @@ function Details({ entry }: { entry: JourneyEntry }) {
 type EntryProps = {
     entry: JourneyEntry
     open: boolean
+    /** Entries a link or the browser's search opened: shown at once. */
+    atOnce: MutableRefObject<Set<string>>
     onToggle: (id: string, force?: boolean) => void
     onEnter: (event: PointerEvent, entry: JourneyEntry) => void
     onFocus: (event: FocusEvent, entry: JourneyEntry) => void
     onLeave: () => void
 }
 
-function Entry({ entry, open, onToggle, onEnter, onFocus, onLeave }: EntryProps) {
+function Entry({ entry, open, atOnce, onToggle, onEnter, onFocus, onLeave }: EntryProps) {
     const panel = useRef<HTMLDivElement>(null)
     const panelId = `journey-panel-${entry.id}`
 
+    const drawn = useRef(false)
+
     useLayoutEffect(() => {
-        if (open) panel.current?.removeAttribute('hidden')
-        else panel.current?.setAttribute('hidden', UNTIL_FOUND ? 'until-found' : '')
-    }, [open])
+        const el = panel.current
+        if (!el) return
+        const instant = atOnce.current.delete(entry.id) || !drawn.current
+        drawn.current = true
+        unfold(el, open, {
+            instant,
+            reveal: () => el.removeAttribute('hidden'),
+            conceal: () => el.setAttribute('hidden', UNTIL_FOUND ? 'until-found' : ''),
+        })
+    }, [open, entry.id, atOnce])
 
     // The browser found text inside a closed entry.
     useEffect(() => {
         const el = panel.current
-        const onMatch = () => onToggle(entry.id, true)
+        const onMatch = () => {
+            // The browser scrolls to the match as soon as this returns.
+            if (el) unfold(el, true, { instant: true, reveal: () => {}, conceal: () => {} })
+            atOnce.current.add(entry.id)
+            onToggle(entry.id, true)
+        }
         el?.addEventListener('beforematch', onMatch)
         return () => el?.removeEventListener('beforematch', onMatch)
-    }, [entry.id, onToggle])
+    }, [entry.id, onToggle, atOnce])
 
     return (
         <li id={`journey-${entry.id}`} className="jn-entry">
@@ -198,7 +216,7 @@ function Entry({ entry, open, onToggle, onEnter, onFocus, onLeave }: EntryProps)
                     <ChevronDown aria-hidden="true" />
                 </button>
             </h3>
-            <div ref={panel} id={panelId} className="ds-inset"><Details entry={entry} /></div>
+            <div ref={panel} id={panelId} className="ds-unfold"><div className="ds-inset"><Details entry={entry} /></div></div>
         </li>
     )
 }
@@ -210,6 +228,7 @@ export default function Journey() {
     const asked = params.get('category') ?? 'All'
     const category = FILTERS.some((filter) => filter.id === asked) ? asked : 'All'
     const [openIds, setOpenIds] = useState<ReadonlySet<string>>(() => new Set())
+    const atOnce = useRef(new Set<string>())
 
     const shown = useMemo(() => (category === 'All' ? ENTRIES : ENTRIES.filter((entry) => entry.category === category)), [category])
     const years = useMemo(() => {
@@ -270,6 +289,7 @@ export default function Journey() {
                 navigate({ pathname, hash }, { replace: true, preventScrollReset: true })
                 return
             }
+            atOnce.current.add(id)
             onToggle(id, true)
             requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }))
         }
@@ -289,7 +309,7 @@ export default function Journey() {
                     <Section key={year} id={`year-${year}`} label={year}>
                         <ol className="jn-list">
                             {entries.map((entry) => (
-                                <Entry key={entry.id} entry={entry} open={openIds.has(entry.id)} onToggle={onToggle} onEnter={onEnter} onFocus={onFocus} onLeave={hidePreview} />
+                                <Entry key={entry.id} entry={entry} open={openIds.has(entry.id)} atOnce={atOnce} onToggle={onToggle} onEnter={onEnter} onFocus={onFocus} onLeave={hidePreview} />
                             ))}
                         </ol>
                     </Section>

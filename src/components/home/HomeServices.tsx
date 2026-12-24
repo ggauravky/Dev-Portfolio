@@ -2,6 +2,7 @@
 import SectionHeader from '../layout/SectionHeader'
 import Reveal from '../layout/Reveal'
 import Button from '../controls/Button'
+import Disclosure from '../controls/Disclosure'
 import TextLink from '../controls/TextLink'
 import home from 'virtual:home-data'
 import { PRICE_RULE, servicesData } from '../../data/servicesData'
@@ -29,8 +30,8 @@ function ServiceRow({ service }: { service: Service }) {
     return (
         <div className="hm-service ds-inset">
             {/* A native control: it opens by mouse, touch and keyboard, even without the script. */}
-            <details>
-                <summary>
+            <Disclosure summary={(
+                <>
                     <span className="hm-service__sign" aria-hidden="true" />
                     <h3>{service.title}</h3>
                     <span className="hm-service__price">{service.priceLabel}</span>
@@ -38,7 +39,8 @@ function ServiceRow({ service }: { service: Service }) {
                         <span>{service.expectedResults[0]}.</span>
                         <span>{includes(service)}</span>
                     </span>
-                </summary>
+                </>
+            )}>
                 <div className="hm-service__more">
                     <dl>
                         {facts.map(([term, value]) => (value ? (
@@ -59,7 +61,7 @@ function ServiceRow({ service }: { service: Service }) {
                         <EmailAction label="Ask first" detail={`about ${service.title}, by email`} subject={`Question about ${service.title}`} />
                     </p>
                 </div>
-            </details>
+            </Disclosure>
             <Button href={`/booknow?service=${service.slug}`}>Book<span className="sr-only"> {service.title}</span></Button>
         </div>
     )

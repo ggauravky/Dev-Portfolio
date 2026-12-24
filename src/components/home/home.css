@@ -48,8 +48,8 @@
 .hm-service summary::-webkit-details-marker { display: none; }
 .hm-service__sign { position: relative; width: 11px; height: 11px; color: var(--meta); transition: color var(--t-fast) var(--ease-ui); }
 .hm-service__sign::before, .hm-service__sign::after { content: ''; position: absolute; top: 5px; left: 0; width: 11px; height: 1px; background: currentColor; }
-.hm-service__sign::after { transform: rotate(90deg); transition: transform 200ms var(--ease-ui); }
-.hm-service [open] .hm-service__sign::after { transform: none; }
+.hm-service__sign::after { transform: rotate(90deg); transition: transform var(--t-base) var(--ease-ui); }
+.hm-service [open]:not([data-closing]) .hm-service__sign::after { transform: none; }
 .hm-service h3 { color: var(--strong); font-size: var(--fs-row); font-weight: 500; line-height: var(--lh-body); }
 .hm-service__price { grid-column: 2; color: var(--strong); font: 400 var(--fs-meta) / 20px var(--font-mono); }
 .hm-service__text { display: grid; max-width: var(--measure); grid-column: 2; margin-top: var(--s-1); color: var(--muted); font-size: var(--fs-desc); }
@@ -84,15 +84,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .hm-hero__name:hover rect { animation: hm-stitch 600ms var(--ease-ui); }
-  @supports (interpolate-size: allow-keywords) {
-    .hm-service details { interpolate-size: allow-keywords; }
-    .hm-service details::details-content {
-      block-size: 0;
-      overflow: clip;
-      transition: block-size 200ms var(--ease-ui), content-visibility 200ms allow-discrete;
-    }
-    .hm-service details[open]::details-content { block-size: auto; }
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .hm-service__sign::after { transition: none; }

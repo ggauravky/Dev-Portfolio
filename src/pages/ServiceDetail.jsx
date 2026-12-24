@@ -18,6 +18,7 @@ import useSEO from '../hooks/useSEO'
 import { NOT_FOUND_SEO, serviceSeo } from '../lib/seo'
 import ReadingPage from '../components/layout/ReadingPage'
 import Section from '../components/layout/Section'
+import Disclosure from '../components/controls/Disclosure'
 import Button from '../components/controls/Button'
 import TextLink from '../components/controls/TextLink'
 import EmailAction from '../components/controls/EmailAction'
@@ -93,13 +94,9 @@ function ServiceDetail({ forcedSlug = '' }) {
                     {service.pricingFaq?.length ? (
                         <div className="sv-faq">
                             {service.pricingFaq.map((item) => (
-                                <details key={item.question}>
-                                    <summary>
-                                        {item.question}
-                                        <span className="sv-faq__sign" aria-hidden="true" />
-                                    </summary>
+                                <Disclosure key={item.question} summary={<>{item.question}<span className="sv-faq__sign" aria-hidden="true" /></>}>
                                     <p>{item.answer}</p>
-                                </details>
+                                </Disclosure>
                             ))}
                         </div>
                     ) : null}

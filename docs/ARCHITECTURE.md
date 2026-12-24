@@ -162,6 +162,7 @@ flowchart TD
 7. **Response:** NDJSON: a `status` event when an answer is checked before it is shown, `delta` events, then one `done` with its `id`, `entities`, `cards` and `actions` (`enrich.js`) with at most 3 sources, 3 follow-ups, the visitor's quota (`left`, `limit`, `scope`, `resetAt`), `citations` (marker → source), and `unverified`/`cut` when they apply; a `limit` event says whether the 10-minute or the daily cap was hit; `busy` means a request is already running. Follow-ups are the owner's FAQ questions closest to the answer, picked with maximal marginal relevance and never one already asked; no extra model call.
 8. **Storage:**
    - `chat_turns`: redacted question, answer, chunk ids, provider, latency, salted IP hash; TTL 180 days.
+   - `chat_misses`: unanswered questions without names, emails or phone numbers; page, type, date; no visitor or conversation id; TTL 180 days. Read with `npm run chat:misses`.
    - `chat_cache`: repeated first questions, 24 h, keyed by `CACHE_SCHEMA` and the corpus version.
    - `chat_locks`: per-visitor locks and shared provider cooldowns, TTL.
    - Nothing stored is returned to the client. If MongoDB is unreachable, counters fall back to per-instance memory marked `shared: false` (emergency mode for model calls) and turns are not logged.

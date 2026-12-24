@@ -249,7 +249,7 @@ AI/ML and web development projects, built with Python, React, Node.js and the ME
 
 - [’26 Kanoon-Mate AI Legal Assistance Platform plain-language legal help javascript Reads legal notices, summons and FIR copies through OCR and explains them in plain Hindi and English with Gemini, mapped to BNS sections. React Vite Tailwind CSS Framer Motion Google Gemini API Express.js Node.js MongoDB Tesseract.js PDF-Parse Web Speech API](https://ggauravky.vercel.app/projects/kanoon-mate)
 - [’26 InsightAudio meeting and video summaries python Turns YouTube links and local recordings into summaries, task lists and a transcript you can question, built in Python. Python Streamlit OpenAI Whisper Sarvam AI API LangChain Google Gemini API ChromaDB Sentence-Transformers yt-dlp FFmpeg PyTorch](https://ggauravky.vercel.app/projects/insightaudio)
-- [’26 Portfolio Website this website and its AI assistant typescript How this website works, from its AI assistant to its payments, with diagrams you can step through. React TypeScript Vite Tailwind CSS Node.js Express MongoDB Vercel Render Groq Google Gemini Razorpay Cloudinary](https://ggauravky.vercel.app/projects/dev-portfolio)
+- [’26 Portfolio Website this website and its AI assistant typescript How this website works, from its AI chat to its payments, in three diagrams. React TypeScript Vite Tailwind CSS Node.js Express MongoDB Vercel Render Groq Google Gemini Razorpay Cloudinary](https://ggauravky.vercel.app/projects/dev-portfolio)
 - [’26 RAG-Based AI Teaching Assistant answers with lecture timestamps python Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp. Python OpenAI Whisper Google Gemini API Ollama Scikit-Learn Pandas Joblib FFmpeg](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant)
 - [’26 Smart LMS (SaaS Platform) online course platform javascript A course platform where educators publish courses and lectures, with a filterable catalog and Google sign-in. React Tailwind CSS Redux Toolkit Node.js Express MongoDB Mongoose JWT Firebase Cloudinary Nodemailer](https://ggauravky.vercel.app/projects/smart-lms)
 - [’26 SmartMess hostel mess management javascript A hostel mess app for menus, one-click attendance, meal ratings and tracked complaints, with an admin dashboard. React Node.js Express MongoDB JWT Vercel](https://ggauravky.vercel.app/projects/smartmess)
@@ -1044,6 +1044,7 @@ The Ask assistant answers questions about my work from this site's own content. 
 - **Anonymous visitor cookie:** The first time you open or use the assistant, your browser gets a cookie named `chat_vid`. It holds a random ID, signed so it can't be forged, is not readable by page scripts (HttpOnly), and lasts 30 days. It is used to apply fair-use limits across all your chats and to keep each conversation's history available only to the browser that started it. It isn't linked to your name and isn't used for advertising.
 - **Network identifier:** To limit abuse and keep the service fair on shared networks, your IP address (for IPv6, its network prefix) is turned into a keyed hash. The assistant doesn't store the raw IP address. A keyed hash can still identify a network to someone who holds the key, so treat it as pseudonymous, not anonymous.
 - **What is stored:** Your questions (email addresses and phone numbers are replaced with placeholders, on a best-effort basis) and the assistant's answers, with technical details such as the sources used, response time, which AI provider answered and whether the answer was cached. If you press thumbs up or down, only that choice is saved with the answer, and pressing it again removes it. Conversations are stored in MongoDB Atlas and deleted automatically after 180 days. Usage counters expire within about a day; cached general answers within 24 hours.
+- **Unanswered questions:** When the assistant can't answer, the question is also kept in a separate private list, with the page it was about, its type and the date, so I can improve the assistant. Email addresses, phone numbers and names are removed from it, on a best-effort basis. The list isn't linked to you or to the conversation, and each entry is deleted automatically after 180 days.
 - **Conversation memory:** Within one conversation, the assistant reads its earlier messages to understand follow-ups, recall what you asked and summarise the conversation. "New chat" starts a new conversation for the assistant; it does not delete the earlier one from the server. Clearing this site's data in your browser removes the visible chat and the cookie from your browser only.
 - **AI providers:** To write answers, your question, relevant excerpts of this site's content and, for follow-ups, earlier messages of the same conversation are sent to Groq and to Google's Gemini API (Google also creates search embeddings of questions).
 - **Who can see it:** I can review stored conversations and usage statistics in a private admin panel, to operate the assistant, keep it secure and improve its answers.
@@ -3143,7 +3144,7 @@ I would separate the speakers in each transcript, support more languages, and te
 
 3 of 27, case study
 
-How this website works, from its AI assistant to its payments, with diagrams you can step through.
+How this website works, from its AI chat to its payments, in three diagrams.
 
 - typescript
 - 2026
@@ -3156,172 +3157,48 @@ How this website works, from its AI assistant to its payments, with diagrams you
 
 ### Why I built it
 
-A résumé can list my projects, but it can’t show how I build them. I wanted one place where anyone can open a project, see how it works and ask questions about it.
+A résumé can list my projects, but it can’t show how I build them. So this is not just a portfolio, but a working product.
 
-So I treat this site as a product, not a landing page. It has case studies, notes, an AI assistant that answers from my own content, and services you can book and pay for.
+- [**Case studies** How each project works](https://ggauravky.vercel.app/projects)
+- [**Articles** Notes on what I learn](https://ggauravky.vercel.app/blog)
 
-### The whole system
+### The whole portfolio
 
-The site runs in two places. Vercel serves the pages and a few small functions. Render runs my API, which handles accounts and payments.
+Arrows show who calls whom
 
-- Opening a page
-  1. **Browser**React app
-  2. **Pages**ready-made HTML
-- Asking the assistant
-  1. **Browser**React app
-  2. **Assistant**function
-  3. **Groq**main AI model **Google Gemini**backup, search **MongoDB**database
-- Signing in, booking and paying
-  1. **Browser**React app
-  2. **Account gateway**function
-  3. **Express API**accounts, payments
-  4. **MongoDB**database **Razorpay**payments **Google**sign-in **Brevo**email **Cloudinary**profile photos
-- Showing my GitHub graph
-  1. **Browser**React app
-  2. **GitHub graph**function
-  3. **GitHub**my activity
+The website, the chat and the API are separate parts that share one database.
 
-Razorpay also messages the API directly after a payment. Its payment window and Google’s sign-in window open in the browser.
-
-Read this as text
-
-- Opening a page: The browser gets a page that was already built, with its text and links inside.
-- Asking the assistant: The assistant is its own function. It talks to two AI providers and keeps conversations in its own database.
-- Signing in, booking and paying: These requests go through my own site address to the API. The API talks to the database, Razorpay, Google, the email service and photo storage.
-- Showing my GitHub graph: A small function fetches my public activity, and Vercel keeps a copy so GitHub isn’t asked on every visit.
-- Razorpay also messages the API directly after a payment. Its payment window and Google’s sign-in window open in the browser.
+- Pages are ready-made HTML, so they open even while the API is asleep.
+- The chat runs apart from the API that handles payments.
+- Account requests use this site’s own address, because browsers block other sites’ cookies.
 
 ### How the AI chat works
 
-The AI model is one of the last steps, not the first. Plain code reads each question and answers it from my data whenever it can.
+Dashed arrows: used only when the first model can’t answer. Most answers are checked right after they are written.
 
-1. **You ask a question**
-   The page sends it to the assistant’s function on Vercel.
-   **Connection drops**The chat says so and lets you try again.
-2. **Safety checks**
-   It checks that the message is valid and comes from a person using my site.
-   **Check not passed**It stops here with a short message.
-3. **Fair-use limits**
-   Each visitor gets a fair share, so one person can’t use up the free AI plans.
-   **Limit reached**It tells you when you can ask again. If usage can’t be counted, the chat pauses.
-4. **Code picks a path**
-   Rules, not AI, decide what the question needs: a fixed reply, a fact or a written answer.
-   **Asks for secrets or harm**A fixed reply refuses. No AI model sees the question.
-5. **Ready answer from my data**
-   Counts, prices, dates and lists are worked out by code from my records, then sent.
-   **Not a fact question**It moves on to the next step.
-6. **Saved answer**
-   If the same question already has a checked answer, that one is sent again.
-   **Nothing saved**It moves on to search.
-7. **Search my content**
-   It looks for matching keywords and for similar meaning (embeddings), then keeps the best pieces. If I already wrote that exact answer, it is sent as I wrote it.
-   **Meaning search is down**Keywords work alone. If nothing matches, it says so and suggests other questions.
-8. **An AI model writes**
-   The model gets the question and only the pieces that were found. Groq usually goes first and Gemini is the backup. For long comparisons it’s the other way round.
-   **Both models fail**You get a plain summary or links from my data, and the question isn’t counted.
-9. **Check the sources**
-   Code compares the numbers, years, prices and tools in the answer with the pieces it came from.
-   **Something doesn’t match**A note asks you to check the linked pages, and the answer is never saved for reuse.
-10. **Answer with links**
-    You see the answer, links to the pages behind it and questions you could ask next.
+Code answers what it can from my data, and AI writes only the rest.
 
-Read this as text
+- Counts, prices and dates come from code, so a model can’t invent them.
+- No vector database: all my content fits in one searchable file.
+- Slow database starts once broke the chat; connecting now has its own time limit.
 
-Your question goes to a function on Vercel. It checks the message and the fair-use limits. Then plain code decides what the question needs. Requests for secrets get a fixed refusal. Counts, prices and dates are answered from my records. Other questions first look for a saved answer. If there is none, the assistant searches my content by keyword and by meaning. If I have already written the answer, it sends mine. Otherwise an AI model writes one from the pieces that were found, and a second provider takes over if the first fails. Most answers appear while they are being written and are checked right after. Comparisons and evaluations are checked before you see them. Answers from my content come with links to their pages.
+### How booking stays safe
 
-### Follow a question
+Dashed arrow: a second click or a refresh. It ends at the same unpaid order.
 
-Pick a question and watch the path it takes. This is a recorded walkthrough, so no AI is called.
+Clicking Pay twice or refreshing reopens the same unpaid order, so you aren’t charged twice for it.
 
-1 of 6
+- The database allows one unpaid order per person and service.
+- The price and the proof of payment never come from the browser.
+- Six clicks at once made six orders in a test; now they make one.
 
-1. The page sends it to the assistant’s function on Vercel.
-2. It checks that the message is valid and comes from a person using my site.
-3. Each visitor gets a fair share, so one person can’t use up the free AI plans.
-4. Rules, not AI, decide what the question needs: a fixed reply, a fact or a written answer.
-5. Counts, prices, dates and lists are worked out by code from my records, then sent.
-6. If the same question already has a checked answer, that one is sent again.
-7. It looks for matching keywords and for similar meaning (embeddings), then keeps the best pieces. If I already wrote that exact answer, it is sent as I wrote it.
-8. The model gets the question and only the pieces that were found. Groq usually goes first and Gemini is the backup. For long comparisons it’s the other way round.
-9. Code compares the numbers, years, prices and tools in the answer with the pieces it came from.
-10. You see the answer, links to the pages behind it and questions you could ask next.
+### Tested
 
-No AI model was used, so the number can’t be made up.
+- **chat tests**: 377
+- **payment tests**: 74
+- **pages checked in every build**: 56
 
-### How a booking and payment works
-
-The browser is never trusted with money. It can’t set the price, and it can’t say that a payment went through.
-
-1. **You choose a service**
-   You sign in with Google and describe what you need.
-   **Not signed in**Google sign-in comes first. If it ends while you fill in the form, what you typed stays.
-2. **My server sets the price**
-   The API reads the price from its own list and asks Razorpay for an order. Any amount sent by the browser is ignored.
-   **Razorpay is down**You’re told to try again shortly. Nothing is charged.
-3. **You pay on Razorpay**
-   Razorpay’s own window opens and takes the payment.
-   **Window closed**The booking is not confirmed and no receipt is made.
-4. **My server checks it**
-   The API checks Razorpay’s signature. Then it asks Razorpay for the payment and compares the order, amount and currency.
-   **Anything differs**It’s refused. If the payment is still processing, it stays pending.
-5. **Razorpay reports it too**
-   Razorpay also sends the API a signed message, so a payment still counts if you close the tab.
-   **Sent twice**The second message changes nothing.
-6. **Paid, once**
-   Both routes end in the same code. It marks the payment as paid and creates one booking and one receipt.
-7. **Emails go out**
-   You get the receipt and I get a notice about the booking.
-   **Email fails**It’s tried again. The payment stays paid.
-
-Read this as text
-
-You sign in with Google, choose a service and describe what you need. My server looks up the price and creates one order with Razorpay. You pay in Razorpay’s window. My server then checks the signature and asks Razorpay whether the order, amount and currency match. Razorpay also sends my server its own signed message, in case you close the tab. Both routes end in the same code, which marks the payment as paid once, creates one booking and sends the emails. If an email fails, the payment is still paid.
-
-### How a page is built and deployed
-
-I write content once, as data. The build turns it into pages, a sitemap and files that AI tools can read.
-
-1. **I edit my data**
-   Projects, posts, services and the assistant’s knowledge are files in the code.
-2. **I update the search index**
-   A command cuts the content into small pieces and adds embeddings, so the assistant can search by meaning.
-   **I forget**The build stops, so the assistant can’t go live with old facts.
-3. **The build checks the data**
-   Shown prices must equal checkout prices, and share images must match their pages.
-   **Something differs**The build stops.
-4. **It writes the AI files**
-   Every public page is rendered once. Its text goes into the files for AI tools and dates the sitemap.
-5. **It prerenders each page**
-   Vite bundles the app. Then every public page is saved as HTML with its own title, text and links, plus a Markdown copy.
-6. **It checks the result**
-   Each page in the sitemap is checked for its title, address, share image and structured data. GitHub runs the same build and the tests.
-   **A check fails**The build stops with the reason.
-7. **It goes live**
-   Vercel serves the pages and functions. The API is deployed separately on Render.
-
-Read this as text
-
-I edit my data, then run a command that updates the assistant’s search index. The build first checks prices, share images and the index. It renders every public page once to write the AI files and the sitemap dates. Then Vite bundles the app, and every public page is saved as ready-made HTML with a Markdown copy. Last, the build checks each page in the sitemap. If any check fails, the build stops. Vercel serves the result, and the API is deployed separately on Render.
-
-### The hard parts
-
-- **The assistant went down when it was quiet**: After a quiet spell, the function had to connect to MongoDB again. The connection and the first request shared one short time limit, so slow starts failed. The chat is built to pause when it can’t count usage, so visitors got an error. The production logs showed the cause. I gave the connection its own time limit and stopped a slow setup task from failing the request.
-- **One booking could create several orders**: In a test, six clicks at the same moment created six Razorpay orders. Another test showed a late failure message overwriting a payment that had succeeded. Now each checkout carries one key, and the database allows one order per key. Each status change is a single update that can’t undo a paid one.
-
-### Why I chose this
-
-- **Code for facts, AI for explaining**: A model can get a count or a price wrong. Code that reads my records can’t invent one.
-- **No vector database**: All my content fits in one file that ships with the assistant. Searching all of it is quick, and there is one less service to run.
-- **Two AI providers**: I use free plans, and they get busy. When one provider can’t answer, the other one can.
-- **The server decides the price**: Anything in a browser can be changed by the person using it, so the price and the proof of payment stay on my server.
-- **Pages printed at build time**: Search engines and AI tools can read the full text without running my JavaScript.
-- **Accounts through my own address**: Some browsers block cookies from other sites. Sending account requests through this site keeps people signed in.
-
-### What I’d improve next
-
-- **Keep my facts fresh automatically**: I still update the assistant’s knowledge by hand. I want it to pick up changes from GitHub.
-- **A smarter source check**: Today it compares numbers and names. It can miss a sentence that repeats a source in the wrong way.
-- **More test questions**: I already score the assistant on a fixed set of questions. I want more of them for each project.
+All passing on 25 December 2026.
 
 ### Stack
 
@@ -3339,12 +3216,34 @@ I edit my data, then run a command that updates the assistant’s search index. 
 - Razorpay
 - Cloudinary
 
+[Source on GitHub](https://github.com/ggauravky/Dev-Portfolio)
+
 ### Related
 
 - [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
 - [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
 - [AI / Data Science Guidance](https://ggauravky.vercel.app/ai-data-science-guidance) Service
+
+More technical details
+
+#### How a page is built and deployed
+
+I write content once, as data. The build turns it into pages, a sitemap and files that AI tools can read.
+
+1. **I edit my data.** Projects, posts, services and the assistant’s knowledge are files in the code.
+2. **I update the search index.** A command cuts the content into small pieces and adds embeddings, so the assistant can search by meaning.
+3. **The build checks the data.** Shown prices must equal checkout prices, and share images must match their pages.
+4. **It writes the AI files.** Every public page is rendered once. Its text goes into the files for AI tools and dates the sitemap.
+5. **It prerenders each page.** Vite bundles the app. Then every public page is saved as HTML with its own title, text and links, plus a Markdown copy.
+6. **It checks the result.** Each page in the sitemap is checked for its title, address, share image and structured data. GitHub runs the same build and the tests.
+7. **It goes live.** Vercel serves the pages and functions. The API is deployed separately on Render.
+
+#### What I’d improve next
+
+- **Keep my facts fresh automatically**: I still update the assistant’s knowledge by hand. I want it to pick up changes from GitHub.
+- **A smarter source check**: Today it compares numbers and names. It can miss a sentence that repeats a source in the wrong way.
+- **More test questions**: I already score the assistant on a fixed set of questions. I want more of them for each project.
 
 ---
 

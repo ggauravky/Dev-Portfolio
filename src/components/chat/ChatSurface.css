@@ -260,6 +260,11 @@ html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
 /* === Thread: flowing text === */
 .chat-thread { margin: 0; padding: 0; list-style: none; }
 .chat-turn + .chat-turn { margin-top: 48px; }
+/* What a question was about, and where the page changed. */
+.chat-about { margin: 0 0 8px; color: var(--meta); font: 400 13px/18px var(--font-sans); text-align: right; overflow-wrap: anywhere; }
+.chat-moved { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; color: var(--muted); font: 400 13px/18px var(--font-sans); text-align: center; }
+.chat-moved::before, .chat-moved::after { content: ''; flex: 1 0 24px; border-top: 1px solid var(--line); }
+.chat-moved span { overflow-wrap: anywhere; }
 
 /* The visitor's question: a quiet bubble on the right. */
 .chat-q {

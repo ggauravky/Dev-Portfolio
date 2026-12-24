@@ -59,7 +59,7 @@ export const PROJECT_SUMMARIES = {
     'smart-lms': 'A course platform where educators publish courses and lectures, with a filterable catalog and Google sign-in.',
     smartmess: 'A hostel mess app for menus, one-click attendance, meal ratings and tracked complaints, with an admin dashboard.',
     'real-time-chat-app': 'Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads.',
-    'dev-portfolio': 'How this website works, from its AI assistant to its payments, with diagrams you can step through.',
+    'dev-portfolio': 'How this website works, from its AI chat to its payments, in three diagrams.',
 }
 
 export const projectSummary = (project) => PROJECT_SUMMARIES[project.slug] || project.description
