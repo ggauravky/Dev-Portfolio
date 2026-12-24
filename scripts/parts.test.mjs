@@ -74,7 +74,7 @@ test('CopyButton has a name and a polite status', () => {
     assert.match(out, /role="status"/)
 })
 
-// The phone menu and the old footer are gone, so these two lists are the way round the site.
+// The header's list is the phone menu's too; with the footer it is the way round the site.
 test('every main page is in the navbar or footer, and every link there is a route', () => {
     const read = (file) => readFileSync(path.join(root, file), 'utf8')
     const links = new Set([...`${read('src/components/layout/Navbar.tsx')}${read('src/components/layout/Footer.tsx')}`

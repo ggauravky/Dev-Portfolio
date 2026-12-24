@@ -22,6 +22,7 @@
         "test:documents": "node --test scripts/documents.test.mjs",
         "test:unfold": "node --test scripts/unfold.test.mjs",
         "test:copy": "node --test scripts/copy-button.test.mjs",
+        "test:menu": "node --test scripts/phone-menu.test.mjs",
         "test:parts": "node --test scripts/parts.test.mjs",
         "test:spring": "node --test scripts/spring.test.mjs",
         "test:auth": "node --test scripts/auth-client.test.mjs scripts/login.test.mjs",

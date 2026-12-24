@@ -1,0 +1,171 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* The stitched navigation (D-246): the header's thread, the phone menu and the
+   footer. Movement that is not transform or opacity here is listed as an
+   exception in docs/redesign/06. */
+
+/* === CURSOR === the last stitch. Its foot is the thread's end. */
+.st-cursor { position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none; --tall: 10px; --thick: 2px; }
+.st-cursor b {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--thick) / -2);
+  width: var(--thick);
+  height: var(--tall);
+  border-radius: 1px;
+  background: var(--ink);
+  transform-origin: 50% 100%;
+}
+.st-cursor[data-state='rest'] b { transition: transform var(--t-base) var(--ease-enter); animation: st-blink 1.1s steps(1) 500ms 3; }
+.st-cursor[data-state='in'] b { transition: transform var(--t-fast) var(--ease-ui); }
+@keyframes st-blink { 50% { opacity: 0; } }
+
+/* === HEADER THREAD === the dashes stay put while two opposite moves uncover them */
+.st-sew { position: absolute; inset: auto 0 0; height: 1px; background: var(--line); color: var(--thread); clip-path: inset(-24px 0 -3px); }
+.st-sew__thread { position: absolute; inset: 0; --read: 0; }
+.st-sew__thread > i:first-child { position: absolute; inset: -0.5px 0; height: 1.5px; overflow: hidden; transform: translateX(calc((var(--read) - 1) * 100%)); }
+.st-sew__thread > i:first-child b { position: absolute; inset: 0; background: var(--stitch-long); transform: translateX(calc((1 - var(--read)) * 100%)); }
+.st-sew .st-cursor { opacity: 0; transition: opacity var(--t-fast) var(--ease-ui); }
+.st-sew__thread[data-started] .st-cursor { opacity: 1; }
+
+/* === HEADER LINKS === */
+.st-line { position: absolute; bottom: -5px; left: 0; width: 0; height: 1.5px; background: var(--stitch); color: var(--thread); opacity: 0; pointer-events: none; transition: transform 450ms var(--ease-enter), width 450ms var(--ease-enter), opacity var(--t-fast) var(--ease-ui); }
+.ds-nav-link--alone::before { content: ''; position: absolute; inset: auto 0 -4px; height: 1.5px; background: var(--stitch); color: var(--thread); clip-path: inset(0 100% 0 0); transition: clip-path var(--t-base) var(--ease-enter); }
+.ds-nav-link--alone:focus-visible::before { clip-path: inset(0); }
+@media (hover: hover) { .ds-nav-link--alone:hover::before { clip-path: inset(0); } }
+
+/* === MENU BUTTON === two loose stitches that pull tight into a cross */
+.st-menu-button { display: grid; width: 44px; height: 44px; place-items: center; color: var(--ink); cursor: pointer; }
+.st-menu-button svg { width: 26px; height: 26px; overflow: visible; }
+.st-menu-button line { stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 4 3.4; transform-origin: 14px 14px; transition: transform 500ms var(--ease-enter), stroke-dasharray 350ms var(--ease-ui); }
+.st-menu-button line:first-child { transform: translateY(-4px); }
+.st-menu-button line:last-child { transform: translate(3px, 4px) scaleX(0.62); }
+.st-menu-button[aria-expanded='true'] line { stroke-dasharray: 24 0; }
+.st-menu-button[aria-expanded='true'] line:first-child { transform: rotate(45deg); }
+.st-menu-button[aria-expanded='true'] line:last-child { transform: rotate(-45deg); }
+@media (hover: hover) { .st-menu-button[aria-expanded='false']:hover line:last-child { transform: translateY(4px); } }
+
+@media (max-width: 719.98px) {
+  .ds-bar__row { padding-inline: 24px 12px; }
+  .ds-bar .ds-bar__controls { gap: 0; }
+  .ds-bar .ds-nav-link--name { font-size: 17px; font-weight: 600; }
+  .ds-bar .ds-nav-link--name::after { inset: -12px -12px; }
+  .ds-bar :is(.ds-search-button, .ds-theme-toggle) { width: 44px; height: 44px; justify-content: center; color: var(--ink); }
+  .ds-bar .ds-search-button::after, .ds-bar .ds-theme-toggle::after { inset: 0; }
+  .ds-bar .ds-search-button svg { width: 21px; height: 21px; stroke-width: 1.8; }
+  .ds-bar .ds-icon-button.ds-theme-toggle svg { width: 24px; height: 24px; }
+}
+
+/* === MENU === under the bar, over the page */
+.st-menu { position: fixed; inset: 0; z-index: 99; visibility: hidden; clip-path: path('M0 0Z'); }
+.st-menu__cloth { position: absolute; inset: 0; overflow: hidden auto; padding-top: var(--chrome-h); background: var(--cloth); overscroll-behavior: contain; }
+.st-menu__inner { position: relative; display: flex; min-height: 100%; flex-direction: column; padding: min(4svh, 30px) 24px calc(24px + env(safe-area-inset-bottom, 0px)) 78px; }
+.st-menu__route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.st-menu__route path { fill: none; stroke: var(--seam); stroke-width: 1.6; }
+.st-menu__route circle { fill: var(--cloth); stroke: var(--seam); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; scale: 0; transition: scale 450ms cubic-bezier(0.3, 2, 0.5, 1), fill var(--t-fast) var(--ease-ui), stroke var(--t-fast) var(--ease-ui); }
+.st-menu__route circle.is-in { scale: 1; }
+.st-menu__route circle[data-here] { fill: var(--thread); stroke: var(--thread); }
+.st-menu__route circle.is-in[data-here] { scale: 1.25; }
+.st-menu__route circle.is-in.is-picked { scale: 1.5; }
+.st-cursor--menu { --tall: 18px; --thick: 2.5px; }
+.st-stop {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  height: clamp(50px, 10svh, 76px);
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+  font: 400 clamp(30px, min(5.6svh, 10.4vw), 42px) / 1 var(--font-serif);
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -16px 0;
+  transition: opacity 350ms var(--ease-ui), translate 600ms var(--ease-enter);
+}
+.st-stop.is-in { opacity: 1; translate: 0; }
+.st-stop b { position: relative; padding: 4px 0; font-weight: 400; }
+.st-stop b::after { content: ''; position: absolute; inset: auto 0 -3px; height: 2px; background: var(--stitch-long); color: var(--thread); clip-path: inset(0 100% 0 0); transition: clip-path var(--t-enter) var(--ease-enter); }
+.st-stop:is(:active, :focus-visible, .is-picked) b::after { clip-path: inset(0); }
+.st-stop span { color: var(--thread-text); font: 400 var(--fs-meta) / 16px var(--font-mono); letter-spacing: 0; opacity: 0; transition: opacity 250ms var(--ease-ui); }
+.st-stop[data-here] span { opacity: 1; }
+@media (hover: hover) {
+  .st-stop:hover b::after { clip-path: inset(0); }
+  .st-menu nav:hover .st-stop.is-in:not(:hover) { opacity: 0.55; }
+}
+.st-menu__extra { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: auto 0 0 -54px; padding-top: 40px; opacity: 0; translate: 0 14px; transition: opacity var(--t-enter) var(--ease-ui), translate 600ms var(--ease-enter); }
+.st-menu__extra.is-in { opacity: 1; translate: 0; }
+.st-pill { display: inline-flex; min-width: 0; height: 50px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--control); border-radius: var(--r-row); color: var(--ink); font: 400 var(--fs-meta) / 16px var(--font-mono); cursor: pointer; }
+.st-pill svg { width: 13px; height: 13px; }
+.st-pill--solid { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
+.st-menu__hem { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+:is(.st-menu__hem path, .st-hem__thread, .st-fly path) { fill: none; stroke: var(--thread); stroke-width: 1.8; stroke-dasharray: 8 6; stroke-linecap: round; }
+/* The page stays where it is behind the cloth. */
+html.menu-open { overflow: hidden; }
+@media (hover: hover) and (pointer: fine) { html.menu-open { scrollbar-gutter: stable; } }
+.st-shield { position: fixed; inset: 0; z-index: 98; visibility: hidden; }
+html.menu-open .st-shield { visibility: visible; }
+@media (min-width: 720px) {
+  .st-menu, .st-shield, .st-menu-button { display: none; }
+}
+
+/* === FOOTER === */
+.ds-footer { position: relative; background: var(--cloth); color: var(--muted); font: 400 var(--fs-meta) / 16px var(--font-mono); }
+.ds-footer__inner { max-width: 1240px; margin-inline: auto; padding: 70px 24px calc(16px + env(safe-area-inset-bottom, 0px)); }
+.st-hem { position: absolute; top: -1px; left: 0; width: 100%; height: 90px; overflow: visible; pointer-events: none; }
+.st-hem__sheet { fill: var(--bg); }
+.ds-footer__say > p { max-width: 15em; margin-bottom: 20px; color: var(--ink); font: 400 30px / 1.14 var(--font-serif); letter-spacing: -0.02em; text-wrap: balance; }
+.ds-footer .ds-email__address { display: block; }
+.ds-footer__group { padding-top: 26px; }
+.ds-footer__group h2 { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; color: var(--meta); font: 500 var(--fs-meta) / 20px var(--font-mono); }
+.ds-footer__group h2::after { content: ''; height: 1.5px; flex: 1; background: var(--stitch-long); color: var(--seam); opacity: 0.7; }
+.ds-footer__group ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; list-style: none; }
+.ds-footer__group :is(a, button) { position: relative; display: flex; min-width: 44px; height: 44px; align-items: center; color: var(--ink); font: 400 16px / 20px var(--font-text); white-space: nowrap; cursor: pointer; }
+.ds-footer__group :is(a, button)::before { content: ''; position: absolute; left: 0; width: 18px; height: 1.5px; background: var(--stitch); color: var(--thread); transform: scaleX(0); transform-origin: 0 50%; transition: transform 250ms var(--ease-enter); }
+.ds-footer__group :is(a, button) > span:not(.sr-only) { transition: transform 250ms var(--ease-enter); }
+.ds-footer__group :is(a, button):active::before { transform: none; }
+.ds-footer__group :is(a, button):active > span:not(.sr-only) { transform: translateX(26px); }
+@media (hover: hover) {
+  .ds-footer__group :is(a, button):hover::before { transform: none; }
+  .ds-footer__group :is(a, button):hover > span:not(.sr-only) { transform: translateX(26px); }
+}
+.ds-footer__row { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: var(--s-4); margin-top: 28px; }
+.ds-footer__end { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 20px; color: var(--meta); }
+.ds-footer__end nav { display: flex; gap: 20px; }
+.ds-footer__end :is(a, button) { display: flex; min-width: 0; height: 44px; align-items: center; cursor: pointer; }
+.ds-footer__end button { color: var(--ink); white-space: pre; }
+/* The last row: the assistant's round button sits at its right end (ask-pill.css). */
+.ds-footer__rights { display: flex; min-height: 48px; flex-wrap: wrap; align-content: center; column-gap: 1ch; grid-column: 1 / -1; }
+.ds-footer__rights span { white-space: nowrap; }
+@media (hover: hover) { .ds-footer__end :is(a, button):hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; } }
+@media (max-width: 379.98px) {
+  .ds-footer__end nav { gap: 14px; }
+  .ds-footer__end button span { display: none; }
+  .ds-footer__group :is(a, button) { font-size: 15px; }
+}
+@media (min-width: 720px) {
+  .ds-footer__inner { padding: 92px 40px calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .ds-footer__say > p { font-size: clamp(30px, 3.7vw, 46px); line-height: 1.08; }
+  .ds-footer__links { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 28px; }
+  .ds-footer__group { padding-top: 4px; }
+  .ds-footer__end { grid-template-columns: 1fr auto auto; gap: 0 28px; }
+  .ds-footer__rights { grid-column: 1; grid-row: 1; }
+}
+@media (min-width: 960px) {
+  .ds-footer__top { display: grid; grid-template-columns: minmax(300px, 1.25fr) 2fr; gap: clamp(32px, 7vw, 110px); }
+  .ds-footer__links { grid-template-columns: repeat(3, 1fr); }
+  .ds-footer__group ul { grid-template-columns: 1fr; }
+}
+@media (min-width: 960px) and (hover: hover) and (not (any-pointer: coarse)) {
+  .ds-footer__group :is(a, button) { height: 38px; min-height: 0; }
+}
+
+/* === BACK TO TOP === the thread in flight */
+.st-fly { position: fixed; inset: 0; z-index: 101; overflow: clip; pointer-events: none; }
+.st-fly svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.st-fly path { stroke-width: 2; }
+.st-fly .st-cursor { --tall: 16px; --thick: 2.4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-cursor[data-state='rest'] b { animation: none; }
+}
+@media print { .st-menu, .st-sew, .st-hem { display: none; } }

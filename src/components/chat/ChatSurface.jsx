@@ -603,13 +603,24 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
     const onAnimationEnd = (event) => {
         if (/^chat-(grow|fold|plain)/.test(event.animationName) && SETTLED[phase]) setPhase(SETTLED[phase])
     }
-    // The plate starts at the pill's size: one measurement, then only transforms.
+    // The plate starts at the pill's own place and size, the wide pill or the round
+    // button in the footer (D-246): one measurement, then only transforms.
     useLayoutEffect(() => {
         const node = rootRef.current
         if (!node || !SETTLED[phase]) return
         const style = getComputedStyle(node)
-        node.style.setProperty('--grow-x', String(parseFloat(style.getPropertyValue('--ask-w')) / node.offsetWidth))
+        const pill = document.querySelector('.ask-pill')
+        const small = Boolean(pill?.hasAttribute('data-small'))
+        const askW = parseFloat(style.getPropertyValue(small ? '--ask-h' : '--ask-w'))
+        const growX = askW / node.offsetWidth
+        // Its left edge inside the panel, which can be outside the panel on a wide screen.
+        const left = small ? document.documentElement.clientWidth - 16 - askW - node.offsetLeft : (node.offsetWidth - askW) / 2
+        node.style.setProperty('--grow-x', String(growX))
         node.style.setProperty('--grow-y', String(parseFloat(style.getPropertyValue('--ask-h')) / node.offsetHeight))
+        node.style.setProperty('--grow-from', `${left / (1 - growX)}px`)
+        node.style.setProperty('--pill-left', `${left}px`)
+        node.style.setProperty('--pill-w', `${askW}px`)
+        node.toggleAttribute('data-from-small', small)
     }, [phase])
 
     // Active through the closing wipe: it restores focus only after the chrome

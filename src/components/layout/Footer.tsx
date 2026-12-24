@@ -1,17 +1,23 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
+import { Suspense, lazy } from 'react'
 import type { ReactNode } from 'react'
 import toast from 'react-hot-toast'
 import { siteStatus } from '../../data/siteStatus'
 import useAuth from '../../hooks/useAuth'
-import { prefersReducedMotion } from '../../lib/motion'
 import { hasSessionHint } from '../../utils/sessionHint'
 import { CHAT_ENABLED, openChat, prefetchChat } from '../chat/chatEvents'
+import Optional from '../Optional'
 import Anchor from '../controls/Anchor'
 import EmailAction from '../controls/EmailAction'
 import SearchButton from '../controls/SearchButton'
 import FooterClock from '../footer/FooterClock'
+import BackToTop from './BackToTop'
+import useIdle from './useIdle'
 import '../controls/controls.css'
 import './layout.css'
+import './stitched.css'
+
+const FooterHem = lazy(() => import('./stitches').then((module) => ({ default: module.FooterHem })))
 
 type FooterLink = [label: string, href: string]
 
@@ -52,7 +58,7 @@ function LinkGroup({ title, links = [], external, children }: {
             <h2>{title}</h2>
             <ul>
                 {links.map(([label, href]) => (
-                    <li key={href}><Anchor href={href} external={external}>{label}</Anchor></li>
+                    <li key={href}><Anchor href={href} external={external}><span>{label}</span></Anchor></li>
                 ))}
                 {children}
             </ul>
@@ -73,56 +79,54 @@ function AccountItems() {
     if (isAuthenticated) {
         return (
             <>
-                <li><Anchor href="/my-activity">My activity</Anchor></li>
-                <li><button type="button" onClick={leave}>Sign out</button></li>
+                <li><Anchor href="/my-activity"><span>My activity</span></Anchor></li>
+                <li><button type="button" onClick={leave}><span>Sign out</span></button></li>
             </>
         )
     }
     // A returning visitor's session is still being checked: don't offer sign-in yet.
-    if (!sessionResolved && hasSessionHint()) return <li><Anchor href="/my-activity">My activity</Anchor></li>
-    return <li><button type="button" onClick={() => openAuthDialog({ reason: 'navbar' })}>Sign in</button></li>
+    if (!sessionResolved && hasSessionHint()) return <li><Anchor href="/my-activity"><span>My activity</span></Anchor></li>
+    return <li><button type="button" onClick={() => openAuthDialog({ reason: 'navbar' })}><span>Sign in</span></button></li>
 }
 
-const backToTop = () => {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
-    // Keyboard focus follows, so the next Tab starts from the top too.
-    document.getElementById('main-content')?.focus({ preventScroll: true })
-}
-
+/** The page ends in a stitched hem, and this lies beneath it, across the whole screen (D-246). */
 export default function Footer() {
+    const idle = useIdle()
     return (
         <footer className="ds-footer">
-            <div className="ds-footer__column">
-                <nav aria-label="Footer">
-                    <LinkGroup title="Site" links={SITE} />
-                    <LinkGroup title="Profiles" links={PROFILES} external>
-                        <li><EmailAction variant="compact" label="Email" linkClassName="" /></li>
-                    </LinkGroup>
-                    <LinkGroup title="Help">
-                        {CHAT_ENABLED ? (
-                            <li>
-                                <button type="button" aria-haspopup="dialog" onClick={() => openChat()} onPointerEnter={prefetchChat} onFocus={prefetchChat}>
-                                    Ask the assistant
-                                </button>
-                            </li>
-                        ) : null}
-                        <li><Anchor href="/support">Support my work</Anchor></li>
-                        <AccountItems />
-                        {LEGAL.map(([label, href]) => (
-                            <li key={href}><Anchor href={href}>{label}</Anchor></li>
-                        ))}
-                    </LinkGroup>
-                </nav>
-                <div className="ds-footer__row">
-                    <FooterClock />
-                    <div className="ds-bar__controls">
-                        <SearchButton />
-                        <button type="button" className="ds-quiet-link" onClick={backToTop}>Back to top</button>
+            {idle ? <Optional><Suspense fallback={null}><FooterHem /></Suspense></Optional> : null}
+            <div className="ds-footer__inner">
+                <div className="ds-footer__top">
+                    <div className="ds-footer__say">
+                        <p>Internships, freelance projects and collaborations, by email.</p>
+                        <EmailAction variant="button" solid label="Email me" />
                     </div>
+                    <nav aria-label="Footer" className="ds-footer__links">
+                        <LinkGroup title="Site" links={SITE} />
+                        <LinkGroup title="Profiles" links={PROFILES} external />
+                        <LinkGroup title="Help">
+                            {CHAT_ENABLED ? (
+                                <li>
+                                    <button type="button" aria-haspopup="dialog" onClick={() => openChat()} onPointerEnter={prefetchChat} onFocus={prefetchChat}>
+                                        <span>Ask the assistant</span>
+                                    </button>
+                                </li>
+                            ) : null}
+                            <li><Anchor href="/support"><span>Support my work</span></Anchor></li>
+                            <AccountItems />
+                        </LinkGroup>
+                    </nav>
                 </div>
                 <div className="ds-footer__row">
-                    <p className="ds-footer__rights">© {new Date().getFullYear()} Gaurav Kumar Yadav. All rights reserved.</p>
-                    <EmailAction variant="compact" />
+                    <FooterClock />
+                    <SearchButton />
+                </div>
+                <div className="ds-footer__end">
+                    <nav aria-label="Legal">
+                        {LEGAL.map(([label, href]) => <Anchor key={href} href={href}>{label}</Anchor>)}
+                    </nav>
+                    <BackToTop />
+                    <p className="ds-footer__rights">© {new Date().getFullYear()} Gaurav Kumar Yadav. <span>All rights reserved.</span></p>
                 </div>
             </div>
         </footer>

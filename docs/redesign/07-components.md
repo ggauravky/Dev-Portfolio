@@ -53,7 +53,7 @@ Rises once, delay `order x 80ms`, capped at 320ms. Visible without JavaScript an
 
 ### `Footer`
 
-No props. Contains the three link groups, `FooterClock`, the email, `Find` and `Back to top`.
+No props. The email sentence, the three link groups, `FooterClock`, `Find`, the legal links, `BackToTop` and the copyright, under `FooterHem` (`stitches.tsx`).
 
 ## Controls
 

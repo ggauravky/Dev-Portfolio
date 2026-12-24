@@ -13,6 +13,7 @@ Frontend (repo root, ESM):
 - `npm run test:resilience` - missing app files after a deploy (`chunkRecovery.js`, wrap optional lazy parts in `Optional`, D-237), request deadlines and error kinds, sign-in status text, chat stream failures (D-198). Call the API through `src/lib/request.js`, never a bare `fetch`
 - `npm run test:search` - search entries, ranking and typos. In `src/data/commandRegistry.js` the `social-*` entries also feed the assistant's index
 - `npm run test:copy` - the shared `CopyButton` in real Chrome: success, failure, repeated presses, reduced motion. Copy only through it (D-230). Offer the email only through `EmailAction` (D-232)
+- `npm run test:menu` - the stitched phone menu in real Chrome: open, choose a page, Esc, fast taps, back, widening (D-246). Its motion is in `menuMotion.ts`; never measure an SVG path while it moves
 - `npm run test:unfold` - sections that open and close, in real Chrome. Use `controls/Disclosure` or `lib/unfold.ts` for a new one (D-245)
 - `npm run test:documents` - certificates and letters: files, light copies. Link to one only through `DocumentLink` and list it in `src/data/documents.js` (D-238)
 - `npm run test:home` - Home's skill links and GitHub graph squares
@@ -71,9 +72,9 @@ The spec is `docs/redesign/`. Before any redesign work, read `01-design-tokens.m
 Do the tasks in order, one at a time. After each one, run its checks, show the owner the result and **wait for a go-ahead**. Record decisions in `docs/DECISIONS.md`.
 
 - **Mechanics:** the design tokens are in `src/styles/tokens.css` (`:root`, and `:root.dark` for dark), the only place they are defined. The previous design is gone (task 14, D-222). The theme rule is in `src/lib/theme.ts` and in the head script in `index.html`: change both, then run `npm run test:theme` and `npm run build:csp`. Inner pages start with `BackRow`. The share image is `scripts/og/template.mjs` (`npm run og:render`).
-- **Colour:** neutral pages in light and dark, following the OS until the visitor chooses. Colour is data: one accent per project, set with `--accent-base`. The navbar, buttons, focus ring and posts stay neutral. No lime.
+- **Colour:** neutral pages in light and dark, following the OS until the visitor chooses. Colour is data: one accent per project, set with `--accent-base`. The navbar, buttons, focus ring and posts stay neutral, except the navigation's rose thread (`--thread`, D-246). No lime.
 - **Type:** Newsreader (titles, post body), Inter (interface), JetBrains Mono (dates, tools, labels, code). Self-hosted woff2 from the official releases, each with its licence file.
-- **Layout:** one 768px column with 1px hairlines and a 4px spacing base. Radius is `7.6 / 9.6 / 12 / 16`. One shadow token, for dialogs.
+- **Layout:** one 768px column (the footer is full width, D-246) with 1px hairlines and a 4px spacing base. Radius is `7.6 / 9.6 / 12 / 16`. One shadow token, for dialogs.
 - **Signature:** the running stitch (6px on, 4px off) means "live or under your hand". Resting dividers stay solid. No other decorative device.
 - **Motion:** 400ms entrances, 10px rise, 80ms stagger, once, with `cubic-bezier(.22,1,.36,1)`. Tokens live only in `tokens.css` and `src/lib/motion.js`. Animate transform and opacity only, except where `06-animations-interactions.md` says otherwise. `prefers-reduced-motion` covers every animation.
 - **Hero:** the heading and lede (the LCP candidates) paint at full opacity on the first frame and never fade in; they may only rise 12px or less.

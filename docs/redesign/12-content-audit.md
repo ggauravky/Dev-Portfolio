@@ -64,7 +64,7 @@ The older addresses (`/frontend-development`, `/backend-development`, `/full-sta
 |---|---|
 | Site assistant (answers, sources, "Ask about this" links) | Keep. It opens from a pill at the bottom of every page (D-228), search, the footer and the "Ask about this" links. |
 | Google sign-in, One Tap, account menu, sign out | Keep. The bar shows your picture when signed in; "Sign in" moves from the bar to the footer and search. Approved. |
-| Phone menu | Replaced by the bar's main links, search and the footer. Approved. |
+| Phone menu | Replaced by the bar's main links, search and the footer. Approved. Back since D-246, as the stitched menu below 720px. |
 | Support my work, support an article, copy email | Keep |
 | GitHub activity, Lucknow clock | Keep |
 | Offline and slow-connection messages, toasts, error page | Keep |

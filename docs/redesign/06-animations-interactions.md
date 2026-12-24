@@ -132,12 +132,16 @@ Values come from computed styles, keyframes, `document.getAnimations()` and fram
 | Stitch moment | Trigger | Motion |
 |---|---|---|
 | Text link | hover, focus | Solid underline becomes dashes that travel 10px, 300ms |
-| Current navbar item | page opens | Dashed line draws from the left, 200ms |
+| Navbar line | hover, focus, page opens | Slides to the link and home again, 450ms |
+| Navbar thread | scroll | Sews itself along the bar's edge |
+| Phone menu | tap | The cloth falls on a spring (95/18.5) while the thread runs, 1150ms; a chosen page pulls it back in 420ms; the cloth lifts (150/24.5) |
+| Footer hem | scroll | Swings on a spring (130/9), at most 24px |
+| Back to top | click | The thread flies to the bar, 850-1300ms |
 | Avatar ring | hover, focus | Dashes go once around, 600ms |
 | Active diagram path | playing | Dashes flow, 1.2s loop, 6 on and 4 off |
 | Theme change | click | Sunrise or nightfall, 1700ms (1000ms after two uses) |
 | Open service row | click, tap, Enter, Space | Details open downward, 200ms; the plus becomes a minus |
 
 5. **Reduced motion:** everything above becomes instant. Content and state changes remain.
-6. Animate `transform`, `opacity`, `clip-path` (theme only), `stroke-dashoffset` (diagrams only) and `background-position` (the text link stitch only, because it must follow wrapped lines).
+6. Animate `transform`, `opacity`, `clip-path` (theme only), `stroke-dashoffset` (diagrams only) and `background-position` (the text link stitch only, because it must follow wrapped lines). **Exceptions for the stitched navigation (D-246):** the menu's cloth (`clip-path`), its thread (`stroke-dasharray`), the hems and the flying thread (path `d`), the navbar line (`width`) and the assistant's pill as it shrinks (`right`, `width`). Each is small or happens once on a press, follows real time so a slow phone drops frames, starts from where it is when reversed, and stops its loop at rest. Never measure an SVG path while it moves: work its points out first (`threadPath.ts`).
 7. Pause diagram loops when they are off screen or the tab is hidden.

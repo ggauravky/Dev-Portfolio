@@ -95,7 +95,7 @@ Page heights at 1440 with the reference's content: home 2545, projects 2256, blo
 
 ## Mobile rules
 
-- The navbar keeps all links in one row. There is no menu button.
+- The navbar keeps all links in one row. There is no menu button. (REF. Mine has one below 720px, D-246.)
 - Row metrics and stack go on separate lines.
 - Blog dates move under the title.
 - Diagrams keep a 520px minimum and scroll inside their frame with the scrollbar hidden.
