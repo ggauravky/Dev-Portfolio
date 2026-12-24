@@ -1,39 +1,43 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
-import { useEffect, useRef } from 'react'
-import { copyText } from '../../lib/clipboard'
-import { COPY } from '../../lib/motion'
+import { memo, useEffect, useRef, useState } from 'react'
+import type { RefObject } from 'react'
+import { createPortal } from 'react-dom'
+import CopyButton from '../controls/CopyButton'
+import '../controls/emailAction.css'
 import type { Heading } from './ReadingProgress'
 
 const slugOf = (text: string) => text.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
 
-/** Adds a bar with the language and a copy button above a code block. Returns its undo. */
-function addCodeBar(pre: HTMLPreElement) {
+type CodeBar = { id: string; bar: HTMLElement; language: string; code: string }
+
+/** Puts an empty bar above a code block; React fills it (the CopyButton) below. */
+function addCodeBar(pre: HTMLPreElement, index: number): CodeBar {
     const code = pre.querySelector('code')
     const bar = document.createElement('div')
-    const language = document.createElement('span')
-    const button = document.createElement('button')
     bar.className = 'po-code__bar'
-    language.textContent = /language-(\w+)/.exec(code?.className ?? '')?.[1] ?? 'code'
-    button.type = 'button'
-    button.textContent = 'copy'
-    button.setAttribute('aria-live', 'polite')
-    let timer = 0
-    button.addEventListener('click', async () => {
-        const copied = await copyText(code?.textContent ?? pre.textContent ?? '')
-        button.textContent = copied ? 'copied' : 'could not copy'
-        window.clearTimeout(timer)
-        timer = window.setTimeout(() => { button.textContent = 'copy' }, COPY.hold)
-    })
-    bar.append(language, button)
     pre.before(bar)
-    return () => { window.clearTimeout(timer); bar.remove() }
+    return {
+        id: `code-${index}`,
+        bar,
+        language: /language-(\w+)/.exec(code?.className ?? '')?.[1] ?? 'code',
+        code: code?.textContent ?? pre.textContent ?? '',
+    }
 }
+
+/** Never drawn again for the same HTML, so the added bars stay. */
+const PostHtml = memo(function PostHtml({ html, root }: { html: string; root: RefObject<HTMLDivElement> }) {
+    // Post HTML comes from this repository, never from a visitor or the API.
+    // nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml
+    return <div ref={root} className="po-text" dangerouslySetInnerHTML={{ __html: html }} />
+})
 
 /** The body of an old post, stored as HTML in this repository. */
 export default function OldPostBody({ html, onHeadings }: { html: string; onHeadings: (headings: Heading[]) => void }) {
     const root = useRef<HTMLDivElement>(null)
+    const [bars, setBars] = useState<CodeBar[]>([])
+    const [emails, setEmails] = useState<{ slot: HTMLElement; email: string }[]>([])
 
     useEffect(() => {
         const el = root.current
@@ -47,11 +51,34 @@ export default function OldPostBody({ html, onHeadings }: { html: string; onHead
             return heading
         })
         onHeadings(headings.filter((h) => h.tagName === 'H2').map((h) => ({ id: h.id, text: (h.textContent ?? '').trim() })))
-        const undo = [...el.querySelectorAll('pre')].map(addCodeBar)
-        return () => undo.forEach((run) => run())
+        const added = [...el.querySelectorAll('pre')].map(addCodeBar)
+        setBars(added)
+        // The posts' own "Email me" links get the copy icon of EmailAction.
+        const mails = [...el.querySelectorAll<HTMLAnchorElement>('a[href^="mailto:"]')].map((link) => {
+            const slot = document.createElement('span')
+            slot.className = 'ds-email ds-email--text'
+            link.replaceWith(slot)
+            slot.append(link)
+            return { slot, link, email: decodeURIComponent(link.pathname) }
+        })
+        setEmails(mails)
+        return () => {
+            setBars([])
+            setEmails([])
+            added.forEach(({ bar }) => bar.remove())
+            mails.forEach(({ slot, link }) => slot.replaceWith(link))
+        }
     }, [html, onHeadings])
 
-    // Post HTML comes from this repository, never from a visitor or the API.
-    // nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml
-    return <div ref={root} className="po-text" dangerouslySetInnerHTML={{ __html: html }} />
+    return (
+        <>
+            <PostHtml html={html} root={root} />
+            {bars.map(({ id, bar, language, code }) => createPortal(
+                <><span>{language}</span><CopyButton value={code} name={`Copy code: ${language}`} /></>, bar, id,
+            ))}
+            {emails.map(({ slot, email }, index) => createPortal(
+                <CopyButton value={email} iconOnly size="inline" name="Copy email address" tip={email} />, slot, `email-${index}`,
+            ))}
+        </>
+    )
 }

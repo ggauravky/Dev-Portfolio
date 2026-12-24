@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 import Button from '../controls/Button'
-import CopyButton from '../controls/CopyButton'
+import EmailAction from '../controls/EmailAction'
 import TextLink from '../controls/TextLink'
 import { OPEN_TO } from '../../data/aboutData'
 import home from 'virtual:home-data'
@@ -34,12 +34,13 @@ export default function HomeHero() {
             </p>
             <div className="hm-hero__meta">
                 <span>Lucknow, India</span>
-                <CopyButton value={siteStatus.email} label={siteStatus.email} />
+                <EmailAction variant="compact" />
             </div>
             <div className="hm-hero__actions">
                 <Button kind="solid" href={siteStatus.resumeUrl} external>Resume</Button>
                 <Button href={siteStatus.links.github} external>GitHub</Button>
                 <Button href={siteStatus.links.linkedin} external>LinkedIn</Button>
+                <Button href={siteStatus.links.x} external>X</Button>
             </div>
         </section>
     )

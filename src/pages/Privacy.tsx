@@ -8,7 +8,7 @@ import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import { STATIC_HEADS } from '../lib/pageHeads'
 import LegalPage, { LegalSection } from '../components/page/LegalPage'
-import CopyEmail from '../components/controls/CopyEmail'
+import EmailAction from '../components/controls/EmailAction'
 
 const SEO = staticSeo('/privacy')
 
@@ -107,7 +107,7 @@ function Privacy() {
                     <li><strong>Object:</strong> Object to processing of your personal data</li>
                     <li><strong>Withdraw Consent:</strong> Withdraw consent at any time</li>
                 </ul>
-                <p>To exercise these rights, please contact me at <CopyEmail reveal /></p>
+                <p>To exercise these rights, please contact me at <EmailAction /></p>
             </LegalSection>
 
             <LegalSection title="Changes to this policy">
@@ -118,7 +118,7 @@ function Privacy() {
                 <p>If you have any questions about this privacy policy or how your data is handled, please contact:</p>
                 <p>
                     <strong>Gaurav Kumar Yadav</strong><br />
-                    Email: <CopyEmail reveal /><br />
+                    Email: <EmailAction /><br />
                     Location: Lucknow, India<br />
                     Website: <a href="https://ggauravky.vercel.app">ggauravky.vercel.app</a>
                 </p>

@@ -13,49 +13,53 @@
   right: 0;
   top: var(--chat-vtop, 0px);
   z-index: 900;
+  container: chat / size;
   display: flex;
   flex-direction: column;
   height: var(--chat-vh, 100dvh);
-  background: var(--bg);
   color: var(--ink);
-}
-
-/* The panel is the pill, grown: it opens from the pill's own rounded rect
-   (AskPill, --ask-w by --ask-h, 16px above the safe area) and folds back into
-   it. The pill's label dissolves on the way out and returns on the way back. */
-.chat {
   --ask-up: calc(16px + env(safe-area-inset-bottom, 0px));
-  --ask-side: calc(50% - var(--ask-w) / 2);
-  --ask-clip: inset(calc(100% - var(--ask-h) - var(--ask-up)) var(--ask-side) var(--ask-up) var(--ask-side) round calc(var(--ask-h) / 2));
-  --open-clip: inset(0 0 0 0 round var(--r-dialog) var(--r-dialog) 0 0);
 }
 @media (min-width: 768px) {
   .chat {
     --ask-up: 0px;
-    --open-clip: inset(0 0 0 0 round var(--r-dialog));
     top: auto;
     bottom: 16px;
     width: min(720px, 100% - 48px);
     height: min(720px, var(--chat-vh, 100dvh) - 96px);
     margin-inline: auto;
-    border: 1px solid var(--control);
-    border-radius: var(--r-dialog);
   }
 }
-.chat--in { animation: chat-grow var(--t-enter) var(--ease-enter) both; }
-.chat--out { animation: chat-fold var(--t-enter) var(--ease-enter) both; pointer-events: none; }
-@keyframes chat-grow { /* design-allow: clip-path, grown from the pill (D-228) */
-  from { clip-path: var(--ask-clip); }
-  to { clip-path: var(--open-clip); }
+/* A short window: the panel takes the space the margin above it would. */
+@media (min-width: 768px) and (max-height: 760px) { .chat { height: calc(var(--chat-vh, 100dvh) - 32px); } }
+
+/* The panel's own surface. It alone grows out of the pill (AskPill, --ask-w by
+   --ask-h) and folds back into it, with a transform, so nothing inside is laid
+   out or painted again on the way (D-231). ChatSurface sets --grow-x and --grow-y. */
+.chat__plate {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--control);
+  border-radius: var(--r-dialog);
+  background: var(--bg);
+  transform-origin: 50% calc(100% - var(--ask-up));
 }
-@keyframes chat-fold { /* design-allow: clip-path, folded into the pill (D-228) */
-  from { clip-path: var(--open-clip); }
-  to { clip-path: var(--ask-clip); }
+.chat--in > .chat__plate { animation: chat-grow var(--t-enter) var(--ease-enter) both; }
+.chat--out > .chat__plate { animation: chat-fold var(--t-enter) var(--ease-enter) both; }
+.chat--out { pointer-events: none; }
+@keyframes chat-grow {
+  from { opacity: 0; transform: scale(var(--grow-x, 0.3), var(--grow-y, 0.1)); }
+  30% { opacity: 1; }
+}
+@keyframes chat-fold {
+  70% { opacity: 1; }
+  to { opacity: 0; transform: scale(var(--grow-x, 0.3), var(--grow-y, 0.1)); }
 }
 
 /* What is inside follows the shape: it rises in once there is room, and leaves first. */
-.chat--in > :not(.chat__pill) { animation: chat-content-in var(--t-base) var(--ease-enter) 60ms both; }
-.chat--out > :not(.chat__pill) { animation: chat-content-out var(--t-fast) var(--ease-ui) both; }
+.chat--in > :not(.chat__pill, .chat__plate) { animation: chat-content-in var(--t-base) var(--ease-enter) 60ms both; }
+.chat--out > :not(.chat__pill, .chat__plate) { animation: chat-content-out var(--t-fast) var(--ease-ui) both; }
 @keyframes chat-content-in { from { opacity: 0; translate: 0 var(--rise); } }
 @keyframes chat-content-out { to { opacity: 0; } }
 
@@ -73,6 +77,7 @@
   margin-inline: auto;
   border: 1px solid var(--underline);
   border-radius: calc(var(--ask-h) / 2);
+  background: var(--bg);
   color: var(--ink);
   font: 500 var(--fs-label) / 20px var(--font-text);
   pointer-events: none;
@@ -83,16 +88,19 @@
 @keyframes chat-pill-back { from { opacity: 0; } }
 
 /* No pill on this page (sign-in, booking): a plain rise and fade. */
-.chat--plain.chat--in { animation: chat-content-in var(--t-base) var(--ease-enter) both; }
-.chat--plain.chat--out { animation: chat-content-out var(--t-base) var(--ease-ui) both; }
+.chat--plain.chat--in > .chat__plate { animation: chat-plain-in var(--t-base) var(--ease-enter) both; }
+.chat--plain.chat--out > .chat__plate { animation: chat-plain-out var(--t-base) var(--ease-ui) both; }
+@keyframes chat-plain-in { from { opacity: 0; translate: 0 var(--rise); } }
+@keyframes chat-plain-out { to { opacity: 0; } }
 .chat--plain > .chat__pill { display: none; }
 
-.chat-scrim { position: fixed; inset: 0; z-index: 899; background: var(--scrim); animation: chat-scrim-in var(--t-base) var(--ease-ui) both; }
+.chat-scrim { position: fixed; inset: 0; z-index: 899; background: var(--scrim); touch-action: none; animation: chat-scrim-in var(--t-base) var(--ease-ui) both; }
 .chat-scrim--out { opacity: 0; animation: none; transition: opacity var(--t-enter) var(--ease-ui); pointer-events: none; }
 @keyframes chat-scrim-in { from { opacity: 0; } }
 
 /* The page stays where it is behind the panel. */
 html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
+.chat__bar { touch-action: none; } /* a finger here never moves the page */
 
 /* === Top bar: what this is, and the way out === */
 .chat__bar {
@@ -181,7 +189,7 @@ html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
-  scroll-padding-bottom: 144px; /* keyboard focus never lands under the ask box */
+  scroll-padding-bottom: 48px; /* room for the note above the ask box */
   /* D-168: a quiet thumb that comes forward under the pointer. */
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
@@ -192,7 +200,7 @@ html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
 .chat__col {
   width: min(100%, 728px);
   margin: 0 auto;
-  padding: 48px 24px 176px;
+  padding: 48px 24px 56px;
 }
 
 /* === Start screen: one question, the ask box, a few ways in === */
@@ -201,14 +209,14 @@ html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
   flex-direction: column;
   justify-content: center;
   min-height: 100%;
-  padding-bottom: 96px;
+  padding-block: 32px;
 }
 /* Left-aligned like every page; never a centred stack. */
 .chat-home { display: flex; flex-direction: column; align-items: stretch; text-align: left; }
 .chat-home__title {
   max-width: 18ch;
   margin: 0 0 32px;
-  font: 400 clamp(32px, 4.6vw, 48px) / 1.12 var(--font-serif);
+  font: 400 clamp(30px, 4.6vw, 42px) / 1.12 var(--font-serif);
   letter-spacing: -0.012em;
   text-wrap: balance;
 }
@@ -314,6 +322,9 @@ html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
 .chat-note { color: var(--muted); }
 .chat-a .chat-note + .chat-note { margin-top: 8px; }
 .chat-searching { display: inline; }
+.chat-wait { display: inline-flex; flex-wrap: wrap; gap: 0 16px; align-items: center; }
+.chat-wait .chat-inline-btn { min-height: 44px; }
+.chat-searching:has(.chat-inline-btn) ~ .chat-caret { display: none; }
 .chat-unverified { margin-top: 12px; font-size: 13px; }
 
 .chat-link {
@@ -373,16 +384,14 @@ html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
 }
 .chat-sources .chat-link:hover,
 .chat-sources .chat-link:focus-visible { border-color: color-mix(in srgb, var(--muted) 70%, transparent); color: var(--ink); transition-duration: var(--t-fast); transition-timing-function: var(--ease-enter); }
-/* Touch: the chips and Copy keep their 32px look but take a 44px tap area
+/* Touch: the chips keep their 32px look but take a 44px tap area
    (an invisible band above and below), like every other control. */
 @media (pointer: coarse) {
-  .chat-sources .chat-link,
-  .chat-copy { position: relative; }
-  .chat-sources .chat-link::after,
-  .chat-copy::after { content: ''; position: absolute; inset: -6px 0; }
+  .chat-sources .chat-link { position: relative; }
+  .chat-sources .chat-link::after { content: ''; position: absolute; inset: -6px 0; }
 }
 .chat-sources span { color: var(--muted); font-size: 13px; }
-.chat-copy { flex: 0 0 auto; min-height: 32px; margin: 0 -8px 0 0; font-size: 13px; }
+.chat-meta > .ds-copy { flex: none; margin: 8px 9px 0 0; }
 
 /* "Ask next": full-width rows under the last answer. */
 .chat-next { margin-top: 32px; }
@@ -422,15 +431,12 @@ html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
 .chat__composer:focus-within { border-color: var(--ink); }
 .chat__composer--home { max-width: 640px; }
 .chat__composer--home .chat__input { min-height: 48px; padding: 12px 0; font-size: 17px; line-height: 20px; }
-/* Centred with offsets and auto margins: the transform is kept for the glide. */
+/* Under the messages, never over them: only .chat__scroll above it moves. */
 .chat__composer--dock {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  width: auto;
+  flex: none;
+  width: calc(100% - 32px);
   max-width: 680px;
-  margin: 0 auto;
+  margin: 8px auto calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
 .chat__input {
@@ -492,6 +498,7 @@ html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
 }
 .chat__composer--home .chat__error,
 .chat__composer--home .chat__quota { top: calc(100% + 8px); bottom: auto; }
+.chat__composer--home:has(> .chat__error, > .chat__quota) { margin-bottom: 20px; }
 
 /* Few questions left: a hairline meter and a plain line, never a warning colour. */
 .chat__quota { display: flex; align-items: center; gap: 8px; color: var(--muted); }
@@ -555,15 +562,14 @@ html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
   .chat {
     top: calc(var(--chat-vtop, 0px) + 8px);
     height: calc(var(--chat-vh, 100dvh) - 8px);
-    border-top: 1px solid var(--line);
-    border-radius: var(--r-dialog) var(--r-dialog) 0 0;
   }
+  .chat__plate { border-width: 1px 0 0; border-color: var(--line); border-radius: var(--r-dialog) var(--r-dialog) 0 0; }
   .chat__bar { padding: 0 8px 0 16px; }
   .chat__bar-actions { gap: 0; }
   .chat__mark-note,
   .chat-kbd { display: none; }
-  .chat__col { padding: 24px 16px 152px; }
-  .is-home .chat__col { justify-content: flex-start; padding-top: 40px; }
+  .chat__col { padding: 24px 16px 56px; }
+  .is-home .chat__col { justify-content: flex-start; padding-block: 32px 24px; }
   .chat-home__title { margin-bottom: 24px; font-size: 30px; }
   .chat-suggest { justify-content: flex-start; }
   .chat-suggest li:nth-child(n + 6) { display: none; }
@@ -575,20 +581,50 @@ html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
   .chat-turn + .chat-turn { margin-top: 40px; }
   .chat-lock__count { font-size: 28px; }
   .chat__composer--dock {
-    left: 8px;
-    right: 8px;
-    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    width: calc(100% - 16px);
+    margin-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
   }
   .chat__latest { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 }
 
+/* === Short screens: the start screen always fits, without scrolling ===
+   By the panel's own height, so a phone's open keyboard counts too. */
+@container chat (max-height: 690px) {
+  .is-home .chat__col { padding-block: 24px 20px; }
+  .chat-home__title { max-width: 26ch; margin-bottom: 20px; font-size: 28px; }
+  .chat-suggest { margin-top: 20px; }
+  .chat-home__note { margin-top: 16px; line-height: 1.5; }
+}
+@container chat (max-height: 600px) {
+  .is-home .chat__col { padding-block: 14px 12px; }
+  .chat-home__title { max-width: none; margin-bottom: 12px; font-size: 24px; }
+  .chat-suggest { margin-top: 12px; }
+  .chat-suggest__item { min-height: 44px; padding-block: 8px; }
+  .chat-home__note { max-width: none; margin-top: 10px; font-size: 12px; line-height: 1.4; }
+}
+@container chat (max-height: 440px) {
+  .chat__bar { min-height: 45px; }
+  .is-home .chat__col { justify-content: flex-start; padding-block: 8px; }
+  .chat-home__title { margin-bottom: 8px; font-size: 22px; }
+  .chat-suggest { margin-top: 8px; }
+}
+/* Wide and short (a phone on its side): two columns of questions. */
+@container chat (max-height: 440px) and (min-width: 560px) {
+  .chat-suggest { display: grid; max-width: none; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .chat__composer--home { max-width: none; }
+}
+/* The keyboard is open: the question and the ask box are what matters. */
+@container chat (max-height: 440px) and (max-width: 559px) {
+  .chat-suggest, .chat-home__note { display: none; }
+}
+/* Locked by a limit: the questions can't be asked, so the notice takes their place. */
+.is-locked .chat-suggest { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  .chat--in,
-  .chat--out { animation: none; }
   .chat-caret { animation: none; }
   .chat__composer { transition: none; }
   .chat-suggest__item,
   .chat-next__item,
   .chat-sources .chat-link { transition: none; }
-  .chat > *, .chat-scrim { animation: none; transition: none; }
+  .chat > .chat__plate, .chat > *, .chat-scrim { animation: none; transition: none; }
 }

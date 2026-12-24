@@ -67,31 +67,11 @@
   .ds-text-link::after { content: ''; position: absolute; inset: -10px -4px; }
 }
 
-/* === COPY === */
-.ds-copy { display: inline-flex; align-items: center; gap: var(--s-2); font: 400 var(--fs-meta) / 16px var(--font-mono); }
-.ds-copy button {
-  position: relative;
-  display: inline-flex;
-  min-width: 0;
-  min-height: 0;
-  align-items: center;
-  gap: 6px;
-  color: var(--muted);
-  font: inherit;
-  cursor: pointer;
-  transition: color var(--t-fast) var(--ease-ui);
-}
-.ds-copy button::after { content: ''; position: absolute; inset: -14px -8px; }
-.ds-copy svg { width: 12px; height: 12px; flex: none; opacity: 0.5; transition: opacity var(--t-fast) var(--ease-ui); }
-.ds-copy [data-state='copied'] svg { opacity: 1; }
-.ds-copy__status { min-width: 6ch; color: var(--meta); } /* reserved, so nothing beside it moves */
-
 /* === HOVER AND FOCUS === */
 @media (hover: hover) {
   .ds-button--solid:not([aria-disabled='true']):hover { background: color-mix(in srgb, var(--ink) 90%, transparent); }
   .ds-button--outline:not([aria-disabled='true']):hover { border-color: var(--control); background: var(--hover); color: var(--ink); }
-  .ds-quiet-link:hover, .ds-copy button:hover { color: var(--ink); }
-  .ds-copy button:hover svg { opacity: 1; }
+  .ds-quiet-link:hover { color: var(--ink); }
   .ds-button:not([aria-disabled='true']):hover .ds-arrow-out, .ds-quiet-link:hover .ds-arrow-out { transform: translate(2px, -2px); }
   .ds-quiet-link:hover .ds-arrow-on { transform: translateX(2px); }
   .ds-quiet-link:hover .ds-arrow-back { transform: translateX(-2px); }

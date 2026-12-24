@@ -61,7 +61,7 @@ function Share({ post }: { post: Post }) {
     const text = encodeURIComponent(`${post.title} by ${NAME}`)
     return (
         <div className="po-share" role="group" aria-label="Share this note">
-            <CopyButton value={url} label="copy link" name="Copy link to this note" copiedLabel="link copied" />
+            <CopyButton value={url} label="Copy link" name="Copy link to this note" />
             <a className="ds-quiet-link" href={`https://twitter.com/intent/tweet?text=${text}&url=${link}`} target="_blank" rel="noopener noreferrer">Share on X</a>
             <a className="ds-quiet-link" href={`https://www.linkedin.com/sharing/share-offsite/?url=${link}`} target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
             <button type="button" className="ds-quiet-link" onClick={() => window.scrollTo({ top: 0 })}><ArrowUp aria-hidden="true" />Back to top</button>

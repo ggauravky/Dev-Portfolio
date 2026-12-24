@@ -12,7 +12,7 @@ import { closestPage, readablePath } from '../lib/closestPage'
 import type { PageEntry } from '../lib/closestPage'
 import { pageList } from '../lib/pageList'
 import { openSearch, prefetchSearch } from '../lib/siteSearch'
-import { emailHref } from '../data/siteStatus'
+import EmailAction from '../components/controls/EmailAction'
 import Anchor from '../components/controls/Anchor'
 import TextLink from '../components/controls/TextLink'
 import BackRow from '../components/layout/BackRow'
@@ -20,7 +20,7 @@ import Page from '../components/layout/Page'
 import './NotFound.css'
 
 const PAGES: PageEntry[] = pageList()
-const MORE = [['/services', 'Services'], ['/journey', 'Journey'], ['/about', 'About'], ['/#skills', 'Skills'], [emailHref(), 'Email me']]
+const MORE = [['/services', 'Services'], ['/journey', 'Journey'], ['/about', 'About'], ['/#skills', 'Skills']]
 
 /** A running stitch that stops halfway, its thread left loose. */
 const Thread = () => (
@@ -70,7 +70,7 @@ export default function NotFound() {
                     <li><Link to="/blog" className="ds-quiet-link">Blog</Link></li>
                     <li><button type="button" className="ds-quiet-link" onClick={openSearch} onPointerEnter={prefetchSearch} onFocus={prefetchSearch}>Find</button></li>
                 </ul>
-                <ul>{MORE.map(([href, label]) => <li key={label}><Anchor href={href} className="ds-quiet-link">{label}</Anchor></li>)}</ul>
+                <ul>{MORE.map(([href, label]) => <li key={label}><Anchor href={href} className="ds-quiet-link">{label}</Anchor></li>)}<li><EmailAction variant="compact" label="Email me" /></li></ul>
             </nav>
         </Page>
     )

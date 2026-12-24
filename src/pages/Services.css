@@ -19,3 +19,17 @@
 .sv-faq__sign::after { transform: rotate(90deg); }
 .sv-faq details[open] .sv-faq__sign::after { transform: none; }
 @media (hover: hover) { .sv-faq summary:hover { color: var(--ink); } }
+
+/* === SUPPORT === an accent edge, never a fill: "Book a service" stays first */
+.sv-support { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
+.sv-support .ds-button { border-color: var(--accent); color: var(--ink); transition: background-color var(--t-fast) var(--ease-ui); }
+.sv-support svg { width: 14px; height: 14px; color: var(--accent); transition: scale var(--t-base) var(--ease-enter); }
+.sv-support p { color: var(--muted); font: 400 13px / 18px var(--font-text); }
+@media (hover: hover) {
+  .sv-support .ds-button.ds-button--outline:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .sv-support .ds-button:hover svg { scale: 1.18; fill: currentColor; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-support .ds-button, .sv-support svg { transition: none; }
+  .sv-support .ds-button:hover svg { scale: none; }
+}

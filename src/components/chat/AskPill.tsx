@@ -32,15 +32,15 @@ function useAside(pathname: string) {
     return aside
 }
 
-export default function AskPill({ open }: { open: boolean }) {
+export default function AskPill({ open, loading }: { open: boolean; loading: boolean }) {
     const { pathname } = useLocation()
     const aside = useAside(pathname)
     if (pillHidden(pathname)) return null
     return (
         <aside className="ask-pill" data-aside={(aside && !open) || undefined} aria-label="Assistant">
-            <button type="button" aria-haspopup="dialog" aria-expanded={open} tabIndex={open ? -1 : undefined} onClick={() => openChat()} onPointerEnter={prefetchChat} onFocus={prefetchChat}>
+            <button type="button" aria-haspopup="dialog" aria-expanded={open} tabIndex={open ? -1 : undefined} onClick={() => openChat()} onPointerEnter={prefetchChat} onPointerDown={prefetchChat} onFocus={prefetchChat} aria-busy={loading || undefined}>
                 <MessageCircle aria-hidden="true" />
-                <span>{pillLabel(pathname)}</span>
+                <span>{loading ? 'Opening…' : pillLabel(pathname)}</span>
             </button>
         </aside>
     )

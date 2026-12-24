@@ -105,8 +105,7 @@ html:has(.po-sheet[open]), html:has(.po-viewer[open]) { overflow: hidden; }
 .po-text hr { display: none; } /* old posts put one before every heading, which has its own space */
 
 .po-text :not(pre) > code { padding: 2px 6px; border-radius: var(--r-control); background: var(--control); font: 400 0.9em var(--font-mono); }
-.po-code__bar { display: flex; align-items: center; justify-content: space-between; margin-top: var(--s-6); padding: 0 var(--s-4); border: 1px solid var(--line); border-bottom: 0; border-radius: var(--r-card) var(--r-card) 0 0; color: var(--meta); font: 400 var(--fs-meta) / 16px var(--font-mono); }
-.po-code__bar button { min-height: 44px; color: var(--muted); font: inherit; cursor: pointer; }
+.po-code__bar { display: flex; min-height: 44px; align-items: center; justify-content: space-between; margin-top: var(--s-6); padding: 0 var(--s-4); border: 1px solid var(--line); border-bottom: 0; border-radius: var(--r-card) var(--r-card) 0 0; color: var(--meta); font: 400 var(--fs-meta) / 16px var(--font-mono); }
 .po-text pre { overflow-x: auto; padding: var(--s-4); border: 1px solid var(--line); border-radius: 0 0 var(--r-card) var(--r-card); background: var(--plate); font: 400 14px / 24px var(--font-mono); }
 
 .po-note { margin-top: var(--s-6); padding: var(--s-4) var(--s-5); border-left: 2px solid var(--control); background: var(--hover); font-size: 1.0625rem; }

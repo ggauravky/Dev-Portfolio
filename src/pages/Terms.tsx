@@ -8,7 +8,7 @@ import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import { STATIC_HEADS } from '../lib/pageHeads'
 import LegalPage, { LegalSection } from '../components/page/LegalPage'
-import CopyEmail from '../components/controls/CopyEmail'
+import EmailAction from '../components/controls/EmailAction'
 
 const SEO = staticSeo('/terms')
 
@@ -118,7 +118,7 @@ function Terms() {
                 <p>If you have any questions about these terms, please contact:</p>
                 <p>
                     <strong>Gaurav Kumar Yadav</strong><br />
-                    Email: <CopyEmail reveal /><br />
+                    Email: <EmailAction /><br />
                     Location: Lucknow, Uttar Pradesh, India<br />
                     Website: <a href="https://ggauravky.vercel.app">ggauravky.vercel.app</a>
                 </p>

@@ -5,7 +5,7 @@ import Button from '../controls/Button'
 import TextLink from '../controls/TextLink'
 import home from 'virtual:home-data'
 import { PRICE_RULE, servicesData } from '../../data/servicesData'
-import { emailHref } from '../../data/siteStatus'
+import EmailAction from '../controls/EmailAction'
 import { displayRanges } from '../../lib/format'
 
 type Service = (typeof servicesData)[number]
@@ -56,7 +56,7 @@ function ServiceRow({ service }: { service: Service }) {
                     </dl>
                     <p className="hm-service__links">
                         <TextLink href={service.path}>Full details<span className="sr-only"> of {service.title}</span></TextLink>
-                        <TextLink href={emailHref(`Question about ${service.title}`)}>Ask first<span className="sr-only"> about {service.title}, by email</span></TextLink>
+                        <EmailAction label="Ask first" detail={`about ${service.title}, by email`} subject={`Question about ${service.title}`} />
                     </p>
                 </div>
             </details>

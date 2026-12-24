@@ -12,6 +12,7 @@ Frontend (repo root, ESM):
 - `npm run test:botid` - bot check: verdict policy, protected routes, browser side (D-200)
 - `npm run test:resilience` - request deadlines and error kinds, sign-in status text, chat stream failures (D-198). Call the API through `src/lib/request.js`, never a bare `fetch`
 - `npm run test:search` - search entries, ranking and typos. In `src/data/commandRegistry.js` the `social-*` entries also feed the assistant's index
+- `npm run test:copy` - the shared `CopyButton` in real Chrome: success, failure, repeated presses, reduced motion. Copy only through it (D-230). Offer the email only through `EmailAction` (D-232)
 - `npm run test:home` - Home's skill links and GitHub graph squares
 - `npm run test:notfound` - the 404: closest-page matching; the static and in-app pages stay in step
 - `npm run test:services` - shown prices equal checkout's, refund wording is the same everywhere (also a build check, D-208)

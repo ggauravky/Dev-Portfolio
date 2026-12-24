@@ -103,6 +103,7 @@
 
 .ds-search__foot { display: flex; align-items: center; gap: 16px; min-height: 36px; padding: 0 16px; border-top: 1px solid var(--line); color: var(--meta); font: 400 var(--fs-fact) / 16px var(--font-mono); }
 .ds-search__foot [role="status"] { margin-left: auto; }
+.ds-search__value { color: var(--ink); overflow-wrap: anywhere; user-select: all; }
 
 @media (hover: hover) {
   .ds-search button:hover, .ds-search .ds-search__recents li button:hover { color: var(--ink); }

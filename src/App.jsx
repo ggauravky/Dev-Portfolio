@@ -18,7 +18,7 @@ import { followSystemTheme } from './lib/theme'
 import NetworkStatusBanner from './components/NetworkStatusBanner'
 import { scheduleBackendWarmup } from './lib/backendWarmup'
 import { initializeAnalytics, trackPageView } from './utils/analytics'
-import { CHAT_ENABLED, OPEN_CHAT_EVENT, loadChatSurface } from './components/chat/chatEvents'
+import ChatHost from './components/chat/ChatHost'
 import {
     About, Blog, BlogPost, Journey, Privacy, Projects, ProjectDetail, Refund, ServiceDetail, Services, Terms, Updates,
 } from './lib/routeChunks'
@@ -27,9 +27,6 @@ import Home from './pages/Home'
 
 const loadSearchDialog = () => import('./components/search/SearchDialog')
 const SearchDialog = lazy(loadSearchDialog)
-// The chat surface is its own lazy chunk, fetched on intent (P-chat-2, D-104).
-const ChatSurface = lazy(loadChatSurface)
-const AskPill = lazy(() => import('./components/chat/AskPill'))
 
 // The Projects page is the likeliest next click: fetched once this page is done
 // loading, so it never competes with it (D-224).
@@ -325,36 +322,6 @@ function App() {
         }
     }, [])
 
-    // The assistant's pill waits until the page has settled: it is never part of the first paint.
-    const [pill, setPill] = useState(false)
-    useEffect(() => {
-        if (!CHAT_ENABLED) return undefined
-        const show = () => setPill(true)
-        if (!window.requestIdleCallback) {
-            const timer = setTimeout(show, 1200)
-            return () => clearTimeout(timer)
-        }
-        const idle = window.requestIdleCallback(show, { timeout: 2500 })
-        return () => window.cancelIdleCallback(idle)
-    }, [])
-
-    // Chat: mounted on first open (the chunk was prefetched on intent).
-    const [chat, setChat] = useState({ mounted: false, open: false, question: '', context: null, opener: null, opened: 0 })
-    useEffect(() => {
-        const onOpen = (event) => setChat({
-            mounted: true,
-            open: true,
-            question: event.detail?.question || '',
-            context: event.detail?.context || null,
-            // Each open is new: the chat re-reads its context even if it was already open.
-            opened: Date.now(),
-            opener: document.activeElement instanceof HTMLElement ? document.activeElement : null,
-        })
-        window.addEventListener(OPEN_CHAT_EVENT, onOpen)
-        return () => window.removeEventListener(OPEN_CHAT_EVENT, onOpen)
-    }, [])
-    const closeChat = useCallback(() => setChat((c) => ({ ...c, open: false, question: '' })), [])
-
     // Prefetch on intent, not at idle (D-125): holding ⌘/Ctrl (the K follows)
     // or hovering a Find button. The keydown above still opens it on
     // the first ⌘K even if the chunk has not arrived; Suspense covers the gap.
@@ -392,12 +359,7 @@ function App() {
                     <SearchDialog onClose={closeSearch} />
                 </Suspense>
             ) : null}
-            {pill ? <Suspense fallback={null}><AskPill open={chat.open} /></Suspense> : null}
-            {chat.mounted ? (
-                <Suspense fallback={null}>
-                    <ChatSurface open={chat.open} question={chat.question} context={chat.context} opened={chat.opened} onClose={closeChat} returnFocusTo={chat.opener} />
-                </Suspense>
-            ) : null}
+            <ChatHost />
             <NetworkStatusBanner />
             <Toaster
                 position="top-center"

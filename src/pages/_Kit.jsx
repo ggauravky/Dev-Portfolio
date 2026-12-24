@@ -95,7 +95,11 @@ function Kit() {
                 <p className="mt-6 max-w-ds-measure text-fs-body text-ds-muted">
                     A link in a sentence has a quiet solid line. Point at <TextLink href="/projects">the projects page, which has a long enough name to wrap on a phone</TextLink> and the line becomes the stitch.
                 </p>
-                <div className="mt-6"><CopyButton value={EMAIL} label={EMAIL} /></div>
+                <div className="mt-6 flex flex-wrap items-center gap-8">
+                    <CopyButton value={EMAIL} label={EMAIL} />
+                    <CopyButton value={EMAIL} look="outline" size="md" />
+                    <CopyButton value={EMAIL} iconOnly name="Copy email address" tip={EMAIL} />
+                </div>
             </Section>
 
             <Section id="type" title="Type">

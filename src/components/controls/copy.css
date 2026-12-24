@@ -1,0 +1,110 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* The one copy button. Only transform, opacity and the icon's stroke move.
+   Both icons and both labels keep their place, so its size never changes. */
+.ds-copy { --copy-pad: 0px; position: relative; display: inline-flex; min-width: 0; max-width: 100%; vertical-align: middle; }
+.ds-copy__button {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 var(--copy-pad);
+  border-radius: var(--r-control);
+  color: var(--muted);
+  font: 400 var(--fs-meta) / 16px var(--font-mono);
+  cursor: pointer;
+  transition: translate var(--t-fast) var(--ease-ui), scale var(--t-fast) var(--ease-ui);
+}
+/* The plate under the button: its border and tint fade in with opacity alone. */
+.ds-copy__button::before {
+  content: '';
+  position: absolute;
+  inset: var(--plate-inset, 0);
+  z-index: -1;
+  border: 1px solid var(--underline);
+  border-radius: inherit;
+  background: var(--hover);
+  opacity: 0;
+  transition: opacity var(--t-fast) var(--ease-ui);
+}
+.ds-copy { isolation: isolate; }
+.ds-copy:is(:hover, :focus-within, [data-state='copied']) { z-index: 2; }
+/* A 44px target, whatever the button looks like. */
+.ds-copy__button::after { content: ''; position: absolute; top: 50%; left: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+
+/* === SIZES AND LOOKS === */
+.ds-copy__icon { width: 12px; height: 12px; flex: none; overflow: visible; }
+.ds-copy--md .ds-copy__button { --copy-pad: 12px; min-height: 44px; }
+.ds-copy--md .ds-copy__icon { width: 14px; height: 14px; }
+.ds-copy--outline .ds-copy__button { box-shadow: inset 0 0 0 1px var(--line); }
+.ds-copy--quiet { --plate-inset: -7px -9px; }
+.ds-copy--inline { --plate-inset: 0; vertical-align: baseline; }
+.ds-copy--inline .ds-copy__button { width: 24px; height: 24px; }
+.ds-copy--inline .ds-copy__icon { width: 14px; height: 14px; stroke-width: 1.5; }
+/* Beside a link: the target grows away from it. */
+.ds-copy--inline .ds-copy__button::after { inset: -11px -16px -11px -6px; width: auto; height: auto; transform: none; }
+.ds-copy--part .ds-copy__button { width: 44px; min-height: 44px; }
+.ds-copy--part .ds-copy__icon { width: 14px; height: 14px; }
+.ds-copy--part .ds-copy__button::before { border-color: transparent; background: var(--selected); border-radius: 0 calc(var(--r-control) - 1px) calc(var(--r-control) - 1px) 0; }
+@media (min-width: 640px) and (hover: hover) and (not (any-pointer: coarse)) {
+  .ds-copy--md .ds-copy__button, .ds-copy--part .ds-copy__button { min-height: 30px; }
+  .ds-copy--part .ds-copy__button { width: 36px; }
+}
+
+/* === LABEL === both words share one cell and slide past each other */
+.ds-copy__labels { display: inline-grid; min-width: 0; overflow: hidden; text-align: left; }
+.ds-copy__label { grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; transition: translate var(--t-base) var(--ease-enter), opacity var(--t-fast) var(--ease-ui); }
+.ds-copy__label--copied::before { content: attr(data-text); }
+.ds-copy__label--copied { opacity: 0; translate: 0 100%; color: var(--ink); }
+[data-state='copied'] > .ds-copy__button .ds-copy__label { opacity: 0; translate: 0 -100%; }
+[data-state='copied'] > .ds-copy__button .ds-copy__label--copied { opacity: 1; translate: 0 0; }
+
+/* === ICON === */
+.ds-copy__sheets { transform-origin: center; transform-box: view-box; transition: scale var(--t-base) var(--ease-enter), opacity var(--t-fast) var(--ease-ui); }
+.ds-copy__tick { opacity: 0; stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--t-base) var(--ease-enter), opacity var(--t-fast) var(--ease-ui); }
+[data-state='copied'] > .ds-copy__button { color: var(--ink); }
+[data-state='copied'] > .ds-copy__button .ds-copy__sheets { opacity: 0; scale: 0.6; }
+[data-state='copied'] > .ds-copy__button .ds-copy__tick { opacity: 1; stroke-dashoffset: 0; transition-delay: 80ms; }
+
+/* === RING AND SHAKE === */
+.ds-copy__ring { position: absolute; inset: var(--plate-inset, 0); border: 1px solid var(--ink); border-radius: inherit; opacity: 0; pointer-events: none; animation: ds-copy-ring 600ms var(--ease-enter); }
+.ds-copy--icon .ds-copy__ring { --ring: 1.35; }
+@keyframes ds-copy-ring { from { opacity: 0.45; transform: scale(1); } to { opacity: 0; transform: scale(var(--ring, 1.1)); } }
+[data-shake='0'] { animation: ds-copy-shake 360ms var(--ease-ui); }
+[data-shake='1'] { animation: ds-copy-shake-again 360ms var(--ease-ui); }
+@keyframes ds-copy-shake { 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } }
+@keyframes ds-copy-shake-again { 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } }
+
+/* === TOOLTIP === icon-only buttons */
+.ds-copy__tips { position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: 2; display: grid; justify-items: center; pointer-events: none; transform: translateX(-50%); }
+.ds-copy--inline .ds-copy__tips { right: -1px; left: auto; justify-items: end; transform: none; }
+.ds-copy__tip { grid-area: 1 / 1; padding: 5px 8px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--panel); color: var(--ink); font: 500 12px / 1.2 var(--font-sans); white-space: nowrap; opacity: 0; translate: 0 4px; transition: opacity var(--t-fast) var(--ease-ui), translate var(--t-base) var(--ease-enter); }
+[data-state='idle'] > .ds-copy__button:focus-visible ~ .ds-copy__tips .ds-copy__tip:not(.ds-copy__tip--copied),
+[data-state='copied'] > .ds-copy__tips .ds-copy__tip--copied { opacity: 1; translate: 0 0; }
+
+/* === FALLBACK === */
+.ds-copy__fallback { position: fixed; inset: auto; z-index: 60; display: grid; width: max-content; max-width: min(360px, calc(100vw - 16px)); gap: 6px; margin: 0; padding: 10px 12px; border: 1px solid var(--control); border-radius: var(--r-row); background: var(--panel); color: var(--ink); text-align: left; white-space: normal; }
+.ds-copy__fallback-title { color: var(--error); font: 500 13px / 18px var(--font-sans); }
+.ds-copy__fallback-text { max-height: 144px; overflow: auto; font: 400 var(--fs-meta) / 18px var(--font-mono); overflow-wrap: anywhere; white-space: pre-wrap; cursor: text; user-select: text; }
+
+/* === HOVER, PRESS === */
+@media (hover: hover) {
+  .ds-copy__button:hover { translate: 0 -1px; color: var(--ink); }
+  .ds-copy__button:hover::before { opacity: 1; }
+  .ds-copy--part .ds-copy__button:hover { translate: none; }
+  .ds-copy--part .ds-copy__button:hover .ds-copy__icon { translate: 0 -1px; }
+  [data-state='idle'] > .ds-copy__button:hover ~ .ds-copy__tips .ds-copy__tip:not(.ds-copy__tip--copied) { opacity: 1; translate: 0 0; }
+}
+.ds-copy--part .ds-copy__icon { transition: translate var(--t-fast) var(--ease-ui); }
+.ds-copy__button:active { scale: 0.96; transition-duration: 80ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-copy :is(.ds-copy__button, .ds-copy__button::before, .ds-copy__icon, .ds-copy__label, .ds-copy__sheets, .ds-copy__tick, .ds-copy__tip), .ds-copy__button::before { transition: none; }
+  .ds-copy__button:is(:hover, :active), .ds-copy__button:hover .ds-copy__icon { translate: none; scale: none; }
+  .ds-copy__button[data-shake] { animation: none; }
+  .ds-copy__ring { display: none; }
+}
+@media print { .ds-copy__icon { display: none; } }

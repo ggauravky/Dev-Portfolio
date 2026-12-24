@@ -13,17 +13,19 @@ import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import ReadingPage from '../components/layout/ReadingPage'
 import Section from '../components/layout/Section'
+import { Heart } from 'lucide-react'
 import Button from '../components/controls/Button'
+import EmailAction from '../components/controls/EmailAction'
 import TextLink from '../components/controls/TextLink'
-import { servicesHead } from '../lib/pageHeads'
+import { SERVICES_SUBJECT, SUPPORT_ACCENT, SUPPORT_NOTE, servicesHead } from '../lib/pageHeads'
 import { PRICE_RULE, REFUND_RULE, servicesData } from '../data/servicesData'
-import { siteStatus, emailHref } from '../data/siteStatus'
+import { siteStatus } from '../data/siteStatus'
 import { displayRanges } from '../lib/format'
 import './Services.css'
 
 const SEO = staticSeo('/services')
 
-const HEAD = servicesHead(servicesData)
+const HEAD = servicesHead(servicesData, PRICE_RULE)
 const BOOK_DEFAULT = '/booknow?service=fullstack-development'
 
 const STEPS = [
@@ -96,8 +98,11 @@ function Services() {
             actions={(
                 <>
                     <Button href={BOOK_DEFAULT} kind="solid">Book a service</Button>
-                    <TextLink href={emailHref('Question about your services')}>Email a question first</TextLink>
-                    <TextLink href="/support">Support my work</TextLink>
+                    <EmailAction variant="button" label="Ask a question" subject={SERVICES_SUBJECT} />
+                    <div className="sv-support" style={{ '--accent-base': SUPPORT_ACCENT }}>
+                        <Button href="/support" icon={Heart}>Support my work</Button>
+                        <p>{SUPPORT_NOTE}</p>
+                    </div>
                 </>
             )}
         >

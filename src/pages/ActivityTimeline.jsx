@@ -19,7 +19,7 @@ import Section from '../components/layout/Section'
 import Button from '../components/controls/Button'
 import ChoiceGroup from '../components/controls/ChoiceGroup'
 import TextLink from '../components/controls/TextLink'
-import { emailHref } from '../data/siteStatus'
+import EmailAction from '../components/controls/EmailAction'
 import '../styles/activity.css'
 
 const SEO = staticSeo('/my-activity')
@@ -487,7 +487,7 @@ function ActivityTimeline() {
                                     <ul className="ac-links">
                                         <li><TextLink href="/services">Explore services</TextLink></li>
                                         <li><ActionButton onClick={() => setTab('payments')}>View receipts</ActionButton></li>
-                                        <li><TextLink href={emailHref('Payment help')}>Email about a payment</TextLink></li>
+                                        <li><EmailAction label="Email about a payment" subject="Payment help" /></li>
                                     </ul>
                                 </div>
                             </>

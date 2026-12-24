@@ -20,9 +20,9 @@ export const BLOG_CONTROLS_FROM = 6
 
 export const STATIC_HEADS = {
     '/about': {
-        rail: ['BCA student', 'Lucknow'],
+        rail: ['Lucknow, India'],
         title: 'About',
-        lede: 'Gaurav Kumar Yadav, a BCA student at BBD University, Lucknow. Full-stack developer and AI/ML learner. I build web and AI products: full-stack apps and APIs, RAG systems, automation and machine-learning projects.',
+        lede: 'I’m Gaurav Kumar Yadav, a full-stack developer and final-year BCA student. I build web products and practical AI tools, from the interface to the database.',
     },
     '/blog': {
         rail: ['Writing', 'Latest first'],
@@ -63,10 +63,17 @@ export const journeyHead = (entries) => {
     }
 }
 
-export const servicesHead = (services) => ({
-    rail: [`${services.length} services`, `From ₹${formatAmount(Math.min(...services.map((s) => s.amount)))}`],
+/** The subject of an email sent from the Services header. */
+export const SERVICES_SUBJECT = 'Question about your services'
+/** What the support button is, and is not. */
+export const SUPPORT_NOTE = 'Optional, and not payment for a service.'
+export const SUPPORT_ACCENT = '#fb7185'
+
+/** `priceRule` is servicesData's PRICE_RULE, so the header and the price list say the same. */
+export const servicesHead = (services, priceRule) => ({
+    rail: [`${services.length} services`, `starting at ₹${formatAmount(Math.min(...services.map((s) => s.amount)))}`],
     title: 'Services',
-    lede: 'Frontend, backend, full-stack and AI or data science work, done remotely. The price is fixed before you pay, and the server verifies every payment.',
+    lede: `Frontend, backend, full-stack and AI or data science work, done remotely. Each price is a starting price. ${priceRule} The server verifies every payment.`,
 })
 
 /** One per service page (/frontend-development, …). */
@@ -75,3 +82,6 @@ export const serviceHead = (service) => ({
     title: service.title,
     lede: service.summary,
 })
+
+/** The photo beside the title on /about, also in its static shell. */
+export const ABOUT_PHOTO = { src: '/images/profile-168.webp', alt: 'Gaurav Kumar Yadav', size: 84 }

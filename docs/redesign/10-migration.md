@@ -48,7 +48,7 @@ This spec replaces the Monograph direction. `CLAUDE.md` and `DESIGN.md` were upd
 | `viewTransition.js` | Base of the theme change |
 | `ArticleTOC`, `ReadingProgress`, `ArticleShare`, `StructuredArticleContent` | Contents rail, progress, post footer, post body |
 | `FooterClock`, `GitHubPulse`, `api/github-activity.js` | City clock, commit graph (extend to 53 weeks) |
-| `CopyEmail`, `TextLink`, `RowArrow`, `Tag`, `Button` | New control styles |
+| `EmailAction`, `TextLink`, `RowArrow`, `Tag`, `Button` | New control styles |
 | Pages for services, booking, support, login, activity, legal | New layout parts around the same forms and logic |
 | `src/lib/easterEggs/console.js` | Kept as is |
 

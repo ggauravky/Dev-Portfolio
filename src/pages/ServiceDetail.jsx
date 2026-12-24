@@ -20,7 +20,7 @@ import ReadingPage from '../components/layout/ReadingPage'
 import Section from '../components/layout/Section'
 import Button from '../components/controls/Button'
 import TextLink from '../components/controls/TextLink'
-import { emailHref } from '../data/siteStatus'
+import EmailAction from '../components/controls/EmailAction'
 import { projectsData } from '../data/projectsData'
 import { PRICE_RULE, getServiceBySlug } from '../data/servicesData'
 import { serviceHead } from '../lib/pageHeads'
@@ -66,7 +66,7 @@ function ServiceDetail({ forcedSlug = '' }) {
             actions={(
                 <>
                     <Button href={book} kind="solid">Book this service</Button>
-                    <TextLink href={emailHref(`Question about ${service.title}`)}>Email a question first</TextLink>
+                    <EmailAction label="Email a question first" subject={`Question about ${service.title}`} />
                 </>
             )}
         >

@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import test from 'node:test'
 import { projectsData } from '../src/data/projectsData.js'
 import { PRICE_RULE, REFUND_RULE, servicesData } from '../src/data/servicesData.js'
+import { SUPPORT_NOTE, servicesHead } from '../src/lib/pageHeads.js'
 import { priceProblems } from './service-prices.mjs'
 
 const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
@@ -35,6 +36,16 @@ test('the refund and price rules are the same everywhere', () => {
     assert.match(REFUND_RULE, /if I do not deliver, with no time limit/)
     for (const page of ['src/pages/Services.jsx', 'src/pages/ServiceDetail.jsx', 'src/components/home/HomeServices.tsx']) assert.match(read(page), /PRICE_RULE/)
     assert.ok(PRICE_RULE.length > 0)
+})
+
+test('the Services header agrees with the price list', () => {
+    const cheapest = Math.min(...pricing.filter((p) => p.enabled).map((p) => p.amount))
+    const { rail, lede } = servicesHead(servicesData, PRICE_RULE)
+    assert.equal(rail[1], `starting at ₹${cheapest.toLocaleString('en-IN')}`)
+    assert.ok(servicesData.some((s) => s.priceLabel.toLowerCase() === rail[1]))
+    assert.ok(lede.includes('starting price') && lede.includes(PRICE_RULE))
+    assert.doesNotMatch(lede, /fixed/)
+    assert.match(SUPPORT_NOTE, /Optional.*not payment for a service/)
 })
 
 test('duplicate addresses redirect permanently, and nothing serves them any more (D-209)', () => {

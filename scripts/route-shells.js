@@ -26,11 +26,11 @@ import {
     projectSummary,
 } from '../src/lib/projects.js'
 import { projectDiagrams } from '../src/data/projectDiagrams.ts'
-import { BLOG_CONTROLS_FROM, STATIC_HEADS, journeyHead, serviceHead, servicesHead, updatesHead } from '../src/lib/pageHeads.js'
+import { BLOG_CONTROLS_FROM, SERVICES_SUBJECT, STATIC_HEADS, ABOUT_PHOTO, SUPPORT_ACCENT, SUPPORT_NOTE, journeyHead, serviceHead, servicesHead, updatesHead } from '../src/lib/pageHeads.js'
 import { emailHref, siteStatus } from '../src/data/siteStatus.js'
 import { updates } from '../src/data/updatesData.js'
 import { journeyData } from '../src/data/journeyData.js'
-import { servicesData } from '../src/data/servicesData.js'
+import { PRICE_RULE, servicesData } from '../src/data/servicesData.js'
 import { getPublicBlogs, getPublishedBlogArchive } from '../src/data/blogsData.js'
 import { variantSrcSet } from '../src/lib/imageVariants.js'
 
@@ -44,6 +44,8 @@ const esc = (s) => String(s)
 const icon = (name, paths) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${name ? ` class="${name}"` : ''}>${paths}</svg>`
 const ARROW_OUT = '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'
 const MESSAGE = '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>'
+const HEART = '<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>'
+const COPY = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'
 const RSS = '<path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>'
 const ARROW_BACK = '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>'
 const button = (href, label, kind) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="ds-button ds-button--${kind}">${esc(label)}${icon('ds-arrow-out', ARROW_OUT)}<span class="sr-only"> (opens in a new tab)</span></a>`
@@ -90,19 +92,29 @@ function caseHeader(project) {
 
 // src/components/page/PageHead.jsx inside the page's <main class="pg">.
 // src/components/layout/ReadingPage.tsx: the header of a reading page.
-const readingHeader = (head, actions = '', back = ['/', 'Home']) => '<main id="content" class="ds-page ds-page--column">'
+const readingHeader = (head, actions = '', back = ['/', 'Home'], photo = null) => '<main id="content" class="ds-page ds-page--column">'
     + backRow(...back)
     + '<header class="ds-page-head ds-inset">'
+    + (photo ? `<img class="rd-photo" src="${photo.src}" alt="${esc(photo.alt)}" width="${photo.size}" height="${photo.size}">` : '')
     + `<p class="ds-page-head__count">${esc(head.rail.join(', '))}</p>`
     + `<h1>${esc(head.title)}</h1><p class="ds-page-head__lead">${esc(head.lede)}</p>`
     + (actions ? `<div class="rd-actions">${actions}</div>` : '') + '</header></main>'
 const linkButton = (href, label) => `<a href="${esc(href)}" class="ds-button ds-button--solid">${esc(label)}</a>`
 const textLink = (href, label) => `<a href="${esc(href)}" class="ds-text-link">${esc(label)}</a>`
+// src/components/controls/EmailAction.tsx, with the CopyButton at rest.
+const emailAction = (variant, label, subject, { solid = false } = {}) => {
+    const part = variant === 'button'
+    const control = `<span class="ds-email ds-email--${variant}${solid ? ' ds-email--solid' : ''}"><a href="${esc(emailHref(subject))}" class="${part ? 'ds-email__link' : 'ds-text-link'}">${esc(label)}</a>`
+        + `<span class="ds-copy ds-copy--${part ? 'part' : 'quiet'} ds-copy--${part ? 'md' : 'inline'} ds-copy--icon" data-state="idle"><button type="button" class="ds-copy__button" aria-label="Copy email address">`
+        + `${icon('ds-copy__icon', COPY)}</button></span></span>`
+    return part ? `<div class="ds-email-block">${control}<p class="ds-email__address">${esc(siteStatus.email)}</p></div>` : control
+}
 const SERVICES_ACTIONS = linkButton('/booknow?service=fullstack-development', 'Book a service')
-    + textLink(emailHref('Question about your services'), 'Email a question first') + textLink('/support', 'Support my work')
+    + emailAction('button', 'Ask a question', SERVICES_SUBJECT)
+    + `<div class="sv-support" style="--accent-base:${SUPPORT_ACCENT}"><a href="/support" class="ds-button ds-button--outline">${icon('', HEART)}Support my work</a><p>${esc(SUPPORT_NOTE)}</p></div>`
 const serviceActions = (service) => linkButton(`/booknow?service=${service.slug}`, 'Book this service')
-    + textLink(emailHref(`Question about ${service.title}`), 'Email a question first')
-const ABOUT_ACTIONS = button(siteStatus.resumeUrl, 'Resume', 'solid') + '<a href="/journey" class="ds-text-link">The full journey</a>'
+    + emailAction('text', 'Email a question first', `Question about ${service.title}`)
+const ABOUT_ACTIONS = button(siteStatus.resumeUrl, 'Resume', 'solid')
 
 // src/pages/Blog.tsx: the header and, while there are no filter controls
 // (fewer than BLOG_CONTROLS_FROM notes), the rows, so the first title paints
@@ -150,10 +162,10 @@ function allShells() {
         blogHead: blogHead(),
         cases: Object.fromEntries(RANKED_PROJECTS.map((p) => [p.slug, caseHeader(p)])),
         pages: Object.fromEntries([
-            ...Object.entries(STATIC_HEADS).map(([path, head]) => [path, readingHeader(head, path === '/about' ? ABOUT_ACTIONS : '')]),
+            ...Object.entries(STATIC_HEADS).map(([path, head]) => [path, path === '/about' ? readingHeader(head, ABOUT_ACTIONS, undefined, ABOUT_PHOTO) : readingHeader(head)]),
             ['/updates', readingHeader(updatesHead(updates))],
             ['/journey', readingHeader(journeyHead(journeyData))],
-            ['/services', readingHeader(servicesHead(servicesData), SERVICES_ACTIONS)],
+            ['/services', readingHeader(servicesHead(servicesData, PRICE_RULE), SERVICES_ACTIONS)],
             ...servicesData.map((service) => [service.path, readingHeader(serviceHead(service), serviceActions(service), ['/services', 'Services'])]),
             ['/blog', blogIndex()],
             ...getPublicBlogs().map((blog) => [`/blog/${blog.slug}`, articleHeader(blog)]),

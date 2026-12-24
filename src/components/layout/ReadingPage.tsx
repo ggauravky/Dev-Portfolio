@@ -14,6 +14,8 @@ type ReadingPageProps = {
     head: Head
     /** Actions under the lead. */
     actions?: ReactNode
+    /** A small portrait beside the title. */
+    photo?: { src: string; alt: string; size: number }
     /** Where the back row leads. Home unless the page belongs to another. */
     back?: { href: string; label: string }
     /** The lead reports a problem, so screen readers announce it. */
@@ -25,11 +27,12 @@ type ReadingPageProps = {
  * The frame of a reading page. The header is also painted before JavaScript by
  * scripts/route-shells.js, from the same lib/pageHeads.js: keep the two in step.
  */
-export default function ReadingPage({ head, actions, back = { href: '/', label: 'Home' }, alert, children }: ReadingPageProps) {
+export default function ReadingPage({ head, actions, photo, back = { href: '/', label: 'Home' }, alert, children }: ReadingPageProps) {
     return (
         <Page>
             <BackRow href={back.href} label={back.label} />
             <header className="ds-page-head ds-inset">
+                {photo ? <img className="rd-photo" src={photo.src} alt={photo.alt} width={photo.size} height={photo.size} /> : null}
                 <p className="ds-page-head__count">{head.rail.join(', ')}</p>
                 <h1>{head.title}</h1>
                 <p className="ds-page-head__lead" role={alert ? 'alert' : undefined}>{head.lede}</p>

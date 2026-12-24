@@ -8,7 +8,7 @@ import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import { STATIC_HEADS } from '../lib/pageHeads'
 import LegalPage, { LegalSection } from '../components/page/LegalPage'
-import CopyEmail from '../components/controls/CopyEmail'
+import EmailAction from '../components/controls/EmailAction'
 import { REFUND_RULE } from '../data/servicesData'
 
 const SEO = staticSeo('/refund')
@@ -43,7 +43,7 @@ function Refund() {
             <LegalSection title="How to request a refund">
                 <p>If I do not deliver, you can ask at any time. For any other refund, send the request within 3 days of payment. Include your payment ID and issue summary.</p>
                 <p>
-                    Email: <CopyEmail reveal /><br />
+                    Email: <EmailAction /><br />
                     Subject: Refund Request - Payment ID
                 </p>
             </LegalSection>

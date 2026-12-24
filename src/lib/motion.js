@@ -13,8 +13,8 @@ export const DURATION = { fast: 150, base: 300, enter: 400 }
 export const EASE = [0.22, 1, 0.36, 1]
 export const EASE_CSS = 'cubic-bezier(.22,1,.36,1)'
 
-/** CopyEmail (D-188): how long the result stays before the control resets. */
-export const COPY = { hold: 2000, failHold: 4400 }
+/** useCopy: how long "Copied" stays. */
+export const COPY = { hold: 2000 }
 
 /** The project preview that follows the pointer (createSpring2D below). */
 export const SPRING = {

@@ -6,25 +6,30 @@
 
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
-import { STATIC_HEADS } from '../lib/pageHeads'
-import { emailHref, siteStatus } from '../data/siteStatus'
-import { FOCUS, NOW, OPEN_TO, STEPS } from '../data/aboutData'
+import { ABOUT_PHOTO, STATIC_HEADS } from '../lib/pageHeads'
+import { siteStatus } from '../data/siteStatus'
+import { BUILDS, EDUCATION, METHOD, NOW } from '../data/aboutData'
 import ReadingPage from '../components/layout/ReadingPage'
 import Section from '../components/layout/Section'
+import Reveal from '../components/layout/Reveal'
 import Button from '../components/controls/Button'
-import CopyButton from '../components/controls/CopyButton'
+import EmailAction from '../components/controls/EmailAction'
 import TextLink from '../components/controls/TextLink'
-import DocumentList from '../components/about/DocumentList'
-import type { AboutDocument } from '../components/about/DocumentList'
+import './About.css'
 
-type NowItem = { label: string; title: string; org: string; meta: string; status: string; certificate?: string; certificateLabel?: string; documents?: AboutDocument[] }
+type Link = { label: string; href: string; external?: boolean }
+type NowRow = { label: string; text: string; links?: Link[] }
+type Study = { years: string; title: string; org: string; note: string; status: string; link?: Link }
 
 const SEO = staticSeo('/about')
-const PRACTICE = [
-    { label: 'GitHub', handle: 'ggauravky', href: siteStatus.links.github },
-    { label: 'LeetCode', handle: 'gauravky', href: 'https://leetcode.com/u/gauravky/' },
+const PROFILES = [
+    ['GitHub', siteStatus.links.github], ['LinkedIn', siteStatus.links.linkedin], ['X', siteStatus.links.x],
+    ['LeetCode', siteStatus.links.leetcode], ['CodeChef', siteStatus.links.codechef], ['Kaggle', siteStatus.links.kaggle],
 ]
-const openTo = OPEN_TO.map((item: string) => item.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1')
+
+const Links = ({ links }: { links: Link[] }) => (
+    <p className="ab-links">{links.map((link) => <TextLink key={link.href} href={link.href} external={link.external}>{link.label}</TextLink>)}</p>
+)
 
 export default function About() {
     useSEO({ ...SEO })
@@ -32,78 +37,84 @@ export default function About() {
     return (
         <ReadingPage
             head={STATIC_HEADS['/about']}
-            actions={(
-                <>
-                    <Button kind="solid" href={siteStatus.resumeUrl} external>Resume</Button>
-                    <TextLink href="/journey">The full journey</TextLink>
-                </>
-            )}
+            photo={ABOUT_PHOTO}
+            actions={<Button kind="solid" href={siteStatus.resumeUrl} external>Resume</Button>}
         >
-            <Section id="now" label="Now">
-                <ul className="rd-rows ds-inset">
-                    {(NOW as NowItem[]).map((item) => (
-                        <li key={item.label} className="rd-row">
-                            <p className="rd-label">{item.label}</p>
-                            <div>
-                                <h3 className="rd-title">{item.title}</h3>
-                                <p className="rd-note">{item.org}</p>
-                                <p className="rd-note">{item.meta}</p>
-                                <p className="rd-label">
-                                    <span className={item.status === 'In progress' ? 'rd-now' : undefined}>{item.status}</span>
-                                </p>
-                                {item.certificate ? (
-                                    <p className="rd-note">
-                                        <TextLink href={item.certificate} external>{item.certificateLabel ?? 'Certificate'}<span className="sr-only">: {item.title}</span></TextLink>
-                                    </p>
-                                ) : null}
-                                <DocumentList documents={item.documents} label={`${item.org} documents`} />
-                            </div>
-                        </li>
-                    ))}
-                </ul>
-            </Section>
+            <Reveal>
+                <Section id="now" label="Now">
+                    <ul className="rd-rows ds-inset">
+                        {(NOW as NowRow[]).map((row) => (
+                            <li key={row.label} className="rd-row">
+                                <p className="rd-label">{row.label}</p>
+                                <div>
+                                    <p className="ab-text">{row.text}</p>
+                                    {row.links ? <Links links={row.links} /> : null}
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                </Section>
+            </Reveal>
 
-            <Section id="build" label="What I build">
-                <ul className="rd-rows ds-inset">
-                    {FOCUS.map((area: { label: string; items: string[] }) => (
-                        <li key={area.label} className="rd-row">
-                            <h3 className="rd-label">{area.label}</h3>
-                            <ul className="rd-list">{area.items.map((item) => <li key={item}>{item}</li>)}</ul>
-                        </li>
-                    ))}
-                </ul>
-            </Section>
+            <Reveal>
+                <Section id="build" label="What I build">
+                    <ul className="rd-rows ds-inset">
+                        {BUILDS.map((build) => (
+                            <li key={build.slug} className="rd-row">
+                                <p className="rd-label">{build.kind}</p>
+                                <div>
+                                    <h3 className="rd-title"><TextLink href={`/projects/${build.slug}`}>{build.title}</TextLink></h3>
+                                    <p className="ab-text ab-text--under">{build.text}</p>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                    <div className="ds-inset"><Links links={[{ label: 'All projects', href: '/projects' }, { label: 'Skills and tools', href: '/#skills' }]} /></div>
+                </Section>
+            </Reveal>
 
-            <Section id="method" label="How I work">
-                <ol className="rd-rows ds-inset">
-                    {STEPS.map(([verb, detail]: string[], i: number) => (
-                        <li key={verb} className="rd-row">
-                            <span className="rd-label" aria-hidden="true">{i + 1}</span>
-                            <span className="rd-note"><strong className="rd-title">{verb}</strong> {detail}</span>
-                        </li>
-                    ))}
-                </ol>
-            </Section>
+            <Reveal>
+                <Section id="method" label="How I work">
+                    <ul className="rd-rows ds-inset">
+                        {METHOD.map(([title, text]) => (
+                            <li key={title} className="rd-row">
+                                <h3 className="rd-title">{title}</h3>
+                                <p className="ab-text">{text}</p>
+                            </li>
+                        ))}
+                    </ul>
+                </Section>
+            </Reveal>
 
-            <Section id="practice" label="Practice">
-                <ul className="rd-rows ds-inset">
-                    {PRACTICE.map((profile) => (
-                        <li key={profile.label} className="rd-row">
-                            <p className="rd-label">{profile.label}</p>
-                            <p translate="no"><TextLink href={profile.href} external>{profile.handle}</TextLink></p>
-                        </li>
-                    ))}
-                </ul>
-            </Section>
+            <Reveal>
+                <Section id="education" label="Education">
+                    <ul className="rd-rows ds-inset">
+                        {(EDUCATION as Study[]).map((study) => (
+                            <li key={study.title} className="rd-row">
+                                <p className="rd-label">{study.years}</p>
+                                <div>
+                                    <h3 className="rd-title">{study.title}</h3>
+                                    <p className="ab-text">{study.org}</p>
+                                    <p className="rd-label"><span className="rd-now">{study.status}</span>, {study.note}</p>
+                                    {study.link ? <Links links={[study.link]} /> : null}
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                </Section>
+            </Reveal>
 
-            <Section id="contact" label="Work together">
+            {/* /contact redirects to this id. */}
+            <Section id="contact" label="Contact">
                 <div className="ds-inset">
-                    <p className="rd-text">Open to software engineering and AI/ML work: {openTo}.</p>
+                    <p className="rd-text">For a role, a project or a question, send me an email.</p>
                     <div className="rd-actions">
-                        <Button kind="solid" href={emailHref()}>Email me</Button>
-                        <CopyButton value={siteStatus.email} label={siteStatus.email} />
-                        <TextLink href={siteStatus.resumeUrl} external>Resume</TextLink>
+                        <EmailAction variant="button" solid label="Ask a question" />
+                        <Button href={siteStatus.resumeUrl} external>Resume</Button>
                     </div>
+                    <ul className="ab-profiles" aria-label="Profiles">
+                        {PROFILES.map(([label, href]) => <li key={label}><TextLink href={href} external>{label}</TextLink></li>)}
+                    </ul>
                 </div>
             </Section>
         </ReadingPage>

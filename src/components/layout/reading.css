@@ -5,6 +5,9 @@
 .rd-actions { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); align-items: center; margin-top: var(--s-5); }
 .rd-text { max-width: var(--measure); padding-top: var(--s-5); color: var(--muted); }
 
+.rd-photo { float: right; width: 72px; height: 72px; margin-left: var(--s-4); border-radius: var(--r-dialog); object-fit: cover; }
+.rd-photo ~ .ds-page-head__lead { clear: right; }
+
 /* A label beside its content, one hairline per row. */
 .rd-rows { list-style: none; }
 .rd-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2) var(--s-5); padding-block: 20px; border-bottom: 1px solid var(--line); }
@@ -31,6 +34,7 @@
 
 @media (min-width: 640px) {
   .rd-section { margin-top: 72px; }
+  .rd-photo { width: 84px; height: 84px; }
   .rd-row { grid-template-columns: 136px minmax(0, 1fr); }
 }
 @media (hover: hover) {

@@ -40,7 +40,7 @@ import { projectsData } from '../src/data/projectsData.js'
 import { getBlogBySlug, getPublishedBlogs } from '../src/data/blogsData.js'
 import { servicesData } from '../src/data/servicesData.js'
 import { journeyData } from '../src/data/journeyData.js'
-import { FOCUS, NOW, STEPS } from '../src/data/aboutData.js'
+import { BUILDS, EDUCATION, METHOD, NOW } from '../src/data/aboutData.js'
 
 const MARKER = '<!-- seo-head -->'
 const START = '<!--seo:start-->'
@@ -269,9 +269,10 @@ function routeContent(seo, textShown) {
             + list([link('/booknow', 'Book this service'), link('/services', 'All services')])
     }
     if (p === '/about') {
-        return section('Now', NOW.map((item) => `${esc(item.label)}: ${esc(item.title)}, ${esc(item.org)} (${esc(item.meta)}). ${esc(item.status)}.`))
-            + FOCUS.map((area) => `<h2>${esc(`What I build: ${area.label}`)}</h2>${list(area.items.map(esc))}`).join('')
-            + `<h2>How I work</h2><ol>${STEPS.map(([verb, detail]) => `<li>${esc(verb)} ${esc(detail)}</li>`).join('')}</ol>`
+        return section('Now', NOW.map((row) => `${esc(row.label)}: ${esc(row.text)}`))
+            + section('What I build', BUILDS.map((build) => `${link(`/projects/${build.slug}`, build.title)}: ${esc(build.text)}`))
+            + section('How I work', METHOD.map(([title, text]) => `${esc(title)}. ${esc(text)}`))
+            + section('Education', EDUCATION.map((study) => `${esc(study.title)}, ${esc(study.org)}. ${esc(study.status)}, ${esc(study.note)}.`))
             + list([link('/journey', 'The full journey'), link('/projects', 'Projects'), link('/#skills', 'Skills')])
     }
     if (p === '/journey') {

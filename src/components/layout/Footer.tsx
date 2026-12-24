@@ -7,7 +7,7 @@ import { prefersReducedMotion } from '../../lib/motion'
 import { hasSessionHint } from '../../utils/sessionHint'
 import { CHAT_ENABLED, openChat, prefetchChat } from '../chat/chatEvents'
 import Anchor from '../controls/Anchor'
-import CopyButton from '../controls/CopyButton'
+import EmailAction from '../controls/EmailAction'
 import SearchButton from '../controls/SearchButton'
 import FooterClock from '../footer/FooterClock'
 import '../controls/controls.css'
@@ -29,6 +29,7 @@ const SITE: FooterLink[] = [
 const PROFILES: FooterLink[] = [
     ['GitHub', siteStatus.links.github],
     ['LinkedIn', siteStatus.links.linkedin],
+    ['X', siteStatus.links.x],
     ['LeetCode', siteStatus.links.leetcode],
     ['CodeChef', siteStatus.links.codechef],
     ['Resume', siteStatus.resumeUrl],
@@ -95,7 +96,7 @@ export default function Footer() {
                 <nav aria-label="Footer">
                     <LinkGroup title="Site" links={SITE} />
                     <LinkGroup title="Profiles" links={PROFILES} external>
-                        <li><Anchor href={`mailto:${siteStatus.email}`}>Email</Anchor></li>
+                        <li><EmailAction variant="compact" label="Email" linkClassName="" /></li>
                     </LinkGroup>
                     <LinkGroup title="Help">
                         {CHAT_ENABLED ? (
@@ -121,7 +122,7 @@ export default function Footer() {
                 </div>
                 <div className="ds-footer__row">
                     <p className="ds-footer__rights">© {new Date().getFullYear()} Gaurav Kumar Yadav. All rights reserved.</p>
-                    <CopyButton value={siteStatus.email} label={siteStatus.email} />
+                    <EmailAction variant="compact" />
                 </div>
             </div>
         </footer>

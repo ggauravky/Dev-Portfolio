@@ -26,7 +26,6 @@ const ALL = 'All'
 const FILTERS = [ALL, ...Object.values(CATEGORIES)]
 const LEGAL = new Set(['page-privacy', 'page-terms', 'page-refund'])
 const COPIED_MS = 1000
-const FAILED_MS = 4000
 
 const PAGE_ICON: Record<string, LucideIcon> = {
     '/': House,
@@ -106,7 +105,7 @@ export default function SearchDialog({ onClose }: { onClose: () => void }) {
     const [text, setText] = useState('')
     const [filter, setFilter] = useState(ALL)
     const [active, setActive] = useState('')
-    const [notice, setNotice] = useState('')
+    const [notice, setNotice] = useState<{ text: string; value?: string } | null>(null)
     const root = useRef<HTMLDivElement>(null)
     const panel = useRef<HTMLDivElement>(null)
     const input = useRef<HTMLInputElement>(null)
@@ -163,9 +162,9 @@ export default function SearchDialog({ onClose }: { onClose: () => void }) {
 
     const copy = async (value: string, done: string) => {
         const ok = await copyText(value)
-        setNotice(ok ? done : 'Could not copy. Try again.')
+        setNotice(ok ? { text: done } : { text: 'Couldn’t copy. Select it here:', value })
         window.clearTimeout(timer.current)
-        timer.current = window.setTimeout(() => (ok ? onClose() : setNotice('')), ok ? COPIED_MS : FAILED_MS)
+        if (ok) timer.current = window.setTimeout(onClose, COPIED_MS)
     }
 
     const leave = async () => {
@@ -218,7 +217,7 @@ export default function SearchDialog({ onClose }: { onClose: () => void }) {
                         <Command.Input
                             ref={input}
                             value={text}
-                            onValueChange={setText}
+                            onValueChange={(value) => { setText(value); setNotice(null) }}
                             placeholder="Find a project, service or page"
                             aria-label="Search the site"
                             autoCorrect="off"
@@ -286,7 +285,7 @@ export default function SearchDialog({ onClose }: { onClose: () => void }) {
 
                     <div className="ds-search__foot">
                         <span className="ds-search__keys" aria-hidden="true">↑↓ to move, ↵ to open</span>
-                        <span role="status">{notice || (query ? `${count} ${count === 1 ? 'result' : 'results'}` : '')}</span>
+                        <span role="status">{notice ? <>{notice.text}{notice.value ? <> <span className="ds-search__value">{notice.value}</span></> : null}</> : (query ? `${count} ${count === 1 ? 'result' : 'results'}` : '')}</span>
                         <kbd aria-hidden="true">{SEARCH_KEYS}</kbd>
                     </div>
                 </Command>

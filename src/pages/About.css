@@ -1,0 +1,8 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+.ab-text { max-width: 56ch; color: var(--muted); line-height: 24px; text-wrap: pretty; }
+.ab-text--under { margin-top: var(--s-1); }
+.ab-links, .ab-profiles { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.ab-links { margin-top: var(--s-3); }
+.rd-rows + .ds-inset > .ab-links { margin-top: var(--s-5); }
+.ab-profiles { margin-top: 28px; list-style: none; }
+@media (pointer: coarse) { .ab-links, .ab-profiles { row-gap: 22px; } }

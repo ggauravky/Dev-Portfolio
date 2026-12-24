@@ -57,8 +57,8 @@
 .hm-service dl { display: grid; gap: var(--s-3); font-size: 14px; }
 .hm-service dt { color: var(--meta); font: 400 var(--fs-meta) / 22px var(--font-mono); }
 .hm-service dd { max-width: var(--measure); color: var(--text); }
-.hm-service__links { margin-top: var(--s-4); font-size: 14px; }
-.hm-service__links a + a { margin-left: var(--s-5); }
+.hm-service__links { margin-top: var(--s-4); padding-bottom: 8px; font-size: 14px; }
+.hm-service__links a + .ds-email { margin-left: var(--s-5); }
 .hm-service__links a, .hm-service dd a { position: relative; }
 .hm-service__links a::after, .hm-service dd a::after { content: ''; position: absolute; inset: -13px -8px; }
 .hm-service > .ds-button { margin: var(--s-3) 0 0 40px; justify-self: start; }
@@ -222,6 +222,8 @@ button.hm-chip--link { cursor: pointer; }
 @media (hover: none) {
 }
 @media (max-width: 639px) {
+  .hm-hero__actions { gap: 4px; } /* four links on one line from 360px */
+  .hm-hero__actions .ds-button { padding-inline: 8px; }
   .hm-line { grid-template-columns: minmax(0, 1fr); padding-block: var(--s-3); }
   .hm-line__date { order: 1; }
   .hm-line__note { order: 2; }

@@ -11,7 +11,7 @@ import { useLocation, useSearchParams } from 'react-router-dom'
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import { projectsData } from '../data/projectsData'
-import { emailHref } from '../data/siteStatus'
+import EmailAction from '../components/controls/EmailAction'
 import {
     CASE_STUDY_COUNT, CATEGORIES, PROJECTS_LEDE, PROJECTS_TITLE, RANKED_PROJECTS, RANK_BY_SLUG, isCaseStudy, projectPreview, projectSummary,
 } from '../lib/projects'
@@ -194,7 +194,7 @@ export default function Projects() {
 
             <p className="pl-close ds-inset">
                 <TextLink href="/services">Book a service</TextLink>
-                <TextLink href={emailHref()}>Email me</TextLink>
+                <EmailAction label="Email me" />
             </p>
 
             {withPreview ? <HoverPreview ref={preview} crossfade /> : null}

@@ -46,6 +46,16 @@
       .quiet { position: relative; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font: 400 12px / 16px var(--mono); }
       .quiet::after { content: ''; position: absolute; inset: -14px -8px; }
       .quiet:hover { color: var(--ink); }
+      .email { position: relative; white-space: nowrap; }
+      .copy { position: relative; width: 24px; height: 24px; margin: -6px 0 -6px 2px; padding: 0; border: 0; background: none; color: var(--muted); vertical-align: middle; cursor: pointer; }
+      .copy::after { content: ''; position: absolute; inset: -10px -18px -10px -2px; }
+      .copy:hover, .copy[data-state='copied'] { color: var(--ink); }
+      .copy svg { display: block; margin: auto; }
+      .copy .tick, .copy[data-state='copied'] g { opacity: 0; }
+      .copy[data-state='copied'] .tick { opacity: 1; }
+      .copy g, .copy .tick { transition: opacity 150ms ease; }
+      .copied { position: absolute; right: 0; bottom: calc(100% + 6px); padding: 5px 8px; border: 1px solid var(--line); border-radius: 7.6px; background: var(--bg); color: var(--ink); font: 500 12px / 1.2 var(--mono); user-select: all; }
+      .copied:empty { display: none; }
       .back { display: flex; min-height: 28px; align-items: center; margin-bottom: 40px; }
       .thread { display: flex; height: 40px; align-items: flex-start; margin-bottom: 32px; color: var(--strong); }
       .thread span { width: 50%; height: 1px; margin-top: 8px; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px); }
@@ -89,7 +99,7 @@
           <li><a class="quiet" href="/journey">Journey</a></li>
           <li><a class="quiet" href="/about">About</a></li>
           <li><a class="quiet" href="/#skills">Skills</a></li>
-          <li><a class="quiet" href="mailto:gaurav.ky.work@gmail.com">Email me</a></li>
+          <li class="email"><a class="quiet" href="mailto:gaurav.ky.work@gmail.com" title="gaurav.ky.work@gmail.com">Email me</a><button type="button" class="copy" data-email="gaurav.ky.work@gmail.com" data-state="idle" aria-label="Copy email address" title="gaurav.ky.work@gmail.com" hidden><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g><path class="tick" d="M4 12.5 9.5 18 20 6.5"/></svg></button><span class="copied" role="status"></span></li>
         </ul>
       </nav>
       <div class="machine inset">

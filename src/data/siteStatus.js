@@ -27,6 +27,7 @@ export const siteStatus = {
     links: {
         github: 'https://github.com/ggauravky',
         linkedin: 'https://linkedin.com/in/gauravky',
+        x: 'https://x.com/xgauravky',
         leetcode: 'https://leetcode.com/u/gauravky/',
         // From the owner's knowledge base (lib/chat/knowledge-base.json).
         codechef: 'https://www.codechef.com/users/ggauravky',
