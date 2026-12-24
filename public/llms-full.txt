@@ -30,6 +30,12 @@ I like taking an idea all the way to a working product: the interface, the API, 
 
 I learn by building. I study the basics, use them in a real project, test it, fix what breaks and publish the result. I’m now working on data structures, system design and applied AI, alongside a minor in AI and data science.
 
+### GitHub activity
+
+[GitHub](https://github.com/ggauravky)
+
+1,999 contributions in the year to Nov 14, 2026
+
 ### Selected work
 
 [All 27 projects](https://ggauravky.vercel.app/projects)
@@ -38,12 +44,6 @@ I learn by building. I study the basics, use them in a real project, test it, fi
 - [’26 RAG-Based AI Teaching Assistant answers with lecture timestamps python Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp. Python OpenAI Whisper Google Gemini API Ollama](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant)
 - [’25 Real-Time Chat App live chat with presence javascript Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads. React Node.js Socket.IO MongoDB](https://ggauravky.vercel.app/projects/real-time-chat-app)
 - [’26 InstaX social media app typescript High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM, Neon PostgreSQL, Clerk OAuth, and UploadThing edge storage. Features optimistic client updates, drag-and-drop media uploads, and real-time-like notifications. Next.js React TypeScript Tailwind CSS](https://ggauravky.vercel.app/projects/instax)
-
-### GitHub activity
-
-[GitHub](https://github.com/ggauravky)
-
-1,999 contributions in the year to Nov 14, 2026
 
 ### Services
 

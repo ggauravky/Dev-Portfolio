@@ -86,7 +86,7 @@ test('every journey link on Home opens an entry that exists', () => {
     for (const [, id] of links) assert.ok(ids.has(id), id)
 })
 
-test('GitHub activity comes right after Selected work', () => {
+test('GitHub activity sits between About and Selected work', () => {
     const top = readFileSync(new URL('../src/components/home/HomeTop.tsx', import.meta.url), 'utf8')
-    assert.match(top, /<HomeAbout \/>\s*<SelectedWork \/>\s*<HomeActivity \/>\s*<HomeServices \/>/)
+    assert.match(top, /<HomeAbout \/>\s*<HomeActivity \/>\s*<SelectedWork \/>\s*<HomeServices \/>/)
 })

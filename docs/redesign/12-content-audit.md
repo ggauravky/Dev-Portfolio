@@ -75,7 +75,7 @@ The older addresses (`/frontend-development`, `/backend-development`, `/full-sta
 
 ## Home page
 
-Order: hero, about, selected work, GitHub activity, **services**, journey, notebook, skills, contact, footer.
+Order: hero, about, GitHub activity, selected work, **services**, journey, notebook, skills, contact, footer.
 
 ```
 Gaurav  Projects Services Journey Blog About           Find Ctrl K  (theme)  Resume

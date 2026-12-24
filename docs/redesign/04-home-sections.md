@@ -1,6 +1,6 @@
 # 04 - Home sections
 
-My order: hero, about, selected work, GitHub activity, **services**, journey, notebook, skills, contact, footer. The wireframe and the reasons are in `12-content-audit.md`. "REF" blocks below are measurements to borrow, not content to copy.
+My order: hero, about, GitHub activity, selected work, **services**, journey, notebook, skills, contact, footer. The wireframe and the reasons are in `12-content-audit.md`. "REF" blocks below are measurements to borrow, not content to copy.
 
 ## Shared section header
 

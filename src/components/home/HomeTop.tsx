@@ -18,8 +18,8 @@ export default function HomeTop({ children }: { children?: ReactNode }) {
         <div className="ds-page ds-page--column">
             <HomeHero />
             <HomeAbout />
-            <SelectedWork />
             <HomeActivity />
+            <SelectedWork />
             <HomeServices />
             {children}
         </div>
