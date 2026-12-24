@@ -9,33 +9,30 @@
 // the same header (boot.jsx waits for the route chunk), so the swap is in place
 // with no layout shift, and the LCP no longer waits on the JS bundle.
 //
-// Keep in step with the headers in src/pages/Projects.jsx and ProjectDetail.jsx.
+// Keep in step with the headers in src/pages/Projects.tsx and ProjectDetail.jsx.
 // Text comes from projectsData.js through src/lib/projects.js, the same helpers
 // the pages use.
 
-import { ARCH_ID, ARCH_PATH } from '../src/lib/arch.js'
 import {
     CASE_STUDY_COUNT,
-    FRONTIS_SIZES,
-    FRONTIS_WIDTHS,
+    FIGURE_SIZES,
     PROJECTS_LEDE,
+    PROJECTS_TITLE,
     RANKED_PROJECTS,
-    caseKicker,
-    frontisFocus,
+    projectFacts,
+    projectKicker,
     hasRealImage,
     hasUrl,
     projectSummary,
 } from '../src/lib/projects.js'
-import { BLOG_CONTROLS_FROM, STATIC_HEADS, journeyHead, serviceHead, servicesHead, skillsHead } from '../src/lib/pageHeads.js'
+import { projectDiagrams } from '../src/data/projectDiagrams.ts'
+import { BLOG_CONTROLS_FROM, SERVICES_SUBJECT, STATIC_HEADS, ABOUT_PHOTO, SUPPORT_ACCENT, SUPPORT_NOTE, journeyHead, serviceHead, servicesHead, updatesHead } from '../src/lib/pageHeads.js'
+import { emailHref, siteStatus } from '../src/data/siteStatus.js'
+import { updates } from '../src/data/updatesData.js'
 import { journeyData } from '../src/data/journeyData.js'
-import { servicesData } from '../src/data/servicesData.js'
-import { skillGroups } from '../src/data/skillsData.js'
+import { PRICE_RULE, servicesData } from '../src/data/servicesData.js'
 import { getPublicBlogs, getPublishedBlogArchive } from '../src/data/blogsData.js'
-import { siteStatus } from '../src/data/siteStatus.js'
-import { RECRUITER_SECTIONS } from '../src/data/recruiterData.js'
-import { RECRUITER_CONTACT, RECRUITER_INTRO } from '../src/lib/recruiter.js'
 import { variantSrcSet } from '../src/lib/imageVariants.js'
-import { rvIconHtml } from '../src/lib/recruiterIcons.js'
 
 const esc = (s) => String(s)
     .replace(/&/g, '&amp;')
@@ -43,180 +40,119 @@ const esc = (s) => String(s)
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
 
-// src/components/ui/Button.jsx, as rendered for an external link with arrow="external".
-const button = (href, label, variant) => (
-    `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="btn btn--${variant}">`
-    + '<span class="btn__label"><span class="btn__roll">'
-    + `<span class="btn__text">${esc(label)}</span>`
-    + `<span class="btn__text btn__text--clone" aria-hidden="true">${esc(label)}</span>`
-    + '</span><span class="btn__arrow btn__arrow--external" aria-hidden="true">↗</span></span></a>'
-)
+// src/components/controls/Button.tsx, as rendered.
+const icon = (name, paths) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${name ? ` class="${name}"` : ''}>${paths}</svg>`
+const ARROW_OUT = '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'
+const MESSAGE = '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>'
+const HEART = '<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>'
+const COPY = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'
+const INFO = '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'
+const RSS = '<path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>'
+const ARROW_BACK = '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>'
+const button = (href, label, kind) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="ds-button ds-button--${kind}">${esc(label)}${icon('ds-arrow-out', ARROW_OUT)}<span class="sr-only"> (opens in a new tab)</span></a>`
+const backRow = (href, label) => `<nav aria-label="Back" class="ds-back-row ds-inset"><a href="${href}" class="ds-quiet-link">${icon('ds-arrow-back', ARROW_BACK)}${label}</a></nav>`
 
-// src/components/Arch.jsx; `inner` goes in the mask.
-const arch = (inner = '') => (
-    '<div class="arch">'
-    + '<svg class="arch__defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'
-    + `<clipPath id="${ARCH_ID}" clipPathUnits="objectBoundingBox"><path d="${ARCH_PATH}"></path></clipPath></defs></svg>`
-    + '<svg class="arch__outline" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
-    + `<path d="${ARCH_PATH}" vector-effect="non-scaling-stroke"></path></svg>`
-    + `<div class="arch__mask">${inner}</div></div>`
-)
-
-// The frontispiece image exactly as LazyImage renders it eagerly in
-// ProjectDetail.jsx (same sources, sizes and classes), so it paints before any
-// JS (it is the mobile LCP) and React's first commit swaps in identical,
-// already-cached markup.
-const variantSet = (src, format) => variantSrcSet(src, format, FRONTIS_WIDTHS)
-function frontisPicture(project) {
+// The main screenshot exactly as LazyImage renders it eagerly in
+// ProjectDetail.tsx (same sources, sizes and classes), so it paints before any
+// JS and React's first commit swaps in identical, already-cached markup.
+function coverPicture(project) {
     const src = project.image
-    const ext = src.match(/\.(png|jpe?g)$/i)?.[1]?.toLowerCase()
-    if (!ext || !src.startsWith('/')) return ''
-    return '<picture class="lazy-image-picture-wrapper">'
-        + `<source type="image/avif" srcset="${esc(variantSet(src, 'avif'))}" sizes="${FRONTIS_SIZES}">`
-        + `<source type="image/webp" srcset="${esc(variantSet(src, 'webp'))}" sizes="${FRONTIS_SIZES}">`
-        + `<img src="${esc(src)}" sizes="${FRONTIS_SIZES}" alt=""`
-        + ' class="case-frontis__img lazy-image-loaded" loading="eager" fetchpriority="high" decoding="async"'
-        + ` width="480" height="600" style="--focus-x: ${esc(frontisFocus(project))}">`
-        + '</picture>'
+    if (projectDiagrams[project.slug] || !hasRealImage(src)) return ''
+    return '<figure class="pd-figure"><picture class="lazy-image-picture-wrapper">'
+        + `<source type="image/avif" srcset="${esc(variantSrcSet(src, 'avif'))}" sizes="${FIGURE_SIZES}">`
+        + `<source type="image/webp" srcset="${esc(variantSrcSet(src, 'webp'))}" sizes="${FIGURE_SIZES}">`
+        + `<img src="${esc(src)}" sizes="${FIGURE_SIZES}" alt="Screenshot of ${esc(project.title)}"`
+        + ' class="pd-figure__image lazy-image-loaded" loading="eager" fetchpriority="high" decoding="async" width="1600" height="900">'
+        + '</picture></figure>'
 }
 
 function projectsHeader() {
-    return '<main class="pj"><header class="pj-head page-wrap page-grid">'
-        + '<p class="page-rail pj-head__rail">'
-        + `<span>${RANKED_PROJECTS.length} projects</span><span>${CASE_STUDY_COUNT} case studies</span></p>`
-        + '<div class="page-main"><h1 class="pj-h1">Projects</h1>'
-        + `<p class="pj-lede">${esc(PROJECTS_LEDE)}</p></div></header></main>`
+    return '<main id="content" class="ds-page ds-page--column">'
+        + backRow('/', 'Home')
+        + '<header class="ds-page-head ds-inset">'
+        + `<p class="ds-page-head__count">${RANKED_PROJECTS.length} projects, ${CASE_STUDY_COUNT} case studies</p>`
+        + `<h1>${esc(PROJECTS_TITLE)}</h1><p class="ds-page-head__lead">${esc(PROJECTS_LEDE)}</p></header></main>`
 }
 
 function caseHeader(project) {
     const demo = hasUrl(project.demo) ? project.demo : null
     const source = hasUrl(project.github) ? project.github : null
-    const actions = demo || source
-        ? '<div class="case-actions">'
-            + (demo ? button(demo, 'Live demo', 'primary') : '')
-            + (source ? button(source, 'Source on GitHub', demo ? 'secondary' : 'primary') : '')
-            + '</div>'
-        : ''
-    const frontis = hasRealImage(project.image)
-        ? `<figure class="case-frontis" aria-hidden="true">${arch(frontisPicture(project))}</figure>`
-        : ''
-    return '<main class="case"><header class="case-head page-wrap page-grid">'
-        + '<p class="page-rail case-head__rail">'
-        + '<a class="text-link text-link--muted case-back" href="/projects"><span class="text-link__label">← All projects</span></a></p>'
-        + '<div class="case-head__main">'
-        + `<p class="case-kicker">${esc(caseKicker(project))}</p>`
-        + `<h1 class="case-title">${esc(project.title)}</h1>`
-        + `<p class="case-lede">${esc(projectSummary(project))}</p>`
-        // AskAbout (D-156), drawn before JS so nothing moves when it mounts.
-        + '<p class="case-ask"><button type="button" class="ask-about ask-about--inline"><svg class="ask-about__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span class="ask-about__label">Ask about this project</span></button></p>'
-        + actions
-        + `</div>${frontis}</header></main>`
+    return '<main id="content" class="ds-page ds-page--column">'
+        + backRow('/projects', 'All projects')
+        + '<header class="ds-page-head pd-head ds-inset">'
+        + `<p class="ds-page-head__count">${esc(projectKicker(project))}</p>`
+        + `<h1>${esc(project.title)}</h1>`
+        + `<p class="ds-page-head__lead">${esc(projectSummary(project))}</p>`
+        + `<ul class="pd-facts">${projectFacts(project).map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>`
+        + '<div class="pd-actions">'
+        + (demo ? button(demo, 'Live demo', 'solid') : '')
+        + (source ? button(source, 'Source on GitHub', 'outline') : '')
+        + `<button type="button" class="ds-button ds-button--outline">${icon('', MESSAGE)}Ask about this project</button>`
+        + `</div></header>${coverPicture(project)}</main>`
 }
 
 // src/components/page/PageHead.jsx inside the page's <main class="pg">.
-function pageHeader(head) {
-    return '<main class="pg"><header class="pg-head page-wrap page-grid">'
-        + `<p class="page-rail pg-head__rail">${head.rail.map((r) => `<span>${esc(r)}</span>`).join('')}</p>`
-        + `<div class="page-main"><h1 class="pg-h1">${esc(head.title)}</h1>`
-        + `<p class="pg-lede">${esc(head.lede)}</p></div></header></main>`
+// src/components/layout/ReadingPage.tsx: the header of a reading page.
+const readingHeader = (head, actions = '', back = ['/', 'Home'], photo = null) => '<main id="content" class="ds-page ds-page--column">'
+    + backRow(...back)
+    + '<header class="ds-page-head ds-inset">'
+    + (photo ? `<img class="rd-photo" src="${photo.src}" alt="${esc(photo.alt)}" width="${photo.size}" height="${photo.size}">` : '')
+    + `<p class="ds-page-head__count">${esc(head.rail.join(', '))}</p>`
+    + `<h1>${esc(head.title)}</h1><p class="ds-page-head__lead">${esc(head.lede)}</p>`
+    + (actions ? `<div class="rd-actions">${actions}</div>` : '') + '</header></main>'
+const linkButton = (href, label) => `<a href="${esc(href)}" class="ds-button ds-button--solid">${esc(label)}</a>`
+const textLink = (href, label) => `<a href="${esc(href)}" class="ds-text-link">${esc(label)}</a>`
+// src/components/controls/EmailAction.tsx, with the CopyButton at rest.
+const emailAction = (variant, label, subject, { solid = false } = {}) => {
+    const part = variant === 'button'
+    const control = `<span class="ds-email ds-email--${variant}${solid ? ' ds-email--solid' : ''}"><a href="${esc(emailHref(subject))}" class="${part ? 'ds-email__link' : 'ds-text-link'}">${esc(label)}</a>`
+        + `<span class="ds-copy ds-copy--${part ? 'part' : 'quiet'} ds-copy--${part ? 'md' : 'inline'} ds-copy--icon" data-state="idle"><button type="button" class="ds-copy__button" aria-label="Copy email address">`
+        + `${icon('ds-copy__icon', COPY)}</button></span></span>`
+    return part ? `<div class="ds-email-block">${control}<p class="ds-email__address">${esc(siteStatus.email)}</p></div>` : control
+}
+const SERVICES_ACTIONS = linkButton('/booknow?service=fullstack-development', 'Book a service')
+    + emailAction('button', 'Ask a question', SERVICES_SUBJECT)
+    + `<span class="su" style="--accent-base:${SUPPORT_ACCENT}"><a href="/support" class="ds-button ds-button--outline" aria-describedby="support-note">${icon('', HEART)}Support my work</a>`
+    // The info button answers only once the script runs; until then it holds its place.
+    + `<span class="su__info" aria-hidden="true">${icon('', INFO)}</span><span id="support-note" role="tooltip" class="su__note"><span class="su__card">${esc(SUPPORT_NOTE)}</span></span></span>`
+const serviceActions = (service) => linkButton(`/booknow?service=${service.slug}`, 'Book this service')
+    + emailAction('text', 'Email a question first', `Question about ${service.title}`)
+const ABOUT_ACTIONS = button(siteStatus.resumeUrl, 'Resume', 'solid')
+
+// src/pages/Blog.tsx: the header and, while there are no filter controls
+// (fewer than BLOG_CONTROLS_FROM notes), the rows, so the first title paints
+// before any JS.
+const blogHead = (rows = '') => {
+    const head = STATIC_HEADS['/blog']
+    return '<main id="content" class="ds-page ds-page--column">'
+        + backRow('/', 'Home')
+        + '<header class="ds-page-head ds-inset">'
+        + `<p class="ds-page-head__count">${getPublishedBlogArchive().length} notes</p>`
+        + `<h1>${esc(head.title)}</h1><p class="ds-page-head__lead">${esc(head.lede)}</p>`
+        + `<p class="bl-rss"><a href="/rss.xml" class="ds-quiet-link">${icon('', RSS)}RSS feed</a></p></header>${rows}</main>`
 }
 
-// src/pages/Blog.jsx: the header and, while there are no filter controls
-// (fewer than BLOG_CONTROLS_FROM notes), the archive rows, so the first title
-// (the mobile LCP once the controls are gone) paints before any JS.
 function blogIndex() {
     const notes = getPublishedBlogArchive()
-    const header = pageHeader(STATIC_HEADS['/blog']).replace('<main class="pg">', '<main class="pg blog">')
-    if (notes.length >= BLOG_CONTROLS_FROM) return header
-    const rows = notes.map((blog) => '<li class="pg-row bl-row"><p class="pg-row__label">'
-        + `<time datetime="${esc(blog.publishedDate)}">${esc(blog.date)}</time></p>`
-        + '<div class="pg-row__body"><h3 class="pg-row__title">'
-        + `<a class="bl-row__link" href="/blog/${esc(blog.slug)}">${esc(blog.title)}</a></h3>`
-        + (blog.excerpt ? `<p class="bl-row__excerpt">${esc(blog.excerpt)}</p>` : '')
-        + `<p class="pg-row__meta">${esc(blog.category)} · ${esc(blog.readTime)}</p></div></li>`).join('')
-    const archive = '<section id="archive" class="pg-section" aria-labelledby="archive-title">'
-        + '<div class="page-wrap page-grid"><p class="page-rail" aria-hidden="true">01</p>'
-        + '<div class="page-main"><h2 id="archive-title" class="pg-h2">Archive</h2>'
-        + `<ol class="pg-rows">${rows}</ol></div></div></section>`
-    return header.replace('</main>', `${archive}</main>`)
+    if (notes.length >= BLOG_CONTROLS_FROM) return blogHead()
+    const rows = notes.map((note) => `<li><a class="bl-row ds-inset" href="/blog/${esc(note.slug)}"><span class="bl-row__facts">`
+        + `<time datetime="${esc(note.publishedDate)}">${esc(note.date)}</time><span>${esc(note.category)}</span><span>${esc(note.readTime)}</span></span>`
+        + `<h2>${esc(note.title)}</h2><p>${esc(note.excerpt)}</p></a></li>`).join('')
+    return blogHead(`<section id="archive" class="bl-list" aria-label="All notes"><ol>${rows}</ol></section>`)
 }
 
-// src/pages/BlogPost.jsx header + cover, for published/preview posts.
-function articleHeader(blog) {
-    const cover = blog.images?.find((image) => image.id === blog.coverImageId)
-    const rail = '<a class="text-link text-link--muted" href="/blog"><span class="text-link__label">← Notes</span></a>'
-        + `<span>${esc(blog.category)}</span>`
-        + (blog.publishedDate ? `<span>${esc(blog.date)}</span>` : '')
-        + (blog.publishedDate && blog.readTime ? `<span>${esc(blog.readTime)}</span>` : '')
-        + (blog.status === 'preview' ? '<span>Preview</span>' : '')
-    const figure = cover
-        ? '<figure class="ar-cover page-wrap">'
-            + `<img src="${esc(cover.src)}" alt="${esc(cover.alt)}" class="ar-cover__img" loading="eager" fetchpriority="high" decoding="async">`
-            + `<figcaption class="ar-caption"><span>${esc(cover.caption)}</span><span>Source: ${esc(cover.credit)}${cover.usageRights === 'unverified' ? ' · Usage rights unverified' : ''}</span></figcaption>`
-            + '</figure>'
-        : ''
-    return '<main class="pg ar"><article><header class="ar-head page-wrap page-grid">'
-        + `<p class="page-rail ar-head__rail">${rail}</p>`
-        + `<div class="page-main"><h1 class="ar-title">${esc(blog.title)}</h1>`
-        + `<p class="pg-lede">${esc(blog.subtitle || blog.excerpt)}</p>`
-        + `<p class="ar-byline">${esc(blog.author)}</p>`
-        + (blog.contentType === 'structured' && blog.status === 'published' ? '<p class="ar-ask"><button type="button" class="ask-about ask-about--inline"><svg class="ask-about__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span class="ask-about__label">Ask about this article</span></button></p>' : '')
-        + '</div></header>'
-        + `${figure}</article></main>`
-}
-
-// src/pages/Recruiter.jsx (D-158, V2 D-161): the bar, the section index and
-// the introduction, i.e. the whole first viewport, so React swaps in place.
-// Mirrors RvLink / .rv-btn markup exactly.
-const rvLink = (href, label) => `<a href="${esc(href)}" class="rv-link rv-link--external" target="_blank" rel="noopener noreferrer">`
-    + `<span class="rv-link__label">${esc(label)}</span>${rvIconHtml('external', 14, 'rv-icon rv-link__arrow')}`
-    + '<span class="sr-only"> (opens in a new tab)</span></a>'
-
-function recruiterShell() {
-    const i = RECRUITER_INTRO
-    const pad = (n) => String(n).padStart(2, '0')
-    const bar = '<div class="rv-bar page-wrap">'
-        + `<a class="rv-back" href="/">${rvIconHtml('back', 16, 'rv-icon rv-back__icon')}<span>Back<span class="rv-back__more"> to portfolio</span></span></a>`
-        + '<p class="rv-bar__label">Recruiter view</p><div class="rv-bar__tools">'
-        + '<button type="button" class="rv-btn rv-btn--secondary rv-btn--tool rv-share" data-state="idle" aria-label="Share profile link">'
-        + `<span class="rv-swapicon" aria-hidden="true">${rvIconHtml('share', 16, 'rv-icon rv-swapicon__a')}${rvIconHtml('check', 16, 'rv-icon rv-swapicon__b')}</span>`
-        + '<span class="rv-btn__text rv-share__swap"><span class="rv-share__face rv-share__face--idle">Share profile</span>'
-        + '<span class="rv-share__face rv-share__face--done" aria-hidden="true">Link copied</span></span></button>'
-        + `<button type="button" class="rv-btn rv-btn--secondary rv-btn--tool" aria-label="Print or save as PDF">${rvIconHtml('print')}<span class="rv-btn__text">Print / Save as PDF</span></button>`
-        + `<a class="rv-btn rv-btn--primary" href="${esc(siteStatus.resumeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)">${rvIconHtml('file')}<span>Resume</span></a>`
-        + '<span class="sr-only" role="status" aria-live="polite"></span></div></div>'
-    const nav = '<nav class="rv-nav" aria-label="Recruiter view sections"><div class="rv-nav__scroll"><div class="rv-nav__track">'
-        + '<span class="rv-nav__ind" aria-hidden="true"></span><ol class="rv-nav__list">'
-        + RECRUITER_SECTIONS.map((s, n) => `<li><a href="#${s.id}" class="rv-nav__link" data-section="${s.id}"${n === 0 ? ' aria-current="true"' : ''}>`
-            + `<span class="rv-nav__no">${pad(n + 1)}</span><span class="rv-nav__label">${esc(s.label)}</span></a></li>`).join('')
-        + '</ol></div></div></nav>'
-    const fact = (dt, dd, wide) => `<div class="rv-fact${wide ? ' rv-fact--wide' : ''}"><dt>${esc(dt)}</dt>${dd}</div>`
-    const status = i.availability
-        ? `<p class="rv-status">${i.availability.available ? '<span class="live-dot rv-dot" aria-hidden="true"></span>' : ''}<span>${esc(i.availability.label)}</span></p>`
-        : ''
-    const intro = '<section id="rv-intro" class="rv-sec rv-intro" aria-labelledby="rv-intro-title"><div class="rv-intro__head">'
-        + '<p class="rv-kicker"><span aria-hidden="true">01</span> Introduction</p>'
-        + `<h1 id="rv-intro-title" class="rv-name" tabindex="-1">${esc(i.name)}</h1>`
-        + `<p class="rv-role">${esc(i.designation)}</p>`
-        + status
-        + '</div><figure class="rv-portrait">'
-        + arch('<picture>'
-            + `<source type="image/webp" srcset="${esc(i.portrait.webp)}" sizes="(min-width: 1024px) 232px, (min-width: 768px) 200px, 96px">`
-            + `<img src="${esc(i.portrait.src)}" alt="${esc(i.portrait.alt)}" width="640" height="800" decoding="async" fetchpriority="high">`
-            + '</picture>')
-        + '</figure><div class="rv-intro__body"><dl class="rv-facts">'
-        + fact('Latest role', `<dd>${esc(i.latestRole)}<span class="rv-fact__sub">${esc(i.latestPeriod)}</span></dd>`)
-        + fact('Education', `<dd>${esc(i.education)}<span class="rv-fact__sub">${esc(i.graduation)}</span></dd>`)
-        + fact('Location', `<dd>${esc(i.location)}</dd>`)
-        + fact('Looking for', `<dd>${esc(i.roles)}</dd>`)
-        + fact('Core stack', `<dd class="rv-fact__stack">${esc(i.coreStack)}</dd>`, true)
-        + '</dl><div class="rv-intro__links">'
-        + `<a class="rv-btn rv-btn--primary" href="${esc(RECRUITER_CONTACT.resumeUrl)}" target="_blank" rel="noopener noreferrer">${rvIconHtml('file')}<span>View resume</span><span class="sr-only"> (PDF, opens in a new tab)</span></a>`
-        + `<a class="rv-btn rv-btn--secondary" href="mailto:${esc(RECRUITER_CONTACT.email)}">${rvIconHtml('mail')}<span>Email</span></a>`
-        + rvLink(siteStatus.links.github, 'GitHub')
-        + rvLink(siteStatus.links.linkedin, 'LinkedIn')
-        + '</div></div></section>'
-    return `<main class="rv">${bar}<div class="rv-layout page-wrap">${nav}<div class="rv-body">${intro}</div></div></main>`
+// src/pages/BlogPost.tsx header, for published/preview posts.
+function articleHeader(post) {
+    const facts = post.publishedDate ? `<span class="po-byline__facts">${esc([post.date, post.readTime].filter(Boolean).join(', '))}</span>` : ''
+    const ask = post.contentType === 'structured' && post.status === 'published'
+        ? `<button type="button" class="ds-button ds-button--outline">${icon('', MESSAGE)}Ask about this note</button>` : ''
+    return '<main id="content" class="ds-page ds-page--post"><div class="po-grid"><div class="po-side">'
+        + backRow('/blog', 'All notes')
+        + '</div><article><header class="po-head">'
+        + `<p class="ds-page-head__count">${esc(post.category)}${post.status === 'preview' ? ', preview' : ''}</p>`
+        + `<h1>${esc(post.title)}</h1><p class="ds-page-head__lead">${esc(post.subtitle || post.excerpt)}</p>`
+        + '<div class="po-byline"><img src="/images/profile-168.webp" alt="" width="36" height="36">'
+        + `<p><span>${esc(post.author)}</span>${facts}</p>${ask}</div></header></article></div></main>`
 }
 
 let SHELLS = null
@@ -226,16 +162,15 @@ function allShells() {
         index: projectsHeader(),
         // /blog?category=… or ?q=…: the page shows its controls and a filtered
         // list, so the shell paints only the header (no unfiltered rows to swap).
-        blogHead: pageHeader(STATIC_HEADS['/blog']).replace('<main class="pg">', '<main class="pg blog">'),
+        blogHead: blogHead(),
         cases: Object.fromEntries(RANKED_PROJECTS.map((p) => [p.slug, caseHeader(p)])),
         pages: Object.fromEntries([
-            ...Object.entries(STATIC_HEADS).map(([path, head]) => [path, pageHeader(head)]),
-            ['/skills', pageHeader(skillsHead(skillGroups))],
-            ['/journey', pageHeader(journeyHead(journeyData))],
-            ['/services', pageHeader(servicesHead(servicesData))],
-            ...servicesData.map((service) => [service.path, pageHeader(serviceHead(service))]),
+            ...Object.entries(STATIC_HEADS).map(([path, head]) => [path, path === '/about' ? readingHeader(head, ABOUT_ACTIONS, undefined, ABOUT_PHOTO) : readingHeader(head)]),
+            ['/updates', readingHeader(updatesHead(updates))],
+            ['/journey', readingHeader(journeyHead(journeyData))],
+            ['/services', readingHeader(servicesHead(servicesData, PRICE_RULE), SERVICES_ACTIONS)],
+            ...servicesData.map((service) => [service.path, readingHeader(serviceHead(service), serviceActions(service), ['/services', 'Services'])]),
             ['/blog', blogIndex()],
-            ['/recruiter', recruiterShell()],
             ...getPublicBlogs().map((blog) => [`/blog/${blog.slug}`, articleHeader(blog)]),
         ]),
     }

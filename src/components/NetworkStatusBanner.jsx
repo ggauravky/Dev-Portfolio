@@ -74,7 +74,7 @@ export default function NetworkStatusBanner() {
         <>
             {shown ? (
                 <aside className="net-banner" aria-label="Network connection">
-                    <p className="net-banner__text">
+                    <p>
                         <strong>{state === 'online' ? 'Back online' : 'You’re offline'}</strong>
                         <span>
                             {state === 'online'
@@ -85,10 +85,10 @@ export default function NetworkStatusBanner() {
                     <button
                         type="button"
                         onClick={() => setDismissed(true)}
-                        className="net-banner__close"
+                        className="ds-icon-button"
                         aria-label="Dismiss notification"
                     >
-                        <X className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                        <X strokeWidth={1.5} aria-hidden="true" />
                     </button>
                 </aside>
             ) : null}

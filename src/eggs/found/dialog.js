@@ -11,46 +11,45 @@
 // hidden (fill: backwards). Closing is allowed at any moment and leaves from
 // wherever the entrance had got to. Reduced motion: no animation at all.
 
-import {
-    DURATION, EASE_CSS, EASE_ENTER_CSS, EASE_EXIT_CSS, MOTION, REVEAL_Y, STAGGER, AMBIENT,
-    prefersReducedMotion, revealKeyframes,
-} from '../../lib/motion.js'
+import { DURATION, EASE_CSS, prefersReducedMotion } from '../../lib/motion.js'
 import { FOUND_NOTE } from '../../lib/easterEggs/notes.js'
+
+const STAGGER = 80
+const RISE = [{ opacity: 0, transform: 'translate3d(0, 10px, 0)' }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }]
 
 const STYLE_ID = 'found-style'
 
-// Literal Monograph values: the static 404 declares its tokens as hex, the SPA
-// as RGB channels, so this sheet carries its own copies (index.css is the source).
+// The dark values of src/styles/tokens.css, copied: the static 404 has no site CSS.
 const CSS = `
 @font-face{font-family:'Letter Signature';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/letter-signature.woff2') format('woff2')}
-.found{--f-ink:#0E0D0B;--f-raised:#161512;--f-rule:#2A2824;--f-paper:#EDEAE3;--f-muted:#9C978C;--f-accent:#C6F432;--f-rose:#E3A3AD;
+.found{--f-raised:#111111;--f-rule:rgb(255 255 255 / 0.10);--f-paper:#F5F5F5;--f-muted:#858585;--f-rose:#E3A3AD;
 position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;color:var(--f-paper)}
-.found__scrim{position:absolute;inset:0;background:rgb(14 13 11/.76);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)} /* design-allow: owner-requested scrim blur; the panel stays solid (D-164) */
+.found__scrim{position:absolute;inset:0;background:rgb(0 0 0/.76);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)} /* design-allow: owner-requested scrim blur; the panel stays solid (D-164) */
 .found__panel{position:relative;box-sizing:border-box;width:min(600px,100%);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--f-rule) transparent;
-padding:56px 56px 40px;background:var(--f-raised);border:1px solid var(--f-rule);border-top-color:rgb(227 163 173/.55);border-radius:8px;box-shadow:0 16px 48px rgb(0 0 0/.5);outline:none}
+padding:56px 56px 40px;background:var(--f-raised);border:1px solid var(--f-rule);border-top-color:rgb(227 163 173/.55);border-radius:16px;box-shadow:0 16px 48px rgb(0 0 0/.5);outline:none}
 .found__close{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:4px;
 background:transparent;color:var(--f-muted);cursor:pointer;transition:color 160ms cubic-bezier(.22,1,.36,1)}
 .found__close:hover{color:var(--f-paper)}
-.found__close:focus-visible{outline:2px solid var(--f-accent);outline-offset:-4px}
+.found__close:focus-visible{outline:2px solid var(--f-paper);outline-offset:-4px}
 .found__close svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;fill:none}
 .found__heart{display:block;width:40px;height:36px;overflow:visible}
 .found__heart-beat{transform-box:fill-box;transform-origin:50% 55%}
 .found__heart-line{fill:none;stroke:var(--f-rose);stroke-width:1.25;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
 .found__heart-fill{fill:var(--f-rose);opacity:.16}
-.found__eyebrow{margin:24px 0 0;color:var(--f-muted);font:400 13px/1.6 'Geist Mono','Courier New',monospace}
-.found__title{margin:12px 0 0;font:400 clamp(34px,7vw,50px)/1.05 'Fraunces',Georgia,serif;letter-spacing:-.02em;color:var(--f-paper)}
+.found__eyebrow{margin:24px 0 0;color:var(--f-muted);font:400 13px/1.6 'JetBrains Mono','Courier New',monospace}
+.found__title{margin:12px 0 0;font:400 clamp(34px,7vw,50px)/1.05 'Newsreader',Georgia,serif;letter-spacing:-.02em;color:var(--f-paper)}
 .found__title-heart{color:var(--f-rose);font-size:.62em;vertical-align:.18em;margin-left:.12em}
-.found__lede{margin:16px 0 0;max-width:40ch;color:var(--f-muted);font:400 19px/1.5 'Fraunces',Georgia,serif}
+.found__lede{margin:16px 0 0;max-width:40ch;color:var(--f-muted);font:400 19px/1.5 'Newsreader',Georgia,serif}
 .found__body{margin:40px 0 0;padding:32px 0 0;border-top:1px solid var(--f-rule)}
-.found__body p{margin:0;max-width:54ch;font:400 17px/1.75 'Geist',Arial,sans-serif;color:rgb(237 234 227/.94)}
+.found__body p{margin:0;max-width:54ch;font:400 17px/1.75 'Inter',Arial,sans-serif;color:#D4D4D4}
 .found__body p+p{margin-top:20px}
-.found__body .found__accent{margin:24px 0;font:400 26px/1.3 'Fraunces',Georgia,serif;color:var(--f-rose);letter-spacing:-.01em}
-.found__finale{margin:40px 0 0;padding-top:28px;border-top:1px solid var(--f-rule);font:400 23px/1.4 'Fraunces',Georgia,serif;color:var(--f-paper)}
-.found__closing{margin:32px 0 0;color:var(--f-muted);font:400 15px/1.4 'Geist',Arial,sans-serif}
+.found__body .found__accent{margin:24px 0;font:400 26px/1.3 'Newsreader',Georgia,serif;color:var(--f-rose);letter-spacing:-.01em}
+.found__finale{margin:40px 0 0;padding-top:28px;border-top:1px solid var(--f-rule);font:400 23px/1.4 'Newsreader',Georgia,serif;color:var(--f-paper)}
+.found__closing{margin:32px 0 0;color:var(--f-muted);font:400 15px/1.4 'Inter',Arial,sans-serif}
 .found__name{display:flex;align-items:baseline;gap:12px;margin:2px 0 0}
-.found__script{padding:0 8px 0 2px;font:400 50px/1.1 'Letter Signature','Fraunces',Georgia,serif;color:var(--f-rose)}
-.found__love{color:var(--f-rose);font:400 22px/1 'Fraunces',Georgia,serif}
-.found__foot{margin:40px 0 0;color:var(--f-muted);font:400 12px/1.6 'Geist Mono','Courier New',monospace}
+.found__script{padding:0 8px 0 2px;font:400 50px/1.1 'Letter Signature','Newsreader',Georgia,serif;color:var(--f-rose)}
+.found__love{color:var(--f-rose);font:400 22px/1 'Newsreader',Georgia,serif}
+.found__foot{margin:40px 0 0;color:var(--f-muted);font:400 12px/1.6 'JetBrains Mono','Courier New',monospace}
 @media (max-width:640px){.found__panel{padding:48px 24px 32px}.found__lede{font-size:17px}.found__body p{font-size:16px;line-height:1.7}
 .found__body .found__accent{font-size:23px}.found__finale{font-size:20px}.found__script{font-size:44px}}
 `
@@ -129,26 +128,26 @@ function build(doc) {
 
 function playEntrance(parts) {
     const { scrim, panel, line, fill, beat, eyebrow, title, lede, paragraphs, finale, closing, script, love, foot } = parts
-    const backwards = (duration, delay, easing = EASE_ENTER_CSS) => ({ duration, delay, easing, fill: 'backwards' })
-    const fade = (node, delay, duration = MOTION.reveal) => node.animate([{ opacity: 0 }, { opacity: 1 }], backwards(duration, delay))
-    const reveal = (node, delay) => node.animate(revealKeyframes(REVEAL_Y), backwards(MOTION.reveal, delay))
+    const backwards = (duration, delay, easing = EASE_CSS) => ({ duration, delay, easing, fill: 'backwards' })
+    const fade = (node, delay, duration = DURATION.enter) => node.animate([{ opacity: 0 }, { opacity: 1 }], backwards(duration, delay))
+    const reveal = (node, delay) => node.animate(RISE, backwards(DURATION.enter, delay))
 
     // 1. The room dims, the sheet arrives.
     scrim.animate([{ opacity: 0 }, { opacity: 1 }], backwards(DURATION.base, 0, EASE_CSS))
     panel.animate(
         [{ opacity: 0, transform: 'translate3d(0, 16px, 0) scale(.985)' }, { opacity: 1, transform: 'none' }],
-        backwards(MOTION.enter, 40),
+        backwards(DURATION.enter, 40),
     )
     // 2. The heart draws itself, then fills softly.
     const draw = 1100
     line.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], backwards(draw, 220))
-    fill.animate([{ opacity: 0 }, { opacity: 0.16 }], backwards(MOTION.reveal, 220 + draw - 200))
+    fill.animate([{ opacity: 0 }, { opacity: 0.16 }], backwards(DURATION.enter, 220 + draw - 200))
     // 3. Who it is for, then the heading.
     reveal(eyebrow, 380)
     reveal(title, 560)
-    reveal(lede, 560 + STAGGER.base * 1.5)
+    reveal(lede, 560 + STAGGER * 1.5)
     // 4. The letter, one paragraph at a time, slower than reading speed.
-    const step = STAGGER.base * 2
+    const step = STAGGER * 2
     let at = 900
     paragraphs.forEach((p) => { reveal(p, at); at += step })
     reveal(finale, at + 120)
@@ -170,7 +169,7 @@ function playEntrance(parts) {
             { transform: 'scale(1)', offset: 0.56 },
             { transform: 'scale(1)', offset: 1 },
         ],
-        { duration: 1700, delay: 220 + draw + 200, iterations: Infinity, easing: AMBIENT.ease },
+        { duration: 1700, delay: 220 + draw + 200, iterations: Infinity, easing: 'cubic-bezier(.45,0,.55,1)' },
     )
 }
 
@@ -261,7 +260,7 @@ export function openFoundDialog({ onClose, doc = document } = {}) {
         const scrimFrom = win.getComputedStyle(scrim).opacity
         panel.getAnimations().forEach((a) => a.cancel())
         scrim.getAnimations().forEach((a) => a.cancel())
-        const exit = { duration: MOTION.pageOut, easing: EASE_EXIT_CSS, fill: 'forwards' }
+        const exit = { duration: DURATION.fast, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }
         scrim.animate([{ opacity: scrimFrom }, { opacity: 0 }], exit)
         const leaving = panel.animate([from, { opacity: 0, transform: 'translate3d(0, 8px, 0) scale(.99)' }], exit)
         leaving.finished.catch(() => {}).then(() => root.remove())

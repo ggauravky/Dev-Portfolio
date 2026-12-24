@@ -31,7 +31,7 @@ export const journeyData = [
     title: 'Bachelor of Computer Applications (BCA)',
     organization: 'Babu Banarasi Das University',
     date: '2024-09-01',
-    dateLabel: 'September 2024 - March 2027',
+    dateLabel: 'September 2024 - September 2027 (expected)',
     location: 'Lucknow, Uttar Pradesh',
     duration: '3 Years',
     category: 'Education',
@@ -72,7 +72,7 @@ export const journeyData = [
       'University': 'Babu Banarasi Das University',
       'Course': 'Bachelor of Computer Applications (BCA)',
       'Current Status': 'In Progress',
-      'Expected Graduation': 'March 2027',
+      'Expected Graduation': 'September 2027',
       'Academic Journey': 'BCA with AI & Web Focus'
     }
   },
@@ -81,13 +81,12 @@ export const journeyData = [
     title: 'Minor in Artificial Intelligence',
     organization: 'IIT Mandi × NSDC × Masai School',
     date: '2025-03-29',
-    dateLabel: 'March 29, 2025',
+    dateLabel: 'March 2025 - September 2027 (expected)',
     location: 'IIT Mandi, Himachal Pradesh (Virtual)',
-    duration: '6 Months',
     category: 'Academic Programs',
     mode: 'Online',
-    status: 'Completed',
-    description: 'Completed a comprehensive Minor in Artificial Intelligence program covering AI fundamentals, machine learning, deep learning, data science, model deployment, and practical AI applications.',
+    status: 'In Progress',
+    description: 'Currently studying for a Minor in Artificial Intelligence, covering AI fundamentals, machine learning, deep learning, data science, model deployment, and practical AI applications.',
     whatILearned: [
       'AI fundamentals, supervised and unsupervised learning techniques',
       'Deep learning concepts, neural network architectures, and training workflows',
@@ -105,9 +104,10 @@ export const journeyData = [
     coverImage: '/images/journey/iitmandiAI.jpg',
     images: ['/images/journey/iitmandiAI.jpg'],
     objectives: 'Acquire theoretical foundations and practical skills in building, optimizing, and deploying AI models.',
-    outcomes: 'Successfully developed and deployed multiple classification and regression models, gaining academic minor recognition.',
+    outcomes: 'Developing and deploying classification and regression models as part of the coursework.',
     technologies: ['Python', 'TensorFlow', 'PyTorch', 'Scikit-Learn', 'Pandas', 'NumPy'],
     certificateUrl: 'https://drive.google.com/drive/u/6/folders/1HLWovJQkfyap1uwX6-40fX_3Xx0gvtqs',
+    certificateLabel: 'Documents',
     relatedBlogSlug: ''
   },
   {
@@ -675,12 +675,13 @@ export const journeyData = [
       'Debugging',
       'Problem Solving'
     ],
-    coverImage: '/images/journey/ashokshoft.png',
-    images: ['/images/journey/ashokshoft.png'],
+    // The offer letter with the home address blacked out, as on the About page.
+    coverImage: '/images/about/ashok_offer_letter.png',
+    images: ['/images/about/ashok_offer_letter.png'],
     objectives: 'Gain hands-on experience with real-world full-stack development and professional software workflows.',
     outcomes: 'Completed the internship with practical experience across frontend, backend, API, database, debugging, and Git workflows, and received a completion certificate (issued 17 November 2026).',
     technologies: ['JavaScript', 'React', 'Node.js', 'Express.js', 'REST APIs', 'Git'],
-    certificateUrl: '/images/about/ashok_completion_cert.webp',
+    certificateUrl: '/images/about/ashok_completion_cert.png',
     relatedBlogSlug: ''
   },
   {

@@ -171,7 +171,7 @@ test('IRCTC Tatkal article is published with local, credited images', () => {
   assert.ok(article.seoTitle.length + ' - Gaurav Kumar Yadav'.length <= 60)
   assert.ok(article.excerpt.length >= 150 && article.excerpt.length <= 160)
   assert.equal(new Set(imageIds).size, imageIds.length)
-  assert.deepEqual(bodyImageIds, ['architecture', 'itanium-server', 'load-balancing', 'spike-funnel', 'ledger-partitions', 'booking-sequence'])
+  assert.deepEqual(bodyImageIds, ['architecture', 'load-balancing', 'spike-funnel', 'ledger-partitions', 'booking-sequence'])
   assert.match(article.readTime, /^(9|10|11) min read$/)
 
   // Table blocks need a caption, headers and rows as wide as the headers.
@@ -218,7 +218,7 @@ test('unknown slugs do not resolve', () => {
   assert.equal(getBlogBySlug('does-not-exist'), undefined)
 })
 
-test('sitemap uses real blog dates without fabricating static-page dates', () => {
+test('sitemap uses real blog dates, and the tracked text-change date of every other page', () => {
   const sitemap = fs.readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
   const articleEntry = sitemap.match(/<url>\s*<loc>https:\/\/ggauravky\.vercel\.app\/blog\/uber-system-design<\/loc>[\s\S]*?<\/url>/)?.[0]
   const mcpEntry = sitemap.match(/<url>\s*<loc>https:\/\/ggauravky\.vercel\.app\/blog\/what-is-mcp<\/loc>[\s\S]*?<\/url>/)?.[0]
@@ -228,15 +228,16 @@ test('sitemap uses real blog dates without fabricating static-page dates', () =>
   assert.match(mcpEntry || '', /<lastmod>2026-11-14<\/lastmod>/)
   const irctcEntry = sitemap.match(/<url>\s*<loc>https:\/\/ggauravky\.vercel\.app\/blog\/irctc-tatkal-system-design<\/loc>[\s\S]*?<\/url>/)?.[0]
   assert.match(irctcEntry || '', /<lastmod>2026-12-07<\/lastmod>/)
-  assert.doesNotMatch(aboutEntry || '', /<lastmod>/)
+  const dates = JSON.parse(fs.readFileSync(new URL('../src/lib/pageDates.json', import.meta.url), 'utf8'))
+  assert.equal(aboutEntry?.match(/<lastmod>(.*?)<\/lastmod>/)?.[1], dates['/about'].date)
+  assert.match(sitemap, /\/privacy<\/loc>\s*<lastmod>2026-12-23</, 'a legal page uses the date it states')
 })
 
 test('sitemap advertises canonical portfolio pages and skips checkout, aliases and archived articles', () => {
   const sitemap = fs.readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
   const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => new URL(loc).pathname)
   assert.ok(paths.includes('/frontend-development'))
-  assert.ok(paths.includes('/recruiter'))
-  for (const route of ['/booknow', '/support', '/payment-success', '/login', '/my-activity', '/my-supports', '/admin',
+  for (const route of ['/contact', '/recruiter', '/booknow', '/support', '/payment-success', '/login', '/my-activity', '/my-supports', '/admin',
     '/services/frontend-development', '/blog/ai-inside-every-tool-future']) {
     assert.ok(!paths.includes(route), `${route} should stay out of the sitemap`)
   }

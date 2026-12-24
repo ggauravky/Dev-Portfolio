@@ -1,0 +1,58 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* A mail link and its copy icon. The icon's box never changes, so nothing
+   around it moves when it is pressed. */
+
+/* === TEXT AND COMPACT === inline: the words may wrap, the icon stays with the last one */
+.ds-email--text, .ds-email--compact { white-space: nowrap; }
+.ds-email:not(.ds-email--button) > a { display: inline; min-height: 0; white-space: normal; overflow-wrap: anywhere; }
+/* The negative margin keeps the height of the line. */
+.ds-email:not(.ds-email--button) > .ds-copy { margin: -6px 0 -6px 2px; vertical-align: middle; }
+.ds-email--compact .ds-copy__icon { width: 12px; height: 12px; }
+
+/* 44px to a finger, without moving the line. */
+@media (hover: none) {
+  .ds-email:not(.ds-email--button) > a { position: relative; }
+  .ds-email:not(.ds-email--button) > a::after { content: ''; position: absolute; inset: -14px -4px; }
+}
+
+/* === BUTTON === one border, one divider, two controls */
+.ds-email--button { display: inline-flex; border: 1px solid var(--control); border-radius: var(--r-control); }
+.ds-email__link {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 12px;
+  border-right: 1px solid var(--control);
+  border-radius: calc(var(--r-control) - 1px) 0 0 calc(var(--r-control) - 1px);
+  color: var(--muted);
+  font: 500 var(--fs-meta) / 16px var(--font-mono);
+  white-space: nowrap;
+}
+/* The same tint as the copy half, faded in with opacity. */
+.ds-email__link::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--selected); opacity: 0; transition: opacity var(--t-fast) var(--ease-ui); }
+.ds-email.ds-email--button :is(a, button):focus-visible { z-index: 1; color: var(--ink); outline-offset: 1px; }
+.ds-email--solid { border-color: var(--ink); }
+.ds-email--solid .ds-email__link, .ds-email--solid .ds-email__link:focus-visible { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
+.ds-email--solid .ds-email__link::before { background: var(--on-ink); }
+/* The border is part of the height, so it lines up with the buttons beside it. */
+.ds-email.ds-email--button :is(.ds-email__link, .ds-copy__button) { min-height: 42px; }
+.ds-email__address { margin-top: 6px; color: var(--muted); font: 400 var(--fs-meta) / 16px var(--font-mono); overflow-wrap: anywhere; user-select: all; }
+
+@media (hover: hover) {
+  .ds-email__link:hover { color: var(--ink); }
+  .ds-email__link:hover::before { opacity: 1; }
+  .ds-email--solid .ds-email__link:hover { color: var(--on-ink); }
+  .ds-email--solid .ds-email__link:hover::before { opacity: 0.1; }
+  /* Either half shows the address. */
+  .ds-email > a:is(:hover, :focus-visible) + .ds-copy[data-state='idle'] .ds-copy__tip:not(.ds-copy__tip--copied) { opacity: 1; translate: 0 0; }
+}
+@media (min-width: 640px) { .ds-email__address { display: none; } }
+/* On phones the address is under the control, so the tooltip would repeat it. */
+@media (max-width: 639px) {
+  .rd-actions:has(.ds-email-block) { align-items: flex-start; }
+  .ds-email--button .ds-copy__tip:not(.ds-copy__tip--copied) { display: none; }
+}
+@media (min-width: 640px) and (hover: hover) and (not (any-pointer: coarse)) { .ds-email.ds-email--button :is(.ds-email__link, .ds-copy__button) { min-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { .ds-email__link::before { transition: none; } }

@@ -1,72 +1,55 @@
-// D-181: one CopyEmail everywhere, and the CSS contract that keeps the
-// address and its button on one optical centre line. A browser check measured
-// the result (glyph-centre offset <= 0.5px at every placement); this guards
-// the rules that produce it. Run: node --test scripts/copy-email.test.mjs
+// D-181, D-232: one EmailAction wherever the site offers its email, so no
+// address or "Email me" link is left without a copy icon.
+// Run: node --test scripts/copy-email.test.mjs
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import path from 'node:path'
 import test from 'node:test'
+import { BUILDS } from '../src/data/aboutData.js'
 
-const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
-const css = read('src/components/ui/ui.css')
-const block = (sel) => {
-    const i = css.indexOf(`${sel} {`)
-    assert.ok(i >= 0, `${sel} rule exists`)
-    return css.slice(i, css.indexOf('}', i))
-}
+const root = new URL('../', import.meta.url)
+const read = (p) => fs.readFileSync(new URL(p, root), 'utf8')
+const files = fs.readdirSync(new URL('src', root), { recursive: true })
+    .map((p) => `src/${String(p).split(path.sep).join('/')}`).filter((p) => /\.(jsx|tsx)$/.test(p))
 
-test('the row centres its items and wraps instead of shrinking', () => {
-    const b = block('.copy-email')
-    assert.match(b, /display:\s*flex/)
-    assert.match(b, /align-items:\s*center/)
-    assert.match(b, /flex-wrap:\s*wrap/)
-    assert.match(b, /--copy-h:\s*\d+px/)
-    // The old bug: baseline alignment mixed with a centred button.
-    assert.doesNotMatch(b, /align-items:\s*baseline/)
-})
-
-test('address box and button share one height token, at two-class specificity', () => {
-    const link = block('.copy-email .copy-email__link')
-    const btn = block('.copy-email .copy-email__btn')
-    assert.match(link, /min-height:\s*var\(--copy-h\)/)
-    assert.match(link, /align-items:\s*center/)
-    assert.match(btn, /height:\s*var\(--copy-h\)/)
-    assert.match(btn, /flex:\s*none/)
-})
-
-test('the faces stack in one cell, so Copy/Copied never changes the width', () => {
-    assert.match(block('.copy-email__face'), /grid-area:\s*1\s*\/\s*1/)
-})
-
-test('every displayed contact email is the shared component', () => {
-    const files = [
-        'src/components/Footer.jsx', 'src/components/home/hero/HomeHero.jsx', 'src/components/chat/ChatSurface.jsx',
-        'src/pages/Home.jsx', 'src/pages/Contact.jsx', 'src/pages/Recruiter.jsx',
-        'src/pages/Privacy.jsx', 'src/pages/Terms.jsx', 'src/pages/Refund.jsx',
-    ]
-    for (const file of files) {
+test('every email link in the interface is EmailAction', () => {
+    const own = 'src/components/controls/EmailAction.tsx'
+    for (const file of files.filter((p) => p !== own)) {
         const src = read(file)
-        assert.match(src, /<CopyEmail\b/, `${file} uses CopyEmail`)
-        assert.doesNotMatch(src, /function CopyButton\(\{ email|cta__copy/, `${file} has no local email copy control`)
-        assert.doesNotMatch(src, />\{(?:EMAIL|siteStatus\.email|RECRUITER_CONTACT\.email)\}</, `${file} shows no address without a copy control`)
+        assert.doesNotMatch(src, /href=(\{emailHref|\{`mailto:|"mailto:)/, `${file}: use EmailAction, not a bare mail link`)
+        assert.doesNotMatch(src, /<CopyButton value=\{siteStatus\.email\}/, `${file}: use EmailAction, not a separate copy button`)
+        assert.doesNotMatch(src, />\{siteStatus\.email\}</, `${file}: shows an address without a copy icon`)
     }
-    const comp = read('src/components/ui/CopyEmail.jsx')
-    assert.match(comp, /mailto:/, 'the address stays a mailto link')
-    assert.match(comp, /aria-live/, 'result is announced')
-    assert.match(comp, /copyText/, 'copies through the shared helper')
+    for (const file of ['components/home/HomeHero.tsx', 'components/home/HomeContact.tsx', 'components/home/HomeServices.tsx', 'components/layout/Footer.tsx',
+        'components/chat/ChatSurface.jsx', 'pages/About.tsx', 'pages/NotFound.tsx', 'pages/Privacy.tsx', 'pages/Terms.tsx', 'pages/Refund.tsx',
+        'pages/Services.jsx', 'pages/ServiceDetail.jsx', 'pages/Projects.tsx', 'pages/ActivityTimeline.jsx']) {
+        assert.match(read(`src/${file}`), /<EmailAction\b/, `${file} offers the email`)
+    }
+    const comp = read(own)
+    assert.match(comp, /<CopyButton\b[^>]*name="Copy email address"/, 'copies through the shared button')
 })
 
-test('the inline button keeps its place and is hidden only where hover is sure', () => {
-    // D-188: hidden by opacity alone (no display or size change), never on a
-    // device with a touch screen, and shown on keyboard focus.
-    const i = css.indexOf('.copy-email[data-reveal][data-state=')
-    assert.ok(i > 0)
-    const media = css.slice(css.lastIndexOf('@media', i), i)
-    assert.match(media, /hover: hover/)
-    assert.match(media, /not \(any-pointer: coarse\)/)
-    const rule = css.slice(i, css.indexOf('}', i))
-    assert.match(rule, /:focus-visible/)
-    assert.match(rule, /opacity:\s*0/)
-    assert.doesNotMatch(rule, /display|width|position|visibility/)
+test('the pages without React have the same pair', () => {
+    const missing = read('public/404.html')
+    assert.match(missing, /mailto:gaurav\.ky\.work@gmail\.com"[^>]*>Email me<\/a><button type="button" class="copy"[^>]*aria-label="Copy email address"/)
+    assert.match(read('src/components/post/OldPostBody.tsx'), /a\[href\^="mailto:"\]/, 'old posts get the icon too')
+})
+
+test('/contact still lands on the email section of About', () => {
+    const { redirects } = JSON.parse(read('vercel.json'))
+    const to = (source) => redirects.find((r) => r.source === source)?.destination
+    assert.equal(to('/contact'), '/about#contact')
+    assert.equal(to('/recruiter'), '/about')
+    assert.match(read('src/pages/About.tsx'), /<Section id="contact"[\s\S]*<EmailAction\b/)
+})
+
+test('About names its projects as the project data does', () => {
+    const data = read('src/data/projectsData.js')
+    for (const { slug, title } of BUILDS) {
+        const at = data.indexOf(`slug: "${slug}"`)
+        assert.ok(at > 0, slug)
+        assert.ok(data.slice(at, at + 9000).includes(`title: "${title}"`), title)
+    }
 })
 
 /** Runs copyText against a fake browser. */

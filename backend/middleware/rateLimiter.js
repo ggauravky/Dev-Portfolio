@@ -103,7 +103,7 @@ class RateLimiter {
 }
 
 const defaultLimiter = new RateLimiter(60 * 1000, 30);
-const contactLimiter = new RateLimiter(60 * 1000, 10);
+const newsletterLimiter = new RateLimiter(60 * 1000, 10);
 const generalLimiter = new RateLimiter(60 * 1000, 100);
 const authLimiter = new RateLimiter(60 * 1000, 15);
 // Separate from authLimiter, so a refreshed nonce never uses up a sign-in attempt.
@@ -125,7 +125,7 @@ const avatarUploadLimiter = new RateLimiter(60 * 60 * 1000, 10, {
 module.exports = {
   RateLimiter,
   rateLimiter: defaultLimiter.middleware(),
-  contactRateLimiter: contactLimiter.middleware(),
+  newsletterRateLimiter: newsletterLimiter.middleware(),
   generalRateLimiter: generalLimiter.middleware(),
   authRateLimiter: authLimiter.middleware(),
   authNonceRateLimiter: authNonceLimiter.middleware(),

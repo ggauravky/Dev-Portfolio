@@ -154,7 +154,6 @@ const logServerInfo = (port) => {
       port,
       host: HOST,
       healthCheck: `http://localhost:${port}/health`,
-      contactApi: `http://localhost:${port}/api/contact`,
     },
     "Server started"
   );

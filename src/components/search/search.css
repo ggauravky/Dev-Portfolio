@@ -1,0 +1,129 @@
+/* Search dialog. Tokens come from styles/tokens.css. */
+.ds-search { --search-top: 12vh; position: fixed; inset: 0; z-index: 900; font-family: var(--font-text); color: var(--text); }
+.ds-search__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  animation: ds-search-fade 200ms var(--ease-ui);
+}
+.ds-search__panel {
+  position: absolute;
+  top: var(--search-top);
+  left: 50%;
+  width: min(576px, calc(100vw - 32px));
+  margin-left: calc(min(576px, 100vw - 32px) / -2);
+  overflow: hidden;
+  border: 1px solid var(--control);
+  border-radius: var(--r-dialog);
+  background: var(--panel);
+  box-shadow: var(--shadow-dialog);
+  animation: ds-search-in 200ms var(--ease-enter);
+}
+@keyframes ds-search-fade { from { opacity: 0; } }
+@keyframes ds-search-in { from { opacity: 0; transform: translateY(8px); } }
+
+.ds-search button { min-height: 0; color: var(--meta); font: 400 var(--fs-meta) / 16px var(--font-mono); cursor: pointer; }
+.ds-search button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: var(--r-control); }
+.ds-search kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--control);
+  border-radius: 4px;
+  color: var(--meta);
+  font: 400 10px / 14px var(--font-mono);
+}
+
+.ds-search__top { display: flex; align-items: center; height: 48px; padding-left: 16px; border-bottom: 1px solid var(--line); }
+.ds-search__top > svg { flex: none; width: 16px; height: 16px; color: var(--meta); }
+.ds-search__top input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 var(--fs-label) / 20px var(--font-text);
+}
+/* The caret shows focus here; a ring would be cut off by the dialog's edge. */
+.ds-search .ds-search__top input:focus-visible { outline: 0; box-shadow: none; }
+.ds-search__top input::placeholder { color: var(--meta); opacity: 1; }
+.ds-search .ds-search__text-button { padding: 8px; }
+.ds-search .ds-search__close { display: grid; height: 48px; padding: 0 16px 0 8px; place-items: center; }
+.ds-search__close svg { display: none; width: 16px; height: 16px; }
+
+.ds-search__filters { display: flex; gap: 4px; padding: 8px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.ds-search__filters::-webkit-scrollbar { display: none; }
+.ds-search .ds-search__filters button { flex: none; padding: 6px 8px; border-radius: var(--r-control); }
+.ds-search .ds-search__filters button[aria-pressed="true"] { background: var(--selected); color: var(--ink); }
+
+.ds-search__recents { padding: 8px 8px 12px; border-bottom: 1px solid var(--line); }
+.ds-search__recents > div { display: flex; align-items: center; justify-content: space-between; padding-left: 12px; color: var(--meta); font: 400 var(--fs-fact) / 16px var(--font-mono); }
+.ds-search__recents ul { display: flex; flex-wrap: wrap; gap: 4px; padding-left: 12px; }
+.ds-search__recents li { display: flex; border: 1px solid var(--control); border-radius: var(--r-control); }
+.ds-search .ds-search__recents li button { padding: 5px 0 5px 8px; color: var(--muted); }
+.ds-search .ds-search__recents li button:first-child { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-search .ds-search__recents li button:last-child { display: grid; padding: 0 8px; place-items: center; color: var(--meta); }
+.ds-search__recents svg { width: 12px; height: 12px; }
+
+/* The list gives way first, so the dialog always fits above a phone keyboard. */
+.ds-search__panel > [cmdk-root] { display: flex; max-height: calc(var(--search-vh, 100vh) - var(--search-top) - 18px); flex-direction: column; }
+.ds-search__panel > [cmdk-root] > * { flex: none; }
+.ds-search__panel .ds-search__list { flex: 0 1 auto; min-height: 0; max-height: min(420px, 60vh); padding: 0 8px 8px; overflow-y: auto; overscroll-behavior: contain; }
+.ds-search [cmdk-group-heading] { padding: 12px 12px 4px; color: var(--meta); font: 400 var(--fs-fact) / 16px var(--font-mono); }
+.ds-search__row {
+  content-visibility: auto; /* long result lists: rows out of view cost nothing */
+  contain-intrinsic-size: auto 41px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 41px;
+  padding: 10px 12px;
+  border-radius: var(--r-row);
+  color: var(--text);
+  font-size: var(--fs-label);
+  line-height: 20px;
+  cursor: pointer;
+  scroll-margin: 32px 0 8px;
+}
+.ds-search__row > svg { flex: none; width: 16px; height: 16px; color: var(--meta); }
+.ds-search__row[aria-selected="true"] { background: var(--selected); color: var(--ink); }
+.ds-search__row[aria-selected="true"] > svg { color: var(--ink); }
+/* The stitch, standing up: this row is under your hand. */
+.ds-search__row[aria-selected="true"]::before {
+  position: absolute;
+  inset: 8px auto 8px 0;
+  width: 2px;
+  background: repeating-linear-gradient(180deg, currentColor 0 6px, transparent 6px 10px); /* design-allow: the stitch, vertical */
+  content: "";
+}
+.ds-search__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-search__title mark { background: none; color: var(--ink); text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
+.ds-search__hint { max-width: 40%; overflow: hidden; color: var(--meta); font: 400 var(--fs-fact) / 16px var(--font-mono); text-overflow: ellipsis; white-space: nowrap; }
+.ds-search__row > .ds-search__out { width: 14px; height: 14px; }
+.ds-search__empty { padding: 32px 12px 24px; color: var(--meta); font: 400 var(--fs-meta) / 20px var(--font-mono); text-align: center; overflow-wrap: anywhere; }
+
+.ds-search__foot { display: flex; align-items: center; gap: 16px; min-height: 36px; padding: 0 16px; border-top: 1px solid var(--line); color: var(--meta); font: 400 var(--fs-fact) / 16px var(--font-mono); }
+.ds-search__foot [role="status"] { margin-left: auto; }
+.ds-search__value { color: var(--ink); overflow-wrap: anywhere; user-select: all; }
+
+@media (hover: hover) {
+  .ds-search button:hover, .ds-search .ds-search__recents li button:hover { color: var(--ink); }
+}
+@media (max-width: 639.98px) {
+  .ds-search { --search-top: 16px; }
+  .ds-search__top input { font-size: 16px; } /* smaller text makes iOS zoom in */
+  .ds-search__row { min-height: 44px; }
+  .ds-search__hint { display: none; }
+  .ds-search .ds-search__filters button, .ds-search .ds-search__recents li button, .ds-search .ds-search__text-button { min-height: 44px; }
+  .ds-search .ds-search__recents li button:last-child { min-width: 36px; }
+  .ds-search__panel .ds-search__list { max-height: none; }
+}
+@media (max-width: 767.98px), (hover: none) {
+  .ds-search__keys, .ds-search kbd { display: none; }
+  .ds-search__close svg { display: block; }
+  .ds-search__foot:has([role="status"]:empty) { min-height: 0; border: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-search__scrim, .ds-search__panel { animation: none; }
+}

@@ -16,30 +16,31 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import { projectDiagrams } from '../src/data/projectDiagrams.ts'
 import {
     AUTHOR_BIO,
     DEFAULT_OG,
-    MARKDOWN_ALTERNATE_HREF,
-    MARKDOWN_ALTERNATE_PATHS,
     NAME,
     SITE_NAME,
     TWITTER_HANDLE,
     absoluteUrl,
     buildJsonLd,
     isPublicRepo,
+    markdownUrl,
     robotsContent,
     staticSeo,
 } from '../src/lib/seo.js'
 import { allRouteSeo } from '../src/lib/seoRoutes.js'
+import { markdownFiles, pageTexts } from './ai-resources.js'
+import { runModule } from './build-server.js'
 import { STATIC_SHELL_MARK, routeShellMarkup } from './route-shells.js'
 import { variantWidths } from '../src/lib/imageVariants.js'
-import { FRONTIS_SIZES, FRONTIS_WIDTHS, RANKED_PROJECTS, hasRealImage, hasUrl, projectSummary } from '../src/lib/projects.js'
+import { FIGURE_SIZES, RANKED_PROJECTS, hasRealImage, hasUrl, projectSummary } from '../src/lib/projects.js'
 import { projectsData } from '../src/data/projectsData.js'
 import { getBlogBySlug, getPublishedBlogs } from '../src/data/blogsData.js'
 import { servicesData } from '../src/data/servicesData.js'
-import { skillGroups } from '../src/data/skillsData.js'
 import { journeyData } from '../src/data/journeyData.js'
-import { FOCUS, NOW, STEPS } from '../src/data/aboutData.js'
+import { BUILDS, EDUCATION, METHOD, NOW } from '../src/data/aboutData.js'
 
 const MARKER = '<!-- seo-head -->'
 const START = '<!--seo:start-->'
@@ -58,26 +59,25 @@ const meta = (attr, key, content) => (content == null || content === ''
 // Same origin as the dns-prefetch in index.html; keep the route list in step
 // with BackendWarmup in src/App.jsx.
 const API_ORIGIN = 'https://dev-portfolio-ojfs.onrender.com'
-const BACKEND_ROUTE = /^\/(contact|booknow|support|payment-success|my-activity|my-supports|blog(\/[^/]+)?)\/?$/ // blog posts load support-status
+const BACKEND_ROUTE = /^\/(contact|booknow|support|payment-success|my-activity|blog(\/[^/]+)?)\/?$/ // blog posts load support-status
 
 let PUBLIC_DIR = path.resolve('public') // set from Vite's publicDir in configResolved
 
-// LCP: a project page's frontispiece (ProjectDetail's arch image, the mobile
-// LCP element) is rendered by React, so the browser only finds it after the JS
-// runs. Preload the exact AVIF candidates LazyImage will pick (FRONTIS_WIDTHS
-// and FRONTIS_SIZES from src/lib/projects.js); the route shell paints it.
+// LCP: a project page's main screenshot is rendered by React, so the browser
+// would only find it after the JS runs. Preload the AVIF candidates LazyImage
+// will pick; the route shell paints it. A page with a diagram has no such image.
 
-function frontisPreload(routePath) {
+function coverPreload(routePath) {
     const slug = routePath.match(/^\/projects\/([^/]+)$/)?.[1]
     const project = slug && projectsData.find((p) => p.slug === slug)
-    if (!project || !hasRealImage(project.image)) return ''
+    if (!project || projectDiagrams[slug] || !hasRealImage(project.image)) return ''
     const base = project.image.match(/^(\/.*)\.(png|jpe?g)$/i)?.[1]
     if (!base) return ''
-    const widths = variantWidths(project.image, FRONTIS_WIDTHS)
+    const widths = variantWidths(project.image)
     const files = widths.map((w) => `${base}-${w}.avif`)
     if (!files.length || !files.every((f) => fs.existsSync(path.join(PUBLIC_DIR, f)))) return ''
     const srcset = files.map((f, i) => `${f} ${widths[i]}w`).join(', ')
-    return `    <link rel="preload" as="image" type="image/avif" imagesrcset="${esc(srcset)}" imagesizes="${FRONTIS_SIZES}" fetchpriority="high" />
+    return `    <link rel="preload" as="image" type="image/avif" imagesrcset="${esc(srcset)}" imagesizes="${FIGURE_SIZES}" fetchpriority="high" />
 `
 }
 
@@ -90,22 +90,22 @@ export function renderHead(seo) {
     const socialTitle = seo.socialTitle || seo.title
     const socialDescription = seo.socialDescription || seo.description
     // `<` escaped so no string can close the script element.
-    const jsonLd = JSON.stringify(buildJsonLd(seo)).replace(/</g, '\\u003c')
+    const jsonLd = JSON.stringify(buildJsonLd(seo, seo.extras)).replace(/</g, '\\u003c')
 
     return `${START}\n`
         + `    <title>${esc(seo.title)}</title>\n`
         + meta('name', 'description', seo.description)
         + meta('name', 'robots', robotsContent(seo.noindex))
         + `    <link rel="canonical" href="${esc(url)}" />\n`
-        + frontisPreload(seo.path)
+        + coverPreload(seo.path)
         // Only routes that call the Render API on load get a preconnect (D-126);
         // elsewhere it would be an unused connection. Two pools: credentialed
         // (/api/auth/me) and anonymous CORS (/health, forms).
         + (BACKEND_ROUTE.test(seo.path)
             ? `    <link rel="preconnect" href="${API_ORIGIN}" />\n    <link rel="preconnect" href="${API_ORIGIN}" crossorigin />\n`
             : '')
-        + (MARKDOWN_ALTERNATE_PATHS.includes(seo.path)
-            ? `    <link rel="alternate" type="text/markdown" href="${MARKDOWN_ALTERNATE_HREF}" title="Gaurav Kumar Yadav, full knowledge base" />\n`
+        + (seo.markdown
+            ? `    <link rel="alternate" type="text/markdown" href="${markdownUrl(seo.path)}" title="This page as Markdown" />\n`
             : '')
         + meta('property', 'og:type', isArticle ? 'article' : 'website')
         + meta('property', 'og:url', url)
@@ -139,8 +139,8 @@ export function renderHead(seo) {
 // The main sections, most important first (same order as the footer's Pages
 // list and the home <noscript> in index.html). Labels are each page's name.
 const NAV = [
-    ['/', 'Home'], ['/projects', 'Projects'], ['/about', 'About'], ['/skills', 'Skills'],
-    ['/journey', 'Journey'], ['/blog', 'Engineering Notes'], ['/contact', 'Contact'], ['/services', 'Services'],
+    ['/', 'Home'], ['/projects', 'Projects'], ['/about', 'About'], ['/#skills', 'Skills'],
+    ['/journey', 'Journey'], ['/blog', 'Engineering Notes'], ['/services', 'Services'],
 ]
 
 // The footer's secondary links (src/components/Footer.jsx) plus /support. All
@@ -212,7 +212,7 @@ function articleText(blog) {
  * It lives in <noscript>, so it adds no script (CSP hashes are unaffected) and
  * is never shown when JS runs.
  */
-function routeContent(seo) {
+function routeContent(seo, textShown) {
     const p = seo.path
     if (p === '/projects') {
         return section('All projects', RANKED_PROJECTS.map((project) => `${link(`/projects/${project.slug}`, project.title)}: ${esc(projectSummary(project))}`))
@@ -227,6 +227,7 @@ function routeContent(seo) {
             link('/projects', 'All projects'),
         ].filter(Boolean)
         // The same case-study sections ProjectDetail.jsx renders, in its order.
+        const study = project.caseStudy
         const prose = (title, text) => (text ? `<h2>${esc(title)}</h2><p>${esc(text)}</p>` : '')
         const team = project.isCollaborative && project.team?.length
             ? section('Team', project.team.map((m) => `${esc(m.name)}, ${esc(m.role)}`))
@@ -234,7 +235,11 @@ function routeContent(seo) {
         return (project.description && project.description !== seo.description ? `<p>${esc(project.description)}</p>` : '')
             + prose('Problem', project.problem)
             + team
-            + prose('What it does', project.solution)
+            + prose(study ? 'What I built' : 'What it does', project.solution)
+            + (study ? `<p>${esc(study.role)}</p>` : '')
+            + prose('The hard part', study?.challenge)
+            + prose('The result', study?.result)
+            + prose('What I’d do differently', study?.differently)
             + prose('Architecture', project.architecture)
             + section('Key decisions', (project.keyDecisions || []).map(esc))
             + section('What I learned', (project.lessonsLearned || []).map(esc))
@@ -251,7 +256,8 @@ function routeContent(seo) {
         if (!blog) return ''
         const byline = `<p>By ${esc(NAME)}${blog.publishedDate ? `, ${esc(blog.publishedDate)}` : ''}.</p>`
         return byline
-            + `<article>${articleText(blog)}</article>`
+            // Already on the page when the shell holds the article.
+            + (textShown ? '' : `<article>${articleText(blog)}</article>`)
             + `<h2>About the author</h2><p>${link('/about', NAME)}, ${esc(AUTHOR_BIO)}</p>`
             + section('More Engineering Notes', getPublishedBlogs()
                 .filter((b) => b.slug !== blog.slug)
@@ -267,15 +273,12 @@ function routeContent(seo) {
             + section('Deliverables', (service.deliverables || []).filter((d) => typeof d === 'string').map(esc))
             + list([link('/booknow', 'Book this service'), link('/services', 'All services')])
     }
-    if (p === '/skills') {
-        return skillGroups.map((group) => `<h2>${esc(group.title)}</h2>`
-            + list(group.categories.map((c) => `${esc(c.title)}: ${c.skills.map(esc).join(', ')}`))).join('')
-    }
     if (p === '/about') {
-        return section('Now', NOW.map((item) => `${esc(item.label)}: ${esc(item.title)}, ${esc(item.org)} (${esc(item.meta)}). ${esc(item.status)}.`))
-            + FOCUS.map((area) => `<h2>${esc(`What I build: ${area.label}`)}</h2>${list(area.items.map(esc))}`).join('')
-            + `<h2>How I work</h2><ol>${STEPS.map(([verb, detail]) => `<li>${esc(verb)} ${esc(detail)}</li>`).join('')}</ol>`
-            + list([link('/journey', 'The full journey'), link('/projects', 'Projects'), link('/skills', 'Skills')])
+        return section('Now', NOW.map((row) => `${esc(row.label)}: ${esc(row.text)}`))
+            + section('What I build', BUILDS.map((build) => `${link(`/projects/${build.slug}`, build.title)}: ${esc(build.text)}`))
+            + section('How I work', METHOD.map(([title, text]) => `${esc(title)}. ${esc(text)}`))
+            + section('Education', EDUCATION.map((study) => `${esc(study.title)}, ${esc(study.org)}. ${esc(study.status)}, ${esc(study.note)}.`))
+            + list([link('/journey', 'The full journey'), link('/projects', 'Projects'), link('/#skills', 'Skills')])
     }
     if (p === '/journey') {
         return section('Milestones', journeyData.map((entry) => `${esc(entry.title)}${entry.organization ? `, ${esc(entry.organization)}` : ''}${entry.dateLabel ? ` (${esc(entry.dateLabel)})` : ''}${entry.status ? ` · ${esc(entry.status)}` : ''}`))
@@ -284,14 +287,16 @@ function routeContent(seo) {
 }
 
 /** Fallback for clients without JS: the route's heading, summary, own content and the main links. */
-function renderNoscript(seo, shellHasHeading = false) {
+function renderNoscript(seo, shellHasHeading = false, textShown = false) {
     const heading = seo.crumbs?.length ? seo.crumbs[seo.crumbs.length - 1].name : seo.title
     // A baked route shell (D-182) already shows the page's h1 without JS.
     const tag = shellHasHeading ? 'p' : 'h1'
     return '<noscript>'
+        // No script to open them with: show closed entries.
+        + (seo.path === '/journey' ? '<style>#route-shell [hidden]{display:block;content-visibility:visible}</style>' : '')
         + `<${tag}>${esc(heading)}</${tag}>`
         + `<p>${esc(seo.description)}</p>`
-        + (seo.noindex ? '' : routeContent(seo))
+        + (seo.noindex ? '' : routeContent(seo, textShown))
         + `<ul>${NAV.map(([href, label]) => `<li><a href="${absoluteUrl(href)}">${label}</a></li>`).join('')}</ul>`
         + `<ul>${SECONDARY_NAV.map(([href, label]) => `<li><a href="${absoluteUrl(href)}">${label}</a></li>`).join('')}</ul>`
         + '</noscript>'
@@ -311,10 +316,28 @@ function removeDiv(html, open) {
     throw new Error(`route-heads: unbalanced ${open}`)
 }
 
-function routeDocument(baseHtml, seo, route) {
-    const head = baseHtml.replace(new RegExp(`${START}[\\s\\S]*?${END}`), renderHead(seo))
-    const shell = routeShellMarkup(route)
-    const body = head.replace(/<noscript>[\s\S]*?<\/noscript>/, () => renderNoscript(seo, /<h1[\s>]/.test(shell)))
+const HEADER_END = '</header></article>'
+
+/**
+ * `article`: the text of a post, added under its header (postShell.tsx, D-224).
+ * `page`: the whole rendered page (src/prerender.tsx, D-234), which takes the
+ * place of the header-only shell that dev uses.
+ */
+function routeDocument(baseHtml, seo, route, article, page) {
+    const head = baseHtml.replace(new RegExp(`${START}[\\s\\S]*?${END}`), () => renderHead(seo))
+    let shell = routeShellMarkup(route)
+    if (page) {
+        if (!/<h1[\s>]/.test(page)) throw new Error(`route-heads: ${route} was rendered without its heading`)
+        // Journey closes its entries in an effect, which never ran here. Without
+        // this the page would be five times taller until React mounts.
+        const closed = page.replace(/<div id="journey-panel-[^"]+"/g, (tag) => `${tag} hidden="until-found"`)
+        shell = shell.replace(/<main\b[\s\S]*<\/main>/, () => closed)
+    }
+    if (article) {
+        if (!shell.includes(HEADER_END)) throw new Error(`route-heads: no post header for ${route}`)
+        shell = shell.replace(HEADER_END, () => `</header><div>${article}</div></article>`)
+    }
+    const body = head.replace(/<noscript>[\s\S]*?<\/noscript>/, () => renderNoscript(seo, /<h1[\s>]/.test(shell), Boolean(article || page)))
         // Inside #root, as the dev script puts it, so React's mount replaces it.
         .replace(STATIC_SHELL_MARK, '')
         .replace('<div id="root">', () => `<div id="root">${shell}`)
@@ -338,19 +361,26 @@ export default function routeHeads() {
                 return html.replace(MARKER, renderHead(staticSeo('/')))
             },
         },
-        closeBundle() {
+        async closeBundle() {
             const indexPath = path.join(outDir, 'index.html')
             if (!fs.existsSync(indexPath)) return
             const base = fs.readFileSync(indexPath, 'utf8')
             if (!base.includes(START)) throw new Error('route-heads: dist/index.html lost its seo markers')
             const routes = allRouteSeo()
+            const articles = await runModule(null, '/src/components/post/postShell.tsx', (module) => module.renderPostBodies())
+            const { pages, all } = await runModule(null, '/src/prerender.tsx', (module) => ({ pages: module.renderPages(), all: module.renderPublicPages() }))
             let count = 0
             for (const [route, seo] of routes) {
                 if (route === '/') continue
                 const file = path.join(outDir, route, 'index.html')
                 fs.mkdirSync(path.dirname(file), { recursive: true })
-                fs.writeFileSync(file, routeDocument(base, seo, route))
+                fs.writeFileSync(file, routeDocument(base, seo, route, articles[route], pages[route]))
                 count += 1
+            }
+            // Each public page as Markdown, beside its HTML (D-234).
+            for (const [name, text] of Object.entries(markdownFiles(pageTexts(all)))) {
+                fs.mkdirSync(path.dirname(path.join(outDir, name)), { recursive: true })
+                fs.writeFileSync(path.join(outDir, name), text)
             }
             // Home needs no route shell: it has #home-shell (D-182).
             fs.writeFileSync(indexPath, base.replace(STATIC_SHELL_MARK, ''))

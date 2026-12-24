@@ -1,0 +1,72 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* A certificate, letter or photo over the page. The whole screen on a phone,
+   a centred panel in the document's own shape on anything larger. */
+
+.dv {
+  --head: 61px;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.dv::backdrop { background: var(--scrim); animation: dv-fade var(--t-base) var(--ease-enter) both; }
+.dv__panel {
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--panel);
+  animation: dv-rise var(--t-base) var(--ease-enter) both;
+}
+.dv__head { display: flex; min-height: var(--head); align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4); border-bottom: 1px solid var(--control); }
+.dv__title { display: -webkit-box; min-width: 0; flex: 1; overflow: hidden; color: var(--ink); font: 500 14px / 20px var(--font-text); overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.dv .dv__download { min-height: 44px; flex: none; }
+.dv__download svg { width: 14px; height: 14px; }
+.dv__close { display: grid; width: 44px; height: 44px; flex: none; place-items: center; border-radius: var(--r-control); color: var(--ink); cursor: pointer; }
+.dv__close svg { width: 20px; height: 20px; }
+
+/* One cell for the document and the notes. Auto margins centre the document
+   and still let every edge of a zoomed one be reached. */
+.dv__stage { display: grid; min-height: 0; overflow: auto; background: var(--bg); overscroll-behavior: contain; scrollbar-width: thin; touch-action: none; }
+.dv__stage[data-zoomed] { touch-action: pan-x pan-y; }
+.dv__stage > * { grid-area: 1 / 1; margin: auto; }
+.dv__paper { display: block; min-width: 0; min-height: 0; padding: 0; border: 0; background: var(--selected); cursor: zoom-in; touch-action: inherit; -webkit-tap-highlight-color: transparent; }
+.dv__stage[data-zoomed] .dv__paper { cursor: zoom-out; }
+.dv__stage[data-zoomed] .dv__paper:active { cursor: grabbing; }
+.dv__paper:focus-visible { outline-offset: 3px; }
+.dv__paper img { display: block; width: 100%; height: 100%; max-width: none; opacity: 1; transition: opacity var(--t-fast) var(--ease-ui); user-select: none; -webkit-user-drag: none; }
+.dv__paper[data-status='loading'] img { opacity: 0; }
+.dv__note { max-width: 36ch; padding: var(--s-4); color: var(--muted); font-size: 14px; line-height: 22px; text-align: center; }
+/* Only a wait worth mentioning is mentioned. */
+.dv__note--loading { pointer-events: none; animation: dv-fade var(--t-base) 250ms both; }
+
+@media (hover: hover) { .dv__close:hover { background: var(--selected); } }
+
+/* A turned phone is short, so it stays full screen and gives up header height. */
+@media (max-height: 480px) {
+  .dv { --head: 49px; }
+  .dv__head { padding-block: 2px; }
+}
+@media (min-width: 768px) and (min-height: 481px) {
+  .dv {
+    width: min(92vw, 1240px, max(480px, calc((92dvh - var(--head)) * var(--ratio))));
+    height: fit-content;
+    margin: auto;
+  }
+  .dv__panel { height: auto; border: 1px solid var(--control); border-radius: var(--r-dialog); overflow: hidden; box-shadow: var(--shadow-dialog); }
+  .dv__stage { width: 100%; aspect-ratio: var(--ratio); max-height: calc(92dvh - var(--head)); }
+}
+
+@keyframes dv-fade { from { opacity: 0; } }
+@keyframes dv-rise { from { opacity: 0; transform: translateY(var(--rise)); } }
+@media (prefers-reduced-motion: reduce) {
+  .dv::backdrop, .dv__panel, .dv__note--loading { animation: none; }
+  .dv__paper img { transition: none; }
+}

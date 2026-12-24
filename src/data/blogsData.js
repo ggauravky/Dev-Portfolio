@@ -1,3 +1,5 @@
+import { postArchive } from '../lib/postArchive.js'
+import { SITE_URL } from '../lib/seo.js'
 import { archivedBlogsData } from './archivedBlogsData.js'
 import uberSystemDesign from './blogs/uber-system-design.json' with { type: 'json' }
 import whatIsMcp from './blogs/what-is-mcp.json' with { type: 'json' }
@@ -63,7 +65,7 @@ const normalizeStructuredArticle = (article) => {
     coverImage: cover?.src,
     image: cover?.src,
     imageAlt: cover?.alt,
-    ogImage: cover?.src ? `https://ggauravky.vercel.app${cover.src}` : undefined,
+    ogImage: cover?.src ? `${SITE_URL}${cover.src}` : undefined,
     date: formatPublishedDate(article.publishedDate),
     wordCount,
     readTime: `${Math.max(1, Math.ceil(wordCount / 225))} min read`,
@@ -81,25 +83,7 @@ export const getPublicBlogs = () => blogsData.filter((blog) => blog.status === '
 
 export const getPublishedBlogs = () => getPublicBlogs().filter((blog) => blog.status === 'published')
 
-const normalizeSearchValue = (value) => String(value || '').trim().toLowerCase()
-
-const getPublishedTime = (date) => {
-  const timestamp = Date.parse(`${date || ''}T00:00:00Z`)
-  return Number.isNaN(timestamp) ? Number.NEGATIVE_INFINITY : timestamp
-}
-
-export const getPublishedBlogArchive = ({ category = 'All', query = '' } = {}) => {
-  const normalizedQuery = normalizeSearchValue(query)
-
-  return getPublishedBlogs()
-    .filter((blog) => category === 'All' || blog.category === category)
-    .filter((blog) => !normalizedQuery || [blog.title, blog.excerpt, blog.category, ...(blog.tags || [])]
-      .some((value) => normalizeSearchValue(value).includes(normalizedQuery)))
-    .sort((a, b) => (
-      getPublishedTime(b.publishedDate) - getPublishedTime(a.publishedDate)
-      || a.slug.localeCompare(b.slug)
-    ))
-}
+export const getPublishedBlogArchive = (filter) => postArchive(getPublishedBlogs(), filter)
 
 export const getFeaturedBlogs = () => getPublicBlogs().filter((blog) => blog.featured)
 

@@ -4,8 +4,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
-import Button from '../ui/Button'
-import CheckDraw from '../ui/CheckDraw'
+import { Check } from 'lucide-react'
+import Button from '../controls/Button'
 import { useReloadWhenOnline, useSlow } from '../../hooks/useConnection'
 import { CONNECTING_AFTER_MS, signInStatus } from '../../lib/signInCopy'
 import { fetchGoogleNonce, fetchPublicAuthConfig, resetPublicAuthConfig } from '../../services/auth'
@@ -160,10 +160,10 @@ function GoogleSignInButton({ attemptKey = 0, checking = false, error = '', isAu
                     className={`auth-stage__google ${showGoogle ? '' : 'is-off'} ${isAuthenticating ? 'is-busy' : ''}`}
                     aria-hidden={!showGoogle}
                 />
-                {successMessage ? <span className="auth-stage__box"><CheckDraw on size={18} /> Signed in</span> : null}
+                {successMessage ? <span className="auth-stage__box"><Check aria-hidden="true" /> Signed in</span> : null}
                 {preparing && !successMessage ? (
                     <span className="auth-stage__box">
-                        <span className="auth-stage__spinner" aria-hidden="true" />
+                        <span className="auth-stage__spinner ds-spinner" aria-hidden="true" />
                         <span aria-hidden="true">Google sign-in</span>
                         {slowPrepare && onCancel ? (
                             <button type="button" className="auth-stage__cancel" onClick={onCancel}>Not now</button>
@@ -172,8 +172,6 @@ function GoogleSignInButton({ attemptKey = 0, checking = false, error = '', isAu
                 ) : null}
                 {phase === 'failed' && !successMessage ? (
                     <Button
-                        variant="secondary"
-                        className="auth-stage__retry"
                         onClick={() => {
                             stageRef.current?.focus() // this button is about to go
                             retry()
@@ -184,7 +182,7 @@ function GoogleSignInButton({ attemptKey = 0, checking = false, error = '', isAu
                 ) : null}
             </div>
 
-            <div className="auth-status text-small" data-tone={tone || undefined}>
+            <div className="auth-status" data-tone={tone || undefined}>
                 <p role="status">{tone === 'error' ? '' : <span key={text}>{text}</span>}</p>
                 <p role="alert">{tone === 'error' ? <span key={text}>{text}</span> : ''}</p>
             </div>

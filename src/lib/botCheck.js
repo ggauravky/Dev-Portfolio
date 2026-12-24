@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// Sends the three bot-checked requests with Vercel BotID's proof (D-200). The
+// Sends the bot-checked request with Vercel BotID's proof (D-200). The
 // server decides (lib/botid/verify.js); this only attaches what it needs.
 //
 // BotID's initBotId() replaces window.fetch and XMLHttpRequest for the whole
@@ -13,8 +13,6 @@
 
 export const PROTECTED = [
     { path: '/api/chat', method: 'POST' },
-    { path: '/backend/api/contact', method: 'POST' },
-    { path: '/backend/api/newsletter/subscribe', method: 'POST' },
 ].map((route) => ({ ...route, advancedOptions: { checkLevel: 'basic' } })) // the server asks for the same level
 
 export const CHALLENGE_TIMEOUT_MS = 10000

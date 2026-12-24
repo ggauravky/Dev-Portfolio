@@ -8,12 +8,13 @@
 //      cached as immutable;
 //   2. links the entry into dist/404.html with one external module script
 //      (CSP script-src 'self'; no inline script, so no new hash).
-// public/404.html is not edited: what the page shows stays the same.
+//   3. writes the page list there, so it can name the closest page.
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
+import { pageList } from '../src/lib/pageList.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -68,6 +69,9 @@ const html = readFileSync(page, 'utf8')
 const tag = `<script type="module" src="/${entry.fileName}"></script>`
 const cleaned = html.replace(/\s*<script type="module" src="\/assets\/found-[\w-]+\.js"><\/script>/g, '')
 if (!cleaned.includes('</body>')) fail('dist/404.html has no </body>')
-writeFileSync(page, cleaned.replace('</body>', `    ${tag}\n  </body>`))
+const slot = /(<script type="application\/json" id="pages">)[\s\S]*?(<\/script>)/
+if (!slot.test(cleaned)) fail('dist/404.html has no page list')
+const pages = JSON.stringify(pageList()).replace(/</g, '\\u003c')
+writeFileSync(page, cleaned.replace(slot, (_, open, close) => open + pages + close).replace('</body>', `    ${tag}\n  </body>`))
 
 console.log(`build-404-egg: ${chunks.length} chunks, ${total} B; linked /${entry.fileName} into dist/404.html`)

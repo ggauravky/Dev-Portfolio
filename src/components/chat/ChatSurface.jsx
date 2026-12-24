@@ -4,31 +4,36 @@
 // The chat state of the site (P-chat-2, D-104, redesigned in D-114). Opening
 // it wipes an ink-raised panel up from the dock (the route wipe in reverse),
 // the chrome and dock recede, and the page underneath becomes inert.
-// Start screen: one question in Fraunces, the ask box in the middle,
+// Start screen: one question in Newsreader, the ask box in the middle,
 // suggested questions under it. After the first question the ask box glides
 // to the bottom and the conversation reads as flowing text: the visitor's
 // question as a quiet bubble, the answer as plain text with small source
 // chips, then "Ask next". Lazy chunk: nothing here loads until the visitor
 // shows intent. Motion moments: the wipe, the ask box's glide, the caret.
 
-import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
-import { prefersReducedMotion } from '../../lib/motion'
-import CopyEmail from '../ui/CopyEmail'
+import { DURATION, prefersReducedMotion } from '../../lib/motion'
+import CopyButton from '../controls/CopyButton'
+import EmailAction from '../controls/EmailAction'
 import { HOME_STARTERS } from './starters'
 import { contextFor, headingFor, startersFor } from './chatContext'
-import { fetchQuota, streamChat } from './chatStream'
+import { streamChat, wakeAssistant } from './chatStream'
 import { useOnline, useSlow } from '../../hooks/useConnection'
 import { clearThread, fromServer, getSessionId, interrupted, newerQuota, onQuotaChange, readDraft, readQuota, readThread, resetSession, writeDraft, writeQuota, writeThread } from './chatStore'
-import { answerPlainText, parseAnswer, parseInline, safeHref } from './answerFormat'
+import { answerPlainText, linkEntities, parseAnswer, safeHref } from './answerFormat'
+import { AnswerActions, AnswerCards, AnswerTools } from './AnswerExtras'
+import { SITE_URL } from '../../lib/seo'
 import { isSecretCode } from '../../lib/easterEggs/secret'
 
 // The hidden letter (D-165) loads with its words and styles only when asked for.
 const SecretLetter = lazy(() => import('./SecretLetter'))
 // cssCodeSplit is off (D-046), so a plain import would put this CSS in the one
 // render-blocking stylesheet on every page. It ships with this lazy chunk instead.
+import { MessageCircle } from 'lucide-react'
+import { pillHidden, pillLabel } from './pillLabel'
 import chatCss from './ChatSurface.css?inline'
 
 if (typeof document !== 'undefined' && !document.getElementById('chat-surface-css')) {
@@ -52,16 +57,18 @@ const timeFormat = (iso) => {
 }
 
 const ERRORS = {
-    TOO_LONG: `Keep questions under ${MAX_CHARS} characters.`,
+    TOO_LONG: `That’s too long. Keep it to ${MAX_CHARS} characters.`,
     EMPTY_QUESTION: 'Type a question first.',
     OFFLINE: 'You’re offline, so this question wasn’t answered. It stays here until you’re back.',
-    NETWORK: 'The assistant couldn’t be reached. Check your connection, then try again.',
+    NETWORK: 'The assistant couldn’t be reached. Check your connection.',
     TIMEOUT: 'The assistant stopped answering. Your question is still here.',
-    DEFAULT: 'Something went wrong on the assistant’s side. Please try again.',
-    BUSY: 'Still answering your previous question (maybe in another tab). Try again in a moment.',
-    VERIFY_FAILED: 'We couldn’t verify your request. Please try again.',
-    VERIFY_UNAVAILABLE: 'Verification is temporarily unavailable. Please try again shortly.',
-    UNAVAILABLE: 'The assistant is temporarily unavailable. Please try again in a minute.',
+    ASLEEP: 'The assistant didn’t wake up in time. Your question is still here.',
+    DEFAULT: 'Something went wrong on the assistant’s side. Your question is still here.',
+    BUSY: 'Still answering your previous question (maybe in another tab).',
+    VERIFY_FAILED: 'We couldn’t verify your request.',
+    VERIFY_UNAVAILABLE: 'Verification is unavailable for the moment.',
+    UNAVAILABLE: 'The assistant is unavailable for the moment.',
+    ORIGIN: 'The assistant isn’t set up for this address yet.',
 }
 
 /** Map a failed request to an ERRORS key: a known code (chatStream.js), or the default. */
@@ -100,21 +107,23 @@ function Inline({ parts, onNavigate, citations, settled }) {
         if (part.t === 'cite') return <Cite key={i} n={part.n} citations={citations} settled={settled} onNavigate={onNavigate} />
         if (part.t === 'strong') return <strong key={i} className="chat-strong">{part.v}</strong>
         if (part.t === 'link') {
+            // A bold name stays bold when it becomes a link.
+            const label = part.strong ? <strong className="chat-strong">{part.v}</strong> : part.v
             return part.internal
-                ? <Link key={i} to={part.href} replace className="chat-link" onClick={onNavigate}>{part.v}</Link>
+                ? <Link key={i} to={part.href} replace className="chat-link" onClick={onNavigate}>{label}</Link>
                 : part.plain && part.href === `mailto:${part.v}`
-                    ? <CopyEmail key={i} variant="inline" email={part.v} linkClassName="chat-link" />
+                    ? <EmailAction key={i} email={part.v} linkClassName="chat-link" />
                 : part.plain
                     ? <a key={i} href={part.href} className="chat-link">{part.v}</a>
-                    : <a key={i} href={part.href} className="chat-link" target="_blank" rel="noopener noreferrer">{part.v}</a>
+                    : <a key={i} href={part.href} className="chat-link" target="_blank" rel="noopener noreferrer">{label}</a>
         }
         return part.v
     })
 }
 
 /** Paragraphs, lists, headings, tables, bold names and safe links (answerFormat.js); no innerHTML. */
-function AnswerText({ text, onNavigate, citations, settled }) {
-    const blocks = useMemo(() => parseAnswer(text), [text])
+function AnswerText({ text, onNavigate, citations, settled, entities }) {
+    const blocks = useMemo(() => linkEntities(parseAnswer(text), entities), [text, entities])
     const inline = (parts) => <Inline parts={parts} onNavigate={onNavigate} citations={citations} settled={settled} />
     return blocks.map((block, i) => {
         if (block.type === 'p') return <p key={i}>{inline(block.inline)}</p>
@@ -126,12 +135,12 @@ function AnswerText({ text, onNavigate, citations, settled }) {
             return (
                 <div key={i} className="chat-table-wrap" role="region" aria-label="Table" tabIndex={0}>
                     <table className="chat-table">
-                        <thead><tr>{block.head.map((cell, j) => <th key={j} scope="col">{inline(parseInline(cell))}</th>)}</tr></thead>
+                        <thead><tr>{block.head.map((cell, j) => <th key={j} scope="col">{inline(cell)}</th>)}</tr></thead>
                         <tbody>
                             {block.rows.map((row, r) => (
                                 <tr key={r}>{row.map((cell, j) => (j === 0
-                                    ? <th key={j} scope="row">{inline(parseInline(cell))}</th>
-                                    : <td key={j}>{inline(parseInline(cell))}</td>))}</tr>
+                                    ? <th key={j} scope="row">{inline(cell)}</th>
+                                    : <td key={j}>{inline(cell)}</td>))}</tr>
                             ))}
                         </tbody>
                     </table>
@@ -187,18 +196,40 @@ const LIMIT_NOTES = {
 const CUT_NOTES = {
     length: 'This answer reached its length limit, so it may be incomplete.',
     connection: 'The connection dropped before this answer was finished.',
+    interrupted: 'This answer stopped halfway.',
 }
 
-/** What the wait is, as it gets longer. The assistant has its own server, so this never mentions the other one. */
-function WaitingNote() {
-    const slow = useSlow(true)
-    const verySlow = useSlow(true, 15000)
-    if (verySlow) return 'This is taking longer than usual. You can keep waiting, or stop and ask again.'
-    return slow ? 'Still working on it' : 'Looking through Gaurav’s site'
+/**
+ * What the wait is, as it gets longer. "Waking up" only while the assistant has
+ * not answered at all yet (wakeAssistant); after that, a slow answer is just slow.
+ */
+// Answers that are written, checked and only then shown say so (D-237).
+const PREPARING = {
+    compare: 'Comparing them, then checking each fact',
+    evaluate: 'Weighing the evidence, then checking it',
+    interview: 'Preparing questions from his work',
+    summary: 'Reading back through this chat',
 }
+
+function WaitingNote({ waking, step, onCancel }) {
+    const slow = useSlow(true, waking ? 3000 : undefined)
+    const verySlow = useSlow(true, 15000)
+    const text = slow && waking
+        ? 'Waking up the assistant. This can take about a minute.'
+        : verySlow ? 'This is taking longer than usual.'
+            : PREPARING[step] || (slow ? 'Still working on it.' : 'Looking through Gaurav’s site')
+    return (
+        <span className="chat-wait">
+            <span role="status">{text}</span>
+            {slow ? <button type="button" className="chat-inline-btn" onClick={onCancel}>Cancel</button> : null}
+        </span>
+    )
+}
+
+WaitingNote.propTypes = { waking: PropTypes.bool, step: PropTypes.string, onCancel: PropTypes.func.isRequired }
 
 /** The answer itself, or the note that replaces it (rate limit, error). */
-function TurnBody({ turn, isLast, onRetry, onNavigate, reveal }) {
+function TurnBody({ turn, isLast, onRetry, onStop, onNavigate, reveal }) {
     const online = useOnline()
     const again = (label = 'Try again') => (isLast
         ? <button type="button" className="chat-inline-btn" onClick={() => onRetry(turn)}>{label}</button>
@@ -210,20 +241,26 @@ function TurnBody({ turn, isLast, onRetry, onNavigate, reveal }) {
             </p>
         )
     }
+    // This address (a preview or a new domain) is not on the server's list: asking again won't help.
+    if (turn.status === 'error' && turn.error === 'ORIGIN') {
+        return <p className="chat-note">{ERRORS.ORIGIN} Ask on <a className="chat-link" href={SITE_URL}>{new URL(SITE_URL).host}</a> instead.</p>
+    }
     if (turn.status === 'error') {
         return (
             <p className="chat-note">
                 {turn.error === 'OFFLINE' && online ? 'You’re back online. This question is still waiting.' : ERRORS[turn.error] || ERRORS.DEFAULT}{' '}
                 {turn.error === 'OFFLINE' && !online ? null : again(turn.error === 'OFFLINE' ? 'Ask it now' : undefined)}
+                {/* Trying again won't help while a blocker stops the check, so offer another way. */}
+                {turn.error?.startsWith?.('VERIFY_') ? <> An ad blocker can cause this. You can also email: <EmailAction linkClassName="chat-link" /></> : null}
             </p>
         )
     }
     const waiting = turn.status === 'streaming' && !turn.a
     return (
         <>
-            {waiting ? <p className="chat-note chat-searching"><WaitingNote /></p> : null}
+            {waiting ? <div className="chat-note chat-searching"><WaitingNote waking={turn.waking} step={turn.step} onCancel={onStop} /></div> : null}
             {reveal.visible ? (
-                <AnswerText text={reveal.visible} onNavigate={onNavigate} citations={turn.citations} settled={turn.status === 'done' && reveal.done} />
+                <AnswerText text={reveal.visible} onNavigate={onNavigate} citations={turn.citations} settled={turn.status === 'done' && reveal.done} entities={turn.status === 'done' && reveal.done ? turn.entities : undefined} />
             ) : null}
             {turn.status === 'streaming' || !reveal.done ? <span className="chat-caret" aria-hidden="true" /> : null}
             {turn.status === 'stopped' ? <p className="chat-note">Stopped. {again()}</p> : null}
@@ -241,31 +278,10 @@ TurnBody.propTypes = {
     turn: PropTypes.object.isRequired,
     isLast: PropTypes.bool,
     onRetry: PropTypes.func.isRequired,
+    onStop: PropTypes.func.isRequired,
     onNavigate: PropTypes.func.isRequired,
     reveal: PropTypes.shape({ visible: PropTypes.string, done: PropTypes.bool }).isRequired,
 }
-
-function CopyButton({ text }) {
-    const [copied, setCopied] = useState(false)
-    useEffect(() => {
-        if (!copied) return undefined
-        const timer = setTimeout(() => setCopied(false), 1600)
-        return () => clearTimeout(timer)
-    }, [copied])
-    const copy = async () => {
-        try {
-            await navigator.clipboard.writeText(answerPlainText(text))
-            setCopied(true)
-        } catch { /* clipboard blocked: nothing to do */ }
-    }
-    return (
-        <button type="button" className="chat-text-btn chat-copy" onClick={copy}>
-            <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
-        </button>
-    )
-}
-
-CopyButton.propTypes = { text: PropTypes.string.isRequired }
 
 function SourceLink({ source, onNavigate }) {
     const link = safeHref(source.url)
@@ -281,29 +297,41 @@ function SourceLink({ source, onNavigate }) {
 
 SourceLink.propTypes = { source: PropTypes.object.isRequired, onNavigate: PropTypes.func.isRequired }
 
-function Turn({ turn, onAsk, onRetry, onNavigate, isLast, locked, hideNext = false }) {
+/** Memoised: typing in the ask box, or a newer answer arriving, leaves the older turns alone. */
+const Turn = memo(function Turn({ turn, onAsk, onRetry, onVote, onStop, onNavigate, isLast, locked, hideNext = false }) {
     const streaming = turn.status === 'streaming'
     const reveal = useSmoothText(turn.a || '', streaming)
     // Sources and follow-ups appear once the answer has finished showing.
     const settled = turn.status === 'done' && reveal.done
+    // Each page or address is offered once: a card, else a button, else a source.
+    const cards = turn.cards || []
+    const actions = (turn.actions || []).filter((a) => (a.kind === 'email' ? !(turn.a || '').includes('@') : !cards.some((c) => c.url === a.url)))
+    const sources = (turn.sources || []).filter((s) => ![...cards, ...actions].some((c) => c.url === s.url))
     return (
         <li className="chat-turn">
             <p className="chat-q"><span className="sr-only">You asked: </span>{turn.q}</p>
             <div className="chat-a" aria-busy={streaming || !reveal.done}>
                 <span className="sr-only">Answer: </span>
-                <TurnBody turn={turn} isLast={isLast} onRetry={onRetry} onNavigate={onNavigate} reveal={reveal} />
+                <TurnBody turn={turn} isLast={isLast} onRetry={onRetry} onStop={onStop} onNavigate={onNavigate} reveal={reveal} />
 
                 {settled && turn.a ? (
+                    <>
+                    {cards.length ? <AnswerCards cards={cards} onNavigate={onNavigate} /> : null}
+                    {actions.length ? <AnswerActions actions={actions} onNavigate={onNavigate} /> : null}
                     <div className="chat-meta">
-                        {turn.sources?.length ? (
+                        {sources.length ? (
                             <ul className="chat-sources" aria-label="Sources">
-                                {turn.sources.map((source) => (
+                                {sources.map((source) => (
                                     <li key={source.url}><SourceLink source={source} onNavigate={onNavigate} /></li>
                                 ))}
                             </ul>
                         ) : <span />}
-                        <CopyButton text={turn.a} />
+                        <div className="chat-tools">
+                            <AnswerTools turn={turn} onRetry={isLast && !locked && !turn.cut ? onRetry : null} onVote={onVote} />
+                            <CopyButton value={() => answerPlainText(turn.a)} name="Copy answer" />
+                        </div>
                     </div>
+                    </>
                 ) : null}
                 {settled && turn.unverified ? (
                     <p className="chat-note chat-unverified">
@@ -328,12 +356,14 @@ function Turn({ turn, onAsk, onRetry, onNavigate, isLast, locked, hideNext = fal
             </div>
         </li>
     )
-}
+})
 
 Turn.propTypes = {
     turn: PropTypes.object.isRequired,
     onAsk: PropTypes.func.isRequired,
     onRetry: PropTypes.func.isRequired,
+    onVote: PropTypes.func.isRequired,
+    onStop: PropTypes.func.isRequired,
     onNavigate: PropTypes.func.isRequired,
     isLast: PropTypes.bool,
     locked: PropTypes.bool,
@@ -386,7 +416,7 @@ function LimitNotice({ until, now, scope, onNavigate }) {
                 <span aria-hidden="true"> · </span>
                 <Link to="/journey" replace className="chat-link" onClick={onNavigate}>Journey</Link>
                 <span aria-hidden="true"> · </span>
-                <Link to="/contact" replace className="chat-link" onClick={onNavigate}>Contact Gaurav</Link>
+                <EmailAction label="Email Gaurav" linkClassName="chat-link" />
             </p>
         </section>
     )
@@ -448,6 +478,21 @@ function useVisualViewport(ref, active) {
     }, [ref, active])
 }
 
+/**
+ * Follow a growing answer, but never past its question: a long answer is read
+ * from its first line, not from its end (D-237). Only ever moves down, so a
+ * visitor who has scrolled further stays there.
+ */
+function followTop(node) {
+    const last = node.querySelector('.chat-turn:last-child')
+    const bottom = node.scrollHeight - node.clientHeight
+    const question = last ? node.scrollTop + last.getBoundingClientRect().top - node.getBoundingClientRect().top - 16 : bottom
+    return Math.min(bottom, question)
+}
+function follow(node) {
+    node.scrollTop = Math.max(node.scrollTop, followTop(node))
+}
+
 function ChatSurface({ open, question, context = null, opened = 0, onClose, returnFocusTo }) {
     const [phase, setPhase] = useState(open ? 'in' : 'closed') // in | open | out | closed
     // What the chat is about (D-156): the item "Ask about this" chose, else the
@@ -479,7 +524,11 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
     const colRef = useRef(null)
     const inputRef = useRef(null)
     const abortRef = useRef(null)
+    // The answer that is finished on screen but whose connection is still closing
+    // (the server logs it, then frees the visitor's one-at-a-time lease).
+    const closingRef = useRef(null)
     const stickRef = useRef(true)
+    const movedRef = useRef(false) // the visitor has scrolled since their last question
     const historyPushed = useRef(false)
 
     const visible = phase !== 'closed'
@@ -507,9 +556,14 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
         const main = document.getElementById('main-content')
         const skip = document.querySelector('.skip-link')
         html.classList.add('chat-open')
-        main?.setAttribute('inert', '')
-        skip?.setAttribute('inert', '')
+        // `inert` restyles everything in the page, so it waits for the opening
+        // animation to end. Until then the focus trap and the scrim do its job.
+        const quiet = window.setTimeout(() => {
+            main?.setAttribute('inert', '')
+            skip?.setAttribute('inert', '')
+        }, prefersReducedMotion() ? 0 : DURATION.enter + 50)
         return () => {
+            window.clearTimeout(quiet)
             html.classList.remove('chat-open')
             main?.removeAttribute('inert')
             skip?.removeAttribute('inert')
@@ -533,17 +587,27 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
 
     const close = useCallback(() => {
         abortRef.current?.abort()
-        if (historyPushed.current && window.history.state?.gkyChat) {
-            historyPushed.current = false
-            window.history.back() // popstate → onClose
-        } else {
-            onClose()
-        }
+        onClose()
     }, [onClose])
+    // The chat's own history entry goes once the panel has folded away: going
+    // back makes the router draw the page again, which froze the closing motion.
+    useEffect(() => {
+        if (phase !== 'closed' || !historyPushed.current) return
+        historyPushed.current = false
+        if (window.history.state?.gkyChat) window.history.back()
+    }, [phase])
 
     const onAnimationEnd = (event) => {
-        if (event.target === event.currentTarget && SETTLED[phase]) setPhase(SETTLED[phase])
+        if (/^chat-(grow|fold|plain)/.test(event.animationName) && SETTLED[phase]) setPhase(SETTLED[phase])
     }
+    // The plate starts at the pill's size: one measurement, then only transforms.
+    useLayoutEffect(() => {
+        const node = rootRef.current
+        if (!node || !SETTLED[phase]) return
+        const style = getComputedStyle(node)
+        node.style.setProperty('--grow-x', String(parseFloat(style.getPropertyValue('--ask-w')) / node.offsetWidth))
+        node.style.setProperty('--grow-y', String(parseFloat(style.getPropertyValue('--ask-h')) / node.offsetHeight))
+    }, [phase])
 
     // Active through the closing wipe: it restores focus only after the chrome
     // and dock are visible again (layout cleanups run before this one).
@@ -552,7 +616,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
     const headingRef = useRef(null)
     const [touchFirst] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches)
     useFocusTrap(rootRef, visible, {
-        onEscape: () => (abortRef.current ? abortRef.current.abort() : close()),
+        onEscape: () => (abortRef.current && !closingRef.current ? abortRef.current.abort() : close()),
         // A locked composer can't take focus: start on the heading instead.
         initialFocusRef: touchFirst || locked ? headingRef : inputRef,
         returnFocusTo,
@@ -573,7 +637,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
 
     useEffect(() => {
         const node = scrollRef.current
-        if (node && (thread.length || secretTurn) && stickRef.current) node.scrollTop = node.scrollHeight
+        if (node && (thread.length || secretTurn) && stickRef.current) follow(node)
     }, [thread, secretTurn])
 
     // The answer grows inside its row while it is revealed, without a thread
@@ -589,7 +653,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
         if (!threadLength.current) node.scrollTop = 0
         if (typeof ResizeObserver === 'undefined') return undefined
         const observer = new ResizeObserver(() => {
-            if (stickRef.current && threadLength.current) node.scrollTop = node.scrollHeight
+            if (stickRef.current && threadLength.current) follow(node)
         })
         observer.observe(col)
         return () => observer.disconnect()
@@ -598,9 +662,15 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
     const onScroll = () => {
         const node = scrollRef.current
         if (!node) return
-        stickRef.current = node.scrollHeight - node.scrollTop - node.clientHeight < 80
-        if (stickRef.current !== atBottom) setAtBottom(stickRef.current)
+        // Only the visitor's own scrolling stops the view from following: the
+        // browser also moves it when an answer grows or a list above goes away.
+        const top = node.scrollTop
+        if (movedRef.current) stickRef.current = top >= followTop(node) - 80
+        const end = node.scrollHeight - top - node.clientHeight < 80
+        if (end !== atBottom) setAtBottom(end)
     }
+
+    const onMove = () => { movedRef.current = true }
 
     const toLatest = () => {
         const node = scrollRef.current
@@ -636,13 +706,33 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
     // Opening the chat asks the server what is left (and, for a browser
     // without a cookie yet, gets its one identity): the first question waits
     // for this, so tabs opened together don't each start with a different id.
-    const statusRef = useRef(null)
+    // The same request wakes a sleeping assistant, so it starts before the first
+    // question is typed; if it failed, asking starts it again.
+    const wakeRef = useRef({ promise: null, stop: null, ready: false })
+    const wake = useCallback(() => {
+        const current = wakeRef.current
+        if (current.promise) return current.promise
+        const controller = new AbortController()
+        const next = { ready: false, stop: () => controller.abort() }
+        next.promise = wakeAssistant({ sessionId: getSessionId(), signal: controller.signal }).then(({ quota: server }) => {
+            next.ready = true
+            applyServerQuota(server)
+        }, (error) => {
+            if (wakeRef.current === next) wakeRef.current = { promise: null, stop: null, ready: false }
+            throw error
+        })
+        next.promise.catch(() => {}) // asking reports it; opening stays quiet
+        wakeRef.current = next
+        return next.promise
+    }, [applyServerQuota])
     useEffect(() => {
         if (!open) return undefined
-        const controller = new AbortController()
-        statusRef.current = fetchQuota({ sessionId: getSessionId(), signal: controller.signal }).then(applyServerQuota)
-        return () => controller.abort()
-    }, [open, applyServerQuota])
+        wake()
+        return () => {
+            wakeRef.current.stop?.()
+            wakeRef.current = { promise: null, stop: null, ready: false }
+        }
+    }, [open, wake])
     useEffect(() => {
         if (!lockedUntil || lockedUntil <= Date.now()) return undefined
         const timer = window.setInterval(() => {
@@ -660,9 +750,15 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
     // ── asking ─────────────────────────────────────────────────────────────
     const update = (id, patch) => setThread((turns) => turns.map((t) => (t.id === id ? { ...t, ...(typeof patch === 'function' ? patch(t) : patch) } : t)))
 
+    const sentAt = useRef(0)
+    const openRef = useRef(open)
+    openRef.current = open
     const ask = useCallback(async (raw, replaceId = null) => {
         const q = String(raw || '').trim()
-        if (abortRef.current) return
+        // A follow-up pressed as an answer ends is not lost (D-237): it shows at
+        // once and is sent when the finished answer's connection has closed.
+        const closing = closingRef.current
+        if (abortRef.current && !closing) return
         if (quota.until && Date.parse(quota.until) > Date.now()) return
         if (!q) {
             setInputError(ERRORS.EMPTY_QUESTION)
@@ -676,6 +772,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
         // A suggested question or a retry leaves a half-written one alone.
         setDraft((text) => (text.trim() === q ? '' : text))
         stickRef.current = true
+        movedRef.current = false
 
         // The hidden note (D-164): answered here, before any request, quota or storage.
         if (isSecretCode(q)) {
@@ -691,27 +788,49 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
 
         const id = newId()
         // `page`: what the turn was asked about (D-156), so a new context can offer its own questions.
-        const turn = { id, q, a: '', status: 'streaming', sources: [], followUps: [], page: ctxRef.current?.path || null }
+        const turn = { id, q, a: '', status: 'streaming', waking: !wakeRef.current.ready, sources: [], followUps: [], page: ctxRef.current?.path || null }
         setThread((turns) => [...turns.filter((t) => t.id !== replaceId), turn])
         setAnnounce('')
 
         const controller = new AbortController()
         abortRef.current = controller
+        closingRef.current = null
+        let closed = () => {}
+        const closedPromise = new Promise((resolve) => { closed = resolve })
+        const cancelled = new Promise((_, reject) => {
+            controller.signal.addEventListener('abort', () => reject(new DOMException('Cancelled', 'AbortError')), { once: true })
+        })
+        cancelled.catch(() => {})
+        const session = getSessionId()
+        sentAt.current = Date.now()
         let answer = ''
         try {
-            // The opening status call (identity and allowance) first, briefly.
-            if (statusRef.current) await Promise.race([statusRef.current, new Promise((r) => { setTimeout(r, 2500) })])
+            // The question leaves once, and only after the assistant has answered the
+            // opening request (identity, allowance, awake). Cancel ends the wait.
+            if (!wakeRef.current.ready) {
+                await Promise.race([wake(), cancelled])
+                update(id, { waking: false })
+            }
+            if (closing) await Promise.race([closing, cancelled])
             await streamChat({
-                sessionId: getSessionId(),
+                sessionId: session,
                 question: q,
                 page: ctxRef.current?.path,
                 signal: controller.signal,
+                onStatus: (step) => update(id, { step }),
                 onDelta: (text) => {
                     answer += text
                     update(id, (t) => ({ a: t.a + text }))
                 },
-                onDone: ({ sources, followUps, quota: left, citations, unverified, cut, interrupted: why }) => {
-                    update(id, { status: 'done', sources, followUps, citations, unverified, cut, interrupted: why })
+                onDone: ({ sid, entities, cards, actions, sources, followUps, quota: left, citations, unverified, cut, interrupted: why }) => {
+                    closingRef.current = closedPromise
+                    // Ended before a word arrived: nothing to show but the way to ask again.
+                    if (!answer && why) {
+                        update(id, { status: 'error', error: 'DEFAULT' })
+                        setAnnounce(ERRORS.DEFAULT)
+                        return
+                    }
+                    update(id, { status: 'done', sid, session, entities, cards, actions, sources, followUps, citations, unverified, cut, interrupted: why })
                     setAnnounce(why ? `${answer} (The answer was cut short.)` : answer)
                     // The last question of a window locks now, not after a refused one.
                     if (left && typeof left.left === 'number') applyServerQuota(left)
@@ -736,14 +855,21 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
                 setAnnounce(`${answer} (${CUT_NOTES.connection})`)
             } else {
                 const code = errorCode(error)
+                // It could not be reached: "Try again" checks that it is awake first.
+                if (code === 'NETWORK' || code === 'TIMEOUT') wakeRef.current = { promise: null, stop: null, ready: false }
                 update(id, { status: 'error', error: code })
                 setAnnounce(ERRORS[code])
             }
         } finally {
-            abortRef.current = null
-            if (!touchFirst) requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }))
+            closed()
+            // A follow-up may have started already; its request is its own.
+            if (abortRef.current === controller) {
+                abortRef.current = null
+                closingRef.current = null
+                if (!touchFirst && openRef.current) requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }))
+            }
         }
-    }, [thread, touchFirst, quota.until, applyServerQuota])
+    }, [touchFirst, quota.until, applyServerQuota, wake])
 
     // A question passed in (⌘K, a deep link) is asked once the surface is up.
     // The guard resets on close, so the same question can be passed in again,
@@ -762,8 +888,15 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
 
     useEffect(() => () => abortRef.current?.abort(), [])
 
-    const stop = () => abortRef.current?.abort()
-    const retry = (turn) => ask(turn.q, turn.id)
+    const stop = useCallback(() => abortRef.current?.abort(), [])
+    const retry = useCallback((turn) => ask(turn.q, turn.id), [ask])
+    const vote = useCallback((id, value) => {
+        setThread((turns) => {
+            const next = turns.map((t) => (t.id === id ? { ...t, vote: value } : t))
+            writeThread(next)
+            return next
+        })
+    }, [])
     const newChat = () => {
         stop()
         clearThread()
@@ -776,11 +909,11 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
     // Following a link leaves the chat state for that page. Chat links navigate
     // with `replace`, so the destination takes the chat's own history entry
     // instead of stacking a duplicate of the page under it.
-    const onNavigate = () => {
+    const onNavigate = useCallback(() => {
         abortRef.current?.abort()
         historyPushed.current = false
         onClose()
-    }
+    }, [onClose])
 
     // The ask box starts in the middle of the start screen and, on the first
     // question, glides to its place at the bottom (the one motion moment of
@@ -830,7 +963,8 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
             className={`chat__composer ${empty ? 'chat__composer--home' : 'chat__composer--dock'}`}
             onSubmit={(event) => {
                 event.preventDefault()
-                if (streaming) stop()
+                // Send turns into Stop in place: the second half of a double click is not a Stop.
+                if (streaming) { if (Date.now() - sentAt.current > 600) stop() }
                 else if (!locked) askFromStart(draft)
             }}
         >
@@ -847,12 +981,12 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
                     ? `You can ask again at ${timeFormat(new Date(lockedUntil).toISOString())}`
                     : empty ? (ctx ? `Ask about this ${ctx.kind}` : 'Ask about a project or skill') : 'Ask a follow-up…'}
                 disabled={locked}
-                maxLength={MAX_CHARS + 50}
                 aria-describedby={inputError ? 'chat-input-error' : undefined}
                 aria-invalid={inputError ? true : undefined}
                 onChange={(event) => {
                     setDraft(event.target.value)
-                    if (inputError && event.target.value.length <= MAX_CHARS) setInputError('')
+                    // Said while typing, and the text is never cut without a word.
+                    setInputError(event.target.value.trim().length > MAX_CHARS ? ERRORS.TOO_LONG : '')
                 }}
                 onKeyDown={(event) => {
                     if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
@@ -880,14 +1014,20 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
     )
 
     return (
+        <>
+        <div className={`chat-scrim ${phase === 'out' ? 'chat-scrim--out' : ''}`} onClick={close} aria-hidden="true" />
         <div
             ref={rootRef}
-            className={`chat chat--${phase} ${empty ? 'is-home' : 'is-thread'}`}
+            className={`chat chat--${phase} ${empty ? 'is-home' : 'is-thread'} ${locked ? 'is-locked' : ''} ${pillHidden(pathname) ? 'chat--plain' : ''}`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="chat-title"
             onAnimationEnd={onAnimationEnd}
         >
+            <div className="chat__plate" aria-hidden="true" />
+            {phase === 'in' || phase === 'out' ? (
+                <span className="chat__pill" aria-hidden="true"><MessageCircle />{pillLabel(pathname)}</span>
+            ) : null}
             <div className="chat__bar">
                 <p className="chat__mark">
                     <span className="chat__dot" aria-hidden="true" />
@@ -896,7 +1036,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
                         <span className="chat__context">
                             <span className="chat__context-label">About</span>
                             <span className="chat__context-name" title={ctx.label}>{ctx.label}</span>
-                            <button type="button" className="chat-text-btn chat__context-clear" onClick={() => setCtx(null)} aria-label={`Ask about the whole site instead of ${ctx.label}`}>
+                            <button type="button" className="chat-text-btn chat__context-clear" onClick={() => setCtx(null)} aria-label={`Clear ${ctx.label} and ask about the whole site`}>
                                 Clear
                             </button>
                         </span>
@@ -914,7 +1054,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
                 </div>
             </div>
 
-            <div ref={scrollRef} className="chat__scroll" onScroll={onScroll}>
+            <div ref={scrollRef} className="chat__scroll" onScroll={onScroll} onWheel={onMove} onTouchMove={onMove} onPointerDown={onMove} onKeyDown={onMove}>
                 <div ref={colRef} className="chat__col">
                     {empty ? (
                         <section className="chat-home">
@@ -933,7 +1073,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
                             </ul>
                             <p className="chat-home__note">
                                 Answers come only from Gaurav’s own material: this site and his public projects.
-                                Questions and answers are stored for 180 days, to remember this conversation and to improve the answers.
+                                Questions, answers and your thumbs up or down are stored for 180 days, to remember this conversation and to improve the answers.
                             </p>
                         </section>
                     ) : (
@@ -947,6 +1087,8 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
                                         isLast={turn.id === lastId}
                                         onAsk={ask}
                                         onRetry={retry}
+                                        onVote={vote}
+                                        onStop={stop}
                                         onNavigate={onNavigate}
                                         locked={locked}
                                         hideNext={newContext}
@@ -989,6 +1131,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
 
             <div className="sr-only" aria-live="polite" aria-atomic="true">{announce}</div>
         </div>
+        </>
     )
 }
 

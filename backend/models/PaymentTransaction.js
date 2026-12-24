@@ -58,6 +58,11 @@ const paymentTransactionSchema = new mongoose.Schema(
     checkoutKey: { type: String, trim: true, maxlength: 64 },
     checkoutFingerprint: { type: String, maxlength: 64 },
     orderClaimedAt: { type: Date },
+    // Held by the one unpaid order a user can have per service. No default: only
+    // orders that hold a slot are in the unique index below.
+    openSlot: { type: String, trim: true, maxlength: 100 },
+    // Keys of other tabs or visits that continued this order.
+    checkoutAliases: { type: [String], default: undefined },
     verificationAcceptedAt: { type: Date, default: null },
     webhookReceivedAt: { type: Date, default: null },
     receiptNumber: { type: String, trim: true, maxlength: 40, default: "" },
@@ -100,6 +105,7 @@ paymentTransactionSchema.index({ razorpayOrderId: 1 }, { unique: true, partialFi
 paymentTransactionSchema.index({ razorpayPaymentId: 1 }, { unique: true, partialFilterExpression: { razorpayPaymentId: { $type: "string", $gt: "" } } });
 paymentTransactionSchema.index({ receiptNumber: 1 }, { unique: true, partialFilterExpression: { receiptNumber: { $type: "string", $gt: "" } } });
 paymentTransactionSchema.index({ userId: 1, checkoutKey: 1 }, { unique: true, partialFilterExpression: { checkoutKey: { $type: "string" } } });
+paymentTransactionSchema.index({ userId: 1, openSlot: 1 }, { unique: true, partialFilterExpression: { openSlot: { $type: "string" } } });
 paymentTransactionSchema.index({ userId: 1, createdAt: -1 });
 
 module.exports = mongoose.model("PaymentTransaction", paymentTransactionSchema);

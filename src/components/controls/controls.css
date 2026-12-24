@@ -1,0 +1,221 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+
+/* index.css gives every link and button a 44px box. These controls look smaller
+   on purpose, so they drop it and keep a 44px touch area in another way. */
+
+/* === BUTTON === */
+.ds-button {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  font: 400 var(--fs-meta) / 16px var(--font-mono);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--t-base) var(--ease-ui), background-color var(--t-base) var(--ease-ui), border-color var(--t-base) var(--ease-ui);
+}
+.ds-button svg { width: 12px; height: 12px; flex: none; }
+.ds-button--solid { background: var(--ink); color: var(--on-ink); }
+.ds-button--outline { border-color: var(--line); color: var(--muted); }
+.ds-button[aria-disabled='true'] { cursor: default; }
+.ds-button[aria-disabled='true']:not([aria-busy='true']) { opacity: 0.5; }
+
+/* A mouse can hit 30px. Phones, and any screen that also takes touch, get 44px. */
+@media (min-width: 640px) and (hover: hover) and (not (any-pointer: coarse)) {
+  .ds-button { min-height: 30px; }
+}
+
+.ds-spinner { animation: ds-spin 800ms linear infinite; }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+
+/* === ARROWS === they lean the way the link goes */
+.ds-arrow-out, .ds-arrow-on, .ds-arrow-back { transition: transform var(--t-fast) var(--ease-ui); }
+
+/* === QUIET LINK === section headers and the back row. ::after is the touch area. */
+.ds-quiet-link {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  min-height: 0;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--muted);
+  font: 400 var(--fs-meta) / 16px var(--font-mono);
+  transition: color var(--t-fast) var(--ease-ui);
+}
+.ds-quiet-link::after { content: ''; position: absolute; inset: -14px -8px; }
+.ds-quiet-link svg { width: 12px; height: 12px; flex: none; }
+
+/* === TEXT LINK === the line is a background, so the solid line and the stitch
+   sit at the same height, and both follow the text when it wraps. */
+.ds-text-link {
+  min-width: 0;
+  min-height: 0;
+  padding-bottom: 2px;
+  color: inherit;
+  background: linear-gradient(var(--underline), var(--underline)) 0 100% / 10px 1px repeat-x; /* design-allow: a solid line */
+  transition: color var(--t-fast) var(--ease-ui), background-position var(--t-base) var(--ease-ui);
+}
+/* 26px to the eye, 44px to a finger. */
+@media (hover: none) {
+  .ds-text-link { position: relative; }
+  .ds-text-link::after { content: ''; position: absolute; inset: -12px -4px; }
+}
+
+/* === HOVER AND FOCUS === */
+@media (hover: hover) {
+  .ds-button--solid:not([aria-disabled='true']):hover { background: color-mix(in srgb, var(--ink) 90%, transparent); }
+  .ds-button--outline:not([aria-disabled='true']):hover { border-color: var(--control); background: var(--hover); color: var(--ink); }
+  .ds-quiet-link:hover { color: var(--ink); }
+  .ds-button:not([aria-disabled='true']):hover .ds-arrow-out, .ds-quiet-link:hover .ds-arrow-out { transform: translate(2px, -2px); }
+  .ds-quiet-link:hover .ds-arrow-on { transform: translateX(2px); }
+  .ds-quiet-link:hover .ds-arrow-back { transform: translateX(-2px); }
+  .ds-text-link:hover { color: var(--ink); background-image: var(--stitch); background-position-x: 10px; }
+}
+.ds-text-link:focus-visible { color: var(--ink); background-image: var(--stitch); background-position-x: 10px; }
+
+@media (forced-colors: active) {
+  .ds-text-link { background: none; text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* === ICON BUTTON === 28px to the eye, 44px to a finger */
+.ds-icon-button {
+  position: relative;
+  display: inline-grid;
+  width: 28px;
+  min-width: 0;
+  height: 28px;
+  min-height: 0;
+  flex: none;
+  place-items: center;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease-ui);
+}
+.ds-icon-button::after { content: ''; position: absolute; inset: -8px; }
+.ds-icon-button svg { width: 16px; height: 16px; }
+.ds-account {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid var(--control);
+  border-radius: 50%; /* design-allow: a profile picture */
+  object-fit: cover;
+  font: 500 11px / 1 var(--font-text);
+}
+
+/* === THEME TOGGLE === a horizon with the sun or moon on it, which lifts under
+   the pointer or on focus. Shapes: src/lib/themeIcon.ts */
+.ds-theme-toggle { --lift: 0px; }
+.ds-icon-button.ds-theme-toggle svg { width: 19px; height: 19px; overflow: visible; }
+.ds-theme-toggle__body { transform: translateY(var(--lift)); transition: transform var(--t-enter) var(--ease-enter); }
+.ds-theme-toggle__spark { opacity: 0; transform: translateY(2px); transition: opacity 200ms var(--ease-ui), transform var(--t-enter) var(--ease-enter); }
+.ds-theme-toggle__sun .ds-theme-toggle__spark { opacity: 1; transform: none; }
+.ds-theme-toggle__moon, :root.dark .ds-theme-toggle__sun { display: none; }
+:root.dark .ds-theme-toggle__moon { display: inline; }
+.ds-theme-toggle:focus-visible { --lift: -2px; }
+.ds-theme-toggle:focus-visible g .ds-theme-toggle__spark { opacity: 1; transform: translateY(-2px); }
+/* Before a change it settles; then the canvas has it until it is back. */
+.ds-theme-toggle[data-sky] { --lift: 0px; }
+.ds-theme-toggle[data-sky] .ds-theme-toggle__body { transition-duration: 100ms; }
+.ds-theme-toggle[data-sky] g .ds-theme-toggle__spark { opacity: 0; transform: translateY(2px); transition-duration: 80ms; }
+.ds-theme-toggle[data-sky='away'] .ds-theme-toggle__body { opacity: 0; }
+
+/* === SEARCH BUTTON === */
+.ds-search-button {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  min-height: 0;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font: 400 var(--fs-meta) / 16px var(--font-mono);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease-ui);
+}
+.ds-search-button::after { content: ''; position: absolute; inset: -14px -8px; }
+.ds-search-button svg { width: 14px; height: 14px; flex: none; }
+.ds-search-button kbd { padding: 1px 6px; border: 1px solid var(--control); border-radius: 4px; font: 400 10px / 14px var(--font-mono); }
+@media (max-width: 639.98px) {
+  .ds-bar .ds-search-button { width: 28px; height: 28px; justify-content: center; }
+  .ds-bar .ds-search-button::after { inset: -8px; }
+  .ds-bar .ds-search-button svg { width: 16px; height: 16px; }
+  /* Out of sight, but still the button's name. */
+  .ds-bar .ds-search-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 767.98px), (hover: none) {
+  .ds-search-button kbd { display: none; }
+}
+@media (hover: hover) {
+  .ds-icon-button:hover, .ds-search-button:hover { color: var(--ink); }
+  .ds-theme-toggle:not([data-sky]):hover { --lift: -2px; }
+  .ds-theme-toggle:not([data-sky]):hover g .ds-theme-toggle__spark { opacity: 1; transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-theme-toggle__body, .ds-theme-toggle__spark { transition: none; }
+}
+
+/* === THEME CHANGE === src/lib/themeWipe.ts moves the clip; themeSky.ts draws the light */
+.theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+.theme-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+html.theme-wipe :not(.theme-sky) { view-transition-name: none !important; }
+html.theme-wipe .theme-sky { view-transition-name: theme-sky; }
+/* The page can be scrolled and pressed while it changes (passClicksOn). */
+html.theme-wipe::view-transition { pointer-events: none; }
+html.theme-wipe::view-transition-group(root),
+html.theme-wipe::view-transition-old(root),
+html.theme-wipe::view-transition-new(root),
+html.theme-wipe::view-transition-group(theme-sky),
+html.theme-wipe::view-transition-new(theme-sky) { animation: none; mix-blend-mode: normal; }
+html.theme-wipe::view-transition-old(theme-sky) { display: none; }
+
+/* === FILTER BAR === one choice of several, each with its count */
+.ds-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.ds-filter button {
+  display: inline-flex;
+  min-height: 32px;
+  gap: 6px;
+  align-items: center;
+  padding-inline: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  color: var(--muted);
+  font: 400 var(--fs-meta) / 16px var(--font-mono);
+  transition: color var(--t-fast) var(--ease-ui), border-color var(--t-fast) var(--ease-ui), background-color var(--t-fast) var(--ease-ui);
+}
+.ds-filter button span { color: var(--meta); }
+.ds-filter button[aria-pressed='true'], .ds-filter button[aria-pressed='true'] span { color: var(--ink); }
+.ds-filter button[aria-pressed='true'] { background: var(--selected); }
+@media (hover: hover) { .ds-filter button:hover { border-color: var(--control); color: var(--ink); } }
+@media (hover: none) { .ds-filter button { min-height: 44px; } }
+
+/* === SEARCH FIELD === 16px text on touch, so iOS does not zoom */
+.ds-search-field { position: relative; display: block; color: var(--meta); }
+.ds-search-field svg { position: absolute; top: 14px; left: 14px; width: 16px; height: 16px; pointer-events: none; }
+.ds-search-field input {
+  width: 100%;
+  height: 44px;
+  padding-inline: 40px var(--s-3);
+  border: 1px solid var(--control);
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--ink);
+  font: 400 var(--fs-body) / 20px var(--font-sans);
+}
+.ds-search-field input::placeholder { color: var(--meta); opacity: 1; }
+@media (hover: none) { .ds-search-field input { font-size: 1rem; } }

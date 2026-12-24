@@ -1,0 +1,46 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* "Support my work" and its note. The note is out of the flow, so opening it
+   moves nothing. */
+
+.su { position: relative; display: inline-flex; align-items: center; }
+.su .ds-button { border-color: var(--accent); color: var(--ink); transition: background-color var(--t-fast) var(--ease-ui); }
+.su .ds-button svg { width: 14px; height: 14px; color: var(--accent); transition: scale var(--t-base) var(--ease-enter); }
+
+/* Only where a finger may be used: a mouse and the keyboard have the button. */
+.su__info { display: none; width: 44px; min-width: 0; height: 44px; min-height: 0; flex: none; place-items: center; border-radius: var(--r-control); color: var(--muted); cursor: pointer; }
+.su__info svg { width: 16px; height: 16px; }
+.su__info[aria-expanded='true'] { color: var(--ink); }
+@media (any-pointer: coarse), (hover: none) { .su__info { display: grid; } }
+
+/* The padding is the bridge the pointer crosses to reach the card. */
+.su__note {
+  position: absolute;
+  top: 100%;
+  left: var(--x, 0);
+  z-index: 30;
+  width: min(272px, calc(100vw - 24px));
+  padding-top: var(--s-2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity var(--t-fast) var(--ease-ui), transform var(--t-base) var(--ease-enter), visibility 0s var(--t-fast);
+}
+.su__note[data-above] { top: auto; bottom: 100%; padding: 0 0 var(--s-2); }
+.su__note[data-open] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.su__card { display: block; padding: var(--s-3) 14px; border: 1px solid var(--control); border-radius: var(--r-row); background: var(--panel); color: var(--text); font: 400 13px / 20px var(--font-text); text-wrap: pretty; }
+
+@media (hover: hover) {
+  .su .ds-button.ds-button--outline:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .su .ds-button:hover svg { scale: 1.18; fill: currentColor; }
+}
+/* On a phone the buttons keep their rows and the address goes under all of them. */
+@media (max-width: 639px) {
+  .rd-actions:has(.su) { gap: var(--s-3); }
+  .rd-actions:has(.su) .ds-email-block { display: contents; }
+  .rd-actions:has(.su) .ds-email__address { order: 1; flex-basis: 100%; margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .su .ds-button, .su .ds-button svg, .su__note { transition: none; }
+  .su__note { transform: none; }
+  .su .ds-button:hover svg { scale: none; }
+}

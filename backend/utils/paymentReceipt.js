@@ -250,7 +250,7 @@ const generatePaymentReceipt = async (transaction) => {
   page.drawLine({ start: { x: 76, y: 112 }, end: { x: right - 24, y: 112 }, thickness: 0.8, color: COLORS.border });
   page.drawText("Thanks for your payment.", { x: 76, y: 89, size: 10, font: bold, color: COLORS.ink });
   page.drawText("This receipt confirms payment only.", { x: 76, y: 73, size: 8, font: regular, color: COLORS.muted });
-  drawRightText(page, "ggauravky.vercel.app/contact", { right: right - 24, y: 73, size: 8, font: regular, color: COLORS.muted });
+  drawRightText(page, "gaurav.ky.work@gmail.com", { right: right - 24, y: 73, size: 8, font: regular, color: COLORS.muted });
 
   return Buffer.from(await pdf.save());
 };

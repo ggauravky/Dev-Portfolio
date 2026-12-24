@@ -1,3 +1,5 @@
+> **REPLACED on 23 December 2026 (D-201). Do not build from this file.** The current design is in [`docs/redesign/`](redesign/00-overview.md). Everything below is history.
+
 # Design direction - Phase 1 (2026-11-12)
 
 > **Chosen direction: A - Monograph** (dark editorial, serif-led). Picked by the user on 2026-11-12. B and C are kept below for reference only.

@@ -146,6 +146,7 @@ function LazyImage({
             {isInView && !isFallback && webpSrcSet && <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />}
             <img
                 src={imageSrc}
+                data-src={src}
                 sizes={sizes}
                 alt={alt || ''}
                 className={`${className} ${isEager || (isLoaded && isInView) ? 'lazy-image-loaded' : 'lazy-image-loading'}`}
@@ -174,4 +175,6 @@ LazyImage.propTypes = {
     onError: PropTypes.func,
 }
 
-export default memo(LazyImage)
+/** @type {import('react').ComponentType<{ src: string, alt: string, sizes?: string, priority?: boolean } & import('react').ImgHTMLAttributes<HTMLImageElement>>} */
+const MemoLazyImage = memo(LazyImage)
+export default MemoLazyImage

@@ -19,12 +19,13 @@ const run = async () => {
 
     before(async () => {
       app = await startApp();
-      owner = await app.createUser("owner");
     });
     after(() => app?.stop());
     beforeEach(async () => {
       provider.reset();
       await app.resetLimits();
+      // One unpaid order per user and service, so every test gets its own user.
+      owner = await app.createUser("owner");
     });
 
     const post = (path, json, user = owner) =>
@@ -186,7 +187,7 @@ const run = async () => {
       assert.equal(provider.orders.length, 1);
     });
 
-    test("a gateway timeout can be retried with the same key, and a new key starts a new purchase", async () => {
+    test("a gateway timeout can be retried with the same key, and a new key continues the same order", async () => {
       const checkoutKey = crypto.randomUUID();
       provider.onCreateOrder = () => { throw Object.assign(new Error("timeout"), { code: "ETIMEDOUT" }); };
       assert.equal((await post("/create-order", booking({ checkoutKey }))).status, 502);
@@ -196,8 +197,125 @@ const run = async () => {
       const transaction = await PaymentTransaction.findOne({ userId: owner.id, checkoutKey }).lean();
       assert.equal(transaction.status, "pending");
       assert.equal(transaction.failureCode, "");
-      const fresh = await createOrder({ checkoutKey: crypto.randomUUID() });
-      assert.notEqual(fresh.razorpayOrderId, retried.body.data.razorpayOrderId);
+      const fresh = await post("/create-order", booking({ checkoutKey: crypto.randomUUID() }));
+      assert.equal(fresh.status, 200);
+      assert.equal(fresh.body.data.razorpayOrderId, retried.body.data.razorpayOrderId);
+    });
+
+    // One unpaid order per user and service (D-226) ----------------------------
+
+    const key = () => crypto.randomUUID();
+    const orders = () => PaymentTransaction.countDocuments({ userId: owner.id });
+    const pay = (order, overrides) =>
+      provider.addPayment({ razorpayOrderId: order.razorpayOrderId, amountPaise: order.amountPaise }, overrides);
+
+    test("a refresh, a changed name or another tab continues the unpaid order with the latest details", async () => {
+      const checkoutKey = key();
+      const first = await createOrder({ checkoutKey, name: "Typed Name" });
+      for (const change of [{ checkoutKey, name: "Account Name" }, { checkoutKey: key(), name: "Other Tab" }, { name: "Last Name" }]) {
+        const again = await post("/create-order", booking(change));
+        assert.equal(again.status, 200, JSON.stringify(again.body));
+        assert.equal(again.body.data.razorpayOrderId, first.razorpayOrderId);
+        assert.equal(again.body.data.amountPaise, first.amountPaise);
+        assert.equal(again.body.data.prefill.name, change.name);
+      }
+      assert.equal(provider.orders.length, 1);
+      assert.equal(await orders(), 1);
+
+      await post("/verify", app.signCheckout(first.transactionId, pay(first)));
+      const booked = await Booking.find({ userId: owner.id }).lean();
+      assert.deepEqual(booked.map(({ name }) => name), ["Last Name"]);
+    });
+
+    test("parallel checkouts from different tabs create one order", async () => {
+      provider.onCreateOrder = () => new Promise((resolve) => { setTimeout(resolve, 60); });
+      const results = await Promise.all(Array.from({ length: 6 }, (_, i) =>
+        post("/create-order", booking({ checkoutKey: key(), name: `Visitor ${"ABCDEF"[i]}` }))));
+      assert.equal(provider.orders.length, 1);
+      assert.equal(await orders(), 1);
+      assert.equal(results.filter(({ status }) => status === 201).length, 1);
+      assert.ok(results.every(({ status, body }) => status < 300 || body.code === "CHECKOUT_IN_PROGRESS"));
+    });
+
+    test("a payment that succeeded but isn't confirmed blocks a second one, whatever changed", async () => {
+      for (const sameKey of [true, false]) {
+        await app.resetLimits();
+        provider.reset();
+        owner = await app.createUser("owner");
+        const checkoutKey = key();
+        const order = await createOrder({ checkoutKey });
+        const payment = pay(order); // Captured at Razorpay; no callback and no webhook reached us.
+        const again = await post("/create-order", booking({ checkoutKey: sameKey ? checkoutKey : key(), name: "Changed" }));
+        assert.equal(again.status, 409);
+        assert.equal(again.body.code, "CHECKOUT_ALREADY_PAID");
+        assert.equal(again.body.transactionId, order.transactionId);
+        assert.equal(provider.orders.length, 1);
+        const transaction = await stored(order.transactionId);
+        assert.equal(transaction.status, "paid");
+        assert.equal(transaction.razorpayPaymentId, payment.id);
+        assert.equal(await Booking.countDocuments({ userId: owner.id }), 1);
+        // The late webhook changes nothing.
+        assert.equal((await app.webhook("payment.captured", { payment: { entity: payment } })).status, 200);
+        assert.equal(await Booking.countDocuments({ userId: owner.id }), 1);
+      }
+    });
+
+    test("a webhook that confirms before the visitor knows still blocks a second payment", async () => {
+      const [firstTab, secondTab] = [key(), key()];
+      const order = await createOrder({ checkoutKey: firstTab });
+      await post("/create-order", booking({ checkoutKey: secondTab }));
+      await app.webhook("payment.captured", { payment: { entity: pay(order) } });
+      for (const checkoutKey of [firstTab, secondTab]) {
+        const again = await post("/create-order", booking({ checkoutKey, name: "Changed" }));
+        assert.equal(again.body.code, "CHECKOUT_ALREADY_PAID");
+        assert.equal(again.body.transactionId, order.transactionId);
+      }
+      assert.equal(provider.orders.length, 1);
+    });
+
+    test("an authorized payment blocks a new checkout until Razorpay says it is over", async () => {
+      const order = await createOrder({ checkoutKey: key() });
+      const payment = pay(order, { status: "authorized", captured: false });
+      const blocked = await post("/create-order", booking({ checkoutKey: key(), name: "Changed" }));
+      assert.equal(blocked.status, 409);
+      assert.equal(blocked.body.code, "CHECKOUT_PAYMENT_PENDING");
+      assert.equal((await stored(order.transactionId)).status, "authorized");
+
+      provider.payments.clear(); // Unknown is not "over".
+      assert.equal((await post("/create-order", booking())).body.code, "CHECKOUT_PAYMENT_PENDING");
+
+      provider.payments.set(payment.id, { ...payment, status: "failed" });
+      const again = await post("/create-order", booking());
+      assert.equal(again.status, 200, JSON.stringify(again.body));
+      assert.equal(again.body.data.razorpayOrderId, order.razorpayOrderId);
+      assert.equal(await orders(), 1);
+    });
+
+    test("no checkout opens when Razorpay can't say whether the order was paid", async (t) => {
+      const order = await createOrder({ checkoutKey: key() });
+      provider.onFetchOrderPayments = () => { throw Object.assign(new Error("timeout"), { code: "ETIMEDOUT" }); };
+      t.after(() => { provider.onFetchOrderPayments = null; });
+      assert.equal((await post("/create-order", booking({ checkoutKey: key() }))).status, 502);
+      assert.equal(provider.orders.length, 1);
+      assert.equal((await stored(order.transactionId)).status, "pending");
+    });
+
+    test("a confirmed booking, another service and another user each get their own order", async () => {
+      const { order } = await paidOrder();
+      const next = await createOrder({ checkoutKey: key() });
+      const other = await createOrder({ checkoutKey: key(), serviceSlug: "fullstack-development" });
+      const stranger = await post("/create-order", booking({ checkoutKey: key() }), await app.createUser("stranger"));
+      assert.equal(stranger.status, 201);
+      const ids = [order, next, other, stranger.body.data].map(({ razorpayOrderId }) => razorpayOrderId);
+      assert.equal(new Set(ids).size, 4);
+    });
+
+    test("an order from before a price change is not reused, and the new one has today's price", async () => {
+      const order = await createOrder({ checkoutKey: key() });
+      await PaymentTransaction.updateOne({ _id: order.transactionId }, { $set: { amount: 1, amountPaise: 100 } });
+      const fresh = await createOrder({ checkoutKey: key() });
+      assert.notEqual(fresh.razorpayOrderId, order.razorpayOrderId);
+      assert.equal(fresh.amountPaise, order.amountPaise);
     });
 
     test("a claim abandoned by a crash is taken over by exactly one retry", async () => {
@@ -291,7 +409,9 @@ const run = async () => {
       await PaymentTransaction.deleteMany({});
       const missed = await createOrder();
       provider.addPayment({ razorpayOrderId: missed.razorpayOrderId, amountPaise: missed.amountPaise });
+      owner = await app.createUser("abandoned");
       const abandoned = await createOrder();
+      owner = await app.createUser("refunded");
       const { order: refunded, payment } = await paidOrder();
       provider.payments.set(payment.id, refund(payment, payment.amount));
 

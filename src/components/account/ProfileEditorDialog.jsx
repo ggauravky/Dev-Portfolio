@@ -1,16 +1,15 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
-import { X } from 'lucide-react'
+import { Check, Trash2, X } from 'lucide-react'
 import toast from 'react-hot-toast'
 import useAuth from '../../hooks/useAuth'
 import { useSlow } from '../../hooks/useConnection'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
-import { Button, Input, Textarea } from '../ui'
-// Page-only CSS ships with this chunk, not the global stylesheet (D-128).
-import activityCss from '../../styles/activity.css?inline'
-import injectStyle from '../../lib/injectStyle'
-
-injectStyle('activity-css', activityCss)
+import Button from '../controls/Button'
+import { Input, Textarea } from '../controls/Field'
+import '../controls/dialog.css'
+import '../layout/reading.css'
+import '../../styles/activity.css'
 
 const ACCEPTED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
 const MAX_FILE_SIZE = 4 * 1024 * 1024
@@ -163,7 +162,7 @@ export default function ProfileEditorDialog({ isOpen, onClose, openerRef }) {
 
     return (
         <div
-            className="fixed inset-0 z-[120] flex items-end justify-center overflow-y-auto bg-ink/80 sm:items-center sm:px-4 sm:py-6"
+            className="ds-dialog-scrim"
             onMouseDown={(event) => {
                 if (event.target === event.currentTarget && !isSaving) onClose()
             }}
@@ -173,31 +172,31 @@ export default function ProfileEditorDialog({ isOpen, onClose, openerRef }) {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby={titleId}
-                className="relative max-h-[92vh] w-full overflow-y-auto rounded-t-dialog border border-rule bg-ink-raised shadow-dialog sm:max-w-2xl sm:rounded-dialog"
+                className="ds-dialog ds-dialog--wide"
             >
-                <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-rule bg-ink-raised px-6 py-4 sm:px-8">
+                <div className="ds-dialog__head">
                     <div>
-                        <p className="font-mono text-[13px] text-muted">Account profile</p>
-                        <h2 id={titleId} className="mt-1 font-serif text-h3 text-paper">Edit your profile</h2>
+                        <p className="ds-dialog__kicker">Account profile</p>
+                        <h2 id={titleId}>Edit your profile</h2>
                     </div>
-                    <button type="button" onClick={onClose} disabled={isSaving} className="-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-muted hover:bg-paper/[0.06] hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50" aria-label="Close profile editor">
-                        <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+                    <button type="button" onClick={onClose} disabled={isSaving} className="ds-icon-button ds-dialog__close" aria-label="Close profile editor">
+                        <X strokeWidth={1.5} aria-hidden="true" />
                     </button>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-6 p-6 sm:p-8">
-                    <div className="flex flex-col gap-4 border-b border-rule pb-6 sm:flex-row sm:items-center">
+                <form onSubmit={handleSubmit} className="ds-dialog__body ds-form">
+                    <div className="ac-photo">
                         <img src={previewUrl || user?.picture} alt={`${user?.name || 'User'} profile preview`} className="ac-avatar" referrerPolicy="no-referrer" />
-                        <div className="flex-1">
-                            <p className="text-paper">Profile image</p>
-                            <p className="mt-1 text-small text-muted">JPEG, PNG, or WebP. Maximum 4 MB. Images are cropped to a square.</p>
-                            <div className="mt-2 flex flex-wrap items-center gap-2">
-                                <label className="ac-file">
+                        <div>
+                            <p className="rd-title">Profile image</p>
+                            <p className="rd-note">JPEG, PNG, or WebP. Maximum 4 MB. Images are cropped to a square.</p>
+                            <div className="ac-photo__actions">
+                                <label className="ds-button ds-button--outline ac-file">
                                     {avatarFile ? 'Choose another' : 'Change image'}
                                     <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleAvatarChange} className="sr-only" />
                                 </label>
                                 {user?.hasCustomAvatar ? (
-                                    <Button variant="ghost" onClick={handleRemoveAvatar} disabled={isRemovingAvatar || isSaving} loading={isRemovingAvatar}>
+                                    <Button icon={Trash2} onClick={handleRemoveAvatar} disabled={isSaving} loading={isRemovingAvatar}>
                                         Remove custom image
                                     </Button>
                                 ) : null}
@@ -205,29 +204,26 @@ export default function ProfileEditorDialog({ isOpen, onClose, openerRef }) {
                         </div>
                     </div>
 
-                    <div className="grid gap-6 sm:grid-cols-2">
-                        <Input ref={firstInputRef} label="Display name" name="displayName" value={form.displayName} onChange={handleFieldChange} maxLength={80} required className="sm:col-span-2" />
-                        <Textarea label="Bio" name="bio" value={form.bio} onChange={handleFieldChange} maxLength={180} rows={3} placeholder="A short note about you" hint={`${form.bio.length}/180`} className="sm:col-span-2" />
-                        <Input label="Location" name="location" value={form.location} onChange={handleFieldChange} maxLength={80} placeholder="Lucknow, India" />
-                        <Input label="Website" name="website" type="url" value={form.website} onChange={handleFieldChange} maxLength={300} placeholder="https://example.com" />
-                        <Input label="Google account email" value={user?.email || ''} readOnly hint="Managed by Google and locked for account security." className="sm:col-span-2" />
-                        <label className="flex min-h-11 items-center gap-2 text-small text-muted sm:col-span-2">
-                            <input
-                                type="checkbox"
-                                checked={form.offersOptIn}
-                                onChange={(event) => setForm((current) => ({ ...current, offersOptIn: event.target.checked }))}
-                                className="h-4 w-4 accent-accent"
-                            />
-                            Email me offers. Untick to stop them.
-                        </label>
-                    </div>
+                    <Input ref={firstInputRef} wide label="Display name" name="displayName" value={form.displayName} onChange={handleFieldChange} maxLength={80} required />
+                    <Textarea wide label="Bio" name="bio" value={form.bio} onChange={handleFieldChange} maxLength={180} rows={3} placeholder="A short note about you" hint={`${form.bio.length}/180`} />
+                    <Input label="Location" name="location" value={form.location} onChange={handleFieldChange} maxLength={80} placeholder="Lucknow, India" />
+                    <Input label="Website" name="website" type="url" value={form.website} onChange={handleFieldChange} maxLength={300} placeholder="https://example.com" />
+                    <Input wide label="Google account email" value={user?.email || ''} readOnly hint="Managed by Google and locked for account security." />
+                    <label className="ds-check">
+                        <input
+                            type="checkbox"
+                            checked={form.offersOptIn}
+                            onChange={(event) => setForm((current) => ({ ...current, offersOptIn: event.target.checked }))}
+                        />
+                        Email me offers. Untick to stop them.
+                    </label>
 
-                    {error ? <p role="alert" className="rounded-control border border-red-400/40 px-4 py-2 text-small text-red-300">{error}</p> : null}
-                    <p role="status" className="min-h-6 text-small text-muted">{slow ? 'Still saving. The server may be waking up, which can take up to a minute.' : ''}</p>
+                    {error ? <p role="alert" className="ds-form__message ds-form__error">{error}</p> : null}
+                    <p role="status" className="ds-form__status">{slow ? 'Still saving. The server may be waking up, which can take up to a minute.' : ''}</p>
 
-                    <div className="flex flex-col-reverse gap-2 border-t border-rule pt-6 sm:flex-row sm:justify-end">
-                        <Button variant="secondary" onClick={onClose} disabled={isSaving}>Cancel</Button>
-                        <Button type="submit" loading={isSaving}>
+                    <div className="ds-dialog__foot">
+                        <Button onClick={onClose} disabled={isSaving}>Cancel</Button>
+                        <Button type="submit" kind="solid" icon={Check} loading={isSaving}>
                             {isSaving ? 'Saving...' : 'Save profile'}
                         </Button>
                     </div>

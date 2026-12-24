@@ -1,7 +1,30 @@
 # Redesign v2 - Progress
 
-Branch: `redesign/v2` (from `main`). Plan: `docs/PLAN.md`. Decisions: `docs/DECISIONS.md`.
-Update this file at the end of every session.
+Decisions: `docs/DECISIONS.md`. Update this file at the end of every session.
+
+## Current redesign (D-201): branch `feat/redesign`, plan `docs/redesign/09-build-plan.md`
+
+| Task | Status |
+|---|---|
+| 1. Rules | Done 2026-12-23, approved |
+| 2. Tokens and fonts | Done 2026-12-23, approved. Preview at `/_kit` in dev; `npm run test:theme` |
+| 3. Layout parts | Done 2026-12-23, approved. On `/_kit`; `npm run test:parts` |
+| Content audit (D-204) | Approved 2026-12-23. All answers are in |
+| 4. Navbar, footer, theme toggle | Done 2026-12-23, approved (`df4aa50`). GitHub activity comes back on Home in task 7, written new. Old pages stay dark in light mode until their own task |
+| 5. Search | Done 2026-12-23, approved (`df4aa50`). `src/components/search`, matching in `src/lib/searchMatch.ts`, tests in `npm run test:search` |
+| Cleanup (D-207) | Done 2026-12-23. Contact and recruiter pages, article covers and newsletter sign-up removed |
+| 6. Home: hero, about, work, services | Done 2026-12-23, approved. `src/components/home`, first paint from `scripts/home-shell.js`, `npm run test:services`. |
+| 7. Home: journey, notebook, skills, GitHub activity, contact | Done 2026-12-23, approved. `HomeJourney`, `HomeNotebook`, `HomeSkills`, `HomeActivity`, `HomeContact`. Skill links come from `src/lib/skillUsage.js`, graph squares from `src/lib/heatmap.js`, `npm run test:home`. The endpoint returns 53 weeks. `Home.css` and `.hm-rest` are gone |
+| 8. Project list | Done 2026-12-24, approved. `Projects.tsx`, `ProjectRow` (shared with Home), `FilterBar`, `SearchField`, `src/lib/listMotion.ts`. Filter, order and search are in the URL; `/projects#slug` opens the hidden part when needed |
+| 9. Project pages | Done 2026-12-24, approved. `ProjectDetail.tsx`, `ProjectDiagram.tsx`, `src/data/projectDiagrams.ts` (8 projects). Old page, arch frame and shared-title transition removed |
+| 10. Diagrams | Approved 2026-12-24. Eight diagrams checked against the code on GitHub; lines stop off screen and under reduced motion; edge fade on narrow screens |
+| 11. Blog list and post | Approved 2026-12-24. New list, post page, contents rail and sheet, figure viewer, previous and next notes, `rss.xml` |
+| 12. 404 | Approved 2026-12-24. New page in the app and as the static 404, closest-page suggestion |
+| 13. Remaining pages | Approved 2026-12-24. About, Skills, Journey, Updates, legal, Services, booking, support, payment result, login, account |
+| 14. Delete the old layer | Approved 2026-12-24. Old tokens, fonts, kit and switch-over code gone; share image and offline page redrawn |
+| 15. Final check | Built 2026-12-24, awaiting the owner's review. Report: `docs/redesign/13-final-check.md` |
+
+The redesign phases further down (P0 onwards, branch `redesign/v2`) belong to the previous design.
 
 ## Bot protection (2026-12-23, D-200): on `main`, uncommitted, awaiting the owner's review
 

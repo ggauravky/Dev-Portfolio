@@ -52,6 +52,8 @@ const readJson = async (response, signal) => {
 /**
  * Resolves to the JSON body (or a Blob with `read: 'blob'`) of a 2xx answer.
  * Rejects with a RequestError, or the AbortError of the caller's own `signal`.
+ * @param {string} url
+ * @param {RequestInit & { timeoutMs?: number, read?: string, fetchImpl?: typeof fetch }} [options]
  */
 export async function request(url, { timeoutMs = COLD_START_MS, signal, read = 'json', fetchImpl = fetch, ...init } = {}) {
     const controller = new AbortController()

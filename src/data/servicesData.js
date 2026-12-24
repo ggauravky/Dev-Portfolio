@@ -4,16 +4,22 @@
 // consent of the author. See LICENSE for details.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
+// The owner's rules (D-208). Every page that states a price or a refund uses
+// these. The amount charged is set by backend/data/servicePricing.json;
+// scripts/service-prices.mjs stops the build when the two differ.
+export const PRICE_RULE = 'Any extra is agreed with you before work starts.'
+export const REFUND_RULE = 'Full refund if work has not started and you ask within 3 days of payment. Full refund if I do not deliver, with no time limit.'
+
 export const servicesData = [
   {
     slug: 'frontend-development',
+    exampleSlug: 'instax',
     path: '/frontend-development',
     title: 'Frontend Development',
     category: 'Build Services',
-    priceLabel: 'INR 1499 - INR 1999',
-    checkoutLabel: 'Starts at INR 1499',
+    priceLabel: 'Starting at ₹1,499',
+    checkoutLabel: '₹1,499',
     amount: 1499,
-    badge: 'Client Favorite',
     summary:
       'Modern, responsive frontend experiences with clean component architecture and performance-focused implementation.',
     outcomePromise: 'Production-ready responsive frontend modules with clear handover in 3-5 days for basic scope.',
@@ -66,19 +72,19 @@ export const servicesData = [
       { question: 'What is not included?', answer: 'Backend APIs, copywriting, and unlimited new pages are excluded from base pricing.' },
       { question: 'Revisions?', answer: 'One structured revision pass is included for approved scope items.' },
       { question: 'Delivery window?', answer: 'Basic scope is usually delivered in 3-5 days based on complexity.' },
-      { question: 'Refund or reschedule?', answer: 'Reschedule before development starts is allowed. Refunds are limited to non-delivery cases.' },
+      { question: 'Refund or reschedule?', answer: `Reschedule before development starts is allowed. ${REFUND_RULE}` },
     ],
     timeline: 'Basic scope in 3-5 days',
   },
   {
     slug: 'backend-development',
+    exampleSlug: 'truecert',
     path: '/backend-development',
     title: 'Backend Development',
     category: 'Build Services',
-    priceLabel: 'INR 1499 - INR 1999',
-    checkoutLabel: 'Starts at INR 1499',
+    priceLabel: 'Starting at ₹1,499',
+    checkoutLabel: '₹1,499',
     amount: 1499,
-    badge: 'Secure APIs',
     summary:
       'Reliable backend systems with API design, authentication, validation, and production-focused architecture.',
     outcomePromise: 'Ship secure API modules with validation and logging baseline in 3-6 days.',
@@ -131,19 +137,19 @@ export const servicesData = [
       { question: 'What is not included?', answer: 'Third-party paid service costs, hosting bills, and full product maintenance are excluded.' },
       { question: 'Revisions?', answer: 'One revision pass is included for defined API scope and accepted requirements.' },
       { question: 'Delivery window?', answer: 'Core modules are typically delivered in 3-6 days depending on scope.' },
-      { question: 'Refund or reschedule?', answer: 'Reschedule before coding starts is allowed. Refunds apply only when agreed delivery is missed.' },
+      { question: 'Refund or reschedule?', answer: `Reschedule before coding starts is allowed. ${REFUND_RULE}` },
     ],
     timeline: 'Core API module in 3-6 days',
   },
   {
     slug: 'fullstack-development',
+    exampleSlug: 'buildmyteam',
     path: '/full-stack-development',
     title: 'Full Stack Development',
     category: 'Build Services',
-    priceLabel: 'INR 3499 - INR 3999',
-    checkoutLabel: 'Starts at INR 3499',
+    priceLabel: 'Starting at ₹3,499',
+    checkoutLabel: '₹3,499',
     amount: 3499,
-    badge: 'Premium Delivery',
     summary:
       'End-to-end development from UI to APIs with practical product thinking, deployment support, and production readiness.',
     outcomePromise: 'Receive a functional full-stack scope with phased milestones and deployment support.',
@@ -196,19 +202,19 @@ export const servicesData = [
       { question: 'What is not included?', answer: 'Unlimited new features, external vendor subscriptions, and long-term support retainers are excluded.' },
       { question: 'Revisions?', answer: 'One structured revision round per milestone is included for agreed scope.' },
       { question: 'Delivery window?', answer: 'Delivery is milestone-based; exact dates depend on final feature scope.' },
-      { question: 'Refund or reschedule?', answer: 'Reschedule is possible before milestone start. Refunds are only for undelivered committed milestones.' },
+      { question: 'Refund or reschedule?', answer: `Reschedule is possible before milestone start. ${REFUND_RULE}` },
     ],
     timeline: 'Delivery in phased milestones',
   },
   {
     slug: 'ai-data-guidance',
+    exampleSlug: 'insightaudio',
     path: '/ai-data-science-guidance',
     title: 'AI / Data Science Guidance',
     category: 'Specialized Guidance',
-    priceLabel: 'INR 499 - INR 999',
-    checkoutLabel: 'Starts at INR 499',
+    priceLabel: 'Starting at ₹499',
+    checkoutLabel: '₹499',
     amount: 499,
-    badge: 'High Demand',
     summary:
       'Applied guidance for ML and data science projects including roadmap, experimentation, and practical implementation strategy.',
     outcomePromise: 'Get a practical execution plan and experiment strategy within 48 hours.',
@@ -261,7 +267,7 @@ export const servicesData = [
       { question: 'What is not included?', answer: 'Full model training service, dataset labeling operations, and production ML hosting are excluded.' },
       { question: 'Revisions?', answer: 'One refinement round on the provided plan is included within 48 hours.' },
       { question: 'Delivery window?', answer: 'Guidance and written plan are shared within 48 hours for standard queue.' },
-      { question: 'Refund or reschedule?', answer: 'Reschedule before call start is allowed. Refunds are only for non-delivery of committed plan.' },
+      { question: 'Refund or reschedule?', answer: `Reschedule before call start is allowed. ${REFUND_RULE}` },
     ],
     timeline: 'Guidance call and plan within 48 hours',
   },

@@ -6,7 +6,7 @@
 // outputs are committed, keep their URLs (Google caches favicons by URL), and
 // are not rebuilt on every `npm run build`.
 //
-// The Monograph arch (public/favicon.svg) stays in the site design; it is no
+// The old arch (public/favicon.svg) stays in the site design; it is no
 // longer linked as an icon, so it cannot compete with the portrait in Search.
 
 import { writeFileSync } from 'node:fs'

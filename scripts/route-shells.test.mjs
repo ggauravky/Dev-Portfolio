@@ -6,13 +6,12 @@ import test from 'node:test'
 import { routeShellMarkup } from './route-shells.js'
 import { shellContentProblems } from './seo-shell-content.mjs'
 
-test('the recruiter shell shows the latest role and completed internship period', () => {
-    const shell = routeShellMarkup('/recruiter')
-    const role = shell.match(/<dt>Latest role<\/dt><dd>([^<]+)<span[^>]*>([^<]+)<\/span><\/dd>/)
-    assert.ok(role, 'the Latest role fact must include a role and period')
-    assert.equal(role[1], 'FullStack Developer Intern, Ashoksoft Technologies')
-    assert.equal(role[2], 'August – November 2026, completed')
-    assert.doesNotMatch(shell, /<dt>Current role<\/dt>/)
+test('removed pages have no shell, and an article opens with its text, not a cover image', () => {
+    assert.equal(routeShellMarkup('/recruiter'), '')
+    assert.equal(routeShellMarkup('/contact'), '')
+    const article = routeShellMarkup('/blog/what-is-mcp')
+    assert.match(article, /<h1>/)
+    assert.doesNotMatch(article, /<figure|images\/blogs/)
 })
 
 test('shell content checks catch missing and invalid text without flagging programming terms', () => {

@@ -141,7 +141,7 @@ test('every project: stack, status and links are exact', async () => {
 
 // ── Every published article ─────────────────────────────────────────────────
 
-/** Figure numbers as StructuredArticleContent.jsx assigns them, from the JSON itself. */
+/** Figure numbers as PostBody.tsx assigns them, from the JSON itself. */
 function pageFigures(slug) {
     const file = readdirSync(new URL('../src/data/blogs/', import.meta.url)).find((f) => f === `${slug}.json`)
     const post = JSON.parse(readFileSync(new URL(`../src/data/blogs/${file}`, import.meta.url), 'utf8'))
@@ -219,7 +219,7 @@ test('every service: price, deliverables and timeline on its page, in code; pric
     const pricing = JSON.parse(readFileSync(new URL('../backend/data/servicePricing.json', import.meta.url), 'utf8'))
     for (const s of services) {
         const b = browser()
-        const page = `/services/${s.slug}`
+        const page = s.url
         const price = await b.ask('What does this service cost?', page)
         assert.equal(price.modelCalls, 0, s.slug)
         assert.ok(price.text.includes(s.priceLabel), `${s.slug}: ${s.priceLabel}`)

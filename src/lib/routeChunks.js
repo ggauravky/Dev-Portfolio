@@ -30,28 +30,32 @@ function lazyRoute(load) {
 
 export const Projects = lazyRoute(() => import('../pages/Projects'))
 export const ProjectDetail = lazyRoute(() => import('../pages/ProjectDetail'))
+// The case study of this website: only its own page loads it (D-241).
+export const PortfolioStudy = lazyRoute(() => import('../components/projects/study/PortfolioStudy'))
 // P5 pages with a header shell (src/lib/pageHeads.js).
 export const About = lazyRoute(() => import('../pages/About'))
-export const Skills = lazyRoute(() => import('../pages/Skills'))
 export const Journey = lazyRoute(() => import('../pages/Journey'))
 export const Services = lazyRoute(() => import('../pages/Services'))
 export const ServiceDetail = lazyRoute(() => import('../pages/ServiceDetail'))
 export const Blog = lazyRoute(() => import('../pages/Blog'))
 export const BlogPost = lazyRoute(() => import('../pages/BlogPost'))
-export const Contact = lazyRoute(() => import('../pages/Contact'))
-// Recruiter view (D-158): its bar, index and introduction have a static shell.
-export const Recruiter = lazyRoute(() => import('../pages/Recruiter'))
+export const Updates = lazyRoute(() => import('../pages/Updates'))
+export const Privacy = lazyRoute(() => import('../pages/Privacy'))
+export const Terms = lazyRoute(() => import('../pages/Terms'))
+export const Refund = lazyRoute(() => import('../pages/Refund'))
 
 const SHELL_ROUTES = [
     [/^\/projects\/?$/, Projects],
+    [/^\/projects\/dev-portfolio\/?$/, { preload: () => Promise.all([ProjectDetail.preload(), PortfolioStudy.preload()]) }],
     [/^\/projects\/[^/]+\/?$/, ProjectDetail],
     [/^\/about\/?$/, About],
-    [/^\/skills\/?$/, Skills],
     [/^\/journey\/?$/, Journey],
     [/^\/services\/?$/, Services],
     [/^\/blog\/?$/, Blog],
-    [/^\/contact\/?$/, Contact],
-    [/^\/recruiter\/?$/, Recruiter],
+    [/^\/updates\/?$/, Updates],
+    [/^\/privacy\/?$/, Privacy],
+    [/^\/terms\/?$/, Terms],
+    [/^\/refund\/?$/, Refund],
     [/^\/blog\/[^/]+\/?$/, BlogPost],
     [/^\/(services\/[^/]+|frontend-development|backend-development|full-stack-development|ai-data-science-guidance)\/?$/, ServiceDetail],
 ]

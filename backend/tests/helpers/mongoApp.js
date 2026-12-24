@@ -36,11 +36,13 @@ const provider = {
   payments: new Map(),
   onCreateOrder: null,
   onFetchPayment: null,
+  onFetchOrderPayments: null,
   reset() {
     this.orders = [];
     this.payments = new Map();
     this.onCreateOrder = null;
     this.onFetchPayment = null;
+    this.onFetchOrderPayments = null;
   },
   addPayment(order, overrides = {}) {
     const payment = {
@@ -69,9 +71,10 @@ class FakeRazorpay {
         await provider.onCreateOrder?.(order);
         return order;
       },
-      fetchPayments: async (orderId) => ({
-        items: [...provider.payments.values()].filter((payment) => payment.order_id === orderId),
-      }),
+      fetchPayments: async (orderId) => {
+        await provider.onFetchOrderPayments?.(orderId);
+        return { items: [...provider.payments.values()].filter((payment) => payment.order_id === orderId) };
+      },
     };
     this.payments = {
       fetch: async (id) => {

@@ -1,36 +1,50 @@
-/*
- * Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
- * Source: https://github.com/ggauravky/Dev-Portfolio
- */
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* The list of notes. Page heading: components/layout/layout.css. */
 
-.bl-row__link {
-  color: inherit;
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-  text-decoration-color: rgb(var(--rule));
-  /* D-148: titles wrap, so the line stays a text decoration; its colour eases
-     to accent (quick in) and back to the hairline (slow out). */
-  transition: text-decoration-color var(--dur-hover-out) var(--ease-enter);
+.bl-rss { margin-top: var(--s-5); }
+.bl-controls { display: grid; gap: var(--s-4); margin-top: var(--s-7); }
+.bl-count { color: var(--meta); font: 400 var(--fs-meta) / 16px var(--font-mono); }
+
+.bl-list { margin-top: var(--s-7); border-top: 1px solid var(--line); }
+.bl-list ol { list-style: none; }
+.bl-list li { border-bottom: 1px solid var(--line); }
+.bl-row { position: relative; display: block; min-height: 0; padding-block: 28px; transition: background-color var(--t-base) var(--ease-ui); }
+.bl-row__facts { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); color: var(--meta); font: 400 var(--fs-meta) / 16px var(--font-mono); }
+.bl-row h2 {
+  margin-top: 10px;
+  padding-right: 28px;
+  color: var(--strong);
+  font: 400 1.625rem / 1.25 var(--font-serif);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  transition: color var(--t-fast) var(--ease-ui);
 }
-
+.bl-row p { max-width: var(--measure); margin-top: 10px; color: var(--muted); font-weight: 300; }
+.bl-row > svg {
+  position: absolute;
+  top: 60px;
+  right: var(--inset);
+  width: 16px;
+  height: 16px;
+  color: var(--meta);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity var(--t-base) var(--ease-ui), transform var(--t-base) var(--ease-ui);
+}
+.bl-row:focus-visible { outline-offset: -2px; }
+.bl-row:focus-visible > svg { opacity: 1; transform: none; }
 @media (hover: hover) {
-  .bl-row__link:hover {
-    text-decoration-color: rgb(var(--accent));
-    transition-duration: var(--dur-hover-in);
-    transition-timing-function: var(--ease-out);
-  }
+  .bl-row:hover { background: var(--hover-row); }
+  .bl-row:hover h2 { color: var(--ink); }
+  .bl-row:hover > svg { opacity: 1; transform: none; }
 }
 
-.bl-row__link:focus-visible {
-  outline: 2px solid rgb(var(--accent));
-  outline-offset: 4px;
-  border-radius: var(--radius-control);
-}
+.bl-empty { display: grid; justify-items: start; gap: var(--s-4); padding-block: var(--s-6); }
+.bl-unsubscribe { margin-top: var(--s-7); }
+.bl-unsubscribe .ds-inset { display: grid; justify-items: start; gap: var(--s-4); padding-top: var(--s-5); }
 
-.bl-row__excerpt {
-  max-width: 62ch;
-  margin-top: var(--space-1);
-  color: rgb(var(--paper));
-  line-height: var(--leading-body);
+@media (max-width: 639.98px) {
+  .bl-row { padding-block: 24px; }
+  .bl-row h2 { padding-right: 0; font-size: 1.375rem; }
+  .bl-row > svg { display: none; }
 }

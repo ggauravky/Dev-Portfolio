@@ -69,7 +69,9 @@ Both verification paths call one finalizer. It marks the payment paid, upserts o
 
 **State changes (D-191).** Every status change is one conditional MongoDB update in `services/payment/paymentState.js` or the finalizer, never read-then-save. A late failure can't undo a capture, and a refunded payment never becomes paid again. `refund.processed` updates `amountRefundedPaise` with `$max`; a partial refund stays `paid`, a full one becomes `refunded`.
 
-**One checkout, one order (D-191).** The browser sends a random `checkoutKey` (`src/lib/checkoutKey.js`). A unique index on `(userId, checkoutKey)` and a fingerprint of the server-built details give one Razorpay order per checkout, across double clicks, retries and reloads. Two tabs are two checkouts.
+**One checkout, one order (D-191).** The browser sends a random `checkoutKey` (`src/lib/checkoutKey.js`). A unique index on `(userId, checkoutKey)` gives one Razorpay order per checkout, across double clicks, retries and reloads. For support payments a fingerprint of the server-built details must also match.
+
+**One unpaid order per service (D-226).** A second unique index, on `(userId, openSlot)`, allows each user one unpaid order per service, across refreshes, tabs and changed details; the order takes the latest details. Before it is opened again the server asks Razorpay for its payments. A captured one is finalized and the checkout answers `CHECKOUT_ALREADY_PAID`; an authorized one answers `CHECKOUT_PAYMENT_PENDING`; no answer from Razorpay means no checkout. A confirmed order frees the slot, so the same service can be booked again.
 
 **Webhooks (D-191).** An event is claimed with a lease (`claimId`), so a crashed worker's event is retried. An event still being processed gets a 503 with `Retry-After`, because Razorpay treats any 2xx as delivered. `npm run payments:reconcile` compares unsettled and refundable transactions with Razorpay; it is a dry run unless given `--apply`.
 
@@ -77,9 +79,9 @@ Both verification paths call one finalizer. It marks the payment paid, upserts o
 
 ## 6. Authentication Architecture
 
-**Same-site API (D-194).** The browser calls signed-in routes at `/backend/*` on the site's own origin. `api/backend.js` forwards an allowlist of paths, methods, headers and `portfolio_*` cookies to Render, so the cookies are first-party and `SameSite=Lax`. It proves itself with `SITE_PROXY_SECRET`; only then does `middleware/siteProxy.js` trust the visitor IP it passes on for rate limits. Contact and newsletter sign-up use it too, after a bot check; emailed newsletter links still call Render directly.
+**Same-site API (D-194).** The browser calls signed-in routes at `/backend/*` on the site's own origin. `api/backend.js` forwards an allowlist of paths, methods, headers and `portfolio_*` cookies to Render, so the cookies are first-party and `SameSite=Lax`. It proves itself with `SITE_PROXY_SECRET`; only then does `middleware/siteProxy.js` trust the visitor IP it passes on for rate limits. Unsubscribe links in newsletter emails still call Render directly.
 
-**Bot check (D-200).** Vercel BotID, Basic level, runs before `api/chat.js` touches the database or a model, and before `api/backend.js` forwards `POST contact` or `POST newsletter/subscribe`. `middleware/requireSite.js` refuses those two when they don't come through the site. The policy lives in `lib/botid/verify.js`: chat continues when BotID is down, the forms return 503. A new protected route needs three edits: `PROTECTED` in `src/lib/botCheck.js`, the server call to `refuseBots`, and `fetchImpl: protectedFetch` in the browser call.
+**Bot check (D-200, D-207).** Vercel BotID, Basic level, runs before `api/chat.js` touches the database or a model. The policy lives in `lib/botid/verify.js`: chat continues when BotID is down. The contact and newsletter forms it also covered are gone. A new protected route needs three edits: `PROTECTED` in `src/lib/botCheck.js`, the server call to `refuseBots`, and `fetchImpl: protectedFetch` in the browser call.
 
 **/login (D-194).** An authorization code flow with PKCE, run by the server. `POST /api/auth/google/start` sets a 10-minute HttpOnly attempt cookie and returns Google's URL. State, nonce and the PKCE verifier are HMACs of that cookie, so nothing is stored until the callback, which spends the attempt once through `SpentAuthToken`. `GET /api/auth/google/callback` swaps the code, verifies the ID token (signature, audience, issuer, expiry, nonce, `email_verified`), opens the session and always redirects to `/login?status=success|cancelled|error`. The status is only a hint: the page asks `/api/auth/me` before it shows success. Google's tokens are discarded and the code is kept out of logs.
 
@@ -102,7 +104,7 @@ After reconciliation, the backend issues its own short-lived JWT in the `portfol
 - **Limits:** the in-memory limiters run first; `middleware/sharedRateLimit.js` then counts in MongoDB (`RateLimitCounter`, hashed client, TTL), so limits survive restarts and cover several instances. If MongoDB can't answer, only the in-memory limits apply. IPv6 clients are grouped by /64.
 - **Avatars:** `services/auth/avatarImage.js` reads the real format and size from the bytes. Only still JPEG, PNG and WebP up to 40 megapixels go to Cloudinary.
 - **Article support:** only slugs in `backend/data/blogRegistry.json` are accepted, with the title from that file. It is generated by `npm run sync:blog-registry`, and the build fails if it is out of date.
-- **Newsletter:** subscribing and unsubscribing need a signed link sent to the address. Answers never say whether an address is on the list. Links open `/blog#newsletter-…` and wait for a click.
+- **Newsletter (D-207):** closed to new sign-ups. Saved subscribers stay in the `Newsletter` collection. Unsubscribing needs the signed link from an old email; it opens `/blog#newsletter-unsubscribe=…` and waits for a click.
 
 ---
 
@@ -129,6 +131,8 @@ flowchart TD
   D -. Mongo down .-> P[Emergency: 3 model calls a minute per instance]
 ```
 
+**Order of answering (D-237):** fixed reply or exact answer from the records → cache → retrieval → model → check → plain record, FAQ answer or page links when no model is available. `handler.js` runs admission and logging; each kind of answer is a file in `lib/chat/operations/`. The help entries (`siteHelp.js`) are built from `src/data/bookingHelp.js`, services and prices. Score it with `node scripts/chat-score.mjs` (`--plain` without a model, `--live` with the real keys, `--cases scripts/chat-eval/holdout.mjs` for the untuned set).
+
 **Request path** (`POST /api/chat` → `api/chat.js` → `lib/chat/handler.js`)
 1. **Validation** (not a public API, D-108):
    - exact `Origin` allow-list (`CHAT_ALLOWED_ORIGINS`, default the production origin)
@@ -143,7 +147,7 @@ flowchart TD
    - one request at a time per visitor (`chat_locks`, TTL); a parallel one gets a `busy` event.
    Over a limit the stream carries one `limit` event with a retry time.
 5. **Retrieval** (`retrieve.js`, `knowledge.js`, D-109):
-   - Corpus (`lib/chat/corpus-index.json`, 317 chunks): the site's projects, journey, skills, services, blog sections, status and four overviews, plus the knowledge base's project records, roadmaps, 68 FAQ pairs and profile sections. Every knowledge-base chunk carries its status (documented, planned, user reported, historical), which goes to the model.
+   - Corpus (`lib/chat/corpus-index.json`, 364 chunks): the site's projects, journey, skills, services, blog sections, status and four overviews, plus the knowledge base's project records, roadmaps, 68 FAQ pairs and profile sections. Every knowledge-base chunk carries its status (documented, planned, user reported, historical), which goes to the model.
    - Hybrid `0.7·cosine + 0.3·BM25`; a project the question names gets a boost; at most 2 chunks per project or section in the context (3 for a named project).
    - FAQ: every FAQ question and alternate phrasing (108 keys) is embedded as a query and matched question-to-question. The owner's answer is sent as written (no model call) only for an equivalent question: exact wording, or cosine ≥ 0.92 with a 0.03 lead over the next FAQ, the same names, the same question type and no extra time or duty cue. Otherwise a match ≥ 0.78 leads the context (D-113).
    - Planner (`plan.js`): a question naming several projects, with several parts, or comparing, gets 2 chunks per named entity and 1 per part, up to 8 chunks and 7,000 characters, sources tagged with their entity. Simple questions use 5 chunks.
@@ -155,7 +159,7 @@ flowchart TD
    - A provider is skipped on no key, a refused quota, a cooldown, a non-2xx, no first token within 8 s, or a malformed or empty stream; it never switches after the first token, and a cut answer carries `cut` so the client offers a retry.
    - The model cites `[n]`; `cite.js` drops markers that point nowhere, builds the links from the cited sources, and flags numbers or a project's technologies missing from the evidence (a lexical check, not proof).
    - The system prompt fences context and question as data and has fixed decline phrases. A decline drops sources and follow-ups.
-7. **Response:** NDJSON, `delta` events then one `done` with at most 3 sources, 3 follow-ups, the visitor's quota (`left`, `limit`, `scope`, `resetAt`), `citations` (marker → source), and `unverified`/`cut` when they apply; a `limit` event says whether the 10-minute or the daily cap was hit; `busy` means a request is already running. Follow-ups are the owner's FAQ questions closest to the answer, picked with maximal marginal relevance and never one already asked; no extra model call.
+7. **Response:** NDJSON: a `status` event when an answer is checked before it is shown, `delta` events, then one `done` with its `id`, `entities`, `cards` and `actions` (`enrich.js`) with at most 3 sources, 3 follow-ups, the visitor's quota (`left`, `limit`, `scope`, `resetAt`), `citations` (marker → source), and `unverified`/`cut` when they apply; a `limit` event says whether the 10-minute or the daily cap was hit; `busy` means a request is already running. Follow-ups are the owner's FAQ questions closest to the answer, picked with maximal marginal relevance and never one already asked; no extra model call.
 8. **Storage:**
    - `chat_turns`: redacted question, answer, chunk ids, provider, latency, salted IP hash; TTL 180 days.
    - `chat_cache`: repeated first questions, 24 h, keyed by `CACHE_SCHEMA` and the corpus version.

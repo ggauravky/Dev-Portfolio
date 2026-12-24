@@ -12,8 +12,8 @@
   "id": "/",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0E0D0B",
-  "theme_color": "#0E0D0B",
+  "background_color": "#0C0C0C",
+  "theme_color": "#0C0C0C",
   "orientation": "portrait-primary",
   "icons": [
     {

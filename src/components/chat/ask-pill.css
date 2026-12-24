@@ -1,0 +1,54 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* The assistant's pill. Under the dialogs, over the page. */
+.ask-pill {
+  position: fixed;
+  right: 0;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  z-index: 90;
+  width: var(--ask-w);
+  margin-inline: auto;
+  animation: ask-pill-in var(--t-enter) var(--ease-enter) both;
+  transition: translate var(--t-base) var(--ease-enter), visibility 0s;
+}
+@keyframes ask-pill-in { from { opacity: 0; transform: translateY(var(--rise)); } }
+.ask-pill[data-aside]:not(:focus-within) {
+  visibility: hidden;
+  translate: 0 calc(100% + 24px + env(safe-area-inset-bottom, 0px));
+  transition: translate var(--t-base) var(--ease-enter), visibility 0s var(--t-base);
+}
+.ask-pill button {
+  display: flex;
+  width: 100%;
+  height: var(--ask-h);
+  gap: var(--s-2);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--underline);
+  border-radius: calc(var(--ask-h) / 2);
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 var(--fs-label) / 20px var(--font-text);
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease-ui), scale var(--t-fast) var(--ease-ui);
+}
+.ask-pill svg { width: 16px; height: 16px; flex: none; }
+.ask-pill button:active { scale: 0.98; }
+/* The running stitch: under your hand. */
+.ask-pill span { background: var(--stitch) bottom left / 0 1px no-repeat; padding-block: 3px; transition: background-size var(--t-base) var(--ease-enter); }
+.ask-pill button:focus-visible span { background-size: 100% 1px; }
+@media (hover: hover) {
+  .ask-pill button:hover { border-color: var(--meta); }
+  .ask-pill button:hover span { background-size: 100% 1px; }
+}
+/* The page keeps room for it at its end. */
+body:has(.ask-pill) .ds-footer { padding-bottom: calc(var(--ask-h) + 48px + env(safe-area-inset-bottom, 0px)); }
+/* A phone keyboard is open for a field of the page. */
+@media (pointer: coarse) {
+  body:has(#main-content :is(input:not([type="checkbox"], [type="radio"]), textarea):focus) .ask-pill { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask-pill { animation: none; }
+  .ask-pill, .ask-pill[data-aside], .ask-pill button, .ask-pill span { transition: none; }
+}
+@media print { .ask-pill { display: none; } }

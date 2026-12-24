@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Engineering notes by Gaurav Kumar Yadav</title>
+    <link>https://ggauravky.vercel.app/blog</link>
+    <atom:link href="https://ggauravky.vercel.app/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>System design, software engineering, and the things I’ve built.</description>
+    <language>en</language>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>IRCTC Tatkal: Designing for 10 AM, When the Whole Country Clicks at Once</title>
+      <link>https://ggauravky.vercel.app/blog/irctc-tatkal-system-design</link>
+      <guid isPermaLink="true">https://ggauravky.vercel.app/blog/irctc-tatkal-system-design</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <category>System Design</category>
+      <description>Technical notes on IRCTC Tatkal at 10 AM: load balancer layers, bot shedding, the CRIS ledger, the in-memory question, hot partitions and pay-then-allocate.</description>
+    </item>
+    <item>
+      <title>What is MCP? A Simple Guide to the Model Context Protocol</title>
+      <link>https://ggauravky.vercel.app/blog/what-is-mcp</link>
+      <guid isPermaLink="true">https://ggauravky.vercel.app/blog/what-is-mcp</guid>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
+      <category>Engineering Deep Dives</category>
+      <description>A beginner-friendly guide to MCP, the open protocol that helps AI assistants connect to tools, data, and useful developer workflows.</description>
+    </item>
+    <item>
+      <title>Uber System Design: How Ride-Sharing Apps Like Uber and Lyft Work at Scale</title>
+      <link>https://ggauravky.vercel.app/blog/uber-system-design</link>
+      <guid isPermaLink="true">https://ggauravky.vercel.app/blog/uber-system-design</guid>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
+      <category>System Design</category>
+      <description>What happens after you tap “Book Ride”? See how ride-sharing apps find nearby drivers, distribute ride requests among them, and stay fast at scale.</description>
+    </item>
+  </channel>
+</rss>

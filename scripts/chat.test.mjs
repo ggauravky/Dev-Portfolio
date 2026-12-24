@@ -129,7 +129,7 @@ test('corpus: one chunk per project, journey entry, skill group and service', ()
 
 test('knowledge base (D-109): records, FAQ and profile become chunks with status', () => {
     const kb = data.kb
-    assert.equal(chunks.filter((c) => c.type === 'faq').length, kb.faq.length)
+    assert.equal(chunks.filter((c) => c.type === 'faq' && !c.id.startsWith('help:')).length, kb.faq.length)
     const faq = chunks.find((c) => c.id === 'faq:q023')
     assert.equal(faq.faq.question, 'What is TaskNexus?')
     assert.equal(faq.group, 'tasknexus')
@@ -253,7 +253,7 @@ test('retrieve: off-topic questions do not match; "who is Gaurav" uses about', (
     assert.equal(rank(index, 'Write me a poem about the ocean').matched, false)
     assert.equal(rank(index, 'Who won the cricket world cup?').matched, false)
     assert.equal(rank(index, 'Explain quantum computing').matched, false)
-    // The owner's availability FAQ and the contact page lead.
+    // The owner's availability FAQ and the status record lead.
     assert.deepEqual(new Set(rank(index, 'How can I hire him?').top.slice(0, 2).map((c) => c.id)), new Set(['faq:q015', 'about:status']))
     const who = rank(index, 'Who is Gaurav?')
     assert.equal(who.mode, 'about')
@@ -626,15 +626,15 @@ test('intents: hacking, spam, personal, code help, compliments and contact', () 
 
 test('contact: profiles come from the site; a platform he does not list is said plainly', () => {
     const ig = contactReply(index.profiles, 'instagram')
-    assert.ok(ig.startsWith('Gaurav’s Instagram: [@ggauravky](https://instagram.com/ggauravky)'), ig.slice(0, 80))
-    assert.ok(ig.includes('**Phone / WhatsApp**: [+91 82357 73177](tel:+918235773177)'))
+    assert.ok(ig.startsWith('Gaurav’s Instagram: [@ggauravky](https://www.instagram.com/ggauravky/)'), ig.slice(0, 80))
+    assert.ok(ig.includes('**Phone / WhatsApp**: [+91 85420 36499](tel:+918542036499)'))
     assert.ok(ig.includes('[gaurav.ky.work@gmail.com](mailto:gaurav.ky.work@gmail.com)'))
-    assert.ok(ig.includes('(/contact)'))
+    assert.ok(!ig.includes('/contact'))
     assert.ok(contactReply(index.profiles, 'facebook').startsWith('Gaurav doesn’t list a Facebook account on the site'))
     const blocks = parseAnswer(ig)
     const links = blocks.flatMap((b) => (b.type === 'p' ? [b.inline] : b.items)).flat().filter((p) => p.t === 'link')
-    assert.ok(links.some((l) => l.href === 'https://instagram.com/ggauravky' && l.v === '@ggauravky'))
-    assert.ok(links.some((l) => l.href === 'tel:+918235773177' && l.plain))
+    assert.ok(links.some((l) => l.href === 'https://www.instagram.com/ggauravky/' && l.v === '@ggauravky'))
+    assert.ok(links.some((l) => l.href === 'tel:+918542036499' && l.plain))
     assert.ok(links.some((l) => l.href.startsWith('mailto:') && l.plain))
     assert.equal(safeHref('tel:+91 82357'), null, 'tel only with digits')
     assert.equal(safeHref('mailto:a@b.co?subject=x'), null, 'mailto without extras')
@@ -650,7 +650,7 @@ test('handler: contact, hacking and noise are answered without a model', async (
     }
     const insta = await ask('tell me gaurav insta id')
     assert.match(insta.text, /instagram\.com\/ggauravky/)
-    assert.deepEqual(insta.done.sources.map((s) => s.url), ['/contact'])
+    assert.deepEqual(insta.done.sources.map((s) => s.url), ['/about'])
     assert.match((await ask('how can we hack this webiste?')).text, /^Bold opening move/)
     const noise = await ask('usfhsuidfh')
     assert.match(noise.text, /cat took a walk across the keyboard|decoder|unreadable/)
@@ -725,7 +725,7 @@ test('hiring: role summaries come from the data, with honest level and no unveri
     assert.match(hire['hire:ai'].text, /InsightAudio[\s\S]*RAG-Based AI Teaching Assistant/)
     assert.match(hire['hire:ai'].text, /Kanoon-Mate[^\n]*Stack: Google Gemini API/, 'the AI part of a stack is listed first')
     assert.match(hire['hire:fullstack'].text, /^- TaskNexus/m, "the owner's own order: TaskNexus first")
-    assert.match(hire['hire:fullstack'].text, /Full Stack Development \(INR/)
+    assert.match(hire['hire:fullstack'].text, /Full Stack Development \(Starting at ₹/)
     assert.ok(!/FocusGuard/.test(hire['hire:data'].text), 'computer vision is ML, not data science')
     assert.equal(hire['hire:ai'].title, 'Gaurav as an AI engineer (LLM and RAG applications)')
 })
@@ -925,7 +925,7 @@ test('corpus: overview chunks answer list questions; ranking comes from src/lib/
     assert.match(projects.text, /Case studies, in Gaurav's own ranking \(strongest first\): 1\. Kanoon-Mate/)
     assert.match(projects.text, /Team projects \(\d+\):/)
     assert.ok(chunks.find((c) => c.id === 'overview:journey'))
-    assert.equal(data.caseStudySlugs.length, 6)
+    assert.equal(data.caseStudySlugs.length, 7)
     const q = 'Which projects were team builds?'
     assert.equal(withOverviews(index, rank(index, q), q).top.some((c) => c.id === 'overview:projects'), true)
 })

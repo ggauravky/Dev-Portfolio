@@ -1,29 +1,35 @@
-/*
- * Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
- * Source: https://github.com/ggauravky/Dev-Portfolio
- */
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
 
-.jr-count {
-  font-variant-numeric: tabular-nums;
-  margin-top: var(--space-2);
-  color: rgb(var(--muted));
-  font: 400 13px/1.5 var(--font-mono);
-}
+.jn-controls { display: grid; gap: var(--s-3); margin-top: var(--s-6); }
+.jn-list { list-style: none; }
+.jn-entry { border-bottom: 1px solid var(--line); scroll-margin-top: var(--s-5); }
 
-.jr-entry {
-  position: relative;
-  display: grid;
-  gap: var(--space-1);
-  padding-block: var(--space-3);
-  padding-left: calc(var(--spine-x) + var(--space-3));
-  border-bottom: 1px solid rgb(var(--rule));
-  scroll-margin-top: calc(var(--chrome-h) + var(--space-5));
-}
+.jn-row { position: relative; display: grid; width: 100%; min-height: 72px; grid-template-columns: minmax(0, 1fr); gap: var(--s-1) var(--s-5); align-content: center; align-items: baseline; padding-block: var(--s-4); padding-right: 52px; text-align: left; transition: background-color var(--t-base) var(--ease-ui); }
+.jn-row__title { color: var(--strong); font-size: var(--fs-body); font-weight: 500; line-height: 24px; text-wrap: pretty; transition: color var(--t-fast) var(--ease-ui); }
+.jn-row__date { color: var(--meta); font: 400 var(--fs-meta) / 16px var(--font-mono); }
+.jn-row__note { color: var(--muted); font-size: 14px; line-height: 22px; }
+.jn-row__now { margin-left: var(--s-3); font: 400 var(--fs-fact) / 16px var(--font-mono); }
+.jn-row > svg { position: absolute; top: 20px; right: var(--inset); width: 16px; height: 16px; color: var(--meta); transition: transform var(--t-base) var(--ease-ui); }
+.jn-row[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.jn-row:focus-visible { outline-offset: -2px; }
+
+.jn-details { display: grid; gap: var(--s-5); max-width: var(--measure); padding-block: var(--s-2) var(--s-6); color: var(--muted); }
+.jn-details h4 { margin-bottom: var(--s-1); }
+.jn-facts { display: grid; gap: var(--s-1); font-size: 14px; }
+.jn-facts > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: baseline; }
+.jn-facts dt { color: var(--meta); font: 400 var(--fs-fact) / 22px var(--font-mono); }
+.jn-photos { display: flex; flex-wrap: wrap; gap: var(--s-3); list-style: none; }
+.jn-photos a { display: block; border-radius: var(--r-control); }
+.jn-photos img { display: block; width: 144px; height: 90px; border: 1px solid var(--line); border-radius: var(--r-control); object-fit: cover; }
+.jn-photos__label { display: block; width: 144px; margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 18px; text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
+.jn-photos a:hover .jn-photos__label { color: var(--ink); }
+.jn-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
 
 @media (min-width: 640px) {
-  .jr-entry {
-    grid-template-columns: 160px minmax(0, 1fr);
-    column-gap: var(--space-3);
-    padding-left: 0;
-  }
+  .jn-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .jn-row__note { grid-column: 1 / -1; }
+}
+@media (hover: hover) {
+  .jn-row:hover { background: var(--hover-row); }
+  .jn-row:hover .jn-row__title { color: var(--ink); }
 }

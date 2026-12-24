@@ -24,4 +24,5 @@ export function prefetchChat() {
  * { path, label, kind } of the project, article or service it is about.
  * Without a context the chat takes the page the visitor is on.
  */
+/** @type {(question?: string, options?: { context?: { path: string, label: string, kind: string } | null }) => boolean} */
 export const openChat = (question, { context = null } = {}) => window.dispatchEvent(new CustomEvent(OPEN_CHAT_EVENT, { detail: { question, context } }))

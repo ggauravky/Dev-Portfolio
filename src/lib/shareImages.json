@@ -129,6 +129,11 @@
     "width": 1200,
     "height": 638
   },
+  "/images/projects/portfolio.png": {
+    "url": "/images/projects/portfolio-1200.png",
+    "width": 1200,
+    "height": 750
+  },
   "/images/projects/prod.png": {
     "url": "/images/projects/prod-1200.png",
     "width": 1200,

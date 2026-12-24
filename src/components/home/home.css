@@ -1,0 +1,237 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* Home in the current design (docs/redesign/04). Layout parts: layout.css. */
+
+.hm-section { margin-top: var(--s-6); }
+.hm-rows { list-style: none; }
+.hm-rows > li { border-bottom: 1px solid var(--line); }
+
+/* === HERO === */
+.hm-hero__name { display: flex; align-items: center; gap: 20px; }
+.hm-hero h1 {
+  color: var(--ink);
+  font: 400 var(--fs-title) / var(--lh-title) var(--font-serif);
+  letter-spacing: var(--track-title);
+}
+.hm-avatar { position: relative; flex: none; width: 48px; height: 48px; color: var(--meta); }
+.hm-avatar img { width: 100%; height: 100%; border-radius: 14px; object-fit: cover; }
+.hm-avatar svg { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); overflow: visible; }
+.hm-avatar rect { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 6 4; }
+.hm-hero__lead { max-width: var(--measure); margin-top: var(--s-5); color: var(--strong); font-size: var(--fs-lead); line-height: 1.375; }
+.hm-hero__text { max-width: var(--measure); margin-top: var(--s-3); color: var(--muted); }
+.hm-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  margin-top: 20px;
+  color: var(--muted);
+  font: 400 var(--fs-meta) / 16px var(--font-mono);
+}
+.hm-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s-6); }
+
+/* === ABOUT === */
+.hm-about { display: grid; gap: var(--s-3); padding-top: 20px; color: var(--muted); }
+.hm-about p { max-width: var(--measure); }
+
+/* === SERVICES === the closed row is <summary>; Book sits outside it */
+.hm-service { display: grid; padding-block: 20px; }
+.hm-service summary {
+  display: grid;
+  min-height: 44px;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: var(--s-3);
+  align-content: center;
+  align-items: baseline;
+  list-style: none;
+  cursor: pointer;
+}
+.hm-service summary::-webkit-details-marker { display: none; }
+.hm-service__sign { position: relative; width: 11px; height: 11px; color: var(--meta); transition: color var(--t-fast) var(--ease-ui); }
+.hm-service__sign::before, .hm-service__sign::after { content: ''; position: absolute; top: 5px; left: 0; width: 11px; height: 1px; background: currentColor; }
+.hm-service__sign::after { transform: rotate(90deg); transition: transform 200ms var(--ease-ui); }
+.hm-service [open] .hm-service__sign::after { transform: none; }
+.hm-service h3 { color: var(--strong); font-size: var(--fs-row); font-weight: 500; line-height: var(--lh-body); }
+.hm-service__price { grid-column: 2; color: var(--strong); font: 400 var(--fs-meta) / 20px var(--font-mono); }
+.hm-service__text { display: grid; max-width: var(--measure); grid-column: 2; margin-top: var(--s-1); color: var(--muted); font-size: var(--fs-desc); }
+.hm-service__more { padding: var(--s-4) 0 var(--s-1) 40px; }
+.hm-service dl { display: grid; gap: var(--s-3); font-size: 14px; }
+.hm-service dt { color: var(--meta); font: 400 var(--fs-meta) / 22px var(--font-mono); }
+.hm-service dd { max-width: var(--measure); color: var(--text); }
+.hm-service__links { margin-top: var(--s-4); padding-bottom: 8px; font-size: 14px; }
+.hm-service__links a + .ds-email { margin-left: var(--s-5); }
+.hm-service__links a, .hm-service dd a { position: relative; }
+.hm-service__links a::after, .hm-service dd a::after { content: ''; position: absolute; inset: -13px -8px; }
+.hm-service > .ds-button { margin: var(--s-3) 0 0 40px; justify-self: start; }
+.hm-note { padding-top: var(--s-4); color: var(--meta); font-size: 14px; }
+
+@media (min-width: 640px) {
+  .hm-section { margin-top: var(--s-7); }
+  .hm-avatar { width: 56px; height: 56px; }
+  .hm-service { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-4); }
+  .hm-service summary { grid-template-columns: 28px minmax(0, 1fr) auto; min-height: 30px; }
+  .hm-service__price { grid-column: 3; }
+  .hm-service__text { grid-column: 2 / -1; }
+  .hm-service dl > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--s-3); }
+  .hm-service dt { grid-row: 1 / span 4; }
+  .hm-service dd { grid-column: 2; }
+  .hm-service > .ds-button { margin: 0; align-self: start; }
+}
+
+@media (hover: hover) {
+  .hm-service summary:hover .hm-service__sign { color: var(--ink); }
+  .hm-service summary:hover h3 { color: var(--ink); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-hero__name:hover rect { animation: hm-stitch 600ms var(--ease-ui); }
+  @supports (interpolate-size: allow-keywords) {
+    .hm-service details { interpolate-size: allow-keywords; }
+    .hm-service details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 200ms var(--ease-ui), content-visibility 200ms allow-discrete;
+    }
+    .hm-service details[open]::details-content { block-size: auto; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-service__sign::after { transition: none; }
+}
+@keyframes hm-stitch { to { stroke-dashoffset: -220; } } /* design-allow: the stitch travels once (doc 01) */
+
+/* === JOURNEY, NOTEBOOK === title | date, then who and what */
+.hm-list { padding-top: var(--s-2); list-style: none; }
+.hm-line {
+  display: grid;
+  min-height: 54px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--s-5);
+  align-content: center;
+  align-items: baseline;
+  padding-block: var(--s-2);
+}
+.hm-line__title { color: var(--strong); font-size: var(--fs-body); font-weight: 500; text-wrap: pretty; }
+.hm-line__date { color: var(--meta); font: 400 var(--fs-meta) / 16px var(--font-mono); white-space: nowrap; }
+.hm-line__note { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+.hm-line__title, .hm-line__date { transition: color var(--t-base) var(--ease-ui); }
+.hm-line:focus-visible { outline-offset: -2px; }
+
+/* === SKILLS === group | skills; a skill used in a project links to it */
+.hm-skills { display: grid; gap: 14px; padding-top: 20px; }
+.hm-skills__group { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 0 var(--s-4); }
+.hm-skills__group h3 { color: var(--ink); font: 500 13px / 30px var(--font-text); }
+.hm-skills__group ul { display: flex; flex-wrap: wrap; align-content: start; gap: 6px; list-style: none; }
+.hm-skill { position: relative; }
+/* No project: words only, without the edge that makes the others look pressable. */
+.hm-chip {
+  display: inline-flex;
+  min-height: 30px;
+  gap: 6px;
+  align-items: center;
+  padding-inline: 6px;
+  color: var(--muted);
+  font: 400 var(--fs-meta) / 16px var(--font-mono);
+}
+.hm-chip--link {
+  padding-inline: 9px;
+  border: 1px solid var(--control);
+  border-radius: var(--r-control);
+  background: var(--panel);
+  color: var(--ink);
+  transition: border-color var(--t-fast) var(--ease-ui), background-color var(--t-fast) var(--ease-ui);
+}
+button.hm-chip--link { cursor: pointer; }
+.hm-chip--link[aria-expanded="true"] { border-color: var(--underline); }
+.hm-chip__count { color: var(--muted); font-size: var(--fs-fact); }
+
+/* === SKILL CARD === the padding on the skill's side is the bridge the pointer crosses */
+.hm-skills-section .ds-section-header p { display: block; }
+.hm-skills-section h2 { scroll-margin-top: 28px; }
+.hm-skills-section[data-open] { position: relative; z-index: 5; }
+.hm-card { position: absolute; z-index: 5; top: 100%; left: 0; width: min(344px, calc(100vw - 32px)); padding-top: 8px; }
+.hm-card[data-side="top"] { top: auto; bottom: 100%; padding: 0 0 8px; }
+.hm-card__box {
+  max-height: var(--card-room);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--underline);
+  border-radius: var(--r-card);
+  background: var(--panel);
+  animation: hm-card-in 180ms var(--ease-enter) both;
+}
+@keyframes hm-card-in { from { opacity: 0; transform: translateY(4px); } }
+.hm-card__head { display: flex; justify-content: space-between; gap: var(--s-3); align-items: baseline; padding: 12px 14px; color: var(--muted); font: 400 var(--fs-meta) / 16px var(--font-mono); }
+.hm-card__head strong { color: var(--ink); font: 500 var(--fs-label) / 20px var(--font-text); }
+.hm-skills__group .hm-card ul { display: block; margin: 0; }
+.hm-card__row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); }
+.hm-card__shot { display: grid; width: 96px; height: 60px; place-items: center; color: var(--muted); font: 400 var(--fs-fact) / 14px var(--font-text); overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--hover); }
+.hm-card__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.hm-card__row b, .hm-card__row b + span { display: block; font: 500 var(--fs-label) / 18px var(--font-text); color: var(--ink); }
+.hm-card__row b + span { margin-top: 2px; color: var(--muted); font-weight: 400; font-size: 13px; }
+.hm-card__all { display: flex; min-height: 44px; justify-content: space-between; align-items: center; padding-inline: 14px; border-top: 1px solid var(--line); color: var(--ink); font: 400 var(--fs-meta) / 16px var(--font-mono); }
+.hm-card__all svg { width: 14px; height: 14px; }
+.hm-card a { transition: background-color var(--t-fast) var(--ease-ui); }
+.hm-card a:focus-visible { outline-offset: -2px; }
+
+/* The day under the pointer in the activity graph. */
+.hm-graph__tip {
+  position: absolute;
+  z-index: 2;
+  padding: 6px var(--s-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--panel);
+  color: var(--strong);
+  font: 400 var(--fs-fact) / 16px var(--font-mono);
+  pointer-events: none;
+}
+
+/* === GITHUB ACTIVITY === */
+.hm-activity { padding-top: var(--s-5); }
+.hm-graph { position: relative; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-card); transition: border-color var(--t-base) var(--ease-ui); }
+.hm-graph__scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.hm-graph__scroll::-webkit-scrollbar { display: none; }
+.hm-graph svg { display: block; max-width: none; }
+.hm-graph text { fill: var(--meta); font: 400 12px var(--font-mono); }
+.hm-graph [data-level="0"] { fill: var(--heat-0); background: var(--heat-0); }
+.hm-graph [data-level="1"] { fill: var(--heat-1); background: var(--heat-1); }
+.hm-graph [data-level="2"] { fill: var(--heat-2); background: var(--heat-2); }
+.hm-graph [data-level="3"] { fill: var(--heat-3); background: var(--heat-3); }
+.hm-graph [data-level="4"] { fill: var(--heat-4); background: var(--heat-4); }
+.hm-graph .is-loading { animation: hm-wait 1750ms ease-in-out infinite; }
+.hm-graph__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); color: var(--muted); font: 400 var(--fs-meta) / 16px var(--font-mono); }
+.hm-graph__scale { display: flex; gap: var(--s-1); align-items: center; }
+.hm-graph__scale i { width: 11px; height: 11px; border-radius: 2px; }
+.hm-graph__scale i:first-of-type { margin-left: var(--s-1); }
+.hm-graph__scale i:last-of-type { margin-right: var(--s-1); }
+.hm-graph__tip { transform: translate(-50%, calc(-100% - 6px)); white-space: nowrap; }
+.hm-activity__note { min-height: 24px; margin-top: var(--s-3); color: var(--muted); font-size: 14px; }
+@keyframes hm-wait { 50% { opacity: 0.5; } }
+
+/* === CONTACT === */
+.hm-contact { padding-top: 20px; color: var(--muted); }
+.hm-contact p { max-width: var(--measure); }
+.hm-contact__actions { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); align-items: center; margin-top: var(--s-5); }
+
+@media (hover: hover) {
+  .hm-line:hover .hm-line__title, .hm-line:hover .hm-line__date { color: var(--ink); }
+  button.hm-chip--link:hover { border-color: var(--underline); background: var(--hover); }
+  .hm-card a:hover { background: var(--hover); }
+  .hm-graph:hover { border-color: var(--control); }
+}
+@media (hover: none) {
+}
+@media (max-width: 639px) {
+  .hm-hero__actions { gap: 4px; } /* four links on one line from 360px */
+  .hm-hero__actions .ds-button { padding-inline: 8px; }
+  .hm-line { grid-template-columns: minmax(0, 1fr); padding-block: var(--s-3); }
+  .hm-line__date { order: 1; }
+  .hm-line__note { order: 2; }
+  .hm-skills__group { grid-template-columns: minmax(0, 1fr); }
+  .hm-graph { padding: var(--s-4); }
+  .hm-activity__note { min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-graph .is-loading { animation: none; }
+  .hm-card__box { animation: none; }
+}

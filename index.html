@@ -15,7 +15,8 @@
 
     <!-- Sitemap & LLMs discovery links -->
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-    <link rel="help" type="text/markdown" href="/llms.txt" />
+    <link rel="alternate" type="application/rss+xml" title="Engineering notes by Gaurav Kumar Yadav" href="/rss.xml" />
+    <link rel="describedby" type="text/plain" href="/llms.txt" title="Index of this site for AI tools" />
 
     <meta
       name="google-site-verification"
@@ -23,9 +24,6 @@
     />
 
     <!-- seo-head -->
-    <meta name="geo.region" content="IN-UP" />
-    <meta name="geo.placename" content="Lucknow" />
-    <meta name="geo.position" content="26.8467;80.9462" />
     <meta name="author" content="Gaurav Kumar Yadav" />
     <meta name="copyright" content="Gaurav Kumar Yadav" />
     <!--
@@ -41,14 +39,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="format-detection" content="telephone=no" />
-    <meta name="language" content="English" />
-    <meta name="revisit-after" content="3 days" />
-    <meta name="rating" content="general" />
-    <meta name="distribution" content="global" />
-    <meta name="target" content="all" />
     <meta name="referrer" content="no-referrer-when-downgrade" />
-
-
 
 
     <!-- Favicons: the owner's portrait (scripts/generate-favicons.mjs). Google Search
@@ -62,25 +53,28 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
 
-    <meta name="theme-color" content="#0E0D0B" />
-    <meta name="msapplication-TileColor" content="#0E0D0B" />
+    <meta name="theme-color" content="#0C0C0C" />
+    <meta name="msapplication-TileColor" content="#0C0C0C" />
     <meta name="msapplication-config" content="/browserconfig.xml" />
 
-    <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="dns-prefetch" href="https://dev-portfolio-ojfs.onrender.com" />
 
     <!-- JSON-LD Structured Data - Person + WebSite schema for agents and search engines -->
-    <!-- Home hero shell (P3): the hero is painted from this HTML before the app's JS
+    <!-- Home shell: the top of Home is painted from this HTML before the app's JS
          runs, so mobile FCP/LCP don't wait for the bundles. It shows only on "/";
-         React replaces it on mount. Keep it in sync with src/pages/Home.jsx (hero).
+         React replaces it on mount. scripts/home-shell.js writes it from the real component.
          The same script sets html.intro, so the opening sequence plays on every load (D-146, D-147),
          and html.blog-q on a filtered /blog URL, whose static route shell then hides its
          unfiltered archive (D-182: each built route carries its own shell as plain HTML). -->
-    <script>(function(d,l){d.classList.toggle('route-home',l.pathname==='/');d.classList.toggle('blog-q',/^\/blog\/?$/.test(l.pathname)&&/[?&](category|q)=/.test(l.search));d.classList.add('intro')})(document.documentElement,location)</script>
+    <script>(function(d,l){d.classList.toggle('route-home',l.pathname==='/');d.classList.toggle('blog-q',/^\/blog\/?$/.test(l.pathname)&&/[?&](category|q)=/.test(l.search));d.classList.add('intro');var t;try{t=localStorage.getItem('theme')}catch(e){}var k=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);d.classList.toggle('dark',k);if(!k)d.querySelector('meta[name="theme-color"]').content='#FBFAF9'})(document.documentElement,location)</script>
+    <!-- html.dark: the dark theme. The same rule lives in src/lib/theme.ts. -->
+    <style>body{background-color:#FBFAF9;color:#404040}.dark body{background-color:#0C0C0C;color:#D4D4D4}</style>
     <style>#home-shell{display:none}.route-home #home-shell{display:block;padding-top:var(--chrome-h)}.blog-q #route-shell #archive{display:none}</style>
 
   </head>
-  <body style="background-color: #0E0D0B; color: #9C978C;">
+  <body>
     <!-- Fallback for crawlers/bots that don't execute JavaScript -->
     <noscript>
       <p>
@@ -113,13 +107,14 @@
       <ul>
         <li><a href="https://ggauravky.vercel.app/projects">Projects</a></li>
         <li><a href="https://ggauravky.vercel.app/about">About</a></li>
-        <li><a href="https://ggauravky.vercel.app/skills">Skills</a></li>
+        <li><a href="https://ggauravky.vercel.app/#skills">Skills</a></li>
         <li><a href="https://ggauravky.vercel.app/journey">Journey</a></li>
         <li><a href="https://ggauravky.vercel.app/blog">Engineering Notes</a></li>
-        <li><a href="https://ggauravky.vercel.app/contact">Contact</a></li>
+        <li><a href="mailto:gaurav.ky.work@gmail.com">Email: gaurav.ky.work@gmail.com</a></li>
         <li><a href="https://ggauravky.vercel.app/services">Services</a></li>
         <li><a href="https://github.com/ggauravky">GitHub: github.com/ggauravky</a></li>
         <li><a href="https://www.linkedin.com/in/gauravky/">LinkedIn</a></li>
+        <li><a href="https://x.com/xgauravky">X</a></li>
         <li><a href="https://ggauravky.vercel.app/llms.txt">LLM Knowledge Base</a></li>
         <li><a href="https://ggauravky.vercel.app/openapi.json">API Specification (OpenAPI)</a></li>
       </ul>
@@ -132,7 +127,7 @@
       </ul>
       <p>Please enable JavaScript for the full interactive portfolio experience.</p>
     </noscript>
-    <div id="root"><div id="home-shell"><main class="home"><section class="hh" aria-labelledby="home-title"><div class="hh__wrap"><p class="hh__mast"><span class="hh__mast-place"><span class="hh__mast-lead">Independent portfolio · </span>Lucknow, India<span class="hh__mast-time">&nbsp;</span></span><span class="hh__mast-status"><span class="live-dot hh__dot" aria-hidden="true"></span>Open to internships, roles &amp; freelance work</span></p><div class="hh__grid"><div class="hh__intro"><p class="hh__eyebrow">Software, systems and machine learning</p><h1 id="home-title" class="axis-head hh-title" aria-label="Curiosity, compiled."><span class="axis-head__visual"><span class="axis-line axis-line--one"><span class="axis-word"><span class="axis-ch">C</span><span class="axis-ch">u</span><span class="axis-ch">r</span><span class="axis-ch">i</span><span class="axis-ch">o</span><span class="axis-ch">s</span><span class="axis-ch">i</span><span class="axis-ch">t</span><span class="axis-ch">y</span><span class="axis-ch">,</span></span></span><span class="axis-line axis-line--italic axis-line--two"><span class="axis-word"><span class="axis-ch">c</span><span class="axis-ch">o</span><span class="axis-ch">m</span><span class="axis-ch">p</span><span class="axis-ch">i</span><span class="axis-ch">l</span><span class="axis-ch">e</span><span class="axis-ch">d</span><span class="axis-ch">.</span></span></span></span></h1><span class="pen-note pen-note--loop-up hh-note hh-note--compile" aria-hidden="true"><svg class="pen-stroke" width="76" height="34" viewBox="0 0 76 34" focusable="false" aria-hidden="true"></svg><span class="pen-note__text">from thought to code.</span></span><div class="hh__identity"><p class="hh__label">The person behind the work</p><p class="hh__name-row"><a href="/about" class="hh__name">Gaurav Kumar Yadav</a></p><p class="hh__roles"><a href="#atlas" class="hh-role hh-role--full" data-cat="full">Full-stack developer</a><a href="#atlas" class="hh-role hh-role--ai" data-cat="ai">AI &amp; machine learning</a></p></div><p class="hh__lede">I’m a BCA student in Lucknow. I build <a href="#atlas" class="hh-phrase" data-cat="full">software people can use</a>, learn <a href="#atlas" class="hh-phrase" data-cat="ai">how machines learn</a>, and <a href="#atlas" class="hh-phrase" data-cat="notes">write down what I figure out</a>.</p><div class="hh__actions"><div class="hh__paths"><a class="wi" href="/projects"><span class="wi__label">01 / The work index</span><svg class="wi__sheets" viewBox="0 0 48 56" width="48" height="56" focusable="false" aria-hidden="true"><g class="wi__sheet wi__sheet--back"><rect x="10.5" y="6.5" width="30" height="40" rx="1"></rect></g><g class="wi__sheet wi__sheet--mid"><rect x="8.5" y="9.5" width="30" height="40" rx="1"></rect></g><g class="wi__sheet wi__sheet--front"><path class="wi__page" d="M6.5 12.5h21l7 7v29a1 1 0 0 1-1 1h-27a1 1 0 0 1-1-1v-35a1 1 0 0 1 1-1Z"></path><path class="wi__fold" d="M27.5 12.5v7h7"></path><path class="wi__ink" d="M10.5 26.5h14M10.5 31.5h19M10.5 36.5h11"></path><path class="wi__tab" d="M10.5 18.5h7"></path></g></svg><span class="wi__title">Explore my work</span><span class="wi__meta">26 projects · 6 case studies</span><span class="wi__cell" aria-hidden="true"><svg class="wi__arrow" viewBox="0 0 16 16" width="16" height="16" focusable="false" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"></path></svg><svg class="wi__arrow wi__arrow--next" viewBox="0 0 16 16" width="16" height="16" focusable="false" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"></path></svg></span></a><a class="rs" href="/recruiter"><span class="pen-note rs__note" aria-hidden="true" style="--pen-delay:1020ms"><svg class="pen-stroke rs__curve rs__curve--narrow" viewBox="0 0 40 32" focusable="false" aria-hidden="true"></svg><span class="pen-note__text">short on time?</span><svg class="pen-stroke rs__curve rs__curve--wide" viewBox="0 0 44 36" focusable="false" aria-hidden="true"></svg></span><span class="rs__head"><span class="rs__title">Recruiter view</span><svg class="rs__arrow" viewBox="0 0 16 16" width="16" height="16" focusable="false" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"></path></svg></span></a></div></div></div><!-- atlas-shell --></div></div></section></main></div></div>
+    <div id="root"><div id="home-shell"><main class="home"><!-- home-shell --></main></div></div>
     <script type="module" src="/src/main.jsx"></script>
       <!-- route-shells -->
   </body>

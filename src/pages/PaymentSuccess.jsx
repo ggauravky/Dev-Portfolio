@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
+import { Download } from 'lucide-react'
 import useAuth from '../hooks/useAuth'
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
@@ -8,14 +9,12 @@ import { fetchPaymentReceipt, fetchPaymentTransaction } from '../services/paymen
 import { trackEvent } from '../utils/analytics'
 import { useReloadWhenOnline, useSlow } from '../hooks/useConnection'
 import { isUnanswered } from '../lib/request'
-import PageHead from '../components/page/PageHead'
-import PageSection from '../components/page/PageSection'
-import { Button, TextLink } from '../components/ui'
-// Page-only CSS ships with this chunk, not the global stylesheet (D-128).
-import checkoutCss from '../styles/checkout.css?inline'
-import injectStyle from '../lib/injectStyle'
-
-injectStyle('checkout-css', checkoutCss)
+import BackRow from '../components/layout/BackRow'
+import Page from '../components/layout/Page'
+import ReadingPage from '../components/layout/ReadingPage'
+import Section from '../components/layout/Section'
+import Button from '../components/controls/Button'
+import '../styles/checkout.css'
 
 const SEO = staticSeo('/payment-success')
 
@@ -106,31 +105,33 @@ function PaymentSuccess() {
 
     if (isLoading || isFetching) {
         return (
-            <main className="pg checkout">
-                <div className="pg-head page-wrap page-grid ck-loading">
-                    <p className="page-rail" role="status">{slow ? 'Still loading. The server may be waking up, which can take up to a minute.' : 'Loading payment...'}</p>
-                </div>
-            </main>
+            <Page>
+                <BackRow href="/" label="Home" />
+                <p className="ck-loading ds-inset" role="status">{slow ? 'Still loading. The server may be waking up, which can take up to a minute.' : 'Loading payment...'}</p>
+            </Page>
         )
     }
 
     if (pageError || !transaction) {
         return (
-            <main className="pg checkout">
-                <PageHead head={{ rail: ['Payment'], title: 'Payment details unavailable', lede: pageError || 'This transaction could not be found.' }}>
-                    <div className="pg-actions">
-                        {canRetry ? <Button onClick={retry}>Try again</Button> : null}
-                        <Button variant={canRetry ? 'secondary' : 'primary'} to="/services" arrow>Back to services</Button>
-                    </div>
-                </PageHead>
-            </main>
+            <ReadingPage
+                head={{ rail: ['Payment'], title: 'Payment details unavailable', lede: pageError || 'This transaction could not be found.' }}
+                alert
+                actions={(
+                    <>
+                        {canRetry ? <Button kind="solid" onClick={retry}>Try again</Button> : null}
+                        <Button kind={canRetry ? 'outline' : 'solid'} href="/services">Back to services</Button>
+                    </>
+                )}
+            >
+                {null}
+            </ReadingPage>
         )
     }
 
     const isPaid = transaction.status === 'paid'
     const isFailed = transaction.status === 'failed'
-    const backTo = isSupport ? '/' : '/services'
-    const backLabel = isSupport ? 'Back home' : 'Back to services'
+    const back = isSupport ? { href: '/', label: 'Home' } : { href: '/services', label: 'Services' }
 
     const title = isPaid ? (isSupport ? 'Thanks for the support.' : 'Payment confirmed.') : isFailed ? 'Payment failed.' : 'Payment pending.'
     const lede = isPaid
@@ -157,30 +158,31 @@ function PaymentSuccess() {
     ]
 
     return (
-        <main className="pg checkout">
-            <PageHead head={{ rail: ['Payment', 'Server-verified'], title, lede }}>
-                <div className="pg-actions">
+        <ReadingPage
+            head={{ rail: ['Payment', 'Server-verified'], title, lede }}
+            back={back}
+            actions={(
+                <>
                     {isPaid ? (
-                        <Button onClick={downloadReceipt} disabled={isDownloading} loading={isDownloading}>
+                        <Button kind="solid" icon={Download} onClick={downloadReceipt} loading={isDownloading}>
                             {isDownloading ? 'Preparing...' : 'Download receipt'}
                         </Button>
                     ) : null}
-                    <Button variant="secondary" to="/my-activity?tab=payments">View My Activity</Button>
-                    <TextLink to={backTo} tone="muted">{backLabel}</TextLink>
-                </div>
-            </PageHead>
-
-            <PageSection id="details" index={1} title="Details">
-                <ul className="pg-rows">
+                    <Button href="/my-activity?tab=payments">View My Activity</Button>
+                </>
+            )}
+        >
+            <Section id="details" label="Details">
+                <dl className="rd-rows ds-inset">
                     {rows.map(([label, value]) => (
-                        <li key={label} className="pg-row">
-                            <p className="pg-row__label">{label}</p>
-                            <p className="pg-row__body ck-break">{value}</p>
-                        </li>
+                        <div key={label} className="rd-row">
+                            <dt className="rd-label">{label}</dt>
+                            <dd className="ck-value">{value}</dd>
+                        </div>
                     ))}
-                </ul>
-            </PageSection>
-        </main>
+                </dl>
+            </Section>
+        </ReadingPage>
     )
 }
 

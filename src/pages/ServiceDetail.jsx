@@ -4,36 +4,37 @@
 // consent of the author. See LICENSE for details.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
-// Service page (P5): /frontend-development and friends, and /services/:slug.
+// Service page (P5): /frontend-development and friends. An old /services/:slug
+// address goes to the same page (vercel.json does it with a 308).
 // Header from src/lib/pageHeads.js (painted before JS for the service paths),
 // then Scope as hairline rows, Pricing with the data's FAQ in native
 // <details>, and Book. Booking goes to /booknow, where the backend sets the
 // amount; sign-in is triggered there (D-002).
-// Motion moments: (1) line-masked section headings.
 
 import { useMemo } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import useSEO from '../hooks/useSEO'
 import { NOT_FOUND_SEO, serviceSeo } from '../lib/seo'
-import PageHead from '../components/page/PageHead'
-import PageSection from '../components/page/PageSection'
-import { Button, TextLink } from '../components/ui'
-import { getServiceBySlug } from '../data/servicesData'
+import ReadingPage from '../components/layout/ReadingPage'
+import Section from '../components/layout/Section'
+import Button from '../components/controls/Button'
+import TextLink from '../components/controls/TextLink'
+import EmailAction from '../components/controls/EmailAction'
+import { projectsData } from '../data/projectsData'
+import { PRICE_RULE, getServiceBySlug } from '../data/servicesData'
 import { serviceHead } from '../lib/pageHeads'
-import { displayRanges, formatPriceLabel } from '../lib/format'
-// Page-only CSS ships with this chunk, not the global stylesheet (D-128).
-import servicesCss from './Services.css?inline'
-import injectStyle from '../lib/injectStyle'
-
-injectStyle('services-css', servicesCss)
+import { RANKED_PROJECTS } from '../lib/projects'
+import { serviceProjects } from '../lib/related'
+import { displayRanges } from '../lib/format'
+import './Services.css'
 
 function ScopeRow({ label, items }) {
     if (!items?.length) return null
     return (
-        <li className="pg-row">
-            <h3 className="pg-row__label">{label}</h3>
-            <ul className="sv-scope">
+        <li className="rd-row">
+            <h3 className="rd-label">{label}</h3>
+            <ul className="sv-scope rd-note">
                 {items.map((item) => <li key={item}>{item}</li>)}
             </ul>
         </li>
@@ -53,25 +54,29 @@ function ServiceDetail({ forcedSlug = '' }) {
     const seo = useMemo(() => (service ? serviceSeo(service) : NOT_FOUND_SEO), [service])
     useSEO(seo)
 
-    if (!service) {
-        return <Navigate to="/services" replace />
+    if (!service || !forcedSlug) {
+        return <Navigate to={service?.path || '/services'} replace />
     }
 
+    const example = projectsData.find((project) => project.slug === service.exampleSlug)
+    const more = serviceProjects(service.path, RANKED_PROJECTS, service.exampleSlug)
     const book = `/booknow?service=${service.slug}`
 
     return (
-        <main className="pg service">
-            <PageHead head={serviceHead(service)}>
-                {service.outcomePromise ? <p className="sv-promise">{service.outcomePromise}</p> : null}
-                <div className="pg-actions">
-                    <Button to={book} arrow>Book this service</Button>
-                    <TextLink to="/contact">Ask first</TextLink>
-                    <TextLink to="/services" tone="muted">All services</TextLink>
-                </div>
-            </PageHead>
+        <ReadingPage
+            head={serviceHead(service)}
+            back={{ href: '/services', label: 'Services' }}
+            actions={(
+                <>
+                    <Button href={book} kind="solid">Book this service</Button>
+                    <EmailAction label="Email a question first" subject={`Question about ${service.title}`} />
+                </>
+            )}
+        >
+            {service.outcomePromise ? <p className="sv-promise ds-inset">{service.outcomePromise}</p> : null}
 
-            <PageSection id="scope" index={1} title="Scope">
-                <ul className="pg-rows">
+            <Section id="scope" label="Scope">
+                <ul className="rd-rows ds-inset">
                     <ScopeRow label="For" items={service.whoThisIsFor || service.bestFor} />
                     <ScopeRow label="You get" items={service.exactDeliverables || service.deliverables} />
                     <ScopeRow label="Features" items={service.features} />
@@ -79,37 +84,43 @@ function ServiceDetail({ forcedSlug = '' }) {
                     <ScopeRow label="Results" items={service.expectedResults} />
                     <ScopeRow label="Delivery" items={[displayRanges(service.deliveryWindow || service.timeline), service.supportLevel].filter(Boolean)} />
                 </ul>
-            </PageSection>
+            </Section>
 
-            <PageSection id="pricing" index={2} title="Pricing">
-                <p className="sv-amount">{formatPriceLabel(service.priceLabel)}</p>
-                <p className="pg-intro sv-amount__note">Razorpay checkout. The server sets the price and verifies the payment before the booking is confirmed.</p>
-                {service.pricingFaq?.length ? (
-                    <div className="sv-faq">
-                        {service.pricingFaq.map((item) => (
-                            <details key={item.question} className="sv-faq__item">
-                                <summary className="sv-faq__q">
-                                    <span>{item.question}</span>
-                                    <span className="pg-toggle" aria-hidden="true" />
-                                </summary>
-                                <p className="sv-faq__a">{item.answer}</p>
-                            </details>
-                        ))}
-                    </div>
-                ) : null}
-            </PageSection>
-
-            <PageSection id="book" index={3} title="Book">
-                {service.proofArtifact ? <p className="pg-intro">{service.proofArtifact.summary}</p> : null}
-                <div className="pg-actions">
-                    <Button to={book} arrow>Book this service</Button>
-                    {service.proofArtifact ? (
-                        <TextLink href={service.proofArtifact.url} external>{service.proofArtifact.label}</TextLink>
+            <Section id="pricing" label="Pricing">
+                <div className="ds-inset">
+                    <p className="sv-amount">{service.priceLabel}</p>
+                    <p className="sv-amount__note">{PRICE_RULE} Payment is by Razorpay. The server sets the price and verifies the payment before the booking is confirmed.</p>
+                    {service.pricingFaq?.length ? (
+                        <div className="sv-faq">
+                            {service.pricingFaq.map((item) => (
+                                <details key={item.question}>
+                                    <summary>
+                                        {item.question}
+                                        <span className="sv-faq__sign" aria-hidden="true" />
+                                    </summary>
+                                    <p>{item.answer}</p>
+                                </details>
+                            ))}
+                        </div>
                     ) : null}
-                    <TextLink to="/projects">Projects</TextLink>
                 </div>
-            </PageSection>
-        </main>
+            </Section>
+
+            <Section id="book" label="Book">
+                <div className="ds-inset">
+                    {service.proofArtifact ? <p className="rd-text">{service.proofArtifact.summary}</p> : null}
+                    <div className="rd-actions">
+                        <Button href={book}>Book this service</Button>
+                        {service.proofArtifact ? (
+                            <TextLink href={service.proofArtifact.url} external>{service.proofArtifact.label}</TextLink>
+                        ) : null}
+                        {example ? <TextLink href={`/projects/${example.slug}`}>Example: {example.title}</TextLink> : null}
+                        {more.map((project) => <TextLink key={project.slug} href={`/projects/${project.slug}`}>{project.title}</TextLink>)}
+                        <TextLink href="/projects">All projects</TextLink>
+                    </div>
+                </div>
+            </Section>
+        </ReadingPage>
     )
 }
 

@@ -1,0 +1,124 @@
+/*
+ * Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
+ * Source: https://github.com/ggauravky/Dev-Portfolio
+ */
+
+/* S7 hover preview (Projects, Journey). The outer box is moved by the spring
+   (transform only); the frame fades and settles in. Hairline frame,
+   no shadow. Below the navbar (60). */
+.hover-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hover-preview__frame {
+  position: relative;
+  width: 320px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--control);
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  background: var(--panel);
+  opacity: 0;
+  transform: scale(0.96);
+  transform-origin: left center;
+  transition:
+    opacity var(--t-fast) var(--ease-enter),
+    transform var(--t-base) var(--ease-enter);
+}
+
+.hover-preview[data-visible='true'] .hover-preview__frame {
+  opacity: 1;
+  transform: none;
+}
+
+/* Two stacked slots when crossfading; one otherwise. */
+.hover-preview__slot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.hover-preview__slot[data-active='true'] { opacity: 1; }
+
+.hover-preview[data-crossfade='true'] .hover-preview__slot {
+  transition: opacity var(--t-base) var(--ease-enter);
+}
+
+.hover-preview[data-snap='true'] .hover-preview__frame,
+.hover-preview[data-snap='true'] .hover-preview__slot {
+  transition: none;
+}
+
+.hover-preview__slot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  /* The image settles inside its frame as it arrives (D-148): a slow zoom-out
+     from 1.06, clipped by the frame, never past it. */
+  transform: scale(1.06);
+  transition: transform var(--t-enter) var(--ease-enter);
+}
+.hover-preview[data-visible='true'] .hover-preview__slot[data-active='true'] img { transform: scale(1); }
+.hover-preview[data-snap='true'] .hover-preview__slot img { transform: none; transition: none; }
+
+/* No image: a quiet solid tile with the label (mono, bottom left). */
+.hover-preview__tile {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: flex-end;
+  padding: var(--s-4);
+  background: var(--panel);
+  color: var(--muted);
+  font: 400 13px/1.5 var(--font-mono);
+}
+
+.hover-preview__slot[data-kind='tile'] img { display: none; }
+.hover-preview__slot[data-kind='tile'] .hover-preview__tile { display: flex; }
+
+/* Context line (D-153): the project's name and what it is, under the frame,
+   continuing its hairline. It arrives a beat after the image and with it
+   leaves. Outside the frame, so the page transition morphs only the image. */
+.hover-preview__caption {
+  display: none;
+  gap: 2px;
+  width: 320px;
+  padding: var(--s-2) 12px;
+  border: 1px solid var(--control);
+  border-top: 0;
+  border-radius: 0 0 var(--r-card) var(--r-card);
+  background: var(--panel);
+  opacity: 0;
+  transform: translate3d(0, -4px, 0);
+  transition:
+    opacity var(--t-fast) var(--ease-enter),
+    transform var(--t-base) var(--ease-enter);
+}
+.hover-preview[data-caption='true'] .hover-preview__caption { display: grid; }
+.hover-preview[data-visible='true'] .hover-preview__caption {
+  opacity: 1;
+  transform: none;
+  transition-delay: 60ms;
+}
+.hover-preview[data-snap='true'] .hover-preview__caption { transition: none; }
+.hover-preview__title {
+  overflow: hidden;
+  color: var(--ink);
+  font: 500 14px/1.4 var(--font-sans);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.hover-preview__meta {
+  overflow: hidden;
+  color: var(--muted);
+  font: 400 12px/1.5 var(--font-mono);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

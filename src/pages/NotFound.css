@@ -1,0 +1,15 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* The 404. public/404.html carries the same rules: keep the two in step. */
+
+.nf-thread { display: flex; height: 40px; align-items: flex-start; margin-bottom: var(--s-6); color: var(--strong); }
+.nf-thread span { width: 50%; height: 1px; margin-top: 8px; background: var(--stitch); }
+.nf-thread svg { flex: none; }
+.nf-thread path { fill: none; stroke: currentColor; stroke-dasharray: 6 4; }
+
+.nf-rail { width: fit-content; }
+.nf-path { margin-top: var(--s-5); color: var(--strong); font: 400 14px / 24px var(--font-mono); overflow-wrap: anywhere; }
+.nf-closest { margin-top: var(--s-2); color: var(--muted); }
+
+.nf-links { display: grid; gap: var(--s-6); margin-top: var(--s-7); }
+.nf-links ul { display: flex; flex-wrap: wrap; gap: 28px var(--s-5); list-style: none; }
+.nf-links button { cursor: pointer; }

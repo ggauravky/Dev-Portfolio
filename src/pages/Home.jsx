@@ -4,274 +4,52 @@
 // consent of the author. See LICENSE for details.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
-// Home (P3, direction A - Monograph). Each section is a different "page" of the
-// book: title page, essay, contents, list, notebook, timeline, colophon.
-// Motion moments: the hero's own (HomeHero.jsx, D-179) and the section reveals
-// with line-masked headings below it.
+// Home, in the order of docs/redesign/04-home-sections.md. HomeTop is also the
+// static first paint. The sections below it mount in short steps after it, so no
+// single step holds up the first tap on a phone (D-234).
 
-import { useCallback, useRef } from 'react'
-import { Link } from 'react-router-dom'
-import PropTypes from 'prop-types'
+import { Fragment, startTransition, useEffect, useState } from 'react'
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
-import { getFeaturedBlogs } from '../data/blogsData'
-import { projectsData } from '../data/projectsData'
-import { RANKED_PROJECTS, projectPreview, projectSummary, titleParts } from '../lib/projects'
-import { useFinePointer, useReducedMotion } from '../lib/motion'
-import { shortDateLabel } from '../lib/dates'
-import { journeyData } from '../data/journeyData'
-import { siteStatus, isAvailable } from '../data/siteStatus'
-import { OPEN_TO } from '../data/aboutData'
-import Reveal from '../components/Reveal'
-import LineMask from '../components/LineMask'
-import WorkPeek from '../components/home/WorkPeek'
-import FigmaSelect, { Sel } from '../components/home/FigmaSelect'
-import HomeHero from '../components/home/hero/HomeHero'
+import HomeTop from '../components/home/HomeTop'
+import HomeJourney from '../components/home/HomeJourney'
+import HomeNotebook from '../components/home/HomeNotebook'
+import HomeSkills from '../components/home/HomeSkills'
+import HomeActivity from '../components/home/HomeActivity'
+import HomeContact from '../components/home/HomeContact'
 import GoogleOneTap from '../components/auth/GoogleOneTap'
-import HoverPreview from '../components/ui/HoverPreview'
-import { Button, CopyEmail, LiveDot, RowArrow, TextLink } from '../components/ui'
-import './Home.css'
 
 const SEO = staticSeo('/')
 
-const SELECTED_WORK_LIMIT = 6
-
-// Module-level: the data is static, so compute once.
-// The owner's ranked case studies (src/lib/projects.js, D-049), same as /projects.
-const SELECTED_WORK = RANKED_PROJECTS.slice(0, SELECTED_WORK_LIMIT)
-const NOTEBOOK = getFeaturedBlogs()
-const JOURNEY_BY_DATE = [...journeyData].sort((a, b) => new Date(b.date) - new Date(a.date))
-const LATEST_JOURNEY = JOURNEY_BY_DATE.slice(0, 3)
-
-// The Notebook section is optional, so the sections after it shift up by one.
-const HAS_NOTEBOOK = NOTEBOOK.length > 0
-const JOURNEY_INDEX = HAS_NOTEBOOK ? 5 : 4
-const CONTACT_INDEX = JOURNEY_INDEX + 1
-
-const SKILLS = [
-    { group: 'AI & ML', items: ['Python', 'Machine Learning', 'Data Analysis', 'Pandas', 'NumPy'] },
-    { group: 'Web', items: ['React', 'JavaScript', 'Tailwind CSS', 'Node.js', 'Git'] },
-    { group: 'Languages', items: ['Python', 'JavaScript', 'C', 'SQL'] },
+// Below the first screens, in page order: one group at a time.
+const LOWER = [
+    <Fragment key="path"><HomeJourney /><HomeNotebook /></Fragment>,
+    <HomeSkills key="skills" />,
+    <HomeActivity key="activity" />,
+    <HomeContact key="contact" />,
 ]
 
-function pad(n) {
-    return String(n).padStart(2, '0')
-}
-
-/** Section shell: number + name in the margin rail, line-masked heading. */
-function Section({ id, index, title, children, footer }) {
-    const headingId = `${id}-title`
-    return (
-        <section id={id} className="home-section" aria-labelledby={headingId}>
-            <Reveal className="page-wrap page-grid">
-                <p className="page-rail" aria-hidden="true">{pad(index)}</p>
-                <div className="page-main">
-                    <h2 id={headingId} className="home-h2">
-                        <LineMask text={title} />
-                    </h2>
-                    {children}
-                    {footer ? <div className="home-more">{footer}</div> : null}
-                </div>
-            </Reveal>
-        </section>
-    )
-}
-
-Section.propTypes = {
-    id: PropTypes.string.isRequired,
-    index: PropTypes.number.isRequired,
-    title: PropTypes.string.isRequired,
-    children: PropTypes.node,
-    footer: PropTypes.node,
+function LowerSections() {
+    const [shown, setShown] = useState(0)
+    useEffect(() => {
+        if (shown === LOWER.length) return undefined
+        const timer = setTimeout(() => startTransition(() => setShown(shown + 1)), 0)
+        return () => clearTimeout(timer)
+    }, [shown])
+    return LOWER.slice(0, shown)
 }
 
 function Home() {
-    // Selected work previews (S7, D-153): the screenshot and its context line
-    // follow the pointer on a fine pointer, sit beside a keyboard-focused row,
-    // and become a tap-to-open preview on touch screens (WorkPeek).
-    const finePointer = useFinePointer()
-    const reducedMotion = useReducedMotion()
-    const showPreview = finePointer && !reducedMotion
-    const previewRef = useRef(null)
-    const onWorkEnter = useCallback((event, project) => {
-        if (event.pointerType !== 'mouse') return
-        const content = projectPreview(project)
-        if (content) previewRef.current?.show(content, event.clientX, event.clientY)
-        else previewRef.current?.hide()
-    }, [])
-    const onWorkFocus = useCallback((event, project) => {
-        if (!event.currentTarget.matches(':focus-visible')) return
-        const content = projectPreview(project)
-        const title = event.currentTarget.querySelector('.work-row__title')
-        if (content && title) previewRef.current?.showBeside(content, title)
-        else previewRef.current?.hide()
-    }, [])
-    const hidePreview = useCallback(() => previewRef.current?.hide(), [])
-    const onWorkMove = useCallback((event) => {
-        if (event.pointerType === 'mouse') previewRef.current?.move(event.clientX, event.clientY)
-    }, [])
     useSEO({
         ...SEO,
     })
 
     return (
         <main className="home">
-            {/* Title page: "Curiosity, compiled." + the atlas (D-179) */}
-            <HomeHero />
-
-            {/* Essay */}
-            <Section
-                id="about"
-                index={1}
-                title="About"
-                footer={<TextLink magnetic to="/about">More about me →</TextLink>}
-            >
-                <FigmaSelect>
-                <div className="home-prose">
-                    <p>
-                        I&apos;m a <Sel>BCA student</Sel> at <Sel>BBD University</Sel> (BBDU), Lucknow, working towards <Sel>AI/ML</Sel> and <Sel>web development</Sel> by solving real problems with practical, user-first software.
-                    </p>
-                    <p>
-                        I build beginner <Sel>machine learning</Sel> projects, <Sel>data science</Sel> foundations and production web interfaces with <Sel>React</Sel>, <Sel>Node.js</Sel> and the <Sel>MERN stack</Sel>, with <Sel>Python</Sel> on the ML side.
-                    </p>
-                </div>
-                <dl className="home-facts">
-                    {siteStatus.availability ? (
-                        <>
-                            <dt>Open to</dt>
-                            <dd>
-                                <p className="home-now">
-                                    {isAvailable() ? <LiveDot className="home-now__dot" /> : null}
-                                    <span>{OPEN_TO.join(' · ')}</span>
-                                </p>
-                            </dd>
-                        </>
-                    ) : null}
-                    <dt>Email</dt>
-                    <dd><CopyEmail /></dd>
-                    <dt>Profiles</dt>
-                    <dd className="home-facts__links">
-                        <TextLink href={siteStatus.links.github} external data-sel="">GitHub</TextLink>
-                        <TextLink href={siteStatus.links.leetcode} external data-sel="">LeetCode</TextLink>
-                        <TextLink href={siteStatus.links.linkedin} external data-sel="">LinkedIn</TextLink>
-                    </dd>
-                </dl>
-                </FigmaSelect>
-            </Section>
-
-            {/* Contents */}
-            <Section
-                id="work"
-                index={2}
-                title="Selected work"
-                footer={<TextLink magnetic to="/projects">All {projectsData.length} projects →</TextLink>}
-            >
-                <ol className="work-index" {...(showPreview ? { onPointerMove: onWorkMove, onPointerLeave: hidePreview } : {})}>
-                    {SELECTED_WORK.map((project, i) => (
-                        <li key={project.id}>
-                            <Link
-                                to={`/projects/${project.slug}`}
-                                className="work-row row-live"
-                                data-cursor="View"
-                                {...(showPreview ? {
-                                    onPointerEnter: (event) => onWorkEnter(event, project),
-                                    onFocus: (event) => onWorkFocus(event, project),
-                                    onBlur: hidePreview,
-                                } : {})}
-                            >
-                                <span className="work-row__no" aria-hidden="true">{pad(i + 1)}</span>
-                                <span className="work-row__body">
-                                    <span className="work-row__title row-underline">{titleParts(project.title).map((part, k) => (part.keep ? <span key={k} className="nowrap">{part.text}</span> : part.text))}</span>
-                                    <span className="work-row__desc">{projectSummary(project)}</span>
-                                </span>
-                                <span className="work-row__meta">
-                                    <span>{project.categories.join(' / ')}</span>
-                                    <span>{project.isCollaborative ? 'Team' : 'Solo'}</span>
-                                    <span className="work-row__stack">{project.techStack.slice(0, 3).join(', ')}</span>
-                                </span>
-                                <RowArrow className="work-row__arrow" />
-                            </Link>
-                            {finePointer ? null : <WorkPeek project={project} />}
-                        </li>
-                    ))}
-                </ol>
-            </Section>
-
-            {/* List */}
-            <Section
-                id="skills"
-                index={3}
-                title="Skills"
-                footer={<TextLink magnetic to="/skills">All skills →</TextLink>}
-            >
-                <dl className="skills-list">
-                    {SKILLS.map(({ group, items }) => (
-                        <div key={group} className="skills-list__row">
-                            <dt>{group}</dt>
-                            <dd>{items.join(', ')}</dd>
-                        </div>
-                    ))}
-                </dl>
-            </Section>
-
-            {/* Notebook */}
-            {HAS_NOTEBOOK ? (
-                <Section
-                    id="notebook"
-                    index={4}
-                    title="Notebook"
-                    footer={<TextLink magnetic to="/blog">All engineering notes →</TextLink>}
-                >
-                    <ul className="note-list">
-                        {NOTEBOOK.map((post) => (
-                            <li key={post.id}>
-                                <Link to={`/blog/${post.slug}`} className="note-row row-live" data-cursor="Open">
-                                    <span className="note-row__meta">
-                                        <span>{post.category}</span>
-                                        <span>{post.status === 'preview' ? 'Preview' : post.readTime}</span>
-                                    </span>
-                                    <span className="note-row__title row-underline">{post.title}</span>
-                                    <span className="note-row__excerpt">{post.excerpt}</span>
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </Section>
-            ) : null}
-
-            {/* Timeline */}
-            <Section
-                id="journey"
-                index={JOURNEY_INDEX}
-                title="Journey"
-                footer={<TextLink magnetic to="/journey">Full journey →</TextLink>}
-            >
-                <p className="home-intro">
-                    Internships, workshops, hackathons, community events and certifications, newest first.
-                </p>
-                <ol className="journey-list">
-                    {LATEST_JOURNEY.map((item) => (
-                        <li key={item.id} className="journey-row">
-                            <span className="journey-row__date">{shortDateLabel(item.dateLabel)}</span>
-                            <span className="journey-row__title">{item.title}</span>
-                            <span className="journey-row__org">{item.organization} · {item.category}</span>
-                        </li>
-                    ))}
-                </ol>
-            </Section>
-
-            {/* Contact */}
-            <Section id="contact" index={CONTACT_INDEX} title="Contact">
-                <p className="home-contact__lede">
-                    Based in Lucknow, Uttar Pradesh, India. Internships, freelance projects and collaborations, by email or WhatsApp.
-                </p>
-                <div className="home-contact__actions">
-                    <Button to="/contact" arrow>Get in touch</Button>
-                    <CopyEmail variant="icon" className="home-contact__email" linkClassName="text-link" labelClassName="text-link__label" />
-                </div>
-            </Section>
+            <HomeTop>
+                <LowerSections />
+            </HomeTop>
             <GoogleOneTap />
-            {showPreview ? <HoverPreview ref={previewRef} crossfade /> : null}
         </main>
     )
 }

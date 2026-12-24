@@ -17,7 +17,7 @@
   [![Portfolio](https://img.shields.io/badge/Portfolio-ggauravky.vercel.app-c5f82a?style=flat-square&logo=googlechrome&logoColor=black)](https://ggauravky.vercel.app/)
   [![GitHub](https://img.shields.io/badge/GitHub-@ggauravky-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/ggauravky)
   [![LinkedIn](https://img.shields.io/badge/LinkedIn-Gaurav%20Kumar%20Yadav-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gauravky/)
-  [![Instagram](https://img.shields.io/badge/Instagram-@the__gau__rav-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/the_gau_rav/)
+  [![Instagram](https://img.shields.io/badge/Instagram-@ggauravky-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/ggauravky/)
   [![Email](https://img.shields.io/badge/Email-gaurav.ky.work%40gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:gaurav.ky.work@gmail.com)
 
   <br />
@@ -249,7 +249,7 @@ BCA Student at BBD University (BBDU), Lucknow, Uttar Pradesh, India
 - 🌐 **Website**: [ggauravky.vercel.app](https://ggauravky.vercel.app/)
 - 📧 **Email**: [gaurav.ky.work@gmail.com](mailto:gaurav.ky.work@gmail.com)
 - 💼 **LinkedIn**: [linkedin.com/in/gauravky](https://www.linkedin.com/in/gauravky/)
-- 📷 **Instagram**: [@the_gau_rav](https://www.instagram.com/the_gau_rav/)
+- 📷 **Instagram**: [@ggauravky](https://www.instagram.com/ggauravky/)
 - 📞 **Phone**: +91 8542036499
 
 ---

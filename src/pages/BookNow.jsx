@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
+import { ArrowRight } from 'lucide-react'
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import useAuth from '../hooks/useAuth'
@@ -14,15 +15,12 @@ import {
 } from '../services/payment'
 import { trackEvent } from '../utils/analytics'
 import { CheckoutMessage, CheckoutWait, PENDING_MESSAGE } from '../components/support/CheckoutStatus'
-import PageHead from '../components/page/PageHead'
-import PageSection from '../components/page/PageSection'
-import { Button, Input, Textarea, TextLink } from '../components/ui'
-// Page-only CSS ships with this chunk, not the global stylesheet (D-128).
-import checkoutCss from '../styles/checkout.css?inline'
+import ReadingPage from '../components/layout/ReadingPage'
+import Section from '../components/layout/Section'
+import Button from '../components/controls/Button'
+import { Input, Select, Textarea } from '../components/controls/Field'
+import '../styles/checkout.css'
 import { finishCheckout, openCheckoutOrder } from '../lib/checkoutKey'
-import injectStyle from '../lib/injectStyle'
-
-injectStyle('checkout-css', checkoutCss)
 
 const SEO = staticSeo('/booknow')
 
@@ -186,87 +184,68 @@ function BookNow() {
     else if (!isAuthenticated) checkoutLabel = 'Sign In to Continue'
 
     return (
-        <main className="pg checkout">
-            <PageHead head={HEAD}>
-                <div className="pg-actions">
-                    <TextLink to="/services" tone="muted">Back to services</TextLink>
-                </div>
-            </PageHead>
+        <ReadingPage head={HEAD} back={{ href: '/services', label: 'Services' }}>
+            <Section id="booking" label="Your booking">
+                <div className="ds-inset ck-body">
+                    <div>
+                        <p className="rd-title">{currentService.title}</p>
+                        <p className="ck-summary">{currentService.summary}</p>
+                        <p className="ck-price">{currentService.checkoutLabel}</p>
+                        <p className="rd-label">Final amount is validated by the server</p>
+                    </div>
 
-            <PageSection id="booking" index={1} title="Your booking">
-                <div className="ck-summary">
-                    <p className="ck-summary__title">{currentService.title}</p>
-                    <p className="ck-summary__body">{currentService.summary}</p>
-                    <p className="ck-price">{currentService.checkoutLabel}</p>
-                    <p className="ck-price__note">Final amount is validated by the server</p>
-                </div>
+                    <CheckoutMessage message={paymentMessage} />
 
-                <CheckoutMessage message={paymentMessage} />
-
-                <form onSubmit={handleSubmit} className="ck-form">
-                    <div className="ck-pair">
+                    <form onSubmit={handleSubmit} className="ds-form">
                         <Input label="Name" name="name" value={form.name} onChange={handleChange} minLength={2} maxLength={80} required autoComplete="name" />
-                        <Input label="Account email" value={user?.email || 'Sign in to continue'} readOnly aria-label="Account email" />
-                    </div>
-                    <div className="ck-pair">
+                        <Input label="Account email" value={user?.email || 'Sign in to continue'} readOnly />
                         <Input label="Phone" name="phone" value={form.phone} onChange={handleChange} inputMode="numeric" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" required autoComplete="tel" />
-                        <div className="field field--floated ck-select">
-                            <div className="field__box">
-                                <select id="booking-service" className="field__control" name="serviceSlug" value={form.serviceSlug} onChange={handleChange} required>
-                                    {servicesData.map((service) => <option key={service.slug} value={service.slug}>{service.title} · {service.checkoutLabel}</option>)}
-                                </select>
-                                <label htmlFor="booking-service" className="field__label">Service</label>
-                                <span className="field__line" aria-hidden="true" />
-                                <span className="ck-select__chev" aria-hidden="true" />
-                            </div>
-                        </div>
-                    </div>
-                    <div className="ck-pair">
+                        <Select id="booking-service" label="Service" name="serviceSlug" value={form.serviceSlug} onChange={handleChange} required>
+                            {servicesData.map((service) => <option key={service.slug} value={service.slug}>{service.title} · {service.checkoutLabel}</option>)}
+                        </Select>
                         <Input label="Preferred date" type="date" name="preferredDate" min={minDate} value={form.preferredDate} onChange={handleChange} required />
                         <Input label="Preferred time" type="time" name="preferredTime" value={form.preferredTime} onChange={handleChange} required />
-                    </div>
-                    <Textarea label="Project brief" name="projectBrief" value={form.projectBrief} onChange={handleChange} maxLength={1200} placeholder="Goals, current situation, and what you need help with..." />
-                    <div className="pg-actions">
-                        <Button type="submit" trace disabled={isSubmitting || isLoading} loading={isSubmitting}>
-                            {checkoutLabel}
-                        </Button>
-                    </div>
-                    <CheckoutWait stage={stage} onCancel={() => startRef.current?.abort()} />
-                </form>
-            </PageSection>
+                        <Textarea wide label="Project brief" name="projectBrief" value={form.projectBrief} onChange={handleChange} maxLength={1200} placeholder="Goals, current situation, and what you need help with..." />
+                        <div>
+                            <Button type="submit" kind="solid" icon={ArrowRight} disabled={isLoading} loading={isSubmitting}>
+                                {checkoutLabel}
+                            </Button>
+                        </div>
+                        <CheckoutWait stage={stage} onCancel={() => startRef.current?.abort()} />
+                    </form>
+                </div>
+            </Section>
 
-            <PageSection id="how" index={2} title="How it works">
-                <ol className="pg-rows">
-                    <li className="pg-row">
-                        <p className="pg-row__label">Step 1</p>
-                        <div className="pg-row__body">
-                            <p>Google sign-in</p>
-                            {isAuthenticated
-                                ? <p className="pg-row__meta pg-now"><span className="pg-dot" aria-hidden="true" /> Signed in</p>
-                                : null}
+            <Section id="how" label="How it works">
+                <ol className="rd-rows ds-inset">
+                    <li className="rd-row">
+                        <p className="rd-label">Step 1</p>
+                        <div>
+                            <p className="rd-title">Google sign-in</p>
+                            {isAuthenticated ? <p className="rd-note">Signed in</p> : null}
                         </div>
                     </li>
-                    <li className="pg-row">
-                        <p className="pg-row__label">Step 2</p>
-                        <div className="pg-row__body"><p>Booking brief</p></div>
+                    <li className="rd-row">
+                        <p className="rd-label">Step 2</p>
+                        <p className="rd-title">Booking brief</p>
                     </li>
-                    <li className="pg-row">
-                        <p className="pg-row__label">Step 3</p>
-                        <div className="pg-row__body">
-                            <p>Razorpay</p>
-                            <p className="pg-row__meta">Card, UPI, and bank details stay inside Razorpay Checkout.</p>
+                    <li className="rd-row">
+                        <p className="rd-label">Step 3</p>
+                        <div>
+                            <p className="rd-title">Razorpay</p>
+                            <p className="rd-note">Card, UPI, and bank details stay inside Razorpay Checkout.</p>
                         </div>
                     </li>
-                    <li className="pg-row">
-                        <p className="pg-row__label">Step 4</p>
-                        <div className="pg-row__body">
-                            <p>Confirmation</p>
-                            <p className="pg-row__meta">Payment is verified on the server before booking confirmation. A receipt and booking record are created only after payment is captured.</p>
+                    <li className="rd-row">
+                        <p className="rd-label">Step 4</p>
+                        <div>
+                            <p className="rd-title">Confirmation</p>
+                            <p className="rd-note">Payment is verified on the server before booking confirmation. A receipt and booking record are created only after payment is captured.</p>
                         </div>
                     </li>
                 </ol>
-            </PageSection>
-        </main>
+            </Section>
+        </ReadingPage>
     )
 }
 

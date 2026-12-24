@@ -15,7 +15,6 @@ Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /api/content
-Disallow: /admin
 Disallow: /api/
 
 # AI crawlers, AI search and agentic browsers (explicitly welcome)
@@ -34,7 +33,6 @@ Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /api/content
-Disallow: /admin
 Disallow: /api/
 
 # Sitemap location

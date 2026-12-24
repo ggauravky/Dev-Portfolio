@@ -16,7 +16,7 @@
 //   images/         every image as its own file: SVG diagrams and tables as PNG at
 //                   --scale (default 2), photographs as the original files
 //
-// Block types handled are the ones src/components/blog/StructuredArticleContent.jsx
+// Block types handled are the ones src/components/post/PostBody.tsx
 // renders: paragraph, list, subheading, metric, note, table, image. Any other type
 // stops the export, so new block types are never silently dropped.
 // This file and its helpers live in scripts/ and are never imported by src/.

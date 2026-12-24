@@ -11,8 +11,8 @@ import { CONSOLE_NOTE } from './notes.js'
 
 const MARK = Symbol.for('gky.unlock')
 
-const SERIF = "font-family: Fraunces, Georgia, serif"
-const MONO = "font-family: 'Geist Mono', ui-monospace, monospace"
+const SERIF = "font-family: Newsreader, Georgia, serif"
+const MONO = "font-family: 'JetBrains Mono', ui-monospace, monospace"
 const PAPER = 'color: #EDEAE3'
 const MUTED = 'color: #9C978C'
 const ROSE = 'color: #E3A3AD'

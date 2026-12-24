@@ -1,0 +1,9 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+
+.up-release { margin-top: var(--s-7); padding-top: var(--s-6); border-top: 1px solid var(--line); }
+.up-release header { scroll-margin-top: var(--s-5); }
+.up-release h2 { margin-top: var(--s-3); color: var(--strong); font: 400 1.625rem / 1.25 var(--font-serif); letter-spacing: -0.01em; text-wrap: balance; }
+.up-release .rd-text { padding-top: var(--s-3); }
+.up-release .rd-rows { margin-top: var(--s-3); }
+.up-release .rd-row:last-child { border-bottom: 0; }
+.up-facts { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); color: var(--meta); font: 400 var(--fs-meta) / 16px var(--font-mono); }

@@ -79,12 +79,11 @@ npm run dev
 Free Basic level; no key, and no rewrite in `vercel.json`.
 
 1. Vercel > Settings > Security: Secure Backend Access with OIDC Federation is on (the default). Leave BotID Deep Analysis off.
-2. `SITE_PROXY_SECRET` is set on Vercel **and** Render with the same value. If they differ, Render answers 403 `SITE_ONLY` and nobody can use the contact form.
+2. `SITE_PROXY_SECRET` is set on Vercel **and** Render with the same value. If they differ, Render cannot trust the visitor's address for its rate limits.
 3. Optional first deployment: `BOTID_MODE=report` on Vercel logs verdicts and refuses nobody. Remove it and redeploy to enforce. `off` turns the check off.
-4. After deploying, send one contact message, one chat question and one newsletter sign-up, then look for `"event":"botid"` in the Vercel logs. Only refusals and outages are logged; `unavailable` with an OIDC reason means step 1.
-5. `curl -X POST https://<render-host>/api/contact` must answer 403.
+4. After deploying, send one chat question, then look for `"event":"botid"` in the Vercel logs. Only refusals and outages are logged; `unavailable` with an OIDC reason means step 1.
+5. `curl -X POST https://<render-host>/api/contact` must answer 404 (the form was removed, D-207).
 
-Tabs left open from before the deployment are asked to reload when they send a form.
 
 ### Site assistant (`POST /api/chat`, Vercel function)
 Server-only variables, set in Vercel for Production and Preview. None of them is a `VITE_*` variable.
@@ -96,7 +95,7 @@ Server-only variables, set in Vercel for Production and Preview. None of them is
 | `CHAT_IP_HASH_SALT` | yes | 32+ random bytes (e.g. `openssl rand -hex 32`). It salts the stored IP hash and is the root of the keys for the anonymous visitor cookie and the conversation-owner binding (HKDF, one label per purpose; D-113, D-134). **In production the chat refuses to serve (503) when it is missing or shorter than 16 characters**, rather than fall back to a random per-instance key. Rotating it gives every visitor a new id and makes earlier conversations unreadable to their owners (the stored turns stay for the Admin). |
 | `CHAT_PROVIDER_ORDER` | no | Which free-tier models answer, in order: `groq,gemini` (default), `gemini,groq`, `groq`, `gemini`, or `none` (answers without a model only). Only models in `PROVIDERS` in `lib/chat/config.js` can be named. |
 | `CHAT_MONGODB_URI` | for logging and shared limits | Use a separate Atlas user with `readWrite` on the `portfolio_chat` database only. Atlas Network Access must allow Vercel's dynamic IPs. |
-| `CHAT_ALLOWED_ORIGINS` | no | A comma-separated list of exact origins. It defaults to `https://ggauravky.vercel.app`. |
+| `CHAT_ALLOWED_ORIGINS` | no | A comma-separated list of exact origins. It defaults to `https://ggauravky.vercel.app`. On Vercel the deployment's own preview, branch and production addresses are accepted too (needs "Automatically expose System Environment Variables", on by default); a custom domain that is not the production address goes here. |
 | `CHAT_ENABLED` | no | `0` makes the API reply with a "resting" message (kill switch). |
 
 When a variable is missing, the chat degrades instead of failing:

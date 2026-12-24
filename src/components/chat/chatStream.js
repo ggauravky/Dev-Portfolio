@@ -2,8 +2,9 @@
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
 // Client for POST /api/chat (D-103, D-134). Once a question is admitted, NDJSON lines:
+//   {"t":"status","v":"compare"} (a checked answer is being prepared), then
 //   {"t":"delta","v":"…"} … {"t":"done","sources":[…],"followUps":[…],"quota":{…}}
-// done may also carry citations {n: {title,url}}, unverified (count), cut with
+// done may also carry id (for a vote), entities, cards and actions (D-237), citations {n: {title,url}}, unverified (count), cut with
 // interrupted ("length"|"interrupted"), and clarify {choices}.
 // Refused before any work, a JSON error: 429 RATE_LIMITED (with retryAt and
 // scope) → onLimit, 429 BUSY → onBusy, 503 UNAVAILABLE → an error with retryAt.
@@ -58,7 +59,7 @@ export async function streamChat({ signal, silenceMs = SILENCE_MS, ...options })
     }
 }
 
-async function readStream({ sessionId, question, page, signal, alive, onDelta, onDone, onLimit, onBusy, fetchImpl = protectedFetch }) {
+async function readStream({ sessionId, question, page, signal, alive, onStatus, onDelta, onDone, onLimit, onBusy, fetchImpl = protectedFetch }) {
     const res = await fetchImpl(CHAT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -94,9 +95,14 @@ async function readStream({ sessionId, question, page, signal, alive, onDelta, o
         let event
         try { event = JSON.parse(line) } catch { return }
         if (event.t === 'delta' && typeof event.v === 'string') onDelta?.(event.v)
+        else if (event.t === 'status') onStatus?.(String(event.v || ''))
         else if (event.t === 'done') {
             finished = true
             onDone?.({
+                sid: typeof event.id === 'string' ? event.id : '',
+                entities: event.entities || [],
+                cards: event.cards || [],
+                actions: event.actions || [],
                 sources: event.sources || [],
                 followUps: event.followUps || [],
                 quota: event.quota || null,
@@ -132,23 +138,75 @@ async function readStream({ sessionId, question, page, signal, alive, onDelta, o
     return undefined
 }
 
-/**
- * The visitor's current allowance from the server, without spending any (D-134).
- * Returns the quota object, or null when it can't be read.
- */
-export async function fetchQuota({ sessionId, fetchImpl = fetch, signal } = {}) {
+// Waking the assistant (D-231). A sleeping or restarting server either refuses
+// the connection, answers 502/503/504 without one of our codes, or says nothing.
+export const WAKE_LIMIT_MS = 60 * 1000
+const WAKE_TRY_MS = 20 * 1000
+const WAKE_PAUSE_MS = 2000
+
+const failed = (code) => Object.assign(new Error(code), { code })
+const pause = (ms, signal) => new Promise((resolve) => {
+    const timer = setTimeout(done, ms)
+    function done() { clearTimeout(timer); signal?.removeEventListener('abort', done); resolve() }
+    signal?.addEventListener('abort', done, { once: true })
+})
+
+/** One light request: what is left of the allowance. It asks nothing and spends nothing (D-134). */
+async function knock({ sessionId, fetchImpl, signal, tryMs }) {
+    const controller = new AbortController()
+    const cancel = () => controller.abort()
+    signal?.addEventListener('abort', cancel, { once: true })
+    const timer = setTimeout(cancel, tryMs)
     try {
         const res = await fetchImpl(CHAT_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ sessionId, op: 'status' }),
             credentials: 'same-origin',
-            signal,
+            signal: controller.signal,
         })
-        if (!res.ok) return null
         const body = await readJson(res)
-        return body?.quota || null
+        // Any answer of its own, even a refusal, means it is up; the question will get the same one.
+        const awake = ![502, 503, 504].includes(res.status) || Boolean(body?.error?.code)
+        return { awake, quota: res.ok ? body?.quota || null : null }
     } catch {
-        return null
+        return { awake: false, quota: null }
+    } finally {
+        clearTimeout(timer)
+        signal?.removeEventListener('abort', cancel)
+    }
+}
+
+/**
+ * Resolves with { quota } once the assistant answers. Only this request is
+ * repeated, never a question, so waiting can't ask anything twice. Rejects with
+ * OFFLINE, or ASLEEP after `limitMs`; an abort rejects with an AbortError.
+ */
+export async function wakeAssistant({ sessionId, signal, fetchImpl = fetch, limitMs = WAKE_LIMIT_MS, tryMs = WAKE_TRY_MS, pauseMs = WAKE_PAUSE_MS } = {}) {
+    const until = Date.now() + limitMs
+    for (;;) {
+        if (globalThis.navigator?.onLine === false) throw failed('OFFLINE')
+        const { awake, quota } = await knock({ sessionId, fetchImpl, signal, tryMs: Math.min(tryMs, Math.max(1, until - Date.now())) })
+        if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError')
+        if (awake) return { quota }
+        if (Date.now() + pauseMs >= until) throw failed('ASLEEP')
+        await pause(pauseMs, signal)
+        if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError')
+    }
+}
+
+/** Say whether an answer helped (D-237): 1, -1, or 0 to take it back. True once it is saved. */
+export async function sendVote({ sessionId, turn, vote, fetchImpl = fetch }) {
+    try {
+        const res = await fetchImpl(CHAT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sessionId, op: 'vote', turn, vote }),
+            credentials: 'same-origin',
+            signal: AbortSignal.timeout ? AbortSignal.timeout(10 * 1000) : undefined,
+        })
+        return res.ok && (await readJson(res))?.saved === true
+    } catch {
+        return false
     }
 }

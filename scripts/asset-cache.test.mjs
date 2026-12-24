@@ -26,7 +26,7 @@ test('Vercel keeps immutable caching for existing assets and uses a rewrite for 
     const fallback = config.rewrites.find((rule) => rule.destination === '/api/asset-not-found')
     const source = new RegExp(`^${fallback.source.replace(':file', '')}$`)
     for (const path of ['/assets/chunk-abcdefgh.js', '/assets/style-abcdefgh.css', '/missing.mjs']) assert.match(path, source)
-    for (const path of ['/api/asset-not-found', '/api/missing.js', '/recruiter', '/assets/image.webp']) assert.doesNotMatch(path, source)
+    for (const path of ['/api/asset-not-found', '/api/missing.js', '/about', '/assets/image.webp']) assert.doesNotMatch(path, source)
     assert.equal(config.rewrites.at(-1), fallback)
     const assets = config.headers.find((rule) => rule.source === '/assets/:path*')
     assert.equal(assets.headers.find(({ key }) => key === 'Cache-Control').value, 'public, max-age=31536000, immutable')
