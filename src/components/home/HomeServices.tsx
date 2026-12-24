@@ -7,7 +7,8 @@ import TextLink from '../controls/TextLink'
 import home from 'virtual:home-data'
 import { PRICE_RULE, servicesData } from '../../data/servicesData'
 import EmailAction from '../controls/EmailAction'
-import { displayRanges } from '../../lib/format'
+import { displayRanges, formatAmount } from '../../lib/format'
+import ServicesFold from './ServicesFold'
 
 type Service = (typeof servicesData)[number]
 
@@ -67,19 +68,25 @@ function ServiceRow({ service }: { service: Service }) {
     )
 }
 
+const [first, ...others] = servicesData
+const lowest = formatAmount(Math.min(...servicesData.map((service) => service.amount)))
+/** "Backend Development" → "Backend"; "AI / Data Science Guidance" → "AI / Data Science". */
+const shortName = (service: Service) => service.title.replace(/ (Development|Guidance)$/, '')
+
 export default function HomeServices() {
     return (
-        <section className="hm-section" aria-labelledby="services">
+        <section className="hm-section hm-services" aria-labelledby="services">
             <Reveal>
                 <SectionHeader id="services" label="Services" link={{ label: 'How booking works', href: '/services#booking' }} />
             </Reveal>
             <ul className="hm-rows">
-                {servicesData.map((service, i) => (
-                    <Reveal as="li" key={service.slug} order={i + 1}>
-                        <ServiceRow service={service} />
-                    </Reveal>
-                ))}
+                <Reveal as="li" order={1}><ServiceRow service={first} /></Reveal>
             </ul>
+            <Reveal order={2}>
+                <ServicesFold label={`See all ${servicesData.length} services, from ₹${lowest}`} names={others.map(shortName).join(', ')}>
+                    {others.map((service) => <li key={service.slug}><ServiceRow service={service} /></li>)}
+                </ServicesFold>
+            </Reveal>
             <p className="hm-note ds-inset">{PRICE_RULE} Payment is by Razorpay. You sign in with Google before paying.</p>
         </section>
     )

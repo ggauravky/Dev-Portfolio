@@ -9,13 +9,15 @@
 //
 // Facts come from the repo data. Keep `SAME_AS` in step with the profiles in search.
 
-// No page-data imports here: this module ships in the client's useSEO chunk.
+// No page-data imports here, except the short skills list: this module ships in
+// the client's useSEO chunk.
 // The full route list lives in seoRoutes.js (build only).
 // The universal share image (D-186): one 1200×630 JPEG for every page's
 // og:image and twitter:image, written by scripts/og-image.mjs
 // (`npm run og:render`, checked in the build) as { url, alt, input, bytes }.
 import OG_IMAGE from './ogImage.json' with { type: 'json' }
 import SITE from './site.json' with { type: 'json' }
+import { skillGroups } from '../data/skillsData.js'
 import { isLiveLink } from './linkStatus.js'
 // Stock "coming soon" art standing in for a missing screenshot: shown on the
 // site until the owner supplies a real one, but never offered to search or
@@ -112,7 +114,9 @@ export const PERSON = {
     // The IIT Mandi minor is in progress too (journeyData 'iitmandi-ai-minor-2025'):
     // it becomes hasCredential only once it is awarded.
     address: BBDU.address,
-    knowsAbout: ['Machine Learning', 'Artificial Intelligence', 'Web Development', 'Full Stack Development', 'React', 'Python', 'MERN Stack', 'Data Science'],
+    knowsAbout: ['Machine Learning', 'Artificial Intelligence', 'Web Development', 'Full Stack Development', 'MERN Stack', 'Data Science',
+        // The strongest of each group on Home.
+        ...skillGroups.flatMap(({ skills }) => skills.slice(0, 2))],
     knowsLanguage: 'en',
     sameAs: SAME_AS,
 }

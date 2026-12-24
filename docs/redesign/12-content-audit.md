@@ -75,7 +75,7 @@ The older addresses (`/frontend-development`, `/backend-development`, `/full-sta
 
 ## Home page
 
-Order: hero, about, selected work, **services**, journey, notebook, skills, GitHub activity, contact, footer.
+Order: hero, about, selected work, GitHub activity, **services**, journey, notebook, skills, contact, footer.
 
 ```
 Gaurav  Projects Services Journey Blog About           Find Ctrl K  (theme)  Resume
@@ -191,6 +191,13 @@ Left out: `badge` ("Client Favorite", "High Demand"), because nothing in the pro
 - `Book` goes to `/booknow?service={slug}`, the link used today. `Full details` goes to the service page, and `Ask first` opens an email with the service in its subject.
 - Opening takes 200ms. With reduced motion, or in a browser that cannot animate it, the row opens at once.
 - Targets are at least 44px. The open row's sign changes from plus to minus.
+
+On Home only the first service shows whole; the others are folded (D-247, `ServicesFold.tsx`):
+
+- The second one shows for about 90px, then blurs and fades into the page over a stitched line, with `See all {n} services, from ₹{lowest}` in it and the folded names below. Count, price and names come from `servicesData.js`.
+- The button or the peek opens it; `Show less` after the last service closes it. If that would leave the button above the screen, the section's top comes back below the bar.
+- Everything is in the HTML, and without a script all of it shows. Folded rows are `inert`. It stays open for the visit (`sessionStorage`).
+- The assistant's pill leaves while the button is where the pill stands.
 
 ### States
 

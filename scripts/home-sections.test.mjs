@@ -2,13 +2,14 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import test from 'node:test'
+import { journeyData } from '../src/data/journeyData.js'
 import { projectsData } from '../src/data/projectsData.js'
-import { findSkill, homeSkillGroups, projectsUsing } from '../src/lib/skillUsage.js'
+import { ALSO_IN, findSkill, homeSkillGroups, projectsUsing } from '../src/lib/skillUsage.js'
 import { WEEKS, contributions, dayLabel, heatLevel, heatmap } from '../src/lib/heatmap.js'
 
 test('a skill links only to projects that list it as a tool', () => {
     const groups = homeSkillGroups()
-    assert.equal(groups.length, 5)
+    assert.equal(groups.length, 7)
     for (const { skills } of groups) {
         for (const { name, count } of skills) {
             assert.equal(count, projectsUsing(name).length, name)
@@ -22,7 +23,19 @@ test('a skill links only to projects that list it as a tool', () => {
     assert.equal(projectsUsing('React.js').length, projectsData.filter((p) => p.techStack.includes('React')).length)
     assert.deepEqual(projectsUsing('Postman'), [])
     // Every alias still names a tool some project lists.
-    for (const skill of ['HTML5 & CSS3', 'Express.js', 'REST APIs', 'Authentication', 'SQL', 'Scikit-learn']) assert.ok(projectsUsing(skill).length > 0, skill)
+    for (const skill of ['HTML5 & CSS3', 'Express.js', 'REST APIs', 'JWT & OAuth', 'Socket.io', 'LLM Integration', 'Gemini API', 'Whisper', 'Payment Integration', 'SQL', 'Scikit-learn']) assert.ok(projectsUsing(skill).length > 0, skill)
+})
+
+test('a project linked to a skill by hand exists, and a host is named in its own text', () => {
+    for (const [skill, slugs] of Object.entries(ALSO_IN)) {
+        assert.ok(findSkill(skill), skill)
+        for (const slug of slugs) {
+            const project = projectsData.find((item) => item.slug === slug)
+            assert.ok(project, `${skill}: ${slug}`)
+            if (skill === 'Vercel') assert.match(`${project.demo} ${project.architecture}`, /vercel/i, slug)
+            if (skill === 'Render') assert.match(`${project.demo} ${project.architecture}`, /onrender\.com|Render\b/, slug)
+        }
+    }
 })
 
 test('Home is the only place for skills: /skills redirects for good', () => {
@@ -58,4 +71,22 @@ test('short histories sit at the right edge, and an empty year has no colour', (
 test('labels', () => {
     assert.equal(dayLabel('2026-11-04'), 'Nov 4, 2026')
     assert.deepEqual([1, 0, 1999].map(contributions), ['1 contribution', '0 contributions', '1,999 contributions'])
+})
+
+test('every journey link on Home opens an entry that exists', () => {
+    const read = (file) => readFileSync(new URL(`../src/components/home/${file}`, import.meta.url), 'utf8')
+    const ids = new Set(journeyData.map(({ id }) => id))
+    const role = read('homeData.ts').match(/LATEST_ROLE = '([^']+)'/)?.[1]
+    assert.ok(ids.has(role), `${role} is not in journeyData`)
+    assert.match(read('HomeHero.tsx'), /href=\{journeyHref\(ROLE\.id\)\}/)
+    assert.match(read('HomeJourney.tsx'), /to=\{journeyHref\(entry\.id\)\}/)
+    // The build's own copy of Home, when there is one.
+    const built = new URL('../dist/index.html', import.meta.url)
+    const links = existsSync(built) ? [...readFileSync(built, 'utf8').matchAll(/href="\/journey#([^"]+)"/g)] : []
+    for (const [, id] of links) assert.ok(ids.has(id), id)
+})
+
+test('GitHub activity comes right after Selected work', () => {
+    const top = readFileSync(new URL('../src/components/home/HomeTop.tsx', import.meta.url), 'utf8')
+    assert.match(top, /<HomeAbout \/>\s*<SelectedWork \/>\s*<HomeActivity \/>\s*<HomeServices \/>/)
 })

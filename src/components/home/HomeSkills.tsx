@@ -15,6 +15,10 @@ const loadCard = () => import('./SkillCard')
 const SkillCard = lazy(loadCard)
 const prefetch = () => { void loadCard().catch(() => undefined) }
 
+/** A longer group shows its best few, with the rest one press away. */
+const LONG = 8
+const SHORT = 6
+
 const cardId = (name: string) => `skill-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
 
 /** One card at a time. A mouse opens it by resting, a finger by tapping, the keyboard by focus. */
@@ -77,8 +81,8 @@ function useSkillCard() {
 
 type SkillCardState = ReturnType<typeof useSkillCard>
 
-function Skill({ name, count, card }: { name: string; count: number; card: SkillCardState }) {
-    if (count === 0) return <li className="hm-chip">{name}</li>
+function Skill({ name, count, card, hidden }: { name: string; count: number; card: SkillCardState; hidden: boolean }) {
+    if (count === 0) return <li className="hm-chip" hidden={hidden}>{name}</li>
     const isOpen = card.open === name
 
     // Movement, not entering: cards that open and close under a resting mouse also "enter" and "leave".
@@ -96,13 +100,36 @@ function Skill({ name, count, card }: { name: string; count: number; card: Skill
     }
 
     return (
-        <li className="hm-skill" onPointerMove={onPointerMove} onPointerLeave={onPointerLeave} onBlur={onBlur}>
+        <li className="hm-skill" hidden={hidden} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave} onBlur={onBlur}>
             <button type="button" className="hm-chip hm-chip--link" aria-expanded={isOpen} aria-controls={isOpen ? cardId(name) : undefined} onFocus={onFocus} onClick={onClick}>
                 {name}
                 <span className="hm-chip__count">{count}<span className="sr-only"> {count === 1 ? 'project' : 'projects'}</span></span>
             </button>
             {isOpen ? <Optional><Suspense fallback={null}><SkillCard id={cardId(name)} name={name} count={count} /></Suspense></Optional> : null}
         </li>
+    )
+}
+
+type Group = (typeof GROUPS)[number]
+
+function SkillGroup({ group: { id, title, skills }, card }: { group: Group; card: SkillCardState }) {
+    const [all, setAll] = useState(skills.length <= LONG)
+    const listId = `skills-${id}`
+    return (
+        <div className="hm-skills__group">
+            <h3>{title}</h3>
+            <ul id={listId}>
+                {skills.map((skill, i) => <Skill key={skill.name} {...skill} card={card} hidden={!all && i >= SHORT} />)}
+                {skills.length > LONG ? (
+                    <li>
+                        <button type="button" className="hm-chip hm-skills__more" aria-expanded={all} aria-controls={listId} onClick={() => setAll(!all)}>
+                            {all ? 'Show less' : `Show ${skills.length - SHORT} more`}
+                            <span className="sr-only"> in {title}</span>
+                        </button>
+                    </li>
+                ) : null}
+            </ul>
+        </div>
     )
 }
 
@@ -113,12 +140,7 @@ export default function HomeSkills() {
             <Reveal><SectionHeader id="skills" label="Skills" hint="Number = projects using it" /></Reveal>
             <Reveal className="ds-inset" order={1}>
                 <div className="hm-skills" ref={card.list}>
-                    {GROUPS.map(({ id, title, skills }) => (
-                        <div key={id} className="hm-skills__group">
-                            <h3>{title}</h3>
-                            <ul>{skills.map((skill) => <Skill key={skill.name} {...skill} card={card} />)}</ul>
-                        </div>
-                    ))}
+                    {GROUPS.map((group) => <SkillGroup key={group.id} group={group} card={card} />)}
                 </div>
             </Reveal>
         </section>

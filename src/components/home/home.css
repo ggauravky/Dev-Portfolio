@@ -62,6 +62,41 @@
 .hm-service__links a, .hm-service dd a { position: relative; }
 .hm-service__links a::after, .hm-service dd a::after { content: ''; position: absolute; inset: -13px -8px; }
 .hm-service > .ds-button { margin: var(--s-3) 0 0 40px; justify-self: start; }
+
+/* The other services, folded under a stitched edge (D-247, ServicesFold.tsx). Folded
+   only when there is a script to open them (html.intro). */
+.hm-services { scroll-margin-top: calc(var(--chrome-h) + var(--s-4)); }
+.hm-fold { position: relative; transition: height var(--t-unfold) var(--ease-enter); overflow-anchor: none; }
+.hm-fold li { transition: opacity var(--t-enter) var(--ease-enter), transform var(--t-enter) var(--ease-enter); }
+.hm-fold li:nth-child(2) { transition-delay: calc(var(--stagger) * 1); }
+.hm-fold li:nth-child(3) { transition-delay: calc(var(--stagger) * 2); }
+.hm-fold li:last-child { padding-bottom: var(--s-3); border-bottom: 0; } /* the stitches are its line */
+.intro .hm-fold[data-shut] { height: 108px; transition-duration: calc(var(--t-unfold) * 0.8); cursor: pointer; }
+.intro .hm-fold[data-shut] li:nth-child(n + 2) { opacity: 0; transform: translateY(var(--rise)); transition-delay: 0ms; transition-duration: var(--t-base); }
+/* Cut off only while folded or moving, so focus rings are whole once it is open. */
+.intro .hm-fold[data-shut], .hm-fold[data-moving] { overflow: hidden; overflow: clip; }
+/* A little blur, then the page's own colour, over the peek alone. Solid from the button's top, 22px up. */
+.hm-fold::before, .hm-fold::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; opacity: 0; pointer-events: none; transition: opacity var(--t-base) var(--ease-ui), visibility 0s var(--t-base); visibility: hidden; }
+.hm-fold::before { height: 46px; backdrop-filter: blur(2px); mask-image: linear-gradient(transparent, #000 18px); } /* design-allow: the peek's edge, D-247 */
+.hm-fold::after { height: 50px; background: var(--bg); mask-image: linear-gradient(transparent, #000 28px); } /* design-allow: the peek's edge, D-247 */
+.intro .hm-fold[data-shut]::before, .intro .hm-fold[data-shut]::after { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+/* The edge itself follows the fold, so it travels with it. */
+.hm-edge { position: relative; z-index: 1; display: none; margin-top: -22px; text-align: center; }
+.intro .hm-edge { display: block; }
+.hm-edge::before { content: ''; position: absolute; top: 21px; right: 0; left: 0; height: 1.5px; background: var(--stitch-long); color: var(--thread); }
+.hm-edge button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 var(--fs-label) / 20px var(--font-text);
+  cursor: pointer;
+}
+.hm-edge__names { display: grid; grid-template-rows: minmax(0, 0fr); visibility: hidden; transition: grid-template-rows var(--t-unfold) var(--ease-enter), opacity var(--t-fast) var(--ease-ui), visibility 0s var(--t-fast); opacity: 0; }
+.hm-edge__names p { min-height: 0; color: var(--meta); font-size: 14px; overflow: hidden; }
+.hm-edge[data-shut] .hm-edge__names { grid-template-rows: minmax(0, 1fr); opacity: 1; visibility: visible; transition-delay: 0s; }
 .hm-note { padding-top: var(--s-4); color: var(--meta); font-size: 14px; }
 
 @media (min-width: 640px) {
@@ -133,6 +168,10 @@
 }
 button.hm-chip--link { cursor: pointer; }
 .hm-chip--link[aria-expanded="true"] { border-color: var(--underline); }
+.hm-chip[hidden] { display: none; }
+/* 30px like the chips, with a taller reach for a finger. */
+.hm-skills__more { position: relative; cursor: pointer; text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 4px; }
+.hm-skills__more::after { position: absolute; inset: -7px 0; content: ''; }
 .hm-chip__count { color: var(--muted); font-size: var(--fs-fact); }
 
 /* === SKILL CARD === the padding on the skill's side is the bridge the pointer crosses */
@@ -206,6 +245,7 @@ button.hm-chip--link { cursor: pointer; }
 
 @media (hover: hover) {
   .hm-line:hover .hm-line__title, .hm-line:hover .hm-line__date { color: var(--ink); }
+  .hm-skills__more:hover { color: var(--ink); }
   button.hm-chip--link:hover { border-color: var(--underline); background: var(--hover); }
   .hm-card a:hover { background: var(--hover); }
   .hm-graph:hover { border-color: var(--control); }

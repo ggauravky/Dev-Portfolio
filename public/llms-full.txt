@@ -14,7 +14,7 @@ Generated from the pages at https://ggauravky.vercel.app. The short index is htt
 
 Full-stack developer working with AI and machine learning.
 
-BCA student at BBD University, Lucknow. Most recently a [full-stack intern at Ashoksoft Technologies](https://ggauravky.vercel.app/journey). Open to internships, full-time roles, freelance work and collaborations.
+BCA student at BBD University, Lucknow. Most recently a [full-stack intern at Ashoksoft Technologies](https://ggauravky.vercel.app/journey#ashoksoft-fullstack-intern-2026). Open to internships, full-time roles, freelance work and collaborations.
 
 Lucknow, India
 
@@ -39,6 +39,12 @@ I learn by building. I study the basics, use them in a real project, test it, fi
 - [’25 Real-Time Chat App live chat with presence javascript Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads. React Node.js Socket.IO MongoDB](https://ggauravky.vercel.app/projects/real-time-chat-app)
 - [’26 InstaX social media app typescript High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM, Neon PostgreSQL, Clerk OAuth, and UploadThing edge storage. Features optimistic client updates, drag-and-drop media uploads, and real-time-like notifications. Next.js React TypeScript Tailwind CSS](https://ggauravky.vercel.app/projects/instax)
 
+### GitHub activity
+
+[GitHub](https://github.com/ggauravky)
+
+1,999 contributions in the year to Nov 14, 2026
+
 ### Services
 
 [How booking works](https://ggauravky.vercel.app/services#booking)
@@ -54,6 +60,7 @@ I learn by building. I study the basics, use them in a real project, test it, fi
   [Full details](https://ggauravky.vercel.app/frontend-development)
   [Ask first](mailto:gaurav.ky.work@gmail.com?subject=Question%20about%20Frontend%20Development)
   [Book](https://ggauravky.vercel.app/booknow?service=frontend-development)
+
 - **Backend Development**
   Starting at ₹1,499 Cleaner API contract and predictable request handling. Includes API endpoint implementation for agreed scope, database model and integration setup, baseline logging and error-handling structure.
   - **Delivery**: Core API module delivered in 3–6 days.
@@ -88,15 +95,17 @@ I learn by building. I study the basics, use them in a real project, test it, fi
   [Ask first](mailto:gaurav.ky.work@gmail.com?subject=Question%20about%20AI%20%2F%20Data%20Science%20Guidance)
   [Book](https://ggauravky.vercel.app/booknow?service=ai-data-guidance)
 
+Backend, Full Stack, AI / Data Science
+
 Any extra is agreed with you before work starts. Payment is by Razorpay. You sign in with Google before paying.
 
 ### Journey
 
 [Full journey](https://ggauravky.vercel.app/journey)
 
-- [OSEN Lucknow: Copilot Dev Days Oct 1, 2026 OSEN Lucknow, workshops](https://ggauravky.vercel.app/journey)
-- [HeyGen Community Event - Lucknow Sep 27, 2026 HeyGen Community, community events](https://ggauravky.vercel.app/journey)
-- [Qualcomm AI Hub Developer Meetup - Lucknow Sep 27, 2026 Qualcomm AI Hub, community events](https://ggauravky.vercel.app/journey)
+- [OSEN Lucknow: Copilot Dev Days Oct 1, 2026 OSEN Lucknow, workshops](https://ggauravky.vercel.app/journey#osen-lucknow-copilot-dev-days-2026)
+- [HeyGen Community Event - Lucknow Sep 27, 2026 HeyGen Community, community events](https://ggauravky.vercel.app/journey#heygen-community-event-lucknow-2026)
+- [Qualcomm AI Hub Developer Meetup - Lucknow Sep 27, 2026 Qualcomm AI Hub, community events](https://ggauravky.vercel.app/journey#qualcomm-ai-hub-meetup-lucknow-2026)
 
 ### Notebook
 
@@ -121,12 +130,9 @@ Number = projects using it
 
 #### Backend
 
-#### Databases & tools
+#### Databases
 
-- Git & GitHub
-- VS Code
-- Postman
-- Google Cloud Platform
+#### AI & ML
 
 #### Data science
 
@@ -137,11 +143,12 @@ Number = projects using it
 - Google Colab
 - Kaggle
 
-### GitHub activity
+#### Cloud & DevOps
 
-[GitHub](https://github.com/ggauravky)
-
-1,999 contributions in the year to Nov 14, 2026
+- Git & GitHub
+- Google Cloud Platform
+- Postman
+- VS Code
 
 ### Contact
 

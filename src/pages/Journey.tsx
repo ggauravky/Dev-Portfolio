@@ -11,7 +11,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { FocusEvent, PointerEvent, SyntheticEvent, MutableRefObject } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
@@ -194,8 +194,8 @@ function Entry({ entry, open, atOnce, onToggle, onEnter, onFocus, onLeave }: Ent
     }, [entry.id, onToggle, atOnce])
 
     return (
-        <li id={`journey-${entry.id}`} className="jn-entry">
-            <h3>
+        <li id={entry.id} className="jn-entry">
+            <h3 id={`journey-${entry.id}`}>
                 <button
                     type="button"
                     className="jn-row ds-inset"
@@ -221,13 +221,22 @@ function Entry({ entry, open, atOnce, onToggle, onEnter, onFocus, onLeave }: Ent
     )
 }
 
+/** The entry a link names, if there is one. A malformed address names none. */
+function linkedEntry(hash: string): string | null {
+    const id = hash.slice(1).replace(/^journey-/, '')
+    return ENTRIES.some((entry) => entry.id === id) ? id : null
+}
+
 export default function Journey() {
     useSEO({ ...SEO })
     const [params, setParams] = useSearchParams()
     const navigate = useNavigate()
+    const navType = useNavigationType()
+    const location = useLocation()
+    const linked = linkedEntry(location.hash)
     const asked = params.get('category') ?? 'All'
     const category = FILTERS.some((filter) => filter.id === asked) ? asked : 'All'
-    const [openIds, setOpenIds] = useState<ReadonlySet<string>>(() => new Set())
+    const [openIds, setOpenIds] = useState<ReadonlySet<string>>(() => new Set(linked ? [linked] : []))
     const atOnce = useRef(new Set<string>())
 
     const shown = useMemo(() => (category === 'All' ? ENTRIES : ENTRIES.filter((entry) => entry.category === category)), [category])
@@ -276,27 +285,32 @@ export default function Journey() {
         if (event.pointerType === 'mouse') preview.current?.move(event.clientX, event.clientY)
     }
 
-    // /journey#<id>, or #journey-<id>.
+    // In place before the first paint: this page can load after ScrollManager has started looking.
+    useLayoutEffect(() => {
+        if (linked && navType !== 'POP') document.getElementById(linked)?.scrollIntoView({ behavior: 'instant' })
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
+
+    // /journey#<id>, or #journey-<id>. The scroll itself is ScrollManager's (App.jsx),
+    // so the page moves once.
     useEffect(() => {
-        const openLinked = () => {
-            const { hash, pathname } = window.location
-            const id = decodeURIComponent(hash.slice(1)).replace(/^journey-/, '')
-            if (!ENTRIES.some((entry) => entry.id === id)) return
-            const el = document.getElementById(`journey-${id}`)
-            if (!el) {
-                // Hidden by the category: show everything and keep the link's
-                // hash, so this runs again with the entry on the page.
-                navigate({ pathname, hash }, { replace: true, preventScrollReset: true })
-                return
-            }
-            atOnce.current.add(id)
-            onToggle(id, true)
-            requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }))
+        const { hash, pathname } = location
+        if (!hash) return
+        if (!linked) {
+            // No such entry: a new visit starts at the top, like any other page.
+            if (navType !== 'POP' && !document.getElementById(hash.slice(1))) window.scrollTo({ top: 0, behavior: 'instant' })
+            return
         }
-        openLinked()
-        window.addEventListener('hashchange', openLinked)
-        return () => window.removeEventListener('hashchange', openLinked)
-    }, [navigate, onToggle, category])
+        if (!document.getElementById(linked)) {
+            // Hidden by the category: show everything and keep the link's hash.
+            navigate({ pathname, hash }, { replace: true })
+            return
+        }
+        atOnce.current.add(linked)
+        onToggle(linked, true)
+        // Only on arriving at a link: choosing a category later must not open it again.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [location.key, location.hash])
 
     return (
         <ReadingPage head={HEAD}>

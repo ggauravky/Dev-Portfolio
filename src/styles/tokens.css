@@ -82,6 +82,7 @@
   --t-fast: 150ms;
   --t-base: 300ms;
   --t-enter: 400ms;
+  --t-unfold: 450ms; /* Home's services, opening; closing takes 0.8 of it */
   --t-theme: 900ms;
   --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
@@ -141,7 +142,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --t-fast: 0ms; --t-base: 0ms; --t-enter: 0ms; --t-theme: 0ms; --rise: 0px; --stagger: 0ms; }
+  :root { --t-fast: 0ms; --t-base: 0ms; --t-enter: 0ms; --t-unfold: 0ms; --t-theme: 0ms; --rise: 0px; --stagger: 0ms; }
 }
 
 /* === BASE === */

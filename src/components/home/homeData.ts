@@ -15,6 +15,11 @@ import type { Project } from '../projects/ProjectRow'
 const SELECTED = ['insightaudio', 'rag-ai-teaching-assistant', 'real-time-chat-app', 'instax']
 const LATEST_ROLE = 'ashoksoft-fullstack-intern-2026'
 
+const latestRole = () => {
+    const entry = journeyData.find(({ id }) => id === LATEST_ROLE)
+    return entry ? { id: entry.id, employer: entry.organization } : null
+}
+
 const pickProject = (project: Project): Project => ({
     slug: project.slug,
     title: project.title,
@@ -40,7 +45,7 @@ export function homeData() {
             .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
             .slice(0, 3)
             .map(({ id, title, dateLabel, organization, category }) => ({ id, title, dateLabel, organization, category })),
-        latestEmployer: journeyData.find((entry) => entry.id === LATEST_ROLE)?.organization ?? null,
+        latestRole: latestRole(),
         /** Title of the example project of each service, by project slug. */
         exampleTitles: Object.fromEntries(servicesData.flatMap(({ exampleSlug }) => {
             const project = projects.find(({ slug }) => slug === exampleSlug)

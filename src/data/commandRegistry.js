@@ -7,6 +7,7 @@
 import { projectsData } from './projectsData.js'
 import { getPublicBlogs } from './blogsData.js'
 import { CATEGORIES } from './searchCategories.js'
+import { skillGroups } from './skillsData.js'
 import { siteStatus } from './siteStatus.js'
 
 export { CATEGORIES }
@@ -245,116 +246,6 @@ export const STATIC_COMMANDS = [
 
     // ── SKILLS / TECHNOLOGIES ─────────────────────────────────────────────────
     {
-        id: 'skill-react',
-        title: 'React.js',
-        category: CATEGORIES.SKILLS,
-        desc: 'Frontend UI library - used across all major projects',
-        type: 'internal',
-        url: '/#skills',
-        priority: 78,
-        aliases: ['reactjs', 'react js', 'jsx', 'react dom', 'react framework'],
-        keywords: ['react', 'reactjs', 'react.js', 'frontend', 'ui library', 'jsx', 'hooks', 'spa', 'component', 'web'],
-    },
-    {
-        id: 'skill-nextjs',
-        title: 'Next.js',
-        category: CATEGORIES.SKILLS,
-        desc: 'Full-stack React framework with SSR, SSG & API routes',
-        type: 'internal',
-        url: '/#skills',
-        priority: 77,
-        aliases: ['nextjs', 'next js', 'next framework', 'vercel framework'],
-        keywords: ['next', 'nextjs', 'next.js', 'ssr', 'ssg', 'fullstack', 'vercel', 'app router', 'server components'],
-    },
-    {
-        id: 'skill-nodejs',
-        title: 'Node.js',
-        category: CATEGORIES.SKILLS,
-        desc: 'Server-side JavaScript runtime - REST APIs & backend services',
-        type: 'internal',
-        url: '/#skills',
-        priority: 76,
-        aliases: ['nodejs', 'node js', 'node runtime', 'server js'],
-        keywords: ['node', 'nodejs', 'node.js', 'backend', 'server', 'rest api', 'express', 'javascript backend', 'runtime'],
-    },
-    {
-        id: 'skill-typescript',
-        title: 'TypeScript',
-        category: CATEGORIES.SKILLS,
-        desc: 'Typed superset of JavaScript for safer, scalable code',
-        type: 'internal',
-        url: '/#skills',
-        priority: 75,
-        aliases: ['ts', 'typed js', 'ts lang'],
-        keywords: ['typescript', 'ts', 'typed javascript', 'types', 'type safety', 'static typing', 'tsc'],
-    },
-    {
-        id: 'skill-javascript',
-        title: 'JavaScript',
-        category: CATEGORIES.SKILLS,
-        desc: 'Core web language - ES6+, async, DOM, browser APIs',
-        type: 'internal',
-        url: '/#skills',
-        priority: 75,
-        aliases: ['js', 'es6', 'vanilla js', 'ecmascript'],
-        keywords: ['javascript', 'js', 'es6', 'ecmascript', 'vanilla', 'dom', 'async', 'frontend', 'scripting'],
-    },
-    {
-        id: 'skill-python',
-        title: 'Python',
-        category: CATEGORIES.SKILLS,
-        desc: 'AI/ML scripts, automation, data analysis & backend services',
-        type: 'internal',
-        url: '/#skills',
-        priority: 74,
-        aliases: ['py', 'python3', 'python lang'],
-        keywords: ['python', 'py', 'python3', 'ml', 'ai', 'data science', 'automation', 'scripting', 'django', 'fastapi', 'flask'],
-    },
-    {
-        id: 'skill-mongodb',
-        title: 'MongoDB',
-        category: CATEGORIES.SKILLS,
-        desc: 'NoSQL document database - used in MERN stack projects',
-        type: 'internal',
-        url: '/#skills',
-        priority: 73,
-        aliases: ['mongo', 'nosql', 'mongo db', 'document db'],
-        keywords: ['mongodb', 'mongo', 'nosql', 'database', 'mern', 'document', 'atlas', 'mongoose', 'db'],
-    },
-    {
-        id: 'skill-postgresql',
-        title: 'PostgreSQL',
-        category: CATEGORIES.SKILLS,
-        desc: 'Relational SQL database - production-grade with Prisma ORM',
-        type: 'internal',
-        url: '/#skills',
-        priority: 72,
-        aliases: ['postgres', 'pg', 'psql', 'sql database', 'relational db'],
-        keywords: ['postgresql', 'postgres', 'psql', 'sql', 'relational', 'database', 'prisma', 'rdbms', 'pg', 'db'],
-    },
-    {
-        id: 'skill-prisma',
-        title: 'Prisma ORM',
-        category: CATEGORIES.SKILLS,
-        desc: 'Type-safe ORM for Node.js with PostgreSQL, SQLite & MySQL',
-        type: 'internal',
-        url: '/#skills',
-        priority: 70,
-        aliases: ['prisma orm', 'prisma client', 'orm', 'type-safe db'],
-        keywords: ['prisma', 'orm', 'type-safe', 'schema', 'migrations', 'database client', 'postgresql', 'nodejs'],
-    },
-    {
-        id: 'skill-express',
-        title: 'Express.js',
-        category: CATEGORIES.SKILLS,
-        desc: 'Minimal Node.js web framework for REST APIs & middleware',
-        type: 'internal',
-        url: '/#skills',
-        priority: 71,
-        aliases: ['express', 'expressjs', 'express framework', 'rest framework'],
-        keywords: ['express', 'expressjs', 'express.js', 'nodejs', 'rest api', 'middleware', 'routing', 'backend', 'server'],
-    },
-    {
         id: 'skill-docker',
         title: 'Docker',
         category: CATEGORIES.SKILLS,
@@ -375,28 +266,6 @@ export const STATIC_COMMANDS = [
         priority: 67,
         aliases: ['amazon web services', 'cloud', 'amazon cloud', 'cloud computing'],
         keywords: ['aws', 'amazon', 'cloud', 'ec2', 's3', 'lambda', 'rds', 'cloudfront', 'deployment', 'infrastructure'],
-    },
-    {
-        id: 'skill-tailwind',
-        title: 'Tailwind CSS',
-        category: CATEGORIES.SKILLS,
-        desc: 'Utility-first CSS framework - used across all UI projects',
-        type: 'internal',
-        url: '/#skills',
-        priority: 69,
-        aliases: ['tailwindcss', 'tailwind', 'utility css', 'atomic css'],
-        keywords: ['tailwind', 'tailwindcss', 'css', 'utility', 'styling', 'frontend', 'design', 'classes'],
-    },
-    {
-        id: 'skill-git',
-        title: 'Git & GitHub',
-        category: CATEGORIES.SKILLS,
-        desc: 'Version control, branching strategies & open-source collaboration',
-        type: 'internal',
-        url: '/#skills',
-        priority: 66,
-        aliases: ['version control', 'source control', 'vcs', 'github'],
-        keywords: ['git', 'github', 'version control', 'vcs', 'branching', 'commits', 'open source', 'pull request', 'collaboration'],
     },
 
     // ── SOCIAL PROFILES & EXTERNAL ────────────────────────────────────────────
@@ -581,6 +450,45 @@ export const STATIC_COMMANDS = [
 
 // ─── DYNAMIC GENERATORS ───────────────────────────────────────────────────────
 
+// Other words people type for a skill. The skills themselves come from skillsData.js.
+const SKILL_WORDS = {
+    'React.js': ['reactjs', 'react js', 'jsx', 'react dom', 'react framework', 'react', 'react.js', 'frontend', 'ui library', 'hooks', 'spa', 'component', 'web'],
+    'Next.js': ['nextjs', 'next js', 'next framework', 'vercel framework', 'next', 'next.js', 'ssr', 'ssg', 'fullstack', 'vercel', 'app router', 'server components'],
+    'Node.js': ['nodejs', 'node js', 'node runtime', 'server js', 'node', 'node.js', 'backend', 'server', 'rest api', 'express', 'javascript backend', 'runtime'],
+    'TypeScript': ['ts', 'typed js', 'ts lang', 'typescript', 'typed javascript', 'types', 'type safety', 'static typing', 'tsc'],
+    'JavaScript': ['js', 'es6', 'vanilla js', 'ecmascript', 'javascript', 'vanilla', 'dom', 'async', 'frontend', 'scripting'],
+    'Python': ['py', 'python3', 'python lang', 'python', 'ml', 'ai', 'data science', 'automation', 'scripting', 'django', 'fastapi', 'flask'],
+    'MongoDB': ['mongo', 'nosql', 'mongo db', 'document db', 'mongodb atlas', 'mongodb', 'database', 'mern', 'document', 'atlas', 'mongoose', 'db'],
+    'PostgreSQL': ['postgres', 'pg', 'psql', 'sql database', 'relational db', 'neon', 'postgresql', 'sql', 'relational', 'database', 'prisma', 'rdbms', 'db'],
+    'Prisma': ['prisma orm', 'prisma client', 'orm', 'type-safe db', 'prisma', 'type-safe', 'schema', 'migrations', 'database client', 'postgresql', 'nodejs'],
+    'Express.js': ['express', 'expressjs', 'express framework', 'rest framework', 'express.js', 'nodejs', 'rest api', 'middleware', 'routing', 'backend', 'server'],
+    'Tailwind CSS': ['tailwindcss', 'tailwind', 'utility css', 'atomic css', 'css', 'utility', 'styling', 'frontend', 'design', 'classes'],
+    'Git & GitHub': ['version control', 'source control', 'vcs', 'github', 'git', 'branching', 'commits', 'open source', 'pull request', 'collaboration'],
+    'JWT & OAuth': ['jwt', 'oauth', 'authentication', 'auth', 'sign in'],
+    'Socket.io': ['socketio', 'websocket', 'websockets', 'realtime'],
+    'LLM Integration': ['llm', 'large language model', 'openai', 'groq'],
+    'Gemini API': ['gemini', 'google gemini'],
+    'Vector Embeddings': ['embeddings', 'vector search', 'chromadb'],
+    'RAG': ['retrieval augmented generation'],
+    'Payment Integration': ['payments', 'razorpay'],
+    'CI/CD': ['cicd', 'github actions', 'continuous integration'],
+    'Google Cloud Platform': ['gcp', 'google cloud'],
+    'Framer Motion': ['framer'],
+}
+
+/** Every skill on Home, so search always lists the same ones. */
+export const getSkillCommands = () => skillGroups.flatMap((group) => group.skills.map((name, i) => ({
+    id: `skill-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    title: name,
+    category: CATEGORIES.SKILLS,
+    desc: group.title,
+    type: 'internal',
+    url: '/#skills',
+    priority: 76 - i,
+    aliases: SKILL_WORDS[name] ?? [],
+    keywords: [name.toLowerCase(), group.title.toLowerCase()],
+})))
+
 /** Generate command items for every project in projectsData */
 export const getProjectCommands = () => {
     return projectsData.map((project) => {
@@ -638,6 +546,7 @@ export const getBlogCommands = () => {
 export const getAllCommands = () => {
     return [
         ...STATIC_COMMANDS,
+        ...getSkillCommands(),
         ...getProjectCommands(),
         ...getBlogCommands(),
     ]

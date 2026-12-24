@@ -82,13 +82,13 @@ const readPositions = () => {
 /**
  * Goes straight to a hash target on arriving at a page, and stays on it while
  * the parts above it are still taking their final height (fonts, lazy parts).
- * Any input from the visitor, or 2 s, ends it.
+ * Any input from the visitor, or 2 s, ends it and calls `onEnd`.
  */
 const INPUTS = ['wheel', 'touchstart', 'pointerdown', 'keydown']
-function holdInPlace(target) {
+function holdInPlace(target, onEnd) {
     const go = () => target.scrollIntoView({ behavior: 'instant' })
     go()
-    if (!('ResizeObserver' in window)) return () => {}
+    if (!('ResizeObserver' in window)) { onEnd(); return () => {} }
     const observer = new ResizeObserver(go)
     observer.observe(document.body)
     // The rise of a section ends without changing any height.
@@ -96,6 +96,7 @@ function holdInPlace(target) {
     const stop = () => {
         clearTimeout(timer)
         observer.disconnect()
+        onEnd()
         again.forEach(clearTimeout)
         INPUTS.forEach((type) => window.removeEventListener(type, stop))
     }
@@ -186,21 +187,27 @@ function ScrollManager() {
             let tries = 0
             let timer = 0
             let unpin = () => {}
+            // The browser would otherwise follow the footer as the page fills in above
+            // it, and show the bottom for a frame before the target.
+            const root = document.documentElement
+            const anchorAgain = () => { root.style.overflowAnchor = '' }
+            if (arriving) root.style.overflowAnchor = 'none'
             const find = () => {
                 const target = document.getElementById(id)
                 if (!target) {
                     if (tries++ < 60) timer = setTimeout(find, 50)
+                    else anchorAgain()
                     return
                 }
                 if (arriving) {
                     revealInstantFor(1200)
-                    unpin = holdInPlace(target)
+                    unpin = holdInPlace(target, anchorAgain)
                     return
                 }
                 target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
             }
             timer = setTimeout(find, 0)
-            return () => { clearTimeout(timer); unpin() }
+            return () => { clearTimeout(timer); unpin(); anchorAgain() }
         }
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
         return undefined

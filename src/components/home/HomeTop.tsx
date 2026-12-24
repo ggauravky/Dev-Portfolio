@@ -3,6 +3,7 @@ import HomeHero from './HomeHero'
 import HomeAbout from './HomeAbout'
 import type { ReactNode } from 'react'
 import SelectedWork from './SelectedWork'
+import HomeActivity from './HomeActivity'
 import HomeServices from './HomeServices'
 import '../layout/layout.css'
 import './home.css'
@@ -18,6 +19,7 @@ export default function HomeTop({ children }: { children?: ReactNode }) {
             <HomeHero />
             <HomeAbout />
             <SelectedWork />
+            <HomeActivity />
             <HomeServices />
             {children}
         </div>

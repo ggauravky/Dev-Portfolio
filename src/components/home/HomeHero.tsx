@@ -3,11 +3,12 @@ import Button from '../controls/Button'
 import EmailAction from '../controls/EmailAction'
 import TextLink from '../controls/TextLink'
 import { OPEN_TO } from '../../data/aboutData'
+import { journeyHref } from '../../lib/journeyLink'
 import home from 'virtual:home-data'
 import { isAvailable, siteStatus } from '../../data/siteStatus'
 
 // The latest internship. The sentence goes away if the entry does.
-const EMPLOYER = home.latestEmployer
+const ROLE = home.latestRole
 
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
 const openTo = OPEN_TO.map(lower)
@@ -29,7 +30,7 @@ export default function HomeHero() {
             <p className="hm-hero__lead">Full-stack developer working with AI and machine learning.</p>
             <p className="hm-hero__text">
                 BCA student at BBD University, Lucknow.
-                {EMPLOYER ? <> Most recently a <TextLink href="/journey">full-stack intern at {EMPLOYER}</TextLink>.</> : null}
+                {ROLE ? <> Most recently a <TextLink href={journeyHref(ROLE.id)}>full-stack intern at {ROLE.employer}</TextLink>.</> : null}
                 {isAvailable() ? ` Open to ${OPEN_TO_TEXT}.` : null}
             </p>
             <div className="hm-hero__meta">

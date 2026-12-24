@@ -15,7 +15,6 @@ import HomeTop from '../components/home/HomeTop'
 import HomeJourney from '../components/home/HomeJourney'
 import HomeNotebook from '../components/home/HomeNotebook'
 import HomeSkills from '../components/home/HomeSkills'
-import HomeActivity from '../components/home/HomeActivity'
 import HomeContact from '../components/home/HomeContact'
 import GoogleOneTap from '../components/auth/GoogleOneTap'
 
@@ -25,7 +24,6 @@ const SEO = staticSeo('/')
 const LOWER = [
     <Fragment key="path"><HomeJourney /><HomeNotebook /></Fragment>,
     <HomeSkills key="skills" />,
-    <HomeActivity key="activity" />,
     <HomeContact key="contact" />,
 ]
 

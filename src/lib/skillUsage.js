@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
-// Which projects use a skill. Read from each project's own tool list, never typed by hand.
+// Which projects use a skill. Read from each project's own tool list; only what a
+// tool list cannot say is in ALSO_IN.
 import { RANKED_PROJECTS } from './projects.js'
 import { skillGroups } from '../data/skillsData.js'
 
@@ -9,15 +10,34 @@ const TOOL_NAMES = {
     'HTML5 & CSS3': ['HTML5', 'CSS3'],
     'Express.js': ['Express', 'Express.js'],
     'REST APIs': ['REST API'],
-    Authentication: ['JWT', 'Clerk', 'Google OAuth 2.0'],
+    'JWT & OAuth': ['JWT', 'Clerk'],
+    'Socket.io': ['Socket.IO', 'Socket.io'],
+    'LLM Integration': ['Google Gemini API', 'Google Gemini', 'Groq', 'Ollama', 'LangChain'],
+    'Gemini API': ['Google Gemini API', 'Google Gemini'],
+    Whisper: ['OpenAI Whisper'],
+    'Payment Integration': ['Razorpay'],
     SQL: ['MySQL', 'PostgreSQL', 'SQLite'],
     'Scikit-learn': ['Scikit-Learn'],
+}
+
+// Methods and hosts are not in the tool lists. Each is proven by the project's
+// architecture text, its live address or, for this site, its own code.
+const RETRIEVAL = ['insightaudio', 'rag-ai-teaching-assistant', 'dev-portfolio']
+export const ALSO_IN = {
+    RAG: RETRIEVAL,
+    'Vector Embeddings': RETRIEVAL,
+    'Prompt Engineering': RETRIEVAL,
+    'JWT & OAuth': ['dev-portfolio'],
+    'CI/CD': ['dev-portfolio'],
+    Vercel: ['notes-app', 'truecert', 'buildmyteam', 'instax', 'kanoon-mate'],
+    Render: ['real-time-chat-app', 'mern-product-store', 'notes-app', 'buildmyteam', 'truecert', 'mern-linkedin-clone', 'spotify-clone'],
 }
 
 /** The projects that use a skill, best first (the order of /projects). */
 export function projectsUsing(skill) {
     const names = TOOL_NAMES[skill] || [skill]
-    return RANKED_PROJECTS.filter((project) => project.techStack.some((tool) => names.includes(tool)))
+    const also = ALSO_IN[skill] || []
+    return RANKED_PROJECTS.filter((project) => also.includes(project.slug) || project.techStack.some((tool) => names.includes(tool)))
 }
 
 const ALL_SKILLS = skillGroups.flatMap(({ skills }) => skills)

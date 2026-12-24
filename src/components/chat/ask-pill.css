@@ -12,7 +12,8 @@
 /* In the footer: a round button at the right end of the last row. */
 .ask-pill[data-small] { right: 16px; width: var(--ask-h); }
 @keyframes ask-pill-in { from { opacity: 0; transform: translateY(var(--rise)); } }
-.ask-pill[data-aside]:not(:focus-within) {
+/* On Home it also leaves while the services' button is where it stands (ServicesFold.tsx). */
+.ask-pill[data-aside]:not(:focus-within), html.pill-away .ask-pill:not([data-small], :focus-within) {
   visibility: hidden;
   translate: 0 calc(100% + 24px + env(safe-area-inset-bottom, 0px));
   transition: translate var(--t-base) var(--ease-enter), visibility 0s var(--t-base);
@@ -59,6 +60,6 @@ html.menu-open .ask-pill { visibility: hidden; opacity: 0; transition: opacity 2
 }
 @media (prefers-reduced-motion: reduce) {
   .ask-pill { animation: none; }
-  .ask-pill, .ask-pill[data-aside], .ask-pill button, .ask-pill span { transition: none; }
+  .ask-pill, .ask-pill[data-aside], html.pill-away .ask-pill:not([data-small], :focus-within), .ask-pill button, .ask-pill span { transition: none; }
 }
 @media print { .ask-pill { display: none; } }

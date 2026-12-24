@@ -19,7 +19,6 @@ import ServiceDetail from './pages/ServiceDetail'
 import Services from './pages/Services'
 import Terms from './pages/Terms'
 import Updates from './pages/Updates'
-import HomeActivity from './components/home/HomeActivity'
 import HomeContact from './components/home/HomeContact'
 import HomeJourney from './components/home/HomeJourney'
 import HomeNotebook from './components/home/HomeNotebook'
@@ -62,7 +61,7 @@ export const renderPages = (): Record<string, string> => Object.fromEntries(PATH
 
 const renderHome = () => renderToStaticMarkup(
     <StaticRouter location="/">
-        <HomeTop><HomeJourney /><HomeNotebook /><HomeSkills /><HomeActivity /><HomeContact /></HomeTop>
+        <HomeTop><HomeJourney /><HomeNotebook /><HomeSkills /><HomeContact /></HomeTop>
     </StaticRouter>,
 )
 

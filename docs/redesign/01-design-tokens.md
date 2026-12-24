@@ -89,7 +89,7 @@ Same values as Part A. Colour appears only as data: each project has one accent,
 
 - `--accent` is neutral by default. A project row or page sets `--accent-base`, and `--accent` follows it.
 - Use it for the metric line, hovered row index, dash bullets, step numbers and diagrams.
-- The navbar, search, buttons, focus ring and posts stay neutral. **One exception (D-246):** the navigation's thread and knots are rose, `--thread` (`#D6455D` / `#F0647A`), with `--thread-text` (`#B5314A` / `#F0647A`) for words. Use it for nothing else. The cloth is `--cloth` (`#F2F0ED` / `#121212`), its quiet stitches `--seam`.
+- The navbar, search, buttons, focus ring and posts stay neutral. **One exception (D-246):** the navigation's thread and knots are rose, `--thread` (`#D6455D` / `#F0647A`), with `--thread-text` (`#B5314A` / `#F0647A`) for words. Use it for nothing else but the stitched edge of Home's folded services (D-247). The cloth is `--cloth` (`#F2F0ED` / `#121212`), its quiet stitches `--seam`.
 - The ten accents are listed in Part A. Doc 11 assigns the home page ones.
 
 **Adjusted greys (settled 23 December 2026).** Three of the reference's greys fail AA (4.5:1) for small text, so these are slightly stronger. They pass on the page, on dialogs and on hovered rows.

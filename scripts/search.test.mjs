@@ -15,6 +15,7 @@ await build({
         contents: `
             export * from './src/lib/searchMatch'
             export { CATEGORIES, getAllCommands } from './src/data/commandRegistry'
+            export { skillGroups } from './src/data/skillsData'
             export { journeyData } from './src/data/journeyData'
             export { projectsData } from './src/data/projectsData'
             export { servicesData } from './src/data/servicesData'
@@ -26,7 +27,7 @@ await build({
     define: { 'import.meta.env': '{}' },
 })
 const {
-    CATEGORIES, getAllCommands, getPublicBlogs, groupEntries, journeyData, matchedPart, oneTypo, projectsData, searchEntries, servicesData,
+    CATEGORIES, getAllCommands, getPublicBlogs, groupEntries, journeyData, matchedPart, oneTypo, projectsData, searchEntries, servicesData, skillGroups,
 } = await import(pathToFileURL(outfile).href)
 
 const all = getAllCommands()
@@ -47,6 +48,11 @@ test('every entry is unique, in a known group and goes somewhere', () => {
         } else if (entry.url.startsWith('/journey#')) assert.ok(journeyData.some((item) => `/journey#${item.id}` === entry.url), entry.url)
         else if (!/^\/(projects|blog)\/./.test(entry.url)) assert.ok(app.includes(`path="${entry.url.replace(/#.*/, '')}"`), entry.url)
     }
+})
+
+test('search lists every skill on Home, plus Docker and AWS (kept by the owner)', () => {
+    const listed = all.filter((entry) => entry.category === CATEGORIES.SKILLS).map((entry) => entry.title)
+    assert.deepEqual(listed.sort(), [...skillGroups.flatMap(({ skills }) => skills), 'Docker', 'AWS'].sort())
 })
 
 test('all projects, services and public articles can be found', () => {

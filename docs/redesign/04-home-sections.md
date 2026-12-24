@@ -1,6 +1,6 @@
 # 04 - Home sections
 
-My order: hero, about, selected work, **services**, journey, notebook, skills, GitHub activity, contact, footer. The wireframe and the reasons are in `12-content-audit.md`. "REF" blocks below are measurements to borrow, not content to copy.
+My order: hero, about, selected work, GitHub activity, **services**, journey, notebook, skills, contact, footer. The wireframe and the reasons are in `12-content-audit.md`. "REF" blocks below are measurements to borrow, not content to copy.
 
 ## Shared section header
 
@@ -77,7 +77,7 @@ REF shows 4 rows out of 10.
 
 ## 4. Services
 
-Specified in `12-content-audit.md`: rows, data fields, behaviour and states. The link in the header goes to `/services#booking`.
+Specified in `12-content-audit.md`: rows, data fields, behaviour and states, with all but the first service folded (D-247). The link in the header goes to `/services#booking`.
 
 ## 5. Journey
 
@@ -119,7 +119,7 @@ MINE: show 3, all three are published. Use `getPublishedBlogs()`, not the raw ar
 - The chip's accessible name already includes the project list.
 - On touch, tapping follows the link. The tooltip does not appear first.
 
-MINE: groups and names from `skillsData.js`; all 5 groups, only on Home (`/skills` redirects to `/#skills`, D-227). No sentences or legend: the section fits one screen (D-228). Chips are 30px, mono 12px, 6px gap. Each skill shows its project count and opens a preview card (`SkillCard.tsx`). Build the usage list from `projectsData.js`. On touch, show the project count in the chip (`React 14`), since there is no hover. Tooltip at 200ms.
+MINE: groups and names from `skillsData.js`; all 7 groups (a group over 8 shows 6, then "Show more", D-249), only on Home (`/skills` redirects to `/#skills`, D-227). No sentences or legend: the section fits one screen (D-228). Chips are 30px, mono 12px, 6px gap. Each skill shows its project count and opens a preview card (`SkillCard.tsx`). Build the usage list from `projectsData.js`. On touch, show the project count in the chip (`React 14`), since there is no hover. Tooltip at 200ms.
 
 ## 8. GitHub activity (REF: activity)
 
