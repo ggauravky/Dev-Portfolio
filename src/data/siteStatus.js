@@ -26,7 +26,7 @@ export const siteStatus = {
     resumeUrl: '/resume.pdf',
     links: {
         github: 'https://github.com/ggauravky',
-        linkedin: 'https://linkedin.com/in/gauravky',
+        linkedin: 'https://www.linkedin.com/in/gauravky/',
         x: 'https://x.com/xgauravky',
         leetcode: 'https://leetcode.com/u/gauravky/',
         // From the owner's knowledge base (lib/chat/knowledge-base.json).

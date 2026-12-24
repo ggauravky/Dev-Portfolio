@@ -5,8 +5,10 @@
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
 // Home, in the order of docs/redesign/04-home-sections.md. HomeTop is also the
-// static first paint; the sections below it need JavaScript only to appear.
+// static first paint. The sections below it mount in short steps after it, so no
+// single step holds up the first tap on a phone (D-234).
 
+import { Fragment, startTransition, useEffect, useState } from 'react'
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import HomeTop from '../components/home/HomeTop'
@@ -19,6 +21,24 @@ import GoogleOneTap from '../components/auth/GoogleOneTap'
 
 const SEO = staticSeo('/')
 
+// Below the first screens, in page order: one group at a time.
+const LOWER = [
+    <Fragment key="path"><HomeJourney /><HomeNotebook /></Fragment>,
+    <HomeSkills key="skills" />,
+    <HomeActivity key="activity" />,
+    <HomeContact key="contact" />,
+]
+
+function LowerSections() {
+    const [shown, setShown] = useState(0)
+    useEffect(() => {
+        if (shown === LOWER.length) return undefined
+        const timer = setTimeout(() => startTransition(() => setShown(shown + 1)), 0)
+        return () => clearTimeout(timer)
+    }, [shown])
+    return LOWER.slice(0, shown)
+}
+
 function Home() {
     useSEO({
         ...SEO,
@@ -27,11 +47,7 @@ function Home() {
     return (
         <main className="home">
             <HomeTop>
-                <HomeJourney />
-                <HomeNotebook />
-                <HomeSkills />
-                <HomeActivity />
-                <HomeContact />
+                <LowerSections />
             </HomeTop>
             <GoogleOneTap />
         </main>

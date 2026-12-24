@@ -28,15 +28,20 @@ import Home from './pages/Home'
 const loadSearchDialog = () => import('./components/search/SearchDialog')
 const SearchDialog = lazy(loadSearchDialog)
 
-// The Projects page is the likeliest next click: fetched once this page is done
-// loading, so it never competes with it (D-224).
+// The Projects page is the likeliest next click: fetched when the visitor first
+// does something and the browser is idle, so it never competes with the page
+// they are opening (D-224, D-234).
 const preloadProjects = () => {
     const load = () => { Projects.preload().catch(() => {}) }
     if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 5000 })
     else window.setTimeout(load, 2000)
 }
-if (document.readyState === 'complete') preloadProjects()
-else window.addEventListener('load', preloadProjects, { once: true })
+const FIRST_INPUT = ['pointermove', 'touchstart', 'scroll', 'keydown']
+const onFirstInput = () => {
+    FIRST_INPUT.forEach((type) => window.removeEventListener(type, onFirstInput))
+    preloadProjects()
+}
+FIRST_INPUT.forEach((type) => window.addEventListener(type, onFirstInput, { passive: true }))
 const Login = lazy(() => import('./pages/Login'))
 const ActivityTimeline = lazy(() => import('./pages/ActivityTimeline'))
 const BookNow = lazy(() => import('./pages/BookNow'))

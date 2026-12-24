@@ -218,7 +218,7 @@ test('unknown slugs do not resolve', () => {
   assert.equal(getBlogBySlug('does-not-exist'), undefined)
 })
 
-test('sitemap uses real blog dates without fabricating static-page dates', () => {
+test('sitemap uses real blog dates, and the tracked text-change date of every other page', () => {
   const sitemap = fs.readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
   const articleEntry = sitemap.match(/<url>\s*<loc>https:\/\/ggauravky\.vercel\.app\/blog\/uber-system-design<\/loc>[\s\S]*?<\/url>/)?.[0]
   const mcpEntry = sitemap.match(/<url>\s*<loc>https:\/\/ggauravky\.vercel\.app\/blog\/what-is-mcp<\/loc>[\s\S]*?<\/url>/)?.[0]
@@ -228,7 +228,9 @@ test('sitemap uses real blog dates without fabricating static-page dates', () =>
   assert.match(mcpEntry || '', /<lastmod>2026-11-14<\/lastmod>/)
   const irctcEntry = sitemap.match(/<url>\s*<loc>https:\/\/ggauravky\.vercel\.app\/blog\/irctc-tatkal-system-design<\/loc>[\s\S]*?<\/url>/)?.[0]
   assert.match(irctcEntry || '', /<lastmod>2026-12-07<\/lastmod>/)
-  assert.doesNotMatch(aboutEntry || '', /<lastmod>/)
+  const dates = JSON.parse(fs.readFileSync(new URL('../src/lib/pageDates.json', import.meta.url), 'utf8'))
+  assert.equal(aboutEntry?.match(/<lastmod>(.*?)<\/lastmod>/)?.[1], dates['/about'].date)
+  assert.match(sitemap, /\/privacy<\/loc>\s*<lastmod>2026-12-23</, 'a legal page uses the date it states')
 })
 
 test('sitemap advertises canonical portfolio pages and skips checkout, aliases and archived articles', () => {

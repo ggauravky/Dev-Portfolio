@@ -37,6 +37,12 @@ function makeThread(lean: number, height: number, toRight: boolean): HTMLElement
     return thread
 }
 
+/** The next painted frame, or 100ms where no frames come (a hidden tab). */
+const painted = () => new Promise<void>((resolve) => {
+    requestAnimationFrame(() => setTimeout(resolve))
+    setTimeout(resolve, 100)
+})
+
 export async function toggleTheme(): Promise<void> {
     if (running) return
     const next: Theme = getTheme() === 'dark' ? 'light' : 'dark'
@@ -58,6 +64,9 @@ export async function toggleTheme(): Promise<void> {
     }
     runs += 1
 
+    // Capturing both themes takes a slow phone most of a second. The button's
+    // pressed state shows first, so the tap is answered at once.
+    await painted()
     root.classList.add('theme-wipe')
     try {
         const transition = document.startViewTransition(() => {

@@ -10,7 +10,7 @@
 // (backend/data/servicePricing.json) when /booknow creates the order.
 
 import useSEO from '../hooks/useSEO'
-import { staticSeo } from '../lib/seo'
+import { servicesListNode, staticSeo } from '../lib/seo'
 import ReadingPage from '../components/layout/ReadingPage'
 import Section from '../components/layout/Section'
 import { Heart } from 'lucide-react'
@@ -24,6 +24,7 @@ import { displayRanges } from '../lib/format'
 import './Services.css'
 
 const SEO = staticSeo('/services')
+const SEO_LIST = servicesListNode(servicesData)
 
 const HEAD = servicesHead(servicesData, PRICE_RULE)
 const BOOK_DEFAULT = '/booknow?service=fullstack-development'
@@ -43,54 +44,7 @@ const TRUST = [
 ]
 
 function Services() {
-    useSEO({
-        ...SEO,
-        additionalJsonLd: {
-            '@type': 'FAQPage',
-            mainEntity: [
-                {
-                    '@type': 'Question',
-                    name: 'What services does Gaurav Kumar Yadav offer?',
-                    acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: 'Gaurav Kumar Yadav offers four services: Frontend Development, Backend Development, Full Stack Development, and AI & Data Science Guidance. Payments use server-verified Razorpay checkout.'
-                    }
-                },
-                {
-                    '@type': 'Question',
-                    name: 'How can I book a session with Gaurav Kumar Yadav?',
-                    acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: 'Visit https://ggauravky.vercel.app/booknow, select a service, sign in, and complete the server-verified Razorpay checkout.'
-                    }
-                },
-                {
-                    '@type': 'Question',
-                    name: 'What do Gaurav Kumar Yadav services cost?',
-                    acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: 'Frontend and Backend Development start at INR 1499, Full Stack Development starts at INR 3499, and AI & Data Science Guidance starts at INR 499. Any extra is agreed with the client before work starts. All prices are in Indian Rupees (INR).'
-                    }
-                },
-                {
-                    '@type': 'Question',
-                    name: 'Where is Gaurav Kumar Yadav based?',
-                    acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: 'Gaurav Kumar Yadav is based in Lucknow, Uttar Pradesh, India. He is a BCA student at BBD University (BBDU) and serves clients across India remotely.'
-                    }
-                },
-                {
-                    '@type': 'Question',
-                    name: 'What technologies does Gaurav Kumar Yadav work with?',
-                    acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: 'Gaurav Kumar Yadav specialises in Python, React, Node.js, Express.js, MongoDB (MERN stack), Machine Learning, and AI/ML projects. He is studying for a Minor in Artificial Intelligence through IIT Mandi x Masai School, expected to finish around September 2027.'
-                    }
-                }
-            ]
-        }
-    })
+    useSEO({ ...SEO, additionalJsonLd: SEO_LIST })
 
     return (
         <ReadingPage

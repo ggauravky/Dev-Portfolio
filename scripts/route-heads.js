@@ -20,18 +20,18 @@ import { projectDiagrams } from '../src/data/projectDiagrams.ts'
 import {
     AUTHOR_BIO,
     DEFAULT_OG,
-    MARKDOWN_ALTERNATE_HREF,
-    MARKDOWN_ALTERNATE_PATHS,
     NAME,
     SITE_NAME,
     TWITTER_HANDLE,
     absoluteUrl,
     buildJsonLd,
     isPublicRepo,
+    markdownUrl,
     robotsContent,
     staticSeo,
 } from '../src/lib/seo.js'
 import { allRouteSeo } from '../src/lib/seoRoutes.js'
+import { markdownFiles, pageTexts } from './ai-resources.js'
 import { runModule } from './build-server.js'
 import { STATIC_SHELL_MARK, routeShellMarkup } from './route-shells.js'
 import { variantWidths } from '../src/lib/imageVariants.js'
@@ -90,7 +90,7 @@ export function renderHead(seo) {
     const socialTitle = seo.socialTitle || seo.title
     const socialDescription = seo.socialDescription || seo.description
     // `<` escaped so no string can close the script element.
-    const jsonLd = JSON.stringify(buildJsonLd(seo)).replace(/</g, '\\u003c')
+    const jsonLd = JSON.stringify(buildJsonLd(seo, seo.extras)).replace(/</g, '\\u003c')
 
     return `${START}\n`
         + `    <title>${esc(seo.title)}</title>\n`
@@ -104,8 +104,8 @@ export function renderHead(seo) {
         + (BACKEND_ROUTE.test(seo.path)
             ? `    <link rel="preconnect" href="${API_ORIGIN}" />\n    <link rel="preconnect" href="${API_ORIGIN}" crossorigin />\n`
             : '')
-        + (MARKDOWN_ALTERNATE_PATHS.includes(seo.path)
-            ? `    <link rel="alternate" type="text/markdown" href="${MARKDOWN_ALTERNATE_HREF}" title="Gaurav Kumar Yadav, full knowledge base" />\n`
+        + (seo.markdown
+            ? `    <link rel="alternate" type="text/markdown" href="${markdownUrl(seo.path)}" title="This page as Markdown" />\n`
             : '')
         + meta('property', 'og:type', isArticle ? 'article' : 'website')
         + meta('property', 'og:url', url)
@@ -287,6 +287,8 @@ function renderNoscript(seo, shellHasHeading = false, textShown = false) {
     // A baked route shell (D-182) already shows the page's h1 without JS.
     const tag = shellHasHeading ? 'p' : 'h1'
     return '<noscript>'
+        // No script to open them with: show closed entries.
+        + (seo.path === '/journey' ? '<style>#route-shell [hidden]{display:block;content-visibility:visible}</style>' : '')
         + `<${tag}>${esc(heading)}</${tag}>`
         + `<p>${esc(seo.description)}</p>`
         + (seo.noindex ? '' : routeContent(seo, textShown))
@@ -311,15 +313,26 @@ function removeDiv(html, open) {
 
 const HEADER_END = '</header></article>'
 
-/** `article`: the text of a post, added under its header (postShell.tsx, D-224). */
-function routeDocument(baseHtml, seo, route, article) {
-    const head = baseHtml.replace(new RegExp(`${START}[\\s\\S]*?${END}`), renderHead(seo))
+/**
+ * `article`: the text of a post, added under its header (postShell.tsx, D-224).
+ * `page`: the whole rendered page (src/prerender.tsx, D-234), which takes the
+ * place of the header-only shell that dev uses.
+ */
+function routeDocument(baseHtml, seo, route, article, page) {
+    const head = baseHtml.replace(new RegExp(`${START}[\\s\\S]*?${END}`), () => renderHead(seo))
     let shell = routeShellMarkup(route)
+    if (page) {
+        if (!/<h1[\s>]/.test(page)) throw new Error(`route-heads: ${route} was rendered without its heading`)
+        // Journey closes its entries in an effect, which never ran here. Without
+        // this the page would be five times taller until React mounts.
+        const closed = page.replace(/<div id="journey-panel-[^"]+"/g, (tag) => `${tag} hidden="until-found"`)
+        shell = shell.replace(/<main\b[\s\S]*<\/main>/, () => closed)
+    }
     if (article) {
         if (!shell.includes(HEADER_END)) throw new Error(`route-heads: no post header for ${route}`)
         shell = shell.replace(HEADER_END, () => `</header><div>${article}</div></article>`)
     }
-    const body = head.replace(/<noscript>[\s\S]*?<\/noscript>/, () => renderNoscript(seo, /<h1[\s>]/.test(shell), Boolean(article)))
+    const body = head.replace(/<noscript>[\s\S]*?<\/noscript>/, () => renderNoscript(seo, /<h1[\s>]/.test(shell), Boolean(article || page)))
         // Inside #root, as the dev script puts it, so React's mount replaces it.
         .replace(STATIC_SHELL_MARK, '')
         .replace('<div id="root">', () => `<div id="root">${shell}`)
@@ -350,13 +363,19 @@ export default function routeHeads() {
             if (!base.includes(START)) throw new Error('route-heads: dist/index.html lost its seo markers')
             const routes = allRouteSeo()
             const articles = await runModule(null, '/src/components/post/postShell.tsx', (module) => module.renderPostBodies())
+            const { pages, all } = await runModule(null, '/src/prerender.tsx', (module) => ({ pages: module.renderPages(), all: module.renderPublicPages() }))
             let count = 0
             for (const [route, seo] of routes) {
                 if (route === '/') continue
                 const file = path.join(outDir, route, 'index.html')
                 fs.mkdirSync(path.dirname(file), { recursive: true })
-                fs.writeFileSync(file, routeDocument(base, seo, route, articles[route]))
+                fs.writeFileSync(file, routeDocument(base, seo, route, articles[route], pages[route]))
                 count += 1
+            }
+            // Each public page as Markdown, beside its HTML (D-234).
+            for (const [name, text] of Object.entries(markdownFiles(pageTexts(all)))) {
+                fs.mkdirSync(path.dirname(path.join(outDir, name)), { recursive: true })
+                fs.writeFileSync(path.join(outDir, name), text)
             }
             // Home needs no route shell: it has #home-shell (D-182).
             fs.writeFileSync(indexPath, base.replace(STATIC_SHELL_MARK, ''))

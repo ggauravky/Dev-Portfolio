@@ -25,6 +25,7 @@ const NETWORK_ONLY_PATTERNS = [
   /^\/api\//,
   /^\/backend\//,
   /^\/llms(-full)?\.txt$/,
+  /\.md$/,
   /^\/openapi\.json$/,
   /^\/.well-known\//,
   /^\/robots\.txt$/,

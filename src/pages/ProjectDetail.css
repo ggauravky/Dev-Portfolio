@@ -55,6 +55,10 @@
 .pd-screens__image { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-card); aspect-ratio: 16 / 10; object-fit: contain; background: var(--panel); }
 
 /* === PREVIOUS AND NEXT === the list goes round at both ends */
+.pd-related { display: grid; gap: var(--s-3); list-style: none; }
+.pd-related li { display: flex; flex-wrap: wrap; column-gap: var(--s-3); align-items: baseline; }
+.pd-related span { color: var(--meta); font-size: var(--fs-meta); }
+
 .pd-turn { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--s-7); border-block: 1px solid var(--line); }
 .pd-turn a { display: grid; align-content: start; gap: var(--s-1); padding-block: 24px; transition: background-color var(--t-base) var(--ease-ui); }
 .pd-turn a + a { border-left: 1px solid var(--line); text-align: right; }

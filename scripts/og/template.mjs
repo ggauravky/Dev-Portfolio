@@ -15,12 +15,15 @@ export const FONTS = { Newsreader: 'newsreader-var.woff2', Inter: 'inter-var.wof
 
 export const ALT = 'Gaurav Kumar Yadav. Full-stack developer working with AI and machine learning. His photo in a dashed frame beside his name on a dark page, with the address ggauravky.vercel.app.'
 
+const urlOf = (publicDir) => (p) => pathToFileURL(path.join(publicDir, p)).href
+const fontFaces = (file) => Object.entries(FONTS)
+    .map(([family, name]) => `@font-face { font-family: '${family}'; font-weight: 100 900; src: url('${file(`fonts/${name}`)}') format('woff2'); }`)
+    .join('\n')
+
 /** Full HTML for the cover. */
 export function coverHtml(publicDir) {
-    const file = (p) => pathToFileURL(path.join(publicDir, p)).href
-    const faces = Object.entries(FONTS)
-        .map(([family, name]) => `@font-face { font-family: '${family}'; font-weight: 100 900; src: url('${file(`fonts/${name}`)}') format('woff2'); }`)
-        .join('\n')
+    const file = urlOf(publicDir)
+    const faces = fontFaces(file)
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
 ${faces}
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,5 +42,35 @@ h1 { margin-top: 36px; font: 400 104px/1.04 'Newsreader', serif; letter-spacing:
   <p class="role">Full-stack developer working with AI and machine learning.</p>
 </div>
 <div class="foot"><span>Lucknow, India</span><span>ggauravky.vercel.app</span></div>
+</body></html>`
+}
+
+const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+
+/**
+ * The cover of one page (D-234): its title at poster size, what it is, and who
+ * made it. A project's accent colours the running stitch.
+ */
+export function pageCoverHtml(publicDir, { kind, title, line, accent = '#A1A1A1', url }) {
+    const file = urlOf(publicDir)
+    const size = title.length > 56 ? 66 : title.length > 22 ? 80 : 104
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
+${fontFaces(file)}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; background: #0C0C0C; }
+body { display: flex; flex-direction: column; padding: 64px 80px 56px; color: #F5F5F5; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.who { display: flex; align-items: center; gap: 24px; font-size: 30px; line-height: 40px; color: #D4D4D4; }
+.photo { position: relative; width: 84px; height: 84px; flex: none; }
+.photo img { position: absolute; inset: 7px; width: 70px; height: 70px; border-radius: 18px; }
+.photo svg { position: absolute; inset: 0; width: 84px; height: 84px; }
+.kind { margin-left: auto; color: #A1A1A1; }
+main { margin: auto 0; }
+h1 { font: 400 ${size}px/1.08 'Newsreader', serif; letter-spacing: -.025em; text-wrap: balance; }
+.line { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 24px; max-width: 980px; color: #D4D4D4; font-size: 32px; line-height: 46px; text-wrap: pretty; }
+.foot { padding-top: 24px; border-top: 1px solid rgb(255 255 255 / .14); color: #A1A1A1; font: 400 22px/28px 'JetBrains Mono', monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style></head><body>
+<div class="who"><div class="photo"><img src="${file(PHOTO)}" alt=""><svg viewBox="0 0 84 84" fill="none" stroke="${esc(accent)}" stroke-width="2"><rect x="1" y="1" width="82" height="82" rx="24" pathLength="400" stroke-dasharray="12 8"/></svg></div><span>Gaurav Kumar Yadav</span>${kind ? `<span class="kind">${esc(kind)}</span>` : ''}</div>
+<main><h1>${esc(title)}</h1>${line ? `<p class="line">${esc(line)}</p>` : ''}</main>
+<div class="foot">${esc(url)}</div>
 </body></html>`
 }

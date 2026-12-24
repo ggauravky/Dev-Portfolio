@@ -11,7 +11,10 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react'
 import useSEO from '../hooks/useSEO'
 import { NOT_FOUND_SEO, projectSeo } from '../lib/seo'
+import POSTS from 'virtual:post-index'
 import { projectsData } from '../data/projectsData'
+import { servicesData } from '../data/servicesData'
+import { projectNotes, projectService, relatedProjects } from '../lib/related'
 import { projectDiagrams } from '../data/projectDiagrams'
 import {
     FIGURE_SIZES, RANKED_PROJECTS, RANK_BY_SLUG, hasRealImage, hasUrl, projectFacts, projectKicker, projectSummary, splitLead, splitPipeline,
@@ -111,6 +114,9 @@ export default function ProjectDetail() {
     const index = (RANK_BY_SLUG.get(project.slug) ?? 1) - 1
     const previous = RANKED[(index - 1 + RANKED.length) % RANKED.length]
     const next = RANKED[(index + 1) % RANKED.length]
+    const related: Project[] = relatedProjects(project, RANKED)
+    const service: { path: string; title: string } | undefined = projectService(project, servicesData)
+    const notes = projectNotes(project.slug, POSTS.posts) as typeof POSTS.posts
     const demo = hasUrl(project.demo) ? project.demo : undefined
     const source = hasUrl(project.github) ? project.github : undefined
     const diagram = projectDiagrams[project.slug]
@@ -175,6 +181,16 @@ export default function ProjectDetail() {
                                 <LazyImage key={src} src={src} alt={`${title}, screen ${i + 1} of ${screens.length}`} width={1600} height={1000} sizes={FIGURE_SIZES} className="pd-screens__image" />
                             ))}
                         </div>
+                    </Chapter>
+                ) : null}
+
+                {related.length || service || notes.length ? (
+                    <Chapter id="related" title="Related">
+                        <ul className="pd-related">
+                            {related.map((other) => <li key={other.slug}><TextLink href={`/projects/${other.slug}`}>{other.title}</TextLink><span>{other.short}</span></li>)}
+                            {notes.map((note) => <li key={note.slug}><TextLink href={`/blog/${note.slug}`}>{note.title}</TextLink><span>Engineering note</span></li>)}
+                            {service ? <li><TextLink href={service.path}>{service.title}</TextLink><span>Service</span></li> : null}
+                        </ul>
                     </Chapter>
                 ) : null}
 

@@ -14,18 +14,22 @@
 // alumniOf for a degree journeyData still lists as in progress).
 // It also fails if a dev-only report (stats.html) would be deployed.
 // Link previews (D-186): every sitemap route and every private route carries
-// each og:/twitter: tag exactly once; og:image is the one universal share
-// image (src/lib/ogImage.json) on every route, secure_url and twitter:image
+// each og:/twitter: tag exactly once; og:image is the page's own share image
+// (D-234; the portrait on Home and private pages), secure_url and twitter:image
 // the same URL, a JPEG whose real format, 1200×630 size and ≤ 200 KB match
 // its tags; titles and descriptions agree between og: and twitter: and
 // differ from route to route; private routes stay noindex.
+// AI files, redirects, RSS and script sizes are checked too (D-234).
 
 import fs from 'node:fs'
 import path from 'node:path'
+import zlib from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { journeyData } from '../src/data/journeyData.js'
+import { getPublishedBlogArchive } from '../src/data/blogsData.js'
 import { projectsData } from '../src/data/projectsData.js'
+import { SITE_URL, hasCover, markdownPath } from '../src/lib/seo.js'
 import { allRouteSeo, sitemapPages } from '../src/lib/seoRoutes.js'
 import OG_IMAGE from '../src/lib/ogImage.json' with { type: 'json' }
 import { routeShellMarkup } from './route-shells.js'
@@ -33,15 +37,18 @@ import { shellContentProblems, staticShell } from './seo-shell-content.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
-const SITE = 'https://ggauravky.vercel.app'
+const SITE = SITE_URL
 // X rejects share images over 5 MB (Facebook: 8 MB); over 1 MB only warns.
 const SHARE_IMAGE_MAX_BYTES = 5 * 1024 * 1024
 const SHARE_IMAGE_WARN_BYTES = 1024 * 1024
 const TITLE_MAX = 100
 // D-182 budget: a route document carries only its own head and shell (largest
 // ~31 KB). The old all-routes shell script made every document ~139 KB.
-const DOCUMENT_MAX_BYTES = 64 * 1024
+// Compressed, as it is sent: a whole prerendered page is 4-17 KB (D-182, D-234).
+const DOCUMENT_MAX_BYTES = 20 * 1024
 
+const VERCEL = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'))
+const REDIRECTS = new Set(VERCEL.redirects.map(({ source }) => source))
 const errors = []
 const warnings = []
 const fail = (route, message) => errors.push(`${route}: ${message}`)
@@ -50,7 +57,7 @@ const decode = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&
 
 const SITE_NAME = 'Gaurav Kumar Yadav'
 const CARD_MAX_BYTES = 200 * 1024
-const UNIVERSAL_IMAGE = `${SITE}${OG_IMAGE.url}`
+const PORTRAIT_IMAGE = `${SITE}${OG_IMAGE.url}`
 const HOME_SOCIAL_TITLE = 'Gaurav Kumar Yadav - Full Stack Developer | AI & ML'
 const SOCIAL_TAGS = [
     ['property', 'og:type'], ['property', 'og:url'], ['property', 'og:title'], ['property', 'og:description'],
@@ -80,7 +87,9 @@ async function socialProblems(html, seo) {
     if (tag['og:description'] !== tag['twitter:description']) out.push('og:description and twitter:description differ')
     if ((tag['og:description'] || '').length > 200) out.push('og:description is over 200 characters')
     const image = tag['og:image'] || ''
-    if (image !== UNIVERSAL_IMAGE) out.push(`og:image ${image} is not the universal share image ${UNIVERSAL_IMAGE}`)
+    if (image !== (seo.ogImage?.url ?? PORTRAIT_IMAGE)) out.push(`og:image ${image} is not this page's share image`)
+    if (seo.noindex && image !== PORTRAIT_IMAGE) out.push('a private page must use the portrait share image')
+    if (seo.markdown && hasCover(seo.path) && image === PORTRAIT_IMAGE) out.push('a public page has no share image of its own')
     if (tag['og:image:secure_url'] !== image || tag['twitter:image'] !== image) out.push('og:image, og:image:secure_url and twitter:image differ')
     if (!image.startsWith(`${SITE}/`)) return out
     const local = path.join(dist, decodeURIComponent(new URL(image).pathname))
@@ -93,7 +102,8 @@ async function socialProblems(html, seo) {
     if (meta.width !== 1200 || meta.height !== 630) out.push(`${image} is ${meta.width}×${meta.height}, not 1200×630`)
     if (String(meta.width) !== tag['og:image:width'] || String(meta.height) !== tag['og:image:height']) out.push('og:image:width/height do not match the file')
     if (meta.bytes > CARD_MAX_BYTES) out.push(`${image} is ${Math.round(meta.bytes / 1024)} KB (max 200)`)
-    if (tag['og:image:alt'] !== OG_IMAGE.alt || tag['twitter:image:alt'] !== OG_IMAGE.alt) out.push('image alt text is not the universal image alt')
+    const alt = seo.ogImage?.alt ?? OG_IMAGE.alt
+    if (tag['og:image:alt'] !== alt || tag['twitter:image:alt'] !== alt) out.push('image alt text does not describe this page\'s image')
     return out
 }
 const textOf = (html) => decode(html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()
@@ -196,7 +206,7 @@ for (const loc of locs) {
     const file = route === '/' ? path.join(dist, 'index.html') : path.join(dist, route, 'index.html')
     if (!fs.existsSync(file)) { fail(route, `no prerendered document (${path.relative(root, file)})`); continue }
     const html = fs.readFileSync(file, 'utf8')
-    if (Buffer.byteLength(html) > DOCUMENT_MAX_BYTES) fail(route, `document is ${Buffer.byteLength(html)} bytes, over the ${DOCUMENT_MAX_BYTES}-byte budget (D-182)`)
+    if (zlib.gzipSync(html).length > DOCUMENT_MAX_BYTES) fail(route, `document is ${zlib.gzipSync(html).length} bytes compressed, over the ${DOCUMENT_MAX_BYTES}-byte budget (D-182)`)
     if (html.includes('<!-- route-shell')) fail(route, 'route-shell marker left in the built document')
     // The baked shell must open #root, so React's mount replaces it (else two h1s after JS).
     if (html.includes('id="route-shell"') && !html.includes('<div id="root"><div class="App" id="route-shell">')) fail(route, 'route shell is not the first child of #root')
@@ -285,7 +295,7 @@ for (const loc of locs) {
     }
 }
 
-// Link previews (D-186): one image everywhere, while the copy is the page's own.
+// Link previews: each public page has its own image and copy (D-234).
 const seenShareCopy = new Map()
 const routeHeads = allRouteSeo()
 const indexedRoutes = new Set(locs.map((loc) => new URL(loc).pathname))
@@ -302,7 +312,7 @@ for (const [route, seo] of routeHeads) {
             if (!pageOrFileExists(decode(src))) fail(route, `shell image ${src} has no file`)
         }
     }
-    if (Buffer.byteLength(html) > DOCUMENT_MAX_BYTES && !indexedRoutes.has(route)) {
+    if (zlib.gzipSync(html).length > DOCUMENT_MAX_BYTES && !indexedRoutes.has(route)) {
         fail(route, `document is over the ${DOCUMENT_MAX_BYTES}-byte budget (D-182)`)
     }
     if (pick(html, /<link rel="canonical" href="([^"]*)"/) !== `${SITE}${seo.path}`) fail(route, 'canonical does not match the route')
@@ -337,6 +347,81 @@ for (const group of robotGroups) {
     }
 }
 
+// Markdown copies and llms files (D-234): one per sitemap page, the same text as
+// the HTML, linked from it, and nothing private.
+const words = (text) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
+const llmsFull = fs.readFileSync(path.join(dist, 'llms-full.txt'), 'utf8')
+const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8')
+let markdownCount = 0
+for (const [route, seo] of routeHeads) {
+    const html = fs.existsSync(routeFile(route)) ? fs.readFileSync(routeFile(route), 'utf8') : ''
+    const alternate = pick(html, /<link rel="alternate" type="text\/markdown" href="([^"]*)"/)
+    const file = path.join(dist, markdownPath(route))
+    if (!indexedRoutes.has(route)) {
+        if (alternate || fs.existsSync(file)) fail(route, 'not in the sitemap, but has a Markdown copy')
+        continue
+    }
+    if (alternate !== `${SITE}${markdownPath(route)}`) fail(route, 'no link to its Markdown copy')
+    if (!fs.existsSync(file)) { fail(route, `no Markdown copy (${markdownPath(route)})`); continue }
+    markdownCount += 1
+    const text = fs.readFileSync(file, 'utf8')
+    if (!/^# \S/.test(text) || !text.includes(`\n> ${seo.description}\n`)) fail(route, 'Markdown copy lacks its title or summary')
+    if (/<\/?(?:div|span|p|a|section|svg)\b|\bundefined\b|\[object Object\]/.test(text)) fail(route, 'Markdown copy has leftover markup or an empty value')
+    const body = text.split('\n').filter((row) => row.length > 60 && !row.startsWith('>') && !/^#|\]\(/.test(row))
+    for (const row of body) if (!llmsFull.includes(row)) { fail(route, 'llms-full.txt is stale for this page; run the build again'); break }
+    // Everything Markdown says is on the page.
+    const onPage = new Set(words(textOf(html.replace(/<script\b[\s\S]*?<\/script>/g, ' ').replace(/></g, '> <'))))
+    if (route !== '/') {
+        const strange = body.filter((row) => !row.startsWith('- Page:')).flatMap(words).filter((word) => !/^\d+$/.test(word) && !onPage.has(word))
+        if (strange.length > 3) fail(route, `Markdown copy says what the page does not: ${strange.slice(0, 5).join(', ')}`)
+    }
+    // The page's own text is in its HTML before any script, not only in <noscript>.
+    const visible = words(textOf(staticShell(html).replace(/></g, '> <'))).length
+    if (visible < 60) fail(route, `only ${visible} words in the HTML before JavaScript`)
+    if (!llms.includes(`${SITE}${markdownPath(route)}`)) fail('llms.txt', `does not link ${markdownPath(route)}`)
+}
+if (!/^# .+\n\n> .+\n/.test(llms)) fail('llms.txt', 'must open with a title and a summary (llmstxt.org)')
+for (const [, target] of `${llms}\n${llmsFull}`.matchAll(/\]\((https:[^)\s]+)\)/g)) {
+    const url = new URL(target)
+    if (url.origin === SITE && !pageOrFileExists(url.pathname) && !REDIRECTS.has(url.pathname)) fail('llms files', `link to ${url.pathname}, which does not exist`)
+    if (/^\/(login|my-activity|payment-success|backend|api)(\/|$)/.test(url.pathname) && url.origin === SITE) fail('llms files', `link to the private ${url.pathname}`)
+}
+if (fs.readFileSync(path.join(dist, '.well-known/llms.txt'), 'utf8') !== llms) fail('.well-known/llms.txt', 'differs from llms.txt')
+
+// Redirects are permanent, take one step and end at a real page; and no page
+// links to an address that only redirects.
+for (const { source, destination, permanent } of VERCEL.redirects) {
+    const target = destination.split('#')[0] || '/'
+    if (!permanent) fail(`redirect ${source}`, 'is not permanent')
+    if (REDIRECTS.has(target)) fail(`redirect ${source}`, `leads to ${target}, which redirects again`)
+    if (!pageOrFileExists(target)) fail(`redirect ${source}`, `leads to ${target}, which does not exist`)
+}
+
+// The RSS feed: one item per published note, in date order, with real links.
+const rss = fs.readFileSync(path.join(dist, 'rss.xml'), 'utf8')
+const items = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1])
+const itemDates = items.map((item) => Date.parse(pick(item, /<pubDate>([^<]+)</) || ''))
+if (items.length !== getPublishedBlogArchive().length) fail('rss.xml', 'does not list every published note')
+if (itemDates.some(Number.isNaN) || itemDates.some((date, i) => i && date > itemDates[i - 1])) fail('rss.xml', 'has a missing date or is out of order')
+for (const item of items) {
+    const url = pick(item, /<link>([^<]+)</)
+    if (!url?.startsWith(`${SITE}/blog/`) || !pageOrFileExists(new URL(url).pathname)) fail('rss.xml', `item link ${url} is not a page`)
+    if (!pick(item, /<title>([^<]+)</) || !pick(item, /<description>([^<]+)</)) fail('rss.xml', `${url} has no title or description`)
+}
+
+// Script size (gzip): what Home and any one page load before they work.
+const gzip = new Map()
+const gzipped = (file) => {
+    if (!gzip.has(file)) gzip.set(file, zlib.gzipSync(fs.readFileSync(path.join(dist, 'assets', file))).length)
+    return gzip.get(file)
+}
+const SCRIPT_BUDGET = [[/^vendor-(?!home|skill|botid)/, 72], [/^boot-/, 40], [/^index-/, 10]]
+const scripts = fs.readdirSync(path.join(dist, 'assets')).filter((name) => name.endsWith('.js'))
+for (const [pattern, kb] of SCRIPT_BUDGET) {
+    for (const name of scripts.filter((file) => pattern.test(file))) if (gzipped(name) > kb * 1024) fail(`assets/${name}`, `${Math.round(gzipped(name) / 1024)} KB gzipped, over its ${kb} KB budget`)
+}
+for (const name of scripts) if (gzipped(name) > 75 * 1024) fail(`assets/${name}`, `${Math.round(gzipped(name) / 1024)} KB gzipped, over the 75 KB limit for one file`)
+
 if (fs.existsSync(path.join(dist, 'stats.html'))) fail('dist/stats.html', 'bundle report would be deployed (it belongs in build-stats/)')
 
 if (warnings.length) console.warn(`seo-check: ${warnings.length} warning(s)\n  ${warnings.join('\n  ')}`)
@@ -344,4 +429,4 @@ if (errors.length) {
     console.error(`seo-check: ${errors.length} problem(s)\n  ${errors.join('\n  ')}`)
     process.exit(1)
 }
-console.log(`seo-check: ${locs.length} sitemap URLs OK (canonical, indexable, heading, title/description, links, JSON-LD); one share image across ${routeHeads.length} route documents`)
+console.log(`seo-check: ${locs.length} sitemap URLs OK (canonical, indexable, heading, title/description, links, JSON-LD); ${routeHeads.length} route documents, ${markdownCount} Markdown copies`)

@@ -15,6 +15,7 @@
 // og:image and twitter:image, written by scripts/og-image.mjs
 // (`npm run og:render`, checked in the build) as { url, alt, input, bytes }.
 import OG_IMAGE from './ogImage.json' with { type: 'json' }
+import SITE from './site.json' with { type: 'json' }
 import { isLiveLink } from './linkStatus.js'
 // Stock "coming soon" art standing in for a missing screenshot: shown on the
 // site until the owner supplies a real one, but never offered to search or
@@ -28,23 +29,23 @@ export const hasRealImage = (src) => Boolean(src) && !/comming-soon/.test(src) &
 export { isLiveLink }
 export const isPublicRepo = (url) => isLiveLink(url) && /^https:\/\/github\.com\//.test(url)
 
-export const SITE_URL = 'https://ggauravky.vercel.app'
+// The one place to change the address: src/lib/site.json (scripts/site-url.mjs).
+export const SITE_URL = SITE.url
 // Site name for Google (developers.google.com/search/docs/appearance/site-names):
 // the WebSite node below on the home page, plus og:site_name, the home <title>,
 // the home h1, application-name and the manifest all say the same thing, so
 // Google has no reason to fall back to the host's parent brand ("Vercel").
 export const SITE_NAME = 'Gaurav Kumar Yadav'
 // In order of preference: the handle, then the hostname as a last resort.
-export const SITE_ALTERNATE_NAMES = ['ggauravky', 'ggauravky.vercel.app']
+export const SITE_ALTERNATE_NAMES = ['ggauravky', SITE_URL.replace('https://', '')]
 export const NAME = 'Gaurav Kumar Yadav'
 export const PERSON_ID = `${SITE_URL}/#person`
 export const WEBSITE_ID = `${SITE_URL}/#website`
 export const TWITTER_HANDLE = '@xgauravky'
 
 /**
- * The one share image (D-186), on every page, private ones included: pages
- * differ only in title and description, and no per-user data ever reaches a
- * share tag. Its file name is its content hash, so a new image is a new URL
+ * The portrait cover (D-186): Home, old posts and the private pages, so no
+ * per-user data ever reaches a share tag. Its file name is its content hash, so a new image is a new URL
  * and the year-long immutable cache never serves a stale one. /og-image.jpg
  * stays on disk for links platforms cached with it.
  */
@@ -56,18 +57,27 @@ export const DEFAULT_OG = {
     alt: OG_IMAGE.alt,
 }
 
+/** Pages with their own share image (D-234): every public page but Home. */
+export const hasCover = (path) => path !== '/' && !STATIC[path]?.noindex
+export const coverPath = (path) => `/og/${OG_IMAGE.pages}/${path.slice(1).replace(/\//g, '-')}.jpg`
+
 /**
- * The share image for a page with its own photo: always DEFAULT_OG. `source`
- * keeps the page's photo for scripts/share-images.mjs and the image-variant
- * pipeline; JSON-LD carries the photo itself.
+ * A page's share image. `source` keeps the page's photo for
+ * scripts/share-images.mjs and the image-variant pipeline; JSON-LD carries the
+ * photo itself.
  */
-const shareImage = (source) => (source ? { ...DEFAULT_OG, source } : DEFAULT_OG)
+const shareImage = (path, title, source) => ({
+    ...DEFAULT_OG,
+    ...(hasCover(path) ? { url: `${SITE_URL}${coverPath(path)}`, alt: `${title}. Gaurav Kumar Yadav, ${SITE_URL.replace('https://', '')}` } : null),
+    ...(source ? { source } : null),
+})
 
 /** Public profiles. */
 export const SAME_AS = [
     'https://github.com/ggauravky',
     'https://www.linkedin.com/in/gauravky/',
     'https://leetcode.com/u/gauravky/',
+    'https://www.codechef.com/users/ggauravky',
     'https://www.kaggle.com/kgauravky',
     'https://www.geeksforgeeks.org/profile/gauravky',
     'https://x.com/xgauravky',
@@ -90,8 +100,7 @@ export const PERSON = {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: NAME,
-    alternateName: ['Gaurav BBDU', 'ggauravky'],
-    telephone: '+918542036499',
+    alternateName: 'ggauravky',
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/images/profile.jpg`,
     jobTitle: 'AI/ML and Full Stack Developer',
@@ -173,6 +182,8 @@ export function fitDescription(base, extras = []) {
     const clauses = (sentence) => [...sentence.matchAll(/,| and /g)]
         .map((m) => sentence.slice(0, m.index).replace(/[\s,;:—-]+$/, '').replace(/\s+(and|or|with)$/i, ''))
         .filter((head) => head.length >= 40)
+        // "A, B, C" cut from a longer list ends in "and", as a sentence does.
+        .map((head) => (/ and [^,]*$/.test(head) ? head : head.replace(/, (?!with\b|built\b|which\b|plus\b)((?:[^\s,]+ ?){1,6})$/, ' and $1')))
         .map((head) => `${head}.`)
     for (let k = 1; k <= sentences.length; k++) {
         const lead = sentences.slice(0, k - 1)
@@ -188,7 +199,6 @@ export function fitDescription(base, extras = []) {
 export const STATIC = {
     '/': {
         name: 'Home',
-        page: 'ProfilePage',
         // The owner's chosen home title and description (2026-11-30). Home only:
         // every other route keeps its own. Education stays on /about and in PERSON.
         title: 'Gaurav Kumar Yadav | AI/ML & Full Stack Developer',
@@ -201,7 +211,7 @@ export const STATIC = {
     '/about': {
         name: 'About',
         page: 'ProfilePage',
-        title: 'About - Gaurav Kumar Yadav',
+        title: 'About Gaurav Kumar Yadav',
         description: 'Gaurav Kumar Yadav is a BCA student at BBD University, Lucknow, specialising in AI and Data Science, who completed a full-stack internship at Ashoksoft Technologies.',
         socialTitle: 'About Gaurav Kumar Yadav',
         socialDescription: 'BCA student at BBD University, Lucknow, specialising in AI and Data Science, with a full-stack internship at Ashoksoft Technologies.',
@@ -210,13 +220,13 @@ export const STATIC = {
         name: 'Projects',
         page: 'CollectionPage',
         title: 'Projects and case studies - Gaurav Kumar Yadav',
-        description: 'Case studies by Gaurav Kumar Yadav, a BCA student at BBDU Lucknow: AI/ML and web development projects built with Python, React, Node.js and the MERN stack.',
+        description: 'Projects and case studies by Gaurav Kumar Yadav: AI tools, machine learning and full-stack web apps built with Python, React, Node.js, Express and MongoDB.',
         socialTitle: 'Selected work - Gaurav Kumar Yadav',
         socialDescription: 'Projects and case studies in full-stack development, AI and machine learning, with the stack and the decisions behind each one.',
     },
     '/journey': {
         name: 'Journey',
-        title: 'Journey - Gaurav Kumar Yadav',
+        title: 'Experience, education and certificates - Gaurav Kumar Yadav',
         description: 'Internships, workshops, hackathons, conferences, certifications and industrial visits from the path of Gaurav Kumar Yadav, an AI/ML and web developer.',
         socialTitle: 'Journey - Gaurav Kumar Yadav',
         socialDescription: 'Experience, education and achievements: internships, hackathons, workshops, conferences and certifications along the way.',
@@ -224,20 +234,20 @@ export const STATIC = {
     '/services': {
         name: 'Services',
         page: 'CollectionPage',
-        title: 'Services - Gaurav Kumar Yadav',
-        description: 'Work with Gaurav Kumar Yadav on frontend, backend, full-stack and AI or data science projects. Practical remote development services from Lucknow, India.',
+        title: 'Web development and AI services - Gaurav Kumar Yadav',
+        description: 'Frontend, backend, full-stack and AI or data science services by Gaurav Kumar Yadav, done remotely, with a starting price and clear deliverables for each.',
     },
     '/blog': {
         name: 'Engineering Notes',
         page: 'CollectionPage',
-        title: 'Engineering Notes - Gaurav Kumar Yadav',
+        title: 'Engineering notes on system design and AI - Gaurav Kumar Yadav',
         description: 'Engineering notes by Gaurav Kumar Yadav on system design, software engineering and practical lessons from building web applications and AI-powered products.',
         socialDescription: 'Notes on system design, software engineering and lessons from building web applications and AI-powered products.',
     },
     '/updates': {
         name: 'Updates',
         title: 'Updates and changelog - Gaurav Kumar Yadav',
-        description: 'Product updates, feature releases and the changelog of the portfolio platform built by Gaurav Kumar Yadav, an AI/ML and web developer from Lucknow, India.',
+        description: 'Product updates, feature releases and the changelog of the portfolio platform built by Gaurav Kumar Yadav, with what changed in each version.',
     },
     '/booknow': {
         name: 'Book a service',
@@ -292,7 +302,9 @@ export function staticSeo(path) {
         socialTitle: entry.socialTitle,
         socialDescription: entry.socialDescription,
         noindex: Boolean(entry.noindex),
+        markdown: !entry.noindex,
         page: entry.page || 'WebPage',
+        ogImage: shareImage(path, entry.name),
         crumbs: path === '/' ? [] : [crumb(entry.name, path)],
     }
 }
@@ -323,7 +335,8 @@ export function projectSeo(project) {
                 ? []
                 : [4, 3, 2].map((n) => `Built with ${project.techStack.slice(0, n).join(', ')}.`),
         ]),
-        ogImage: shareImage(image),
+        markdown: true,
+        ogImage: shareImage(path, project.title, image),
         crumbs: [crumb('Projects', '/projects'), crumb(project.title, path)],
         nodes: [work],
     }
@@ -357,10 +370,11 @@ export function blogSeo(blog) {
         description: fitDescription(blog.excerpt || blog.subtitle, [['Engineering notes by Gaurav Kumar Yadav.', 'By Gaurav Kumar Yadav.']]),
         type: 'article',
         noindex: blog.status === 'preview' || blog.status === 'draft',
+        markdown: blog.status === 'published',
         publishedTime: published || undefined,
         modifiedTime: blog.updatedDate || undefined,
         tags: blog.tags || [],
-        ogImage: shareImage(image),
+        ogImage: blog.status === 'published' ? shareImage(path, blog.title, image) : { ...DEFAULT_OG, source: image },
         crumbs: [crumb('Engineering Notes', '/blog'), crumb(blog.title, path)],
         nodes: [post],
     }
@@ -372,9 +386,11 @@ export function serviceSeo(service) {
         path: service.path,
         title: `${service.title} services - Gaurav Kumar Yadav`,
         description: fitDescription(service.summary, [
-            ['Offered remotely by Gaurav Kumar Yadav from Lucknow, India.', 'Offered by Gaurav Kumar Yadav, Lucknow.', 'By Gaurav Kumar Yadav.'],
+            ['Offered remotely by Gaurav Kumar Yadav.', 'By Gaurav Kumar Yadav.'],
             [`${service.priceLabel}.`],
         ]),
+        markdown: true,
+        ogImage: shareImage(service.path, service.title),
         crumbs: [crumb('Services', '/services'), crumb(service.title, service.path)],
         nodes: [{
             '@type': 'Service',
@@ -394,6 +410,16 @@ export function serviceSeo(service) {
         }],
     }
 }
+
+/** An ordered list of on-site pages, for the index pages' JSON-LD. */
+export const listNode = (name, items) => ({
+    '@type': 'ItemList',
+    name,
+    itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, url: absoluteUrl(item.path), name: item.title })),
+})
+export const projectListNode = (projects) => listNode('Projects by Gaurav Kumar Yadav', projects.map(({ slug, title }) => ({ path: `/projects/${slug}`, title })))
+export const notesListNode = (posts) => listNode('Engineering notes by Gaurav Kumar Yadav', posts.map(({ slug, title }) => ({ path: `/blog/${slug}`, title })))
+export const servicesListNode = (services) => listNode('Services by Gaurav Kumar Yadav', services)
 
 /** The page's full JSON-LD document: one @graph with stable @ids. */
 export function buildJsonLd(seo, extras = []) {
@@ -433,6 +459,6 @@ export const robotsContent = (noindex) => (noindex
     ? 'noindex, nofollow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
 
-/** Markdown alternate for AI agents: the full knowledge base, linked from the key pages. */
-export const MARKDOWN_ALTERNATE_PATHS = ['/', '/about', '/projects', '/journey', '/services']
-export const MARKDOWN_ALTERNATE_HREF = `${SITE_URL}/llms-full.txt`
+/** Every page in the sitemap has a Markdown copy at its own path plus .md (scripts/ai-resources.js). */
+export const markdownPath = (path) => (path === '/' ? '/index.md' : `${path}.md`)
+export const markdownUrl = (path) => `${SITE_URL}${markdownPath(path)}`

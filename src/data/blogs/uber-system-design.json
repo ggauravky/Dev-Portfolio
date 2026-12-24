@@ -2,6 +2,7 @@
   "id": "uber-system-design",
   "slug": "uber-system-design",
   "title": "Uber System Design: How Ride-Sharing Apps Like Uber and Lyft Work at Scale",
+  "seoTitle": "Uber System Design: Ride Matching",
   "subtitle": "A practical look at location tracking, driver matching, real-time events, storage, and surge pricing.",
   "excerpt": "What happens after you tap “Book Ride”? See how ride-sharing apps find nearby drivers, distribute ride requests among them, and stay fast at scale.",
   "category": "System Design",

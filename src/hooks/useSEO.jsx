@@ -8,13 +8,12 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import {
     DEFAULT_OG,
-    MARKDOWN_ALTERNATE_HREF,
-    MARKDOWN_ALTERNATE_PATHS,
     NAME,
     SITE_NAME,
     TWITTER_HANDLE,
     absoluteUrl,
     buildJsonLd,
+    markdownUrl,
     robotsContent,
 } from '../lib/seo'
 
@@ -70,6 +69,7 @@ const useSEO = ({
     modifiedTime,
     tags,
     noindex = false,
+    markdown = false,
     page,
     crumbs,
     nodes,
@@ -126,8 +126,8 @@ const useSEO = ({
         setLink('link[rel="canonical"]', { rel: 'canonical', href: url })
         setLink(
             'link[rel="alternate"][type="text/markdown"]',
-            MARKDOWN_ALTERNATE_PATHS.includes(canonicalPath)
-                ? { rel: 'alternate', type: 'text/markdown', href: MARKDOWN_ALTERNATE_HREF }
+            markdown
+                ? { rel: 'alternate', type: 'text/markdown', href: markdownUrl(canonicalPath) }
                 : null,
         )
 
@@ -145,7 +145,7 @@ const useSEO = ({
             { path: canonicalPath, title, description, page, crumbs, nodes },
             extras,
         ))
-    }, [canonicalPath, title, description, socialTitle, socialDescription, keywords, ogImage, type, author, publishedTime, modifiedTime, tags, noindex, page, crumbs, nodes, additionalJsonLd])
+    }, [canonicalPath, title, description, socialTitle, socialDescription, keywords, ogImage, type, author, publishedTime, modifiedTime, tags, noindex, markdown, page, crumbs, nodes, additionalJsonLd])
 }
 
 export default useSEO

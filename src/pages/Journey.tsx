@@ -20,7 +20,7 @@ import { useFinePointer, useReducedMotion } from '../lib/motion'
 import { previewSrc } from '../lib/projects'
 import { shortDateLabel } from '../lib/dates'
 import { journeyData } from '../data/journeyData'
-import { getBlogBySlug } from '../data/blogsData'
+import POSTS from 'virtual:post-index'
 import ReadingPage from '../components/layout/ReadingPage'
 import Section from '../components/layout/Section'
 import FilterBar from '../components/controls/FilterBar'
@@ -88,7 +88,7 @@ function Details({ entry }: { entry: JourneyEntry }) {
     const photos = photosOf(entry)
     const links = linksOf(entry)
     // Two entries name posts that are not written yet: link only what exists.
-    const post = entry.relatedBlogSlug ? getBlogBySlug(entry.relatedBlogSlug) : null
+    const post = entry.relatedBlogSlug ? POSTS.posts.find(({ slug }) => slug === entry.relatedBlogSlug) : null
     const facts = [['Where', entry.location], ['Length', entry.duration], ['Mode', entry.mode]].filter(([, value]) => value)
 
     return (

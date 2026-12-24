@@ -3,7 +3,7 @@
 // time (scripts/home-data.js): Home imports the result as `virtual:home-data`,
 // so a visitor does not download every project, post and journey entry.
 import { projectsData } from '../../data/projectsData'
-import { getPublishedBlogs } from '../../data/blogsData'
+import { categories, getPublicBlogs, getPublishedBlogs } from '../../data/blogsData'
 import { journeyData } from '../../data/journeyData'
 import { servicesData } from '../../data/servicesData'
 import { homeSkillGroups, projectsUsing } from '../../lib/skillUsage'
@@ -68,3 +68,12 @@ export function skillProjects() {
     }
     return { projects, skills }
 }
+
+type PostFacts = { id: string; slug: string; title: string; excerpt: string; category: string; status: string; tags: string[]; date: string; publishedDate: string; readTime: string }
+
+/** What a list of notes shows, without the notes' text (Blog, Journey). */
+export const postIndex = () => ({
+    categories: categories as string[],
+    posts: (getPublicBlogs() as unknown as PostFacts[]).map(({ id, slug, title, excerpt, category, status, tags, date, publishedDate, readTime }) => (
+        { id, slug, title, excerpt, category, status, tags, date, publishedDate, readTime })),
+})

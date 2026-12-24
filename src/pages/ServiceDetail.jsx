@@ -24,6 +24,8 @@ import EmailAction from '../components/controls/EmailAction'
 import { projectsData } from '../data/projectsData'
 import { PRICE_RULE, getServiceBySlug } from '../data/servicesData'
 import { serviceHead } from '../lib/pageHeads'
+import { RANKED_PROJECTS } from '../lib/projects'
+import { serviceProjects } from '../lib/related'
 import { displayRanges } from '../lib/format'
 import './Services.css'
 
@@ -57,6 +59,7 @@ function ServiceDetail({ forcedSlug = '' }) {
     }
 
     const example = projectsData.find((project) => project.slug === service.exampleSlug)
+    const more = serviceProjects(service.path, RANKED_PROJECTS, service.exampleSlug)
     const book = `/booknow?service=${service.slug}`
 
     return (
@@ -112,7 +115,8 @@ function ServiceDetail({ forcedSlug = '' }) {
                             <TextLink href={service.proofArtifact.url} external>{service.proofArtifact.label}</TextLink>
                         ) : null}
                         {example ? <TextLink href={`/projects/${example.slug}`}>Example: {example.title}</TextLink> : null}
-                        <TextLink href="/projects">Projects</TextLink>
+                        {more.map((project) => <TextLink key={project.slug} href={`/projects/${project.slug}`}>{project.title}</TextLink>)}
+                        <TextLink href="/projects">All projects</TextLink>
                     </div>
                 </div>
             </Section>

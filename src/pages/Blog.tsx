@@ -12,10 +12,11 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, MailX, Rss } from 'lucide-react'
 import useSEO from '../hooks/useSEO'
 import { useSlow } from '../hooks/useConnection'
-import { staticSeo } from '../lib/seo'
+import { notesListNode, staticSeo } from '../lib/seo'
 import { request } from '../lib/request'
 import { BLOG_CONTROLS_FROM, STATIC_HEADS } from '../lib/pageHeads'
-import { categories, getPublishedBlogArchive } from '../data/blogsData'
+import POSTS from 'virtual:post-index'
+import { postArchive } from '../lib/postArchive'
 import BackRow from '../components/layout/BackRow'
 import Page from '../components/layout/Page'
 import SectionHeader from '../components/layout/SectionHeader'
@@ -31,18 +32,9 @@ const HEAD = STATIC_HEADS['/blog']
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '')
 const SLOW_NOTE = 'Still working. The server may be waking up, which can take up to a minute.'
 
-const NOTES: Note[] = getPublishedBlogArchive()
-const SEO_LIST = {
-    '@type': 'ItemList',
-    name: 'Engineering Notes',
-    itemListElement: NOTES.map((note, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        url: `https://ggauravky.vercel.app/blog/${note.slug}`,
-        name: note.title,
-    })),
-}
-const FILTERS = categories.map((id: string) => ({
+const NOTES: Note[] = postArchive(POSTS.posts)
+const SEO_LIST = notesListNode(NOTES)
+const FILTERS = POSTS.categories.map((id: string) => ({
     id, label: id, count: id === 'All' ? NOTES.length : NOTES.filter((note) => note.category === id).length,
 }))
 
@@ -92,14 +84,14 @@ export default function Blog() {
     const [unsubscribeToken] = useState(readUnsubscribeToken)
     const [params, setParams] = useSearchParams()
     const asked = params.get('category') ?? ''
-    const category: string = categories.includes(asked) ? asked : 'All'
+    const category: string = POSTS.categories.includes(asked) ? asked : 'All'
     const query = params.get('q') ?? ''
 
     // A shared filtered link still shows its controls, so it can be cleared, and
     // they stay for the visit.
     const [arrivedFiltered] = useState(() => category !== 'All' || query.trim() !== '')
     const showControls = NOTES.length >= BLOG_CONTROLS_FROM || arrivedFiltered
-    const shown: Note[] = useMemo(() => getPublishedBlogArchive({ category, query }), [category, query])
+    const shown: Note[] = useMemo(() => postArchive(POSTS.posts, { category, query }), [category, query])
 
     const update = (key: string, value: string) => {
         const next = new URLSearchParams(params)

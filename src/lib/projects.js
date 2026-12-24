@@ -40,7 +40,7 @@ export const isCaseStudy = (project) => CASE_STUDY_SLUGS.includes(project.slug)
 export const CASE_STUDY_COUNT = RANKED_PROJECTS.filter(isCaseStudy).length
 
 /** The heading of /projects; also painted by scripts/route-shells.js. */
-export const PROJECTS_TITLE = 'Everything I have built'
+export const PROJECTS_TITLE = 'Projects I have built'
 
 /** Index lede; also painted by the static route shell (scripts/route-shells.js). */
 export const PROJECTS_LEDE =

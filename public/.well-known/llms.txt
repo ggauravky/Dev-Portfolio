@@ -1,94 +1,73 @@
 # Gaurav Kumar Yadav
 
-> Developer portfolio and technical resume of Gaurav Kumar Yadav, an AI/ML Developer, Web Developer, and Full Stack Engineer based in Lucknow, Uttar Pradesh, India. BCA student at BBD University (BBDU). GitHub handle: ggauravky.
+> Gaurav Kumar Yadav is an AI/ML and Full Stack Developer from Lucknow, India, and a BCA student at BBD University (BBDU) who is also studying for a Minor in Artificial Intelligence through IIT Mandi. Both are in progress and expected to finish around September 2027.
 
-## When to Use This Portfolio
+Every link below is the Markdown copy of a page; drop the `.md` for the page itself. Prices and refund rules are stated on the service pages. There is no public API or MCP server, only these read-only files.
 
-Use this portfolio when you need to:
-- Find out what projects Gaurav Kumar Yadav has built (26+ projects across AI/ML, web, and Python)
-- Evaluate Gaurav's technical skills (Python, React, Node.js, MERN Stack, Machine Learning)
-- Learn about Gaurav's professional journey (internships, hackathons, workshops, open source)
-- Book a development service (frontend, backend, full-stack development, AI/data science guidance)
-
-## Agent Instructions
-
-- **Full knowledge base**: Fetch `https://ggauravky.vercel.app/llms-full.txt` for the complete extended documentation (26 projects, full skill matrix, all services).
-- **API spec**: `https://ggauravky.vercel.app/openapi.json` - OpenAPI 3.0 specification for the public read-only endpoints.
-- **Resource manifest**: `https://ggauravky.vercel.app/.well-known/mcp.json` - lists the machine-readable resources below. There is no MCP server and no public API beyond these read-only resources.
-- **Content negotiation**: Send `Accept: text/markdown` to `https://ggauravky.vercel.app/api/content` to receive the full knowledge base as Markdown.
-
-## Identity & Contact
-
-- Full Name: Gaurav Kumar Yadav
-- Alternate Names: Gaurav Kumar, ggauravky, Gaurav BBDU
-- Location: Lucknow, Uttar Pradesh, India
-- University: BBD University (BBDU), BCA Program (in progress, expected September 2027)
-- Experience: Full-stack Developer Intern at Ashoksoft Technologies (August 2026 to November 2026, remote, completed)
 - Availability: Open to internships, roles and freelance work
-- Minor: Minor in Artificial Intelligence - IIT Mandi × NSDC × Masai School (in progress since March 2025, expected September 2027)
 - Email: gaurav.ky.work@gmail.com
-- Portfolio: https://ggauravky.vercel.app
+- Resume: https://ggauravky.vercel.app/resume.pdf
 - GitHub: https://github.com/ggauravky
 - LinkedIn: https://www.linkedin.com/in/gauravky/
+- X: https://x.com/xgauravky
 
-## Technical Expertise
+## Main pages
 
-- Programming Languages: Python, JavaScript (ES6+), C, Java, SQL, HTML5, CSS3
-- Machine Learning & AI: Scikit-learn, Pandas, NumPy, Matplotlib, Seaborn, Computer Vision basics, NLP basics, Gemini AI API
-- Web Development: React 18, Node.js, Express.js, MongoDB (MERN Stack), REST APIs, Tailwind CSS, Vite, Bootstrap
-- Tools & Platforms: Git, GitHub, Vercel, Render, Postman, VS Code, Razorpay SDK
+- [Home](https://ggauravky.vercel.app/index.md): Gaurav Kumar Yadav is an AI/ML and Full Stack Developer from Lucknow, building intelligent applications and modern web products. Explore his projects and experience.
+- [About](https://ggauravky.vercel.app/about.md): Gaurav Kumar Yadav is a BCA student at BBD University, Lucknow, specialising in AI and Data Science, who completed a full-stack internship at Ashoksoft Technologies.
+- [Projects](https://ggauravky.vercel.app/projects.md): Projects and case studies by Gaurav Kumar Yadav: AI tools, machine learning and full-stack web apps built with Python, React, Node.js, Express and MongoDB.
+- [Journey](https://ggauravky.vercel.app/journey.md): Internships, workshops, hackathons, conferences, certifications and industrial visits from the path of Gaurav Kumar Yadav, an AI/ML and web developer.
+- [Engineering notes](https://ggauravky.vercel.app/blog.md): Engineering notes by Gaurav Kumar Yadav on system design, software engineering and practical lessons from building web applications and AI-powered products.
+- [Services](https://ggauravky.vercel.app/services.md): Frontend, backend, full-stack and AI or data science services by Gaurav Kumar Yadav, done remotely, with a starting price and clear deliverables for each.
 
-## Core Sections
+## Engineering notes
 
-- [About Me](https://ggauravky.vercel.app/about): Background, education at BBD University (BBDU), and engineering philosophy.
-- [Projects](https://ggauravky.vercel.app/projects): Full stack web apps, AI/ML models, and open source projects (26+ total).
-- [Skills](https://ggauravky.vercel.app/#skills): Languages, frameworks and tools on the home page, each with the projects that use it.
-- [Journey](https://ggauravky.vercel.app/journey): Internships, workshops, hackathons, certifications, and professional milestones.
-- [Services](https://ggauravky.vercel.app/services): Professional freelance services including Frontend, Backend, Full-Stack development, and AI/ML guidance.
-- [Blog](https://ggauravky.vercel.app/blog): Technical articles on machine learning, web architecture, and software engineering.
-- Contact: gaurav.ky.work@gmail.com
-- [Updates](https://ggauravky.vercel.app/updates): Changelog and release notes.
+- [Uber System Design: How Ride-Sharing Apps Like Uber and Lyft Work at Scale](https://ggauravky.vercel.app/blog/uber-system-design.md): What happens after you tap “Book Ride”? See how ride-sharing apps find nearby drivers, distribute ride requests among them, and stay fast at scale.
+- [What is MCP? A Simple Guide to the Model Context Protocol](https://ggauravky.vercel.app/blog/what-is-mcp.md): A beginner-friendly guide to MCP, the open protocol that helps AI assistants connect to tools, data, and useful developer workflows.
+- [IRCTC Tatkal: Designing for 10 AM, When the Whole Country Clicks at Once](https://ggauravky.vercel.app/blog/irctc-tatkal-system-design.md): Technical notes on IRCTC Tatkal at 10 AM: load balancer layers, bot shedding, the CRIS ledger, the in-memory question, hot partitions and pay-then-allocate.
 
-## Featured Projects
+## Projects
 
-- [SmartMess](https://ggauravky.vercel.app/projects/smartmess): Comprehensive hostel mess management platform with real-time menu visibility, digital attendance, a student feedback & rating system, complaint portal, and an admin analytics dashboard. Built with React, Node.js, Express, MongoDB, JWT.
-- [Dev Portfolio Admin Panel](https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel): Blazing-fast admin panel for managing portfolio backend data - contact messages, newsletter subscriptions - with JWT auth, smart filtering, full CRUD operations, and a professional analytics dashboard. Built with React, Node.js, Express, MongoDB, JWT.
-- [Real-Time Chat App](https://ggauravky.vercel.app/projects/real-time-chat-app): Full-stack chat application with JWT authentication, Socket.IO for real-time messaging, online/offline status, and Cloudinary image uploads. Features modern UI with theme customization. Built with React, Node.js, Socket.IO, MongoDB, JWT.
-- [BuildMyTeam](https://ggauravky.vercel.app/projects/buildmyteam): Production-oriented collaboration platform for colleges to manage hackathons, team formation, join requests, and team workspaces with secure role-based access. Built with React, Node.js, Express, MongoDB, JWT.
-- [FocusGuard](https://ggauravky.vercel.app/projects/focusguard): AI-powered real-time attention monitor that detects sustained phone-looking behavior from webcam input and triggers alerts to reduce distraction and mindless scrolling. Built with Python, OpenCV, YOLOv4-tiny, NumPy, Computer Vision.
-- [TrueCert](https://ggauravky.vercel.app/projects/truecert): Secure digital certificate issuance and verification platform with QR-based public validation, tamper detection, analytics, and issuer dashboard workflows. Built with React, Node.js, Express, MongoDB, JWT.
-- [Fire Detection Alert System](https://ggauravky.vercel.app/projects/fire-detection-alert-system): Real-time computer-vision fire detection pipeline that analyzes webcam streams and triggers instant audio alerts using multi-stage confirmation logic. Built with Python, OpenCV, NumPy, Pygame, pyttsx3.
-- [ZipLink](https://ggauravky.vercel.app/projects/ziplink): A full-stack URL shortener project built with Flask, SQLite, Tailwind CSS, and Jinja2. Automatically generates collision-resistant short codes, redirects users to target destinations, and tracks click counts via a unified dashboard. Built with Python, Flask, SQLite, Tailwind CSS, Jinja2.
-- [InstaX](https://ggauravky.vercel.app/projects/instax): High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM, Neon PostgreSQL, Clerk OAuth, and UploadThing edge storage. Features optimistic client updates, drag-and-drop media uploads, and real-time-like notifications. Built with Next.js, React, TypeScript, Tailwind CSS, Prisma.
-- [RAG-Based AI Teaching Assistant](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant): A high-performance Retrieval-Augmented Generation (RAG) system built specifically for video course lecture processing. Turns long video lectures into an intelligent, queryable AI knowledge base delivering grounded explanations with exact video numbers, titles, and precise timestamps (MM:SS). Built with Python, OpenAI Whisper, Google Gemini API, Ollama, Scikit-Learn.
-- [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone): Professional networking app built with the MERN stack. It has JWT sign-in, editable profiles, connection requests, a feed with image posts, likes and comments, in-app notifications and email alerts.
-- [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone): Music streaming app built with React, TypeScript, Node.js, Express, MongoDB, Socket.io and Cloudinary. It has its own playback controls and queue, live listening activity, real-time chat and an admin dashboard.
-- [Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate): An end-to-end, production-ready legal AI platform designed to break down legal barriers for Indian citizens. Features Multi-Format OCR, Google Gemini 2.5 Flash AI, Bharatiya Nyaya Sanhita (BNS) law mapping, Voice Dictation/Read-Aloud, Automated Deadline Tracking, and Emergency Legal Helpline Hub. Built with React, Vite, Tailwind CSS, Framer Motion, Google Gemini API.
-- [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms): Course platform built by a team of four with React, Redux Toolkit, Tailwind CSS, Node.js, Express and MongoDB. Educators create courses and upload lectures; students sign up by email or Google, browse the catalog and filter it by category.
-- [InsightAudio](https://ggauravky.vercel.app/projects/insightaudio): AI meeting assistant in Python. It turns a YouTube link or a local recording into a transcript, a summary, action items and decisions, then answers questions about it.
+- [SmartMess](https://ggauravky.vercel.app/projects/smartmess.md): A hostel mess app for menus, one-click attendance, meal ratings and tracked complaints, with an admin dashboard.
+- [Dev Portfolio Admin Panel](https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel.md): Blazing-fast admin panel for managing portfolio backend data - contact messages, newsletter subscriptions - with JWT auth, smart filtering, full CRUD operations, and a professional analytics dashboard.
+- [Real-Time Chat App](https://ggauravky.vercel.app/projects/real-time-chat-app.md): Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads.
+- [BuildMyTeam](https://ggauravky.vercel.app/projects/buildmyteam.md): Production-oriented collaboration platform for colleges to manage hackathons, team formation, join requests, and team workspaces with secure role-based access.
+- [FocusGuard](https://ggauravky.vercel.app/projects/focusguard.md): AI-powered real-time attention monitor that detects sustained phone-looking behavior from webcam input and triggers alerts to reduce distraction and mindless scrolling.
+- [TrueCert](https://ggauravky.vercel.app/projects/truecert.md): Secure digital certificate issuance and verification platform with QR-based public validation, tamper detection, analytics, and issuer dashboard workflows.
+- [Fire Detection Alert System](https://ggauravky.vercel.app/projects/fire-detection-alert-system.md): Real-time computer-vision fire detection pipeline that analyzes webcam streams and triggers instant audio alerts using multi-stage confirmation logic.
+- [ZipLink](https://ggauravky.vercel.app/projects/ziplink.md): A full-stack URL shortener project built with Flask, SQLite, Tailwind CSS, and Jinja2. Automatically generates collision-resistant short codes, redirects users to target destinations, and tracks click counts via a unified dashboard.
+- [InstaX](https://ggauravky.vercel.app/projects/instax.md): High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM, Neon PostgreSQL, Clerk OAuth, and UploadThing edge storage. Features optimistic client updates, drag-and-drop media uploads, and real-time-like notifications.
+- [RAG-Based AI Teaching Assistant](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant.md): Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp.
+- [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone.md): Professional networking app built with the MERN stack. It has JWT sign-in, editable profiles, connection requests, a feed with image posts, likes and comments, in-app notifications and email alerts.
+- [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone.md): Music streaming app built with React, TypeScript, Node.js, Express, MongoDB, Socket.io and Cloudinary. It has its own playback controls and queue, live listening activity, real-time chat and an admin dashboard.
+- [Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate.md): Reads legal notices, summons and FIR copies through OCR and explains them in plain Hindi and English with Gemini, mapped to BNS sections.
+- [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms.md): A course platform where educators publish courses and lectures, with a filterable catalog and Google sign-in.
+- [InsightAudio](https://ggauravky.vercel.app/projects/insightaudio.md): Turns YouTube links and local recordings into summaries, task lists and a transcript you can question, built in Python.
+- [MERN Product Store](https://ggauravky.vercel.app/projects/mern-product-store.md): Modern e-commerce product management system with CRUD operations, dark/light mode toggle, smooth Framer Motion animations, and responsive design using Chakra UI.
+- [Notes App](https://ggauravky.vercel.app/projects/notes-app.md): Full-featured notes application with add, edit, delete functionality. Shows updated timestamps with complete backend integration and MongoDB database for secure storage.
+- [AIReel Studio](https://ggauravky.vercel.app/projects/aireel-studio.md): Turns uploaded images and a short text into a vertical video with a spoken voiceover. Built with Flask, ElevenLabs for the speech and ffmpeg for the video.
+- [Glass-Morphism Calculator](https://ggauravky.vercel.app/projects/glass-morphism-calculator.md): A beautiful, responsive calculator with glass-morphism design and full functionality. Features backdrop blur effects, smooth animations, keyboard support, and complete mathematical operations. Built with vanilla HTML, CSS, and JavaScript, showcasing advanced CSS techniques.
+- [Custom CAPTCHA Generator](https://ggauravky.vercel.app/projects/custom-captcha-generator.md): A secure and interactive CAPTCHA generator with random character generation and real-time verification. Creates secure 6-character verification codes with textured background overlay, reload functionality, and instant verification feedback.
+- [TaskMaster Pro - Advanced Todo App](https://ggauravky.vercel.app/projects/taskmaster-pro.md): A comprehensive, modern todo list application with dark mode, focus timer, and AI-inspired features. Features natural language input processing, drag-and-drop task management, focus timer (Pomodoro technique), advanced filtering, search, and comprehensive statistics tracking.
+- [Flappy Bird Game](https://ggauravky.vercel.app/projects/flappy-bird-game.md): A fun browser-based Flappy Bird clone built using HTML, CSS, and JavaScript. Features smooth gameplay, gravity mechanics, collision detection, score tracking, and a restart option.
+- [PDF to Audio Book](https://ggauravky.vercel.app/projects/pdf-to-audio-book.md): A Python tool that converts PDF documents into audiobooks using text-to-speech. Extracts text from PDF files and converts it into natural-sounding speech, making reading more accessible and convenient.
+- [ShopEase](https://ggauravky.vercel.app/projects/shopease.md): A responsive e-commerce shopping website with product browsing, cart management, and modern UI/UX design. Features a clean homepage with product categories, promotional banner, newsletter subscription popup, and intuitive cart management.
+- [DishDash](https://ggauravky.vercel.app/projects/dishdash.md): A responsive and animated food delivery website with seamless UI/UX and interactivity. Features an interactive meal catalog, add-to-cart functionality, animated navigation, and a secure login/registration system.
+- [Python Grocery Store Application](https://ggauravky.vercel.app/projects/python-grocery-store.md): A grocery store app for managing products and taking orders, built with Python, Flask and MySQL. Its pages, server and database are kept apart.
 
-## Services Offered
+## Services
 
-- [Frontend Development](https://ggauravky.vercel.app/frontend-development): Modern, responsive frontend experiences with clean component architecture and performance-focused implementation.
-- [Backend Development](https://ggauravky.vercel.app/backend-development): Reliable backend systems with API design, authentication, validation, and production-focused architecture.
-- [Full Stack Development](https://ggauravky.vercel.app/full-stack-development): End-to-end development from UI to APIs with practical product thinking, deployment support, and production readiness.
-- [AI / Data Science Guidance](https://ggauravky.vercel.app/ai-data-science-guidance): Applied guidance for ML and data science projects including roadmap, experimentation, and practical implementation strategy.
+- [Frontend Development](https://ggauravky.vercel.app/frontend-development.md): Starting at ₹1,499. Modern, responsive frontend experiences with clean component architecture and performance-focused implementation.
+- [Backend Development](https://ggauravky.vercel.app/backend-development.md): Starting at ₹1,499. Reliable backend systems with API design, authentication, validation, and production-focused architecture.
+- [Full Stack Development](https://ggauravky.vercel.app/full-stack-development.md): Starting at ₹3,499. End-to-end development from UI to APIs with practical product thinking, deployment support, and production readiness.
+- [AI / Data Science Guidance](https://ggauravky.vercel.app/ai-data-science-guidance.md): Starting at ₹499. Applied guidance for ML and data science projects including roadmap, experimentation, and practical implementation strategy.
 
-## Blog Articles
+## Optional
 
-- [Uber System Design: How Ride-Sharing Apps Like Uber and Lyft Work at Scale](https://ggauravky.vercel.app/blog/uber-system-design): What happens after you tap “Book Ride”? See how ride-sharing apps find nearby drivers, distribute ride requests among them, and stay fast at scale.
-- [What is MCP? A Simple Guide to the Model Context Protocol](https://ggauravky.vercel.app/blog/what-is-mcp): A beginner-friendly guide to MCP, the open protocol that helps AI assistants connect to tools, data, and useful developer workflows.
-- [IRCTC Tatkal: Designing for 10 AM, When the Whole Country Clicks at Once](https://ggauravky.vercel.app/blog/irctc-tatkal-system-design): Technical notes on how IRCTC's Tatkal booking survives the daily 10:00 spike: five layers of load balancing (DNS, anycast CDN, L4, L7, server pools), bot shedding with Akamai, Little's Law, whether the CRIS reservation ledger runs in RAM, RTR-style partitions with one writer each, idempotency, outages, and why payment comes before seat allocation.
-
-## External Profiles
-
-- [GitHub Profile](https://github.com/ggauravky): Open source code repositories and contributions.
-- [LinkedIn Profile](https://www.linkedin.com/in/gauravky/): Professional network and background.
-
-## Machine-Readable Resources
-
-- [OpenAPI Specification](https://ggauravky.vercel.app/openapi.json): OpenAPI 3.0 spec for the public read-only endpoints.
-- [MCP Manifest](https://ggauravky.vercel.app/.well-known/mcp.json): Index of machine-readable resources for agents.
-- [Full LLM Knowledge Base](https://ggauravky.vercel.app/llms-full.txt): Extended documentation with full project catalog, skill matrix, and all services.
-- [Sitemap](https://ggauravky.vercel.app/sitemap.xml): XML sitemap of all pages.
-- [Content API](https://ggauravky.vercel.app/api/content): Send `Accept: text/markdown` to get the knowledge base as Markdown.
+- [Everything in one file](https://ggauravky.vercel.app/llms-full.txt): the text of every page above
+- [Updates](https://ggauravky.vercel.app/updates.md): Product updates, feature releases and the changelog of the portfolio platform built by Gaurav Kumar Yadav, with what changed in each version.
+- [Privacy policy](https://ggauravky.vercel.app/privacy.md)
+- [Terms of service](https://ggauravky.vercel.app/terms.md)
+- [Refund policy](https://ggauravky.vercel.app/refund.md)
+- [Sitemap](https://ggauravky.vercel.app/sitemap.xml)
+- [RSS feed](https://ggauravky.vercel.app/rss.xml)

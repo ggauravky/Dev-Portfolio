@@ -9,8 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { FocusEvent, PointerEvent } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import useSEO from '../hooks/useSEO'
-import { staticSeo } from '../lib/seo'
-import { projectsData } from '../data/projectsData'
+import { projectListNode, staticSeo } from '../lib/seo'
 import EmailAction from '../components/controls/EmailAction'
 import {
     CASE_STUDY_COUNT, CATEGORIES, PROJECTS_LEDE, PROJECTS_TITLE, RANKED_PROJECTS, RANK_BY_SLUG, isCaseStudy, projectPreview, projectSummary,
@@ -35,16 +34,7 @@ import './Projects.css'
 type Preview = { show: (content: unknown, x: number, y: number) => void; showBeside: (content: unknown, el: Element) => void; move: (x: number, y: number) => void; hide: () => void }
 
 const SEO = staticSeo('/projects')
-const SEO_LIST = {
-    '@type': 'ItemList',
-    name: 'Gaurav Kumar Yadav Project Portfolio',
-    itemListElement: projectsData.map((project, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        url: `https://ggauravky.vercel.app/projects/${project.slug}`,
-        name: project.title,
-    })),
-}
+const SEO_LIST = projectListNode(RANKED_PROJECTS)
 
 const PROJECTS: (Project & { featured?: boolean })[] = RANKED_PROJECTS
 const SORTS = [{ id: 'rank', label: 'Rank' }, { id: 'title', label: 'Title' }, { id: 'stack', label: 'Stack size' }]

@@ -4,6 +4,7 @@
 // plain data. Home then ships a few titles instead of every project, post and
 // journey entry (D-224).
 //   virtual:home-data        what Home shows
+//   virtual:post-index       the notes without their text (Blog, Journey)
 //   virtual:skill-projects   the skill preview cards, fetched when one opens
 import { readdirSync } from 'node:fs'
 import path from 'node:path'
@@ -16,6 +17,10 @@ const MODULES = {
     'virtual:skill-projects': {
         run: (module) => module.skillProjects(),
         isWhole: (data) => Object.keys(data.skills).length > 0,
+    },
+    'virtual:post-index': {
+        run: (module) => module.postIndex(),
+        isWhole: (data) => data.posts.length > 0 && data.categories.length > 0,
     },
 }
 const SOURCES = ['src/data', 'src/data/blogs']

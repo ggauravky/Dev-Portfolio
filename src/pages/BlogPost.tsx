@@ -24,6 +24,7 @@ import PostBody, { postHeadings } from '../components/post/PostBody'
 import type { StructuredPost } from '../components/post/PostBody'
 import ReadingProgress from '../components/post/ReadingProgress'
 import type { Heading } from '../components/post/ReadingProgress'
+import { NOTE_PROJECTS } from '../lib/related'
 import SupportButton from '../components/support/SupportButton'
 import './BlogPost.css'
 
@@ -84,6 +85,7 @@ function PostPage({ post }: { post: Post }) {
     const onHeadings = useCallback((found: Heading[]) => setHeadings(found), [])
 
     const beside = neighbours(post)
+    const projects: { slug: string; title: string }[] = (NOTE_PROJECTS as Record<string, { slug: string; title: string }[]>)[post.slug] ?? []
     const related: Post[] = getRelatedBlogs(post).filter((other: Post) => !beside.some((entry) => entry.post.slug === other.slug))
     // The assistant's index holds the published structured posts (D-156).
     const askable = CHAT_ENABLED && structured && post.status === 'published'
@@ -147,6 +149,12 @@ function PostPage({ post }: { post: Post }) {
                             <section className="po-related" aria-labelledby="related">
                                 <h2 id="related">Related</h2>
                                 <ul>{related.map((other) => <li key={other.id}><TextLink href={`/blog/${other.slug}`}>{other.title}</TextLink></li>)}</ul>
+                            </section>
+                        ) : null}
+                        {projects.length ? (
+                            <section className="po-related" aria-labelledby="related-projects">
+                                <h2 id="related-projects">Projects on this subject</h2>
+                                <ul>{projects.map(({ slug: id, title }) => <li key={id}><TextLink href={`/projects/${id}`}>{title}</TextLink></li>)}</ul>
                             </section>
                         ) : null}
                         <Share post={post} />
