@@ -1,18 +1,8 @@
 /* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
-/* The sign-in button's slot and status line keep their size in every state (D-198). */
-.auth-stage { display: grid; width: 100%; min-height: 44px; }
-.auth-stage:focus { outline: none; }
-.auth-stage > * { grid-area: 1 / 1; min-width: 0; min-height: 44px; }
-.auth-stage__google { display: flex; align-items: center; justify-content: center; overflow: hidden; color-scheme: light; } /* or Google's frame paints a white box in dark */
-.auth-stage__google.is-off { visibility: hidden; }
-.auth-stage__google.is-busy { opacity: 0.5; pointer-events: none; }
-.auth-stage__box { display: flex; align-items: center; gap: var(--s-2); padding-inline: var(--s-4) var(--s-2); border: 1px solid var(--control); border-radius: var(--r-control); color: var(--strong); font-size: 14px; }
-.auth-stage__box svg { width: 16px; height: 16px; }
-.auth-stage__spinner { width: 14px; height: 14px; border: 1.5px solid var(--control); border-top-color: var(--ink); border-radius: 50%; /* design-allow: spinner ring */ }
-.auth-stage__cancel { min-height: 42px; margin-left: auto; padding-inline: var(--s-2); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-@media (hover: hover) { .auth-stage__cancel:hover { color: var(--ink); } }
-
-.auth-status { min-height: 44px; margin-top: var(--s-4); color: var(--muted); font-size: 14px; line-height: 22px; }
-.auth-status[data-tone='ok'] { color: var(--strong); }
-.auth-status[data-tone='error'] { color: var(--error); }
-@media (max-width: 479px) { .auth-status { min-height: 66px; } }
+/* === SIGN-IN POPUP === title, service, reason, button, privacy (D-242) */
+.auth-service { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-1) var(--s-4); margin-top: var(--s-4); padding-block: var(--s-3); border-block: 1px solid var(--line); color: var(--strong); font-weight: 500; }
+.auth-service span { color: var(--ink); font: 400 1.25rem / 24px var(--font-serif); }
+.auth-service + .ds-dialog__text { margin-top: var(--s-4); }
+.auth-body { display: grid; justify-items: center; margin-top: var(--s-5); }
+.auth-body > div { width: 100%; max-width: 400px; }
+.auth-privacy { margin-top: var(--s-5); color: var(--meta); font-size: 13px; line-height: 20px; }

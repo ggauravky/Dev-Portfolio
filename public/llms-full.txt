@@ -700,6 +700,8 @@ gaurav.ky.work@gmail.com
 
 Like my work? You can support me. This is optional and is not payment for a service.
 
+Sign-in with Google is required to book.
+
 ### Price list
 
 - Starting at ₹1,499
@@ -738,7 +740,7 @@ Like my work? You can support me. This is optional and is not payment for a serv
 ### How booking works
 
 1. Read the service page and confirm it fits.
-2. Book with your preferred schedule and sign in.
+2. Sign in with Google, then add your details and preferred schedule.
 3. Pay through Razorpay; the booking is confirmed once the server verifies the payment.
 
 - **Price**: Any extra is agreed with you before work starts. The server sets the price and verifies the captured payment before confirming a booking.
@@ -3252,7 +3254,7 @@ The browser is never trusted with money. It can’t set the price, and it can’
 
 1. **You choose a service**
    You sign in with Google and describe what you need.
-   **Not signed in**Google sign-in opens first. The form stays as it is.
+   **Not signed in**Google sign-in comes first. If it ends while you fill in the form, what you typed stays.
 2. **My server sets the price**
    The API reads the price from its own list and asks Razorpay for an order. Any amount sent by the browser is ignored.
    **Razorpay is down**You’re told to try again shortly. Nothing is charged.

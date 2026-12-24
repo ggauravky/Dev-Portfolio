@@ -1,13 +1,14 @@
-// Google's button and the one status line under it (D-198). Both sit in slots of
-// a fixed size, so nothing moves while the state changes. Getting the button
-// ready is safe to repeat; a sign-in itself is never sent twice.
+// Google's button and the status under it (D-198, D-242). The slot is always the
+// button's size, so nothing moves while it loads. Getting the button ready is
+// safe to repeat; a sign-in itself is never sent twice.
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import PropTypes from 'prop-types'
 import { Check } from 'lucide-react'
 import Button from '../controls/Button'
 import { useReloadWhenOnline, useSlow } from '../../hooks/useConnection'
-import { CONNECTING_AFTER_MS, signInStatus } from '../../lib/signInCopy'
+import { CONNECTING_AFTER_MS, signInStatus, waitingLabel } from '../../lib/signInCopy'
+import { getTheme, subscribeTheme } from '../../lib/theme'
 import { fetchGoogleNonce, fetchPublicAuthConfig, resetPublicAuthConfig } from '../../services/auth'
 import {
     clearGoogleCredentialHandler,
@@ -15,8 +16,11 @@ import {
     loadGoogleIdentity,
     renderGoogleSignInButton,
 } from '../../services/googleIdentity'
+import './GoogleSignInButton.css'
 
 const clampButtonWidth = (width) => Math.max(200, Math.min(400, Math.floor(width || 320)))
+
+const CLOSED_AFTER_MS = 1500 // a credential arrives sooner than this once Google's window closes
 
 const failureKind = (error) => {
     if (globalThis.navigator?.onLine === false) return 'offline'
@@ -36,6 +40,9 @@ function GoogleSignInButton({ attemptKey = 0, checking = false, error = '', isAu
     const [retryCount, setRetryCount] = useState(0)
     const [refreshCount, setRefreshCount] = useState(0)
     const refreshedRef = useRef(0)
+    const theme = useSyncExternalStore(subscribeTheme, getTheme, () => 'light')
+    const [clicks, setClicks] = useState(0)
+    const [cancelled, setCancelled] = useState(false)
 
     const preparing = phase === 'preparing' || phase === 'connecting'
     const slowPrepare = useSlow(preparing)
@@ -129,11 +136,52 @@ function GoogleSignInButton({ attemptKey = 0, checking = false, error = '', isAu
         // attemptKey changes after a failed sign-in, whose nonce is used up.
     }, [attemptKey, checking, refreshCount, retryCount])
 
+    const onClick = useCallback(() => {
+        setCancelled(false)
+        setClicks((current) => current + 1)
+    }, [])
+
     useEffect(() => {
         if (googleApi && phase === 'ready' && containerRef.current) {
-            renderGoogleSignInButton({ api: googleApi, container: containerRef.current, width: buttonWidth })
+            renderGoogleSignInButton({ api: googleApi, container: containerRef.current, width: buttonWidth, theme, onClick })
         }
-    }, [attemptKey, buttonWidth, googleApi, phase, refreshCount])
+    }, [attemptKey, buttonWidth, googleApi, onClick, phase, refreshCount, theme])
+
+    // Google doesn't report a closed window. Focus coming back to the page with
+    // no credential is the only sign of one.
+    useEffect(() => {
+        if (!clicks || isAuthenticating) return undefined
+        const clickedAt = Date.now()
+        let left = false
+        let backAt = 0
+        const stop = () => { setClicks(0); setCancelled(true) }
+        const timer = window.setInterval(() => {
+            if (!document.hasFocus()) {
+                left = true
+                backAt = 0
+            } else if (left) {
+                backAt ||= Date.now()
+                if (Date.now() - backAt >= CLOSED_AFTER_MS) stop()
+            }
+        }, 300)
+        // The browser's own account chooser may not take focus away from the page.
+        const onPage = () => { if (Date.now() - clickedAt > CLOSED_AFTER_MS) stop() }
+        window.addEventListener('pointerdown', onPage, true)
+        window.addEventListener('keydown', onPage, true)
+        return () => {
+            window.clearInterval(timer)
+            window.removeEventListener('pointerdown', onPage, true)
+            window.removeEventListener('keydown', onPage, true)
+        }
+    }, [clicks, isAuthenticating])
+
+    // Google's frame hides while the server answers; keep focus where it was.
+    useEffect(() => {
+        if (!isAuthenticating) return
+        setClicks(0)
+        setCancelled(false)
+        if (stageRef.current?.contains(document.activeElement)) stageRef.current.focus()
+    }, [isAuthenticating])
 
     // After a visible wait or failure, say that it works again.
     useEffect(() => {
@@ -147,30 +195,32 @@ function GoogleSignInButton({ attemptKey = 0, checking = false, error = '', isAu
     useReloadWhenOnline(phase === 'failed', retry)
 
     const { text, tone } = signInStatus({
-        phase, waitingFor, failure, recovered, checking, isAuthenticating, error, successMessage,
+        phase, waitingFor, failure, recovered, checking, isAuthenticating, error, successMessage, cancelled,
         slow: isAuthenticating ? slowVerify : slowPrepare,
     })
-    const showGoogle = phase === 'ready' && !successMessage
+    const waiting = !successMessage && (preparing || Boolean(isAuthenticating))
+    const showGoogle = phase === 'ready' && !successMessage && !isAuthenticating
+    const quiet = tone === 'wait' // the slot already says it
 
     return (
         <div>
             <div ref={stageRef} className="auth-stage" tabIndex={-1}>
                 <div
                     ref={containerRef}
-                    className={`auth-stage__google ${showGoogle ? '' : 'is-off'} ${isAuthenticating ? 'is-busy' : ''}`}
+                    className={showGoogle ? 'auth-stage__google' : 'auth-stage__google is-off'}
                     aria-hidden={!showGoogle}
                 />
                 {successMessage ? <span className="auth-stage__box"><Check aria-hidden="true" /> Signed in</span> : null}
-                {preparing && !successMessage ? (
+                {waiting ? (
                     <span className="auth-stage__box">
                         <span className="auth-stage__spinner ds-spinner" aria-hidden="true" />
-                        <span aria-hidden="true">Google sign-in</span>
+                        <span aria-hidden="true">{waitingLabel({ phase, checking, isAuthenticating })}</span>
                         {slowPrepare && onCancel ? (
                             <button type="button" className="auth-stage__cancel" onClick={onCancel}>Not now</button>
                         ) : null}
                     </span>
                 ) : null}
-                {phase === 'failed' && !successMessage ? (
+                {phase === 'failed' && !successMessage && !isAuthenticating ? (
                     <Button
                         onClick={() => {
                             stageRef.current?.focus() // this button is about to go
@@ -182,9 +232,9 @@ function GoogleSignInButton({ attemptKey = 0, checking = false, error = '', isAu
                 ) : null}
             </div>
 
-            <div className="auth-status" data-tone={tone || undefined}>
-                <p role="status">{tone === 'error' ? '' : <span key={text}>{text}</span>}</p>
-                <p role="alert">{tone === 'error' ? <span key={text}>{text}</span> : ''}</p>
+            <div className={quiet ? 'auth-status sr-only' : 'auth-status'} data-tone={tone || undefined}>
+                <p role="status">{text && tone !== 'error' ? <span key={text}>{text}</span> : null}</p>
+                <p role="alert">{tone === 'error' ? <span key={text}>{text}</span> : null}</p>
             </div>
         </div>
     )

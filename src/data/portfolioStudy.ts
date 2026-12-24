@@ -151,7 +151,7 @@ export const booking: Flow = {
     title: 'How a booking and payment works',
     intro: 'The browser is never trusted with money. It can’t set the price, and it can’t say that a payment went through.',
     steps: [
-        { id: 'choose', name: 'You choose a service', text: 'You sign in with Google and describe what you need.', fail: { when: 'Not signed in', then: 'Google sign-in opens first. The form stays as it is.' } },
+        { id: 'choose', name: 'You choose a service', text: 'You sign in with Google and describe what you need.', fail: { when: 'Not signed in', then: 'Google sign-in comes first. If it ends while you fill in the form, what you typed stays.' } },
         { id: 'order', name: 'My server sets the price', text: 'The API reads the price from its own list and asks Razorpay for an order. Any amount sent by the browser is ignored.', fail: { when: 'Razorpay is down', then: 'You’re told to try again shortly. Nothing is charged.' } },
         { id: 'pay', name: 'You pay on Razorpay', text: 'Razorpay’s own window opens and takes the payment.', fail: { when: 'Window closed', then: 'The booking is not confirmed and no receipt is made.' } },
         { id: 'check', name: 'My server checks it', text: 'The API checks Razorpay’s signature. Then it asks Razorpay for the payment and compares the order, amount and currency.', fail: { when: 'Anything differs', then: 'It’s refused. If the payment is still processing, it stays pending.' } },
