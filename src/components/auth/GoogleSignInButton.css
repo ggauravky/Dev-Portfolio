@@ -1,0 +1,21 @@
+/* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
+/* === GOOGLE BUTTON === the slot is the button's size in every state (D-198, D-242) */
+.auth-stage { display: grid; width: 100%; max-width: 400px; min-height: 44px; }
+.auth-stage:focus { outline: none; }
+.auth-stage > * { grid-area: 1 / 1; min-width: 0; min-height: 44px; }
+.auth-stage__google { display: flex; align-items: center; justify-content: center; }
+.auth-stage__google.is-off { visibility: hidden; }
+/* Google's frame is 20px wider than its button and pulled 10px left. The site-wide
+   max-width cut those 20px off the button's right side. */
+.auth-stage__google iframe { max-width: none; }
+.auth-stage__box { display: flex; align-items: center; justify-content: center; gap: var(--s-2); padding-inline: var(--s-3); border: 1px solid var(--control); border-radius: var(--r-control); color: var(--strong); font-size: 14px; }
+.auth-stage__box svg { width: 16px; height: 16px; }
+.auth-stage__spinner { flex: none; width: 14px; height: 14px; border: 1.5px solid var(--control); border-top-color: var(--ink); border-radius: 50%; /* design-allow: spinner ring */ }
+.auth-stage__cancel { min-height: 42px; margin-left: auto; padding-inline: var(--s-2); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (hover: hover) { .auth-stage__cancel:hover { color: var(--ink); } }
+
+/* Takes no room until there is something to read. */
+.auth-status { max-width: 400px; color: var(--muted); font-size: 14px; line-height: 22px; }
+.auth-status p:not(:empty) { margin-top: var(--s-3); }
+.auth-status[data-tone='ok'] { color: var(--strong); }
+.auth-status[data-tone='error'] { color: var(--error); }

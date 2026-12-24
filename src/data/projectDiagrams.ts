@@ -6,14 +6,23 @@
 // and leaves sideways, unless its third value says otherwise.
 
 export type DiagramNode = readonly [column: number, row: number, name: string, role: string]
-/** v: straight up or down. hv: sideways, then into the top or bottom. */
-export type DiagramEdge = readonly [from: string, to: string, route?: 'v' | 'hv']
+/**
+ * v: straight up or down. hv: sideways, then into the top or bottom. vh: down,
+ * then into the side. left, right: around the outside of the drawing.
+ */
+export type DiagramEdge = readonly [from: string, to: string, route?: 'v' | 'hv' | 'vh' | 'left' | 'right']
 
 export type Diagram = {
     /** The part that makes the project what it is: filled with the accent. */
     key: string
     nodes: Readonly<Record<string, DiagramNode>>
     edges: readonly DiagramEdge[]
+    /** 'from-to' of the dashed arrows. Without it they are the key part's own. */
+    dashed?: readonly string[]
+    /** The same parts and arrows in two columns, for phones. */
+    narrow?: { places: Readonly<Record<string, readonly [column: 0 | 1, row: number]>>; edges: readonly DiagramEdge[] }
+    /** The whole drawing in plain sentences, for screen readers and AI tools. */
+    text?: string
 }
 
 export const projectDiagrams: Readonly<Record<string, Diagram>> = {

@@ -138,3 +138,30 @@ test('a dismissal still holds when storage is blocked, and bad data is ignored',
     policy.recordOneTapDismissal(now)
     assert.equal(policy.canPromptOneTap(now + 1000), false)
 })
+
+test('closing the popup hands the credential back to the page’s own button', async () => {
+    const calls = fakeGoogle()
+    const got = []
+    const getNonce = nonceSource()
+    const page = () => got.push('page')
+    const popup = () => got.push('popup')
+    await identity.initializeGoogleIdentity({ clientId: 'c', getNonce, onCredential: page })
+    await identity.initializeGoogleIdentity({ clientId: 'c', getNonce, onCredential: popup })
+    const answer = () => calls.initialize.at(-1).callback({ credential: 'a' })
+    answer()
+    identity.clearGoogleCredentialHandler(popup)
+    answer()
+    identity.clearGoogleCredentialHandler(page)
+    answer()
+    assert.deepEqual(got, ['popup', 'page'])
+})
+
+test('Google’s button follows the theme and reports clicks', () => {
+    const drawn = []
+    const api = { renderButton: (_, options) => drawn.push(options) }
+    const container = { replaceChildren() {} }
+    const onClick = () => {}
+    for (const theme of ['light', 'dark']) identity.renderGoogleSignInButton({ api, container, width: 300, theme, onClick })
+    assert.deepEqual(drawn.map((o) => o.theme), ['outline', 'filled_black'])
+    assert.equal(drawn[0].click_listener, onClick)
+})

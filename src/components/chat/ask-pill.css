@@ -2,15 +2,15 @@
 /* The assistant's pill. Under the dialogs, over the page. */
 .ask-pill {
   position: fixed;
-  right: 0;
+  right: calc(50% - var(--ask-w) / 2);
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  left: 0;
   z-index: 90;
   width: var(--ask-w);
-  margin-inline: auto;
   animation: ask-pill-in var(--t-enter) var(--ease-enter) both;
-  transition: translate var(--t-base) var(--ease-enter), visibility 0s;
+  transition: translate var(--t-base) var(--ease-enter), right 500ms var(--ease-enter), width 500ms var(--ease-enter), opacity 250ms var(--ease-ui), visibility 0s;
 }
+/* In the footer: a round button at the right end of the last row. */
+.ask-pill[data-small] { right: 16px; width: var(--ask-h); }
 @keyframes ask-pill-in { from { opacity: 0; transform: translateY(var(--rise)); } }
 .ask-pill[data-aside]:not(:focus-within) {
   visibility: hidden;
@@ -21,6 +21,8 @@
   display: flex;
   width: 100%;
   height: var(--ask-h);
+  min-width: 0;
+  padding: 0;
   gap: var(--s-2);
   align-items: center;
   justify-content: center;
@@ -29,20 +31,28 @@
   background: var(--bg);
   color: var(--ink);
   font: 500 var(--fs-label) / 20px var(--font-text);
+  overflow: hidden;
+  white-space: nowrap;
   cursor: pointer;
-  transition: border-color var(--t-fast) var(--ease-ui), scale var(--t-fast) var(--ease-ui);
+  transition: gap 500ms var(--ease-enter), border-color var(--t-fast) var(--ease-ui), scale var(--t-fast) var(--ease-ui);
 }
 .ask-pill svg { width: 16px; height: 16px; flex: none; }
 .ask-pill button:active { scale: 0.98; }
 /* The running stitch: under your hand. */
-.ask-pill span { background: var(--stitch) bottom left / 0 1px no-repeat; padding-block: 3px; transition: background-size var(--t-base) var(--ease-enter); }
+.ask-pill span { background: var(--stitch) bottom left / 0 1px no-repeat; max-width: 180px; padding-block: 3px; transition: background-size var(--t-base) var(--ease-enter), max-width 500ms var(--ease-enter), opacity 250ms var(--ease-ui); }
+.ask-pill[data-small] button { gap: 0; }
+.ask-pill[data-small] span { max-width: 0; opacity: 0; }
+.ask-pill[data-small] svg { width: 19px; height: 19px; }
 .ask-pill button:focus-visible span { background-size: 100% 1px; }
 @media (hover: hover) {
   .ask-pill button:hover { border-color: var(--meta); }
   .ask-pill button:hover span { background-size: 100% 1px; }
 }
-/* The page keeps room for it at its end. */
-body:has(.ask-pill) .ds-footer { padding-bottom: calc(var(--ask-h) + 48px + env(safe-area-inset-bottom, 0px)); }
+/* The footer's last row keeps its right end free for the round button. */
+@media (max-width: 719.98px) { body:has(.ask-pill) .ds-footer__rights { padding-right: calc(var(--ask-h) + 8px); } }
+@media (min-width: 720px) and (max-width: 1400px) { body:has(.ask-pill) .ds-footer__end { padding-right: 36px; } }
+/* It steps aside for the phone menu. */
+html.menu-open .ask-pill { visibility: hidden; opacity: 0; transition: opacity 250ms var(--ease-ui), visibility 0s 250ms; }
 /* A phone keyboard is open for a field of the page. */
 @media (pointer: coarse) {
   body:has(#main-content :is(input:not([type="checkbox"], [type="radio"]), textarea):focus) .ask-pill { visibility: hidden; }

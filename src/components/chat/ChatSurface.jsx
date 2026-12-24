@@ -298,7 +298,7 @@ function SourceLink({ source, onNavigate }) {
 SourceLink.propTypes = { source: PropTypes.object.isRequired, onNavigate: PropTypes.func.isRequired }
 
 /** Memoised: typing in the ask box, or a newer answer arriving, leaves the older turns alone. */
-const Turn = memo(function Turn({ turn, onAsk, onRetry, onVote, onStop, onNavigate, isLast, locked, hideNext = false }) {
+const Turn = memo(function Turn({ turn, onAsk, onRetry, onVote, onStop, onNavigate, isLast, locked, hideNext = false, moved = false }) {
     const streaming = turn.status === 'streaming'
     const reveal = useSmoothText(turn.a || '', streaming)
     // Sources and follow-ups appear once the answer has finished showing.
@@ -309,6 +309,8 @@ const Turn = memo(function Turn({ turn, onAsk, onRetry, onVote, onStop, onNaviga
     const sources = (turn.sources || []).filter((s) => ![...cards, ...actions].some((c) => c.url === s.url))
     return (
         <li className="chat-turn">
+            {moved ? <p className="chat-moved"><span>{turn.about ? `Now about ${turn.about}` : 'Now about the whole site'}</span></p> : null}
+            {turn.about && !moved ? <p className="chat-about">About {turn.about}</p> : null}
             <p className="chat-q"><span className="sr-only">You asked: </span>{turn.q}</p>
             <div className="chat-a" aria-busy={streaming || !reveal.done}>
                 <span className="sr-only">Answer: </span>
@@ -368,6 +370,7 @@ Turn.propTypes = {
     isLast: PropTypes.bool,
     locked: PropTypes.bool,
     hideNext: PropTypes.bool,
+    moved: PropTypes.bool,
 }
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -600,13 +603,24 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
     const onAnimationEnd = (event) => {
         if (/^chat-(grow|fold|plain)/.test(event.animationName) && SETTLED[phase]) setPhase(SETTLED[phase])
     }
-    // The plate starts at the pill's size: one measurement, then only transforms.
+    // The plate starts at the pill's own place and size, the wide pill or the round
+    // button in the footer (D-246): one measurement, then only transforms.
     useLayoutEffect(() => {
         const node = rootRef.current
         if (!node || !SETTLED[phase]) return
         const style = getComputedStyle(node)
-        node.style.setProperty('--grow-x', String(parseFloat(style.getPropertyValue('--ask-w')) / node.offsetWidth))
+        const pill = document.querySelector('.ask-pill')
+        const small = Boolean(pill?.hasAttribute('data-small'))
+        const askW = parseFloat(style.getPropertyValue(small ? '--ask-h' : '--ask-w'))
+        const growX = askW / node.offsetWidth
+        // Its left edge inside the panel, which can be outside the panel on a wide screen.
+        const left = small ? document.documentElement.clientWidth - 16 - askW - node.offsetLeft : (node.offsetWidth - askW) / 2
+        node.style.setProperty('--grow-x', String(growX))
         node.style.setProperty('--grow-y', String(parseFloat(style.getPropertyValue('--ask-h')) / node.offsetHeight))
+        node.style.setProperty('--grow-from', `${left / (1 - growX)}px`)
+        node.style.setProperty('--pill-left', `${left}px`)
+        node.style.setProperty('--pill-w', `${askW}px`)
+        node.toggleAttribute('data-from-small', small)
     }, [phase])
 
     // Active through the closing wipe: it restores focus only after the chrome
@@ -788,7 +802,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
 
         const id = newId()
         // `page`: what the turn was asked about (D-156), so a new context can offer its own questions.
-        const turn = { id, q, a: '', status: 'streaming', waking: !wakeRef.current.ready, sources: [], followUps: [], page: ctxRef.current?.path || null }
+        const turn = { id, q, a: '', status: 'streaming', waking: !wakeRef.current.ready, sources: [], followUps: [], page: ctxRef.current?.path || null, about: ctxRef.current?.label || null }
         setThread((turns) => [...turns.filter((t) => t.id !== replaceId), turn])
         setAnnounce('')
 
@@ -1080,7 +1094,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
                         <>
                             <h2 id="chat-title" ref={headingRef} tabIndex={-1} className="sr-only">Conversation about Gaurav’s work</h2>
                             <ol className="chat-thread" aria-label="Conversation">
-                                {thread.map((turn) => (
+                                {thread.map((turn, i) => (
                                     <Turn
                                         key={turn.id}
                                         turn={turn}
@@ -1092,6 +1106,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
                                         onNavigate={onNavigate}
                                         locked={locked}
                                         hideNext={newContext}
+                                        moved={i > 0 && (thread[i - 1].page || null) !== (turn.page || null)}
                                     />
                                 ))}
                                 {secretTurn ? (

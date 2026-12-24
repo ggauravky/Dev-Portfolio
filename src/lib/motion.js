@@ -3,7 +3,8 @@
 //
 // The timings JavaScript needs. CSS reads the same values from
 // src/styles/tokens.css (--t-fast, --t-base, --t-enter, --ease-enter): change
-// both together. Animate transform and opacity only.
+// both together. Animate transform and opacity only; the stitched navigation's
+// cloth and thread are the exception (docs/redesign/06).
 
 import { useEffect, useState } from 'react'
 
@@ -19,6 +20,16 @@ export const COPY = { hold: 2000 }
 /** The project preview that follows the pointer (createSpring2D below). */
 export const SPRING = {
     soft: { type: 'spring', stiffness: 260, damping: 30, mass: 1 },
+}
+
+/** The stitched header, menu and footer (D-246): springs, and the thread's runs in ms. */
+export const STITCH_MOTION = {
+    fall: { stiffness: 95, damping: 18.5 },
+    lift: { stiffness: 150, damping: 24.5 },
+    swing: { stiffness: 130, damping: 9 },
+    sew: 1150,
+    pick: 420,
+    unpick: 380,
 }
 
 const REDUCED_QUERY = '(prefers-reduced-motion: reduce)'

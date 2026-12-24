@@ -169,7 +169,7 @@ function Support() {
 
         if (!isAuthenticated || !user?.email) {
             openAuthDialog({
-                reason: 'checkout',
+                reason: 'support',
                 onSuccess: (authenticatedUser) => startCheckout(authenticatedUser),
             })
             return

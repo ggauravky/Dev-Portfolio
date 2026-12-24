@@ -6,7 +6,9 @@ const NONCE_REFRESH_MARGIN_MS = 60 * 1000
 let googleScriptPromise = null
 let attempt = null // { clientId, refreshAt } of the nonce the Google client holds
 let attemptPromise = null
-let activeCredentialHandler = null
+// The popup can open over a page that has its own button: the latest one answers,
+// and closing it hands the credential back to the page's.
+let credentialHandlers = []
 
 const getGoogleIdentityApi = () => globalThis.window?.google?.accounts?.id || null
 
@@ -108,7 +110,7 @@ export const initializeGoogleIdentity = async ({ clientId, getNonce, onCredentia
                     client_id: normalizedClientId,
                     callback: (response) => {
                         attempt = null // The nonce is spent, whatever the server answers.
-                        activeCredentialHandler?.(response)
+                        credentialHandlers.at(-1)?.(response)
                     },
                     nonce,
                     // Never sign anyone in without a click, on either surface.
@@ -127,7 +129,7 @@ export const initializeGoogleIdentity = async ({ clientId, getNonce, onCredentia
         await attemptPromise
     }
 
-    activeCredentialHandler = onCredential
+    credentialHandlers = [...credentialHandlers.filter((handler) => handler !== onCredential), onCredential]
     return { api, refreshAt: attempt.refreshAt }
 }
 
@@ -153,16 +155,18 @@ export const promptGoogleOneTap = ({ api, onDismiss }) => {
     }
 }
 
-export const renderGoogleSignInButton = ({ api, container, width }) => {
+/** Google draws the button; its own dark and light styles follow our theme. */
+export const renderGoogleSignInButton = ({ api, container, width, theme = 'light', onClick }) => {
     container.replaceChildren()
     api.renderButton(container, {
         type: 'standard',
-        theme: 'outline',
+        theme: theme === 'dark' ? 'filled_black' : 'outline',
         size: 'large',
         shape: 'rectangular',
         text: 'continue_with',
         logo_alignment: 'left',
         width,
+        click_listener: onClick,
     })
 }
 
@@ -171,12 +175,12 @@ export const disableGoogleAutoSelect = () => {
 }
 
 export const clearGoogleCredentialHandler = (handler) => {
-    if (activeCredentialHandler === handler) activeCredentialHandler = null
+    credentialHandlers = credentialHandlers.filter((one) => one !== handler)
 }
 
 export const _resetGoogleIdentityForTests = () => {
     googleScriptPromise = null
     attempt = null
     attemptPromise = null
-    activeCredentialHandler = null
+    credentialHandlers = []
 }

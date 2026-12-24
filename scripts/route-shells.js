@@ -26,6 +26,7 @@ import {
     projectSummary,
 } from '../src/lib/projects.js'
 import { projectDiagrams } from '../src/data/projectDiagrams.ts'
+import { SIGN_IN_REQUIRED } from '../src/data/bookingHelp.js'
 import { BLOG_CONTROLS_FROM, SERVICES_SUBJECT, STATIC_HEADS, ABOUT_PHOTO, SUPPORT_ACCENT, SUPPORT_NOTE, journeyHead, serviceHead, servicesHead, updatesHead } from '../src/lib/pageHeads.js'
 import { emailHref, siteStatus } from '../src/data/siteStatus.js'
 import { updates } from '../src/data/updatesData.js'
@@ -115,6 +116,7 @@ const SERVICES_ACTIONS = linkButton('/booknow?service=fullstack-development', 'B
     + `<span class="su" style="--accent-base:${SUPPORT_ACCENT}"><a href="/support" class="ds-button ds-button--outline" aria-describedby="support-note">${icon('', HEART)}Support my work</a>`
     // The info button answers only once the script runs; until then it holds its place.
     + `<span class="su__info" aria-hidden="true">${icon('', INFO)}</span><span id="support-note" role="tooltip" class="su__note"><span class="su__card">${esc(SUPPORT_NOTE)}</span></span></span>`
+    + `<p class="sv-signin">${esc(SIGN_IN_REQUIRED)}</p>`
 const serviceActions = (service) => linkButton(`/booknow?service=${service.slug}`, 'Book this service')
     + emailAction('text', 'Email a question first', `Question about ${service.title}`)
 const ABOUT_ACTIONS = button(siteStatus.resumeUrl, 'Resume', 'solid')

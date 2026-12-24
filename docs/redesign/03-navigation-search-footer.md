@@ -37,12 +37,12 @@ Home page only. Sub-pages use a **back row** instead.
 
 The bar is on **every page**, with my pages in it (`12-content-audit.md`).
 
-- 640px and up: `Gaurav` (home), `Projects`, `Services`, `Journey`, `Blog`, `About`, then `Find`, theme, `Resume`. If they do not fit, the shortcut hint goes first.
-- Below 720 `Resume` leaves the bar; it stays in the footer and search.
-- Below 640: `Projects`, `Services`, `Blog`, then `Find` as a 16px icon in a 44px target, and theme. The other pages are in search and the footer.
-- When signed in, the account picture is in the bar and opens `/my-activity`.
-- The current page has `aria-current="page"`, `--ink` text and a stitched underline.
-- A 1px bottom hairline appears once the page has scrolled past 8px.
+- 720px and up: `Gaurav` (home), `Projects`, `Services`, `Journey`, `Blog`, `About`, then `Find`, theme, `Resume` and, signed in, the account picture.
+- Below 720: `Gaurav`, search, theme and the menu button. The pages, `Resume` and `Sign in` (or `My activity`) are in the menu.
+- The current page has `aria-current`, `--ink` text and a stitched underline, which slides to the link under the pointer and back.
+- **The thread:** the bar's bottom edge is a hairline that is sewn as the page scrolls. Its last stitch is the **stitch cursor**: it lies flat and stretches while it moves, and stands up as a text cursor when it stops. It blinks three times, then stays. The menu and Back to top use the same one.
+- **The menu** (`PhoneMenu.tsx`, `menuMotion.ts`): a cloth on a spring drops from the bar with a bending hem, and the thread sews the names on, one knot each. Choosing a page underlines the name, runs the thread back to its knot, changes the page behind the cloth and lifts it. The page's file is asked for on the first touch; after 600ms the page's own loading state shows instead.
+- It closes with its button, `Esc`, the back button, a page change, search, the assistant, or a screen that becomes 720px wide. Tab stays in the bar and the menu. The page behind is `inert` once nothing moves; until then a clear shield covers it, because `inert` restyles the whole page.
 - Skip link: `Skip to content`.
 - Inner pages have a back link to their parent page under the bar. It scrolls away.
 
@@ -179,18 +179,22 @@ Sizes: controls are mono 12px, the last row mono 11px. Below 640 both rows stack
 
 ### MINE
 
-```
-──────────────────────────────────────────────────────────
-Site       Home  Projects  Services  Journey  Blog  About  Skills
-           Updates
-Profiles   GitHub  LinkedIn  LeetCode  CodeChef  Resume
-Help       Ask the assistant  Support my work  Sign in
-           Privacy  Terms  Refunds
+Across the whole screen, beneath the page: the page ends in a stitched hem that swings a little on scroll (D-246).
 
-{time} in Lucknow, India IST               Find [Ctrl K]   Back to top
-© {year} Gaurav Kumar Yadav                {email} (copy)
+```
+~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~  hem
+Internships, freelance     Site - - -   Profiles - -  Help - - -
+projects and               Home         GitHub        Ask the assistant
+collaborations, by email.  Projects     LinkedIn      Support my work
+[Email me | copy]          ...          ...           Sign in
+
+{time} in Lucknow, India IST                          Find [Ctrl K]
+© {year} Gaurav Kumar Yadav.   Privacy Terms Refunds  Back to top  (Ask)
 ```
 
+- Below 960 the groups go under the sentence; below 720 they stack, two links a row, and the copyright is the last row.
+- The last row ends 16px above the bottom (plus the safe area). In the footer the assistant's pill shrinks to a round button at that row's right end, centred on it. Pages without the assistant keep no room for it.
+- Back to top scrolls up while the thread flies to the bar. The visitor's own scroll, touch or key, or the menu, ends it at once.
 - When signed in, `Sign in` becomes `My activity` and `Sign out`.
 - The clock is the one the site already has (`FooterClock`).
 

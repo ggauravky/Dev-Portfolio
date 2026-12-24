@@ -106,7 +106,7 @@ test('facts: kinds are detected across phrasings, typos and Hinglish', () => {
 
 // ── Every project ───────────────────────────────────────────────────────────
 
-test('every project: its team is answered in code, as the portfolio lists it, never "solo"', async () => {
+test('every project: its team is answered in code, as the portfolio lists it, "on his own" only when marked', async () => {
     const b = browser()
     for (const p of projects) {
         const r = await b.ask(`Who worked on ${short(p)}?`)
@@ -116,11 +116,11 @@ test('every project: its team is answered in code, as the portfolio lists it, ne
                 assert.ok(r.text.includes(m.name), `${p.group}: names ${m.name}`)
                 if (m.role) assert.ok(r.text.includes(m.role), `${p.group}: ${m.name}'s role`)
             }
-            assert.match(r.text, new RegExp(`lists ${p.team.length} people`))
+            assert.match(r.text, /^\*\*Gaurav Kumar Yadav\*\*.* built .* with /)
         } else {
-            assert.match(r.text, /lists no other team members/, p.group)
+            assert.match(r.text, p.solo ? /built .* on his own\./ : /No teammates are listed\./, p.group)
         }
-        assert.doesNotMatch(r.text, /\b(solo|by himself|on his own|alone)\b(?! doesn)/i, `${p.group}: never infers solo`)
+        if (!p.solo) assert.doesNotMatch(r.text, /\b(solo|by himself|on his own|alone)\b(?! doesn)/i, `${p.group}: never infers solo`)
         assert.equal(r.done.sources[0]?.url, p.url, `${p.group}: cites its page`)
     }
 })
@@ -267,7 +267,7 @@ test('conversation: Ask on Smart LMS → contributors → a role → compare →
 
     const s6 = await b.ask('Who built InstaX?', LMS)
     assert.equal(s6.modelCalls, 0)
-    assert.match(s6.text, /\*\*InstaX\*\* is one of Gaurav Kumar Yadav's portfolio projects/)
+    assert.match(s6.text, /built \*\*InstaX\*\*\. No teammates are listed/)
     assert.doesNotMatch(s6.text, /Khushi|Nikhil|Devansh/, 'no stale Smart LMS team')
 
     const s7 = await b.ask('Is Gaurav available for internships?', LMS)
@@ -323,7 +323,7 @@ test('mixed: a fact and an explanation in one message: the fact in code, one mod
     const b = browser()
     const r = await b.ask('Who built Kanoon-Mate and how does the OCR pipeline work?')
     assert.equal(r.modelCalls, 1)
-    assert.match(r.text, /The project page lists 3 people on \*\*Kanoon-Mate\*\*/)
+    assert.match(r.text, /built \*\*Kanoon-Mate\*\* with /)
     assert.match(r.text, /Model answer\./)
 })
 

@@ -19,7 +19,7 @@ import TextLink from '../components/controls/TextLink'
 import SupportWork from '../components/support/SupportWork'
 import { SERVICES_SUBJECT, servicesHead } from '../lib/pageHeads'
 import { PRICE_RULE, servicesData } from '../data/servicesData'
-import { BOOKING_STEPS, BOOKING_TRUST } from '../data/bookingHelp'
+import { BOOKING_STEPS, BOOKING_TRUST, SIGN_IN_REQUIRED } from '../data/bookingHelp'
 import { siteStatus } from '../data/siteStatus'
 import { displayRanges } from '../lib/format'
 import './Services.css'
@@ -41,6 +41,7 @@ function Services() {
                     <Button href={BOOK_DEFAULT} kind="solid">Book a service</Button>
                     <EmailAction variant="button" label="Ask a question" subject={SERVICES_SUBJECT} />
                     <SupportWork />
+                    <p className="sv-signin">{SIGN_IN_REQUIRED}</p>
                 </>
             )}
         >

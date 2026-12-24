@@ -75,18 +75,15 @@
   [data-rise] { opacity: 1; transform: none; }
 }
 
-/* === NAVBAR === fixed; pages keep --chrome-h free under it (index.css) */
-.ds-scroll-mark { position: absolute; top: 0; left: 0; width: 1px; height: 8px; pointer-events: none; }
+/* === NAVBAR === fixed; pages keep --chrome-h free under it (index.css). Its
+   thread, the phone menu and the footer are in stitched.css. */
 .ds-bar {
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
   background: var(--bg);
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--t-base) var(--ease-ui);
   view-transition-name: site-chrome;
 }
-.ds-bar[data-scrolled] { border-color: var(--line); }
 .ds-bar__row {
   display: flex;
   height: 59px;
@@ -97,7 +94,7 @@
   margin-inline: auto;
   padding-inline: 16px;
 }
-.ds-bar ul { display: flex; align-items: center; gap: 18px; list-style: none; }
+.ds-bar ul { position: relative; display: flex; align-items: center; gap: 18px; list-style: none; }
 .ds-bar__controls { display: flex; align-items: center; gap: var(--s-4); }
 .ds-nav-link {
   position: relative;
@@ -111,88 +108,16 @@
   transition: color var(--t-base) var(--ease-ui);
 }
 .ds-nav-link::after { content: ''; position: absolute; inset: -12px -8px; } /* touch area */
-.ds-nav-link::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 -4px;
-  height: 1px;
-  background: var(--stitch);
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 200ms var(--ease-enter);
-}
-.ds-nav-link[aria-current] { color: var(--ink); }
-.ds-nav-link[aria-current]::before { clip-path: inset(0); }
-.ds-nav-link--name { color: var(--ink); }
+.ds-nav-link[aria-current], .ds-nav-link--name { color: var(--ink); }
 .ds-nav-link svg { width: 14px; height: 14px; flex: none; }
-
-@media (max-width: 639.98px) {
-  .ds-bar__wide { display: none; }
-}
-@media (max-width: 359.98px) {
-  .ds-bar ul { gap: 14px; }
-  .ds-bar .ds-bar__controls { gap: var(--s-2); }
-}
 /* Signed in, the account picture takes the shortcut hint's place. */
 .ds-bar__controls:has(.ds-account) kbd { display: none; }
 @media (max-width: 719.98px) {
-  .ds-bar__resume { display: none; } /* it is in the footer and search */
+  .ds-bar .ds-bar__wide { display: none; } /* the pages, Resume and the account are in the menu */
 }
 @media (hover: hover) {
   .ds-nav-link:hover { color: var(--ink); }
   .ds-nav-link:hover .ds-arrow-out { transform: translate(2px, -2px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ds-nav-link::before { transition: none; }
-}
-
-/* === FOOTER === */
-.ds-footer {
-  position: relative;
-  background: var(--bg);
-  color: var(--muted);
-  font: 400 var(--fs-meta) / 16px var(--font-mono);
-}
-.ds-footer__column { max-width: var(--column); margin-inline: auto; padding: 32px 16px; }
-.ds-footer nav {
-  display: grid;
-  gap: var(--s-5);
-  padding: 32px var(--inset);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.ds-footer__group h2 { color: var(--meta); font: inherit; }
-.ds-footer__group ul { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; margin-block: 2px -14px; list-style: none; }
-.ds-footer__group :is(a, button) {
-  display: inline-flex;
-  min-width: 0;
-  min-height: 44px;
-  align-items: center;
-  color: var(--muted);
-  font: 400 14px / 20px var(--font-text);
-  cursor: pointer;
-  transition: color var(--t-fast) var(--ease-ui);
-}
-.ds-footer__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-5) var(--s-4);
-  padding: 24px var(--inset) 0;
-}
-.ds-footer__rights { color: var(--meta); }
-
-@media (min-width: 640px) {
-  .ds-footer__group { display: grid; grid-template-columns: 112px 1fr; align-items: baseline; }
-  .ds-footer__group ul { margin-block: 0; }
-  .ds-footer nav { gap: var(--s-3); padding-block: 24px; }
-  .ds-footer__group :is(a, button) { min-height: 32px; }
-}
-@media (any-pointer: coarse) {
-  .ds-footer__group :is(a, button) { min-height: 44px; }
-}
-@media (hover: hover) {
-  .ds-footer__group :is(a, button):hover { color: var(--ink); }
 }
 .fclock { display: flex; align-items: center; gap: 6px; }
 

@@ -43,7 +43,7 @@
   border: 1px solid var(--control);
   border-radius: var(--r-dialog);
   background: var(--bg);
-  transform-origin: 50% calc(100% - var(--ask-up));
+  transform-origin: var(--grow-from, 50%) calc(100% - var(--ask-up));
 }
 .chat--in > .chat__plate { animation: chat-grow var(--t-enter) var(--ease-enter) both; }
 .chat--out > .chat__plate { animation: chat-fold var(--t-enter) var(--ease-enter) both; }
@@ -60,21 +60,21 @@
 /* What is inside follows the shape: it rises in once there is room, and leaves first. */
 .chat--in > :not(.chat__pill, .chat__plate) { animation: chat-content-in var(--t-base) var(--ease-enter) 60ms both; }
 .chat--out > :not(.chat__pill, .chat__plate) { animation: chat-content-out var(--t-fast) var(--ease-ui) both; }
+/* From the round button the panel has further to go before it is behind the words. */
+.chat--in[data-from-small] > :not(.chat__pill, .chat__plate) { animation-delay: 160ms; }
 @keyframes chat-content-in { from { opacity: 0; translate: 0 var(--rise); } }
 @keyframes chat-content-out { to { opacity: 0; } }
 
 .chat__pill {
   position: absolute;
-  right: 0;
   bottom: var(--ask-up);
-  left: 0;
+  left: var(--pill-left, calc(50% - var(--ask-w) / 2));
   display: flex;
-  width: var(--ask-w);
+  width: var(--pill-w, var(--ask-w));
   height: var(--ask-h);
   gap: var(--s-2);
   align-items: center;
   justify-content: center;
-  margin-inline: auto;
   border: 1px solid var(--underline);
   border-radius: calc(var(--ask-h) / 2);
   background: var(--bg);
@@ -83,6 +83,8 @@
   pointer-events: none;
 }
 .chat__pill svg { width: 16px; height: 16px; flex: none; }
+.chat[data-from-small] .chat__pill { font-size: 0; gap: 0; }
+.chat[data-from-small] .chat__pill svg { width: 19px; height: 19px; }
 .chat--in > .chat__pill { animation: chat-content-out var(--t-fast) var(--ease-ui) both; }
 .chat--out > .chat__pill { animation: chat-pill-back var(--t-fast) var(--ease-ui) 220ms both; }
 @keyframes chat-pill-back { from { opacity: 0; } }
@@ -260,6 +262,11 @@ html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
 /* === Thread: flowing text === */
 .chat-thread { margin: 0; padding: 0; list-style: none; }
 .chat-turn + .chat-turn { margin-top: 48px; }
+/* What a question was about, and where the page changed. */
+.chat-about { margin: 0 0 8px; color: var(--meta); font: 400 13px/18px var(--font-sans); text-align: right; overflow-wrap: anywhere; }
+.chat-moved { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; color: var(--muted); font: 400 13px/18px var(--font-sans); text-align: center; }
+.chat-moved::before, .chat-moved::after { content: ''; flex: 1 0 24px; border-top: 1px solid var(--line); }
+.chat-moved span { overflow-wrap: anywhere; }
 
 /* The visitor's question: a quiet bubble on the right. */
 .chat-q {

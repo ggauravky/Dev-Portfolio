@@ -33,6 +33,7 @@ export function AuthProvider({ children }) {
         isOpen: false,
         checking: false,
         reason: 'navbar',
+        service: null,
         openerElement: null,
     })
     const [authDialogError, setAuthDialogError] = useState('')
@@ -41,6 +42,7 @@ export function AuthProvider({ children }) {
     const [authAttempt, setAuthAttempt] = useState(0)
     const activeRequestControllerRef = useRef(null)
     const dialogOpenRef = useRef(false)
+    const inlineSignInRef = useRef(false) // a page is showing its own button and status line
     const authenticationInFlightRef = useRef(false)
     const onAuthSuccessRef = useRef(null)
 
@@ -205,8 +207,19 @@ export function AuthProvider({ children }) {
         onAuthSuccessRef.current = null
     }, [])
 
-    const openAuthDialog = useCallback(({ reason = 'navbar', onSuccess } = {}) => {
-        if (user) {
+    const setInlineSignIn = useCallback((shown) => {
+        inlineSignInRef.current = shown
+        setAuthDialogError('')
+    }, [])
+
+    // `expired`: the server has just refused this session, whatever we believed.
+    const openAuthDialog = useCallback(({ reason = 'navbar', service = null, onSuccess, expired = false } = {}) => {
+        if (expired) {
+            setUser(null)
+            setSessionHint(false)
+            setSessionResolved(true)
+            setSessionUnknown(false)
+        } else if (user) {
             Promise.resolve(onSuccess?.(user)).catch(() => undefined)
             return
         }
@@ -215,10 +228,10 @@ export function AuthProvider({ children }) {
         const show = (checking) => {
             onAuthSuccessRef.current = typeof onSuccess === 'function' ? onSuccess : null
             setAuthDialogError('')
-            setAuthDialog({ isOpen: true, checking, reason, openerElement })
+            setAuthDialog({ isOpen: true, checking, reason, service, openerElement })
         }
 
-        if (sessionResolved || !hasSessionHint()) {
+        if (expired || sessionResolved || !hasSessionHint()) {
             show(false)
             return
         }
@@ -248,7 +261,7 @@ export function AuthProvider({ children }) {
         if (authenticationInFlightRef.current) return
 
         const showError = (message) => {
-            if (dialogOpenRef.current) setAuthDialogError(message)
+            if (dialogOpenRef.current || inlineSignInRef.current) setAuthDialogError(message)
             else toast.error(message, ONE_TAP_TOAST)
         }
 
@@ -261,7 +274,7 @@ export function AuthProvider({ children }) {
         authenticationInFlightRef.current = true
         setIsAuthenticating(true)
         setAuthDialogError('')
-        if (!dialogOpenRef.current) toast.loading('Signing you in…', ONE_TAP_TOAST)
+        if (!dialogOpenRef.current && !inlineSignInRef.current) toast.loading('Signing you in…', ONE_TAP_TOAST)
 
         try {
             const result = await signIn({
@@ -390,6 +403,9 @@ export function AuthProvider({ children }) {
             isAuthenticated: Boolean(user),
             isAuthenticating,
             isAuthDialogOpen: authDialog.isOpen,
+            authAttempt,
+            authError: authDialogError,
+            setInlineSignIn,
             confirmSignedOut,
             handleGoogleCredential,
             sessionResolved,
@@ -409,6 +425,9 @@ export function AuthProvider({ children }) {
             isLoading,
             isAuthenticating,
             authDialog.isOpen,
+            authAttempt,
+            authDialogError,
+            setInlineSignIn,
             confirmSignedOut,
             handleGoogleCredential,
             sessionResolved,
@@ -439,6 +458,7 @@ export function AuthProvider({ children }) {
                 onCredential={handleGoogleCredential}
                 openerElement={authDialog.openerElement}
                 reason={authDialog.reason}
+                service={authDialog.service}
             />
         </AuthContext.Provider>
     )

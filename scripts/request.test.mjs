@@ -75,7 +75,13 @@ test('sign-in status: one line, the most important first', () => {
     assert.doesNotMatch(say({ phase: 'connecting', slow: true, waitingFor: 'google' }).text, /waking/)
     assert.match(say({ phase: 'failed', failure: 'offline' }).text, /offline/)
     assert.equal(say({ phase: 'failed', failure: 'timeout' }).tone, 'error')
-    assert.equal(say({ error: 'Refused' }).text, 'Refused')
+    assert.equal(say({ error: 'Refused.' }).text, 'Refused. Press the button to try again.')
+    assert.equal(say({ error: 'Please try again.' }).text, 'Please try again.')
+    assert.match(say({ cancelled: true }).text, /wasn’t finished/)
+    assert.equal(say({ cancelled: true, isAuthenticating: true }).tone, 'wait')
+    // A short wait is written in the button's slot; a long one needs its own line.
+    assert.equal(say({ phase: 'preparing' }).tone, 'wait')
+    assert.equal(say({ phase: 'connecting', slow: true, waitingFor: 'server' }).tone, 'slow')
 })
 
 const streamed = (lines, end = 'close') => async (url, { signal }) => new Response(new ReadableStream({

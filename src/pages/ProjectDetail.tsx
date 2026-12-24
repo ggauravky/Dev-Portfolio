@@ -125,6 +125,7 @@ export default function ProjectDetail() {
     const demo = hasUrl(project.demo) ? project.demo : undefined
     const source = hasUrl(project.github) ? project.github : undefined
     const diagram = projectDiagrams[project.slug]
+    const isStudy = project.slug === STUDY_SLUG
     const cover = !diagram && hasRealImage(project.image) ? project.image : undefined
     // The cover and the case study already show theirs.
     const screens = (project.screenshots ?? []).filter((src) => hasRealImage(src) && src !== cover && src !== caseStudy?.shot)
@@ -169,7 +170,7 @@ export default function ProjectDetail() {
                         </ul>
                     </Chapter>
                 ) : null}
-                {project.slug === STUDY_SLUG ? (
+                {isStudy ? (
                     <Optional><Suspense fallback={<div className="pd-study-wait" />}><PortfolioStudy /></Suspense></Optional>
                 ) : (
                     <>
@@ -199,6 +200,7 @@ export default function ProjectDetail() {
                 {techStack.length ? (
                     <Chapter id="stack" title="Stack">
                         <ul className="pd-stack">{techStack.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+                        {isStudy && source ? <p className="pd-source"><TextLink href={source} external>Source on GitHub</TextLink></p> : null}
                     </Chapter>
                 ) : null}
                 {screens.length ? (
@@ -220,6 +222,8 @@ export default function ProjectDetail() {
                         </ul>
                     </Chapter>
                 ) : null}
+
+                {isStudy ? <Optional><Suspense fallback={null}><PortfolioStudy part="details" /></Suspense></Optional> : null}
 
                 <nav className="pd-turn" aria-label="More projects">
                     <Anchor href={`/projects/${previous.slug}`} className="ds-inset">

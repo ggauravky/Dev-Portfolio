@@ -14,6 +14,7 @@
 // - Back/Forward (POP): ScrollManager restores the position at once;
 // - only the hash or query changes (same page);
 // - the S7 shared-element morph is already driving the transition;
+// - the phone menu covers the page: its cloth is the transition (D-246);
 // - reduced motion, a hidden tab or no View Transitions API (the new
 //   page simply appears).
 
@@ -61,6 +62,11 @@ function ViewTransitionRouter({ basename, children }) {
     const setState = useCallback((next) => {
         const samePage = next.location.pathname === pathRef.current
         pathRef.current = next.location.pathname
+        // Behind the phone menu's cloth: draw the page now, then the cloth lifts (D-246).
+        if (document.documentElement.classList.contains('menu-open')) {
+            flushSync(() => setStateImpl(next))
+            return
+        }
         const animate = next.action !== 'POP'
             && !samePage
             && document.visibilityState === 'visible'

@@ -26,6 +26,11 @@
   --scrim: rgb(0 0 0 / 0.7);
   --error: #B42318;
   --accent: var(--strong);
+  /* The navigation's thread and cloth (D-246). --thread-text is for words. */
+  --thread: #D6455D;
+  --thread-text: #B5314A;
+  --cloth: #F2F0ED;
+  --seam: rgb(0 0 0 / 0.42);
 
   --heat-0: #EBEDF0;
   --heat-1: #9BE9A8;
@@ -85,6 +90,7 @@
 
   /* Hard-edged dashes, not a colour gradient. */
   --stitch: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px); /* design-allow: stitch */
+  --stitch-long: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 12px); /* design-allow: stitch */
 }
 
 :root.dark {
@@ -108,6 +114,10 @@
   --selected: rgb(255 255 255 / 0.07);
   --dot: rgb(255 255 255 / 0.07);
   --error: #FCA5A5;
+  --thread: #F0647A;
+  --thread-text: #F0647A;
+  --cloth: #121212;
+  --seam: rgb(255 255 255 / 0.45);
 
   --heat-0: #161B22;
   --heat-1: #0E4429;

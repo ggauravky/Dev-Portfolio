@@ -9,8 +9,8 @@
 .jn-row__date { color: var(--meta); font: 400 var(--fs-meta) / 16px var(--font-mono); }
 .jn-row__note { color: var(--muted); font-size: 14px; line-height: 22px; }
 .jn-row__now { margin-left: var(--s-3); font: 400 var(--fs-fact) / 16px var(--font-mono); }
-.jn-row > svg { position: absolute; top: 20px; right: var(--inset); width: 16px; height: 16px; color: var(--meta); transition: transform var(--t-base) var(--ease-ui); }
-.jn-row[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.jn-row > svg { position: absolute; top: 20px; right: var(--inset); width: 16px; height: 16px; color: var(--meta); transition: transform calc(var(--t-base) * 0.733) var(--ease-ui); }
+.jn-row[aria-expanded="true"] > svg { transform: rotate(180deg); transition: transform var(--t-base) var(--ease-enter); }
 .jn-row:focus-visible { outline-offset: -2px; }
 
 .jn-details { display: grid; gap: var(--s-5); max-width: var(--measure); padding-block: var(--s-2) var(--s-6); color: var(--muted); }

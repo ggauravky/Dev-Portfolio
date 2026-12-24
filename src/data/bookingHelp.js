@@ -8,9 +8,14 @@
 
 import { PRICE_RULE, REFUND_RULE } from './servicesData.js'
 
+/** The three steps on /booknow, and what is said about signing in (D-242). */
+export const BOOKING_STAGES = ['Sign in', 'Details', 'Pay']
+export const SIGN_IN_REASON = 'So your booking and receipt stay linked to you.'
+export const SIGN_IN_REQUIRED = 'Sign-in with Google is required to book.'
+
 export const BOOKING_STEPS = [
     'Read the service page and confirm it fits.',
-    'Book with your preferred schedule and sign in.',
+    'Sign in with Google, then add your details and preferred schedule.',
     'Pay through Razorpay; the booking is confirmed once the server verifies the payment.',
 ]
 

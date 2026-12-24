@@ -5040,7 +5040,7 @@
         "How do you answer questions?",
         "What is this portfolio chatbot?"
       ],
-      "answer": "Plain code reads your question first. Counts, prices and dates are answered straight from Gaurav’s records. For other questions I search his content by keyword and by meaning, and an AI model writes an answer from the pieces I find. A second model takes over if the first one fails. Then the numbers and tool names are checked against those pieces, and you get links to the pages. You can step through it at /projects/dev-portfolio.",
+      "answer": "Plain code reads your question first. Counts, prices and dates are answered straight from Gaurav’s records. For other questions I search his content by keyword and by meaning, and an AI model writes an answer from the pieces I find. A second model takes over if the first one fails. Then the numbers and tool names are checked against those pieces, and you get links to the pages. There is a drawing of it at /projects/dev-portfolio.",
       "category": "meta",
       "priority": "medium",
       "confidence": "grounded",
@@ -9048,7 +9048,7 @@
         "meta",
         "How does this chatbot work?"
       ],
-      "text": "Question: How does this chatbot work? Alternate questions: How does the AI chat on this site work? How does this assistant know about Gaurav? How do you answer questions? What is this portfolio chatbot? Answer: Plain code reads your question first. Counts, prices and dates are answered straight from Gaurav’s records. For other questions I search his content by keyword and by meaning, and an AI model writes an answer from the pieces I find. A second model takes over if the first one fails. Then the numbers and tool names are checked against those pieces, and you get links to the pages. You can step through it at /projects/dev-portfolio.",
+      "text": "Question: How does this chatbot work? Alternate questions: How does the AI chat on this site work? How does this assistant know about Gaurav? How do you answer questions? What is this portfolio chatbot? Answer: Plain code reads your question first. Counts, prices and dates are answered straight from Gaurav’s records. For other questions I search his content by keyword and by meaning, and an AI model writes an answer from the pieces I find. A second model takes over if the first one fails. Then the numbers and tool names are checked against those pieces, and you get links to the pages. There is a drawing of it at /projects/dev-portfolio.",
       "status": "grounded",
       "source_urls": [
         "https://github.com/ggauravky/Dev-Portfolio"

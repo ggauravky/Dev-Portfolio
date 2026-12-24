@@ -1,82 +1,88 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
-// The case study of this website (/projects/dev-portfolio, D-241). Loaded only
-// there (src/lib/routeChunks.js). All text comes from src/data/portfolioStudy.ts.
+// The parts of /projects/dev-portfolio that other projects don't have (D-243).
+// The text and the diagrams are data in data/portfolioStudy.ts.
 
 import type { ReactNode } from 'react'
-import { booking, build, challenges, chat, choices, nextUp, system, why } from '../../../data/portfolioStudy'
-import type { Flow } from '../../../data/portfolioStudy'
+import { BookOpen, Boxes, CreditCard, FolderOpen, MessageCircle } from 'lucide-react'
+import { build, chapters, nextUp, parts, tested, why } from '../../../data/portfolioStudy'
+import type { Part } from '../../../data/portfolioStudy'
+import Anchor from '../../controls/Anchor'
+import Disclosure from '../../controls/Disclosure'
 import Reveal from '../../layout/Reveal'
 import SectionHeader from '../../layout/SectionHeader'
-import FlowDiagram from './FlowDiagram'
-import QuestionWalk from './QuestionWalk'
-import SystemDiagram from './SystemDiagram'
+import ProjectDiagram from '../ProjectDiagram'
 import './study.css'
 
-function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: ReactNode }) {
+const ICONS: Record<Part['id'], typeof Boxes> = {
+    chat: MessageCircle, booking: CreditCard, projects: FolderOpen, blog: BookOpen, system: Boxes,
+}
+
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
     return (
         <section className="pd-chapter" aria-labelledby={id}>
             <Reveal>
                 <SectionHeader id={id} label={title} />
-                <div className="pd-chapter__body ds-inset">
-                    {intro ? <p>{intro}</p> : null}
-                    {children}
-                </div>
+                <div className="pd-chapter__body ds-inset">{children}</div>
             </Reveal>
         </section>
     )
 }
 
-function AsText({ children }: { children: ReactNode }) {
-    return (
-        <details className="st-text">
-            <summary>Read this as text</summary>
-            {children}
-        </details>
-    )
-}
-
-const FlowSection = ({ flow }: { flow: Flow }) => (
-    <Section id={flow.id} title={flow.title} intro={flow.intro}>
-        <FlowDiagram steps={flow.steps} />
-        <AsText><p>{flow.asText}</p></AsText>
-    </Section>
-)
-
-const Points = ({ items }: { items: readonly { title: string; text: string }[] }) => (
-    <dl className="pd-points">
-        {items.map(({ title, text }) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
-    </dl>
-)
-
-export default function PortfolioStudy() {
+function Story() {
     return (
         <>
             <Section id="why" title="Why I built it">
-                {why.map((text) => <p key={text}>{text}</p>)}
+                <p>{why.join(' ')}</p>
+                <ul className="st-parts">
+                    {parts.map(({ id, title, text, href }) => {
+                        const Icon = ICONS[id]
+                        return (
+                            <li key={id}>
+                                <Anchor href={href}>
+                                    <Icon aria-hidden="true" strokeWidth={1.5} />
+                                    <strong>{title}</strong>
+                                    <span>{text}</span>
+                                </Anchor>
+                            </li>
+                        )
+                    })}
+                </ul>
             </Section>
 
-            <Section id={system.id} title={system.title} intro={system.intro}>
-                <SystemDiagram />
-                <AsText>
-                    <ul className="pd-dashes">
-                        {system.paths.map(({ name, text }) => <li key={name}>{name}: {text}</li>)}
-                        <li>{system.note}</li>
-                    </ul>
-                </AsText>
-            </Section>
+            {chapters.map(({ id, title, diagram, caption, shows, points }) => (
+                <Section key={id} id={id} title={title}>
+                    <div className="st-drawing"><ProjectDiagram title={title} diagram={diagram} caption={caption} /></div>
+                    <p>{shows}</p>
+                    <ul className="pd-dashes">{points.map((point) => <li key={point}>{point}</li>)}</ul>
+                </Section>
+            ))}
 
-            <FlowSection flow={chat} />
-            <Section id="follow" title="Follow a question" intro="Pick a question and watch the path it takes. This is a recorded walkthrough, so no AI is called.">
-                <QuestionWalk />
+            <Section id={tested.id} title={tested.title}>
+                <dl className="st-tested">
+                    {tested.numbers.map(({ count, label }) => <div key={label}><dt>{label}</dt><dd>{count}</dd></div>)}
+                </dl>
+                <p className="st-tested__note">{tested.note}</p>
             </Section>
-            <FlowSection flow={booking} />
-            <FlowSection flow={build} />
-
-            <Section id="challenges" title="The hard parts"><Points items={challenges} /></Section>
-            <Section id="choices" title="Why I chose this"><Points items={choices} /></Section>
-            <Section id="next" title="What I’d improve next"><Points items={nextUp} /></Section>
         </>
     )
+}
+
+function Details() {
+    return (
+        <section className="pd-chapter" aria-label="More technical details">
+            <Disclosure id="details" className="st-details ds-inset" summary="More technical details">
+                <h3>{build.title}</h3>
+                <p>{build.intro}</p>
+                <ol className="pd-steps">{build.steps.map(({ id, name, text }) => <li key={id}><span><strong>{name}.</strong> {text}</span></li>)}</ol>
+                <h3>What I’d improve next</h3>
+                <dl className="pd-points">{nextUp.map(({ title, text }) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+            </Disclosure>
+        </section>
+    )
+}
+
+export default function PortfolioStudy({ part = 'story' }: { part?: 'story' | 'details' }) {
+    return part === 'details' ? <Details /> : <Story />
 }

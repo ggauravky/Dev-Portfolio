@@ -6,5 +6,25 @@
 .ck-summary { max-width: var(--measure); color: var(--muted); }
 .rd-title + .ck-summary { margin-top: var(--s-2); }
 .ck-price { margin-top: var(--s-4); color: var(--ink); font: 400 2rem / 1.2 var(--font-serif); letter-spacing: -0.015em; }
+.ck-service { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-1) var(--s-4); color: var(--strong); font-weight: 500; }
+.ck-service span { color: var(--ink); font: 400 1.5rem / 1.2 var(--font-serif); letter-spacing: -0.015em; }
+.ck-change { margin-top: var(--s-1); font-size: 14px; }
 .ck-loading { min-height: 60vh; color: var(--muted); }
 .ck-value { color: var(--strong); overflow-wrap: anywhere; }
+
+/* === STEPS === the running stitch marks the step you are on */
+.ck-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3); list-style: none; }
+.ck-steps li { display: flex; align-items: center; gap: var(--s-2); padding-top: var(--s-3); border-top: 1px solid var(--line); color: var(--meta); font-size: 14px; line-height: 20px; }
+.ck-steps li > span:not(.sr-only) { font: 400 var(--fs-fact) / 20px var(--font-mono); }
+.ck-steps svg { width: 14px; height: 14px; }
+.ck-steps li[data-state='done'] { color: var(--muted); }
+.ck-steps li[data-state='now'] { border-top-color: transparent; background: var(--stitch) top left / 100% 1px no-repeat border-box; color: var(--strong); font-weight: 500; }
+
+.ck-step { display: grid; gap: var(--s-4); }
+.ck-step h3 { scroll-margin-top: 96px; color: var(--ink); font: 400 1.5rem / 1.2 var(--font-serif); letter-spacing: -0.015em; }
+.ck-step h3:focus { outline: none; }
+.ck-fine { max-width: 400px; color: var(--meta); font-size: 13px; line-height: 20px; }
+.ck-account { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-4); color: var(--muted); font-size: 14px; line-height: 22px; overflow-wrap: anywhere; }
+.ck-account strong { color: var(--strong); font-weight: 500; }
+.ck-wait { display: grid; align-content: start; gap: var(--s-4); min-height: 220px; color: var(--muted); }
+.ck-wait__line { display: flex; align-items: center; gap: var(--s-2); }
