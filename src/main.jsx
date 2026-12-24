@@ -48,7 +48,6 @@ const ROUTE_CHUNKS = [
     [/^\/projects\/?$/, () => import('./pages/Projects')],
     [/^\/projects\/[^/]+\/?$/, () => import('./pages/ProjectDetail')],
     [/^\/about\/?$/, () => import('./pages/About')],
-    [/^\/skills\/?$/, () => import('./pages/Skills')],
     [/^\/journey\/?$/, () => import('./pages/Journey')],
     [/^\/services\/?$/, () => import('./pages/Services')],
     [/^\/blog\/?$/, () => import('./pages/Blog')],

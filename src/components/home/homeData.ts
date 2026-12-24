@@ -6,8 +6,9 @@ import { projectsData } from '../../data/projectsData'
 import { getPublishedBlogs } from '../../data/blogsData'
 import { journeyData } from '../../data/journeyData'
 import { servicesData } from '../../data/servicesData'
-import { homeSkillGroups } from '../../lib/skillUsage'
-import { projectSummary } from '../../lib/projects'
+import { homeSkillGroups, projectsUsing } from '../../lib/skillUsage'
+import { previewSrc, projectSummary } from '../../lib/projects'
+import { hasRealImage } from '../../lib/seo'
 import type { Project } from '../projects/ProjectRow'
 
 /** Chosen by the owner, in this order (docs/redesign/04-home-sections.md). */
@@ -47,4 +48,23 @@ export function homeData() {
         })) as Record<string, string>,
         skillGroups: homeSkillGroups(),
     }
+}
+
+export type SkillProject = { title: string; line: string; image: string | null }
+const CARD_PROJECTS = 3
+const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+/** The best projects of each skill, for the preview card (`virtual:skill-projects`), loaded only when one opens. */
+export function skillProjects() {
+    const projects: Record<string, SkillProject> = {}
+    const skills: Record<string, string[]> = {}
+    for (const { name } of homeSkillGroups().flatMap((group) => group.skills)) {
+        const top = (projectsUsing(name) as unknown as (Project & { image?: string })[]).slice(0, CARD_PROJECTS)
+        if (top.length === 0) continue
+        skills[name] = top.map(({ slug }) => slug)
+        for (const { slug, title, short, image } of top) {
+            projects[slug] = { title, line: sentence(short ?? ''), image: hasRealImage(image) ? previewSrc(image as string) : null }
+        }
+    }
+    return { projects, skills }
 }

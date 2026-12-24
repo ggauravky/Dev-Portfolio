@@ -30,6 +30,8 @@ import { isSecretCode } from '../../lib/easterEggs/secret'
 const SecretLetter = lazy(() => import('./SecretLetter'))
 // cssCodeSplit is off (D-046), so a plain import would put this CSS in the one
 // render-blocking stylesheet on every page. It ships with this lazy chunk instead.
+import { MessageCircle } from 'lucide-react'
+import { pillHidden, pillLabel } from './pillLabel'
 import chatCss from './ChatSurface.css?inline'
 
 if (typeof document !== 'undefined' && !document.getElementById('chat-surface-css')) {
@@ -881,14 +883,19 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
     )
 
     return (
+        <>
+        <div className={`chat-scrim ${phase === 'out' ? 'chat-scrim--out' : ''}`} onClick={close} aria-hidden="true" />
         <div
             ref={rootRef}
-            className={`chat chat--${phase} ${empty ? 'is-home' : 'is-thread'}`}
+            className={`chat chat--${phase} ${empty ? 'is-home' : 'is-thread'} ${pillHidden(pathname) ? 'chat--plain' : ''}`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="chat-title"
             onAnimationEnd={onAnimationEnd}
         >
+            {phase === 'in' || phase === 'out' ? (
+                <span className="chat__pill" aria-hidden="true"><MessageCircle />{pillLabel(pathname)}</span>
+            ) : null}
             <div className="chat__bar">
                 <p className="chat__mark">
                     <span className="chat__dot" aria-hidden="true" />
@@ -897,7 +904,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
                         <span className="chat__context">
                             <span className="chat__context-label">About</span>
                             <span className="chat__context-name" title={ctx.label}>{ctx.label}</span>
-                            <button type="button" className="chat-text-btn chat__context-clear" onClick={() => setCtx(null)} aria-label={`Ask about the whole site instead of ${ctx.label}`}>
+                            <button type="button" className="chat-text-btn chat__context-clear" onClick={() => setCtx(null)} aria-label={`Clear ${ctx.label} and ask about the whole site`}>
                                 Clear
                             </button>
                         </span>
@@ -990,6 +997,7 @@ function ChatSurface({ open, question, context = null, opened = 0, onClose, retu
 
             <div className="sr-only" aria-live="polite" aria-atomic="true">{announce}</div>
         </div>
+        </>
     )
 }
 

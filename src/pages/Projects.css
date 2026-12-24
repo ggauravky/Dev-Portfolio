@@ -4,6 +4,7 @@
 .pl-controls { display: grid; gap: var(--s-4); margin-top: 40px; }
 .pl-order { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; color: var(--meta); font: 400 var(--fs-meta) / 16px var(--font-mono); }
 .pl-status { margin-top: var(--s-5); color: var(--muted); font: 400 var(--fs-meta) / 16px var(--font-mono); }
+.pl-skill { margin-top: var(--s-2); font: 400 var(--fs-label) / 20px var(--font-text); }
 
 .pl-list { position: relative; margin-top: var(--s-4); }
 .pl-list ul { list-style: none; }

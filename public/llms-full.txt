@@ -233,7 +233,7 @@
 - Home: https://ggauravky.vercel.app/
 - About: https://ggauravky.vercel.app/about
 - Projects: https://ggauravky.vercel.app/projects
-- Skills: https://ggauravky.vercel.app/skills
+- Skills: https://ggauravky.vercel.app/#skills
 - Journey: https://ggauravky.vercel.app/journey
 - Services: https://ggauravky.vercel.app/services
 - Blog: https://ggauravky.vercel.app/blog

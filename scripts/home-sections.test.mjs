@@ -1,20 +1,40 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { projectsData } from '../src/data/projectsData.js'
-import { homeSkillGroups, projectsUsing } from '../src/lib/skillUsage.js'
+import { findSkill, homeSkillGroups, projectsUsing } from '../src/lib/skillUsage.js'
 import { WEEKS, contributions, dayLabel, heatLevel, heatmap } from '../src/lib/heatmap.js'
 
 test('a skill links only to projects that list it as a tool', () => {
     const groups = homeSkillGroups()
     assert.equal(groups.length, 5)
     for (const { skills } of groups) {
-        for (const { projects } of skills) for (const { slug } of projects) assert.ok(projectsData.some((p) => p.slug === slug), slug)
+        for (const { name, count } of skills) {
+            assert.equal(count, projectsUsing(name).length, name)
+            assert.equal(findSkill(name), name)
+        }
     }
+    const names = groups.flatMap(({ skills }) => skills.map(({ name }) => name))
+    assert.equal(new Set(names).size, names.length, 'no skill is listed twice')
+    assert.equal(findSkill('Rust'), null)
+    assert.equal(findSkill(null), null)
     assert.equal(projectsUsing('React.js').length, projectsData.filter((p) => p.techStack.includes('React')).length)
     assert.deepEqual(projectsUsing('Postman'), [])
     // Every alias still names a tool some project lists.
-    for (const skill of ['HTML5 & CSS3', 'Express.js', 'REST APIs', 'Authentication', 'SQL']) assert.ok(projectsUsing(skill).length > 0, skill)
+    for (const skill of ['HTML5 & CSS3', 'Express.js', 'REST APIs', 'Authentication', 'SQL', 'Scikit-learn']) assert.ok(projectsUsing(skill).length > 0, skill)
+})
+
+test('Home is the only place for skills: /skills redirects for good', () => {
+    const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
+    const vercel = JSON.parse(read('vercel.json'))
+    assert.deepEqual(vercel.redirects.find(({ source }) => source === '/skills'), { source: '/skills', destination: '/#skills', permanent: true })
+    assert.ok(!vercel.rewrites.some(({ source }) => source === '/skills'))
+    assert.ok(!existsSync(new URL('../src/pages/Skills.tsx', import.meta.url)))
+    for (const file of ['index.html', 'public/404.html', 'public/llms.txt', 'public/llms-full.txt', 'public/sitemap.xml', 'lib/chat/corpus-index.json',
+        'src/components/layout/Footer.tsx', 'src/data/commandRegistry.js', 'src/lib/pageList.js', 'src/pages/NotFound.tsx']) {
+        assert.doesNotMatch(read(file), /["'(]\/skills\b|vercel\.app\/skills\b/, file)
+    }
 })
 
 test('the graph puts each day in its own weekday row and ends on the last day', () => {

@@ -26,12 +26,11 @@ import {
     projectSummary,
 } from '../src/lib/projects.js'
 import { projectDiagrams } from '../src/data/projectDiagrams.ts'
-import { BLOG_CONTROLS_FROM, STATIC_HEADS, journeyHead, serviceHead, servicesHead, skillsHead, updatesHead } from '../src/lib/pageHeads.js'
+import { BLOG_CONTROLS_FROM, STATIC_HEADS, journeyHead, serviceHead, servicesHead, updatesHead } from '../src/lib/pageHeads.js'
 import { emailHref, siteStatus } from '../src/data/siteStatus.js'
 import { updates } from '../src/data/updatesData.js'
 import { journeyData } from '../src/data/journeyData.js'
 import { servicesData } from '../src/data/servicesData.js'
-import { skillGroups } from '../src/data/skillsData.js'
 import { getPublicBlogs, getPublishedBlogArchive } from '../src/data/blogsData.js'
 import { variantSrcSet } from '../src/lib/imageVariants.js'
 
@@ -152,7 +151,6 @@ function allShells() {
         cases: Object.fromEntries(RANKED_PROJECTS.map((p) => [p.slug, caseHeader(p)])),
         pages: Object.fromEntries([
             ...Object.entries(STATIC_HEADS).map(([path, head]) => [path, readingHeader(head, path === '/about' ? ABOUT_ACTIONS : '')]),
-            ['/skills', readingHeader(skillsHead(skillGroups))],
             ['/updates', readingHeader(updatesHead(updates))],
             ['/journey', readingHeader(journeyHead(journeyData))],
             ['/services', readingHeader(servicesHead(servicesData), SERVICES_ACTIONS)],

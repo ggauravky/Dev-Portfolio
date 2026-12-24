@@ -20,7 +20,7 @@ import Page from '../components/layout/Page'
 import './NotFound.css'
 
 const PAGES: PageEntry[] = pageList()
-const MORE = [['/services', 'Services'], ['/journey', 'Journey'], ['/about', 'About'], ['/skills', 'Skills'], [emailHref(), 'Email me']]
+const MORE = [['/services', 'Services'], ['/journey', 'Journey'], ['/about', 'About'], ['/#skills', 'Skills'], [emailHref(), 'Email me']]
 
 /** A running stitch that stops halfway, its thread left loose. */
 const Thread = () => (

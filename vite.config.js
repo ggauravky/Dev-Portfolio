@@ -154,6 +154,7 @@ export default defineConfig({
           // Plain text and links that Home shows anyway: scrambling it hid nothing
           // and doubled its size (D-224).
           if (id.includes("virtual:home-data")) return "vendor-home-data";
+          if (id.includes("virtual:skill-projects")) return "vendor-skill-projects";
           // Loaded with the first protected request only, and not obfuscated (D-200).
           if (/[\\/]node_modules[\\/]botid[\\/]/.test(id)) return "vendor-botid";
         },

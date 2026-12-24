@@ -32,7 +32,6 @@ export const Projects = lazyRoute(() => import('../pages/Projects'))
 export const ProjectDetail = lazyRoute(() => import('../pages/ProjectDetail'))
 // P5 pages with a header shell (src/lib/pageHeads.js).
 export const About = lazyRoute(() => import('../pages/About'))
-export const Skills = lazyRoute(() => import('../pages/Skills'))
 export const Journey = lazyRoute(() => import('../pages/Journey'))
 export const Services = lazyRoute(() => import('../pages/Services'))
 export const ServiceDetail = lazyRoute(() => import('../pages/ServiceDetail'))
@@ -47,7 +46,6 @@ const SHELL_ROUTES = [
     [/^\/projects\/?$/, Projects],
     [/^\/projects\/[^/]+\/?$/, ProjectDetail],
     [/^\/about\/?$/, About],
-    [/^\/skills\/?$/, Skills],
     [/^\/journey\/?$/, Journey],
     [/^\/services\/?$/, Services],
     [/^\/blog\/?$/, Blog],

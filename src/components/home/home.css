@@ -117,25 +117,64 @@
 .hm-line:focus-visible { outline-offset: -2px; }
 
 /* === SKILLS === group | skills; a skill used in a project links to it */
-.hm-skills { display: grid; gap: 20px; padding-top: var(--s-5); }
-.hm-skills > div { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: var(--s-3) var(--s-4); align-items: baseline; }
-.hm-skills dt { color: var(--meta); font: 400 var(--fs-fact) / 16px var(--font-mono); }
-.hm-skills ul { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; }
+.hm-skills { display: grid; gap: 14px; padding-top: 20px; }
+.hm-skills__group { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 0 var(--s-4); }
+.hm-skills__group h3 { color: var(--ink); font: 500 13px / 30px var(--font-text); }
+.hm-skills__group ul { display: flex; flex-wrap: wrap; align-content: start; gap: 6px; list-style: none; }
 .hm-skill { position: relative; }
+/* No project: words only, without the edge that makes the others look pressable. */
 .hm-chip {
   display: inline-flex;
-  min-height: 34px;
-  gap: var(--s-2);
+  min-height: 30px;
+  gap: 6px;
   align-items: center;
-  padding-inline: var(--s-3);
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
+  padding-inline: 6px;
   color: var(--muted);
-  font: 400 13px / 16px var(--font-mono);
+  font: 400 var(--fs-meta) / 16px var(--font-mono);
 }
-.hm-chip--link { color: var(--strong); transition: border-color var(--t-fast) var(--ease-ui), color var(--t-fast) var(--ease-ui); }
-.hm-chip__count { display: none; color: var(--meta); font-size: var(--fs-fact); }
-.hm-tip, .hm-graph__tip {
+.hm-chip--link {
+  padding-inline: 9px;
+  border: 1px solid var(--control);
+  border-radius: var(--r-control);
+  background: var(--panel);
+  color: var(--ink);
+  transition: border-color var(--t-fast) var(--ease-ui), background-color var(--t-fast) var(--ease-ui);
+}
+button.hm-chip--link { cursor: pointer; }
+.hm-chip--link[aria-expanded="true"] { border-color: var(--underline); }
+.hm-chip__count { color: var(--muted); font-size: var(--fs-fact); }
+
+/* === SKILL CARD === the padding on the skill's side is the bridge the pointer crosses */
+.hm-skills-section .ds-section-header p { display: block; }
+.hm-skills-section h2 { scroll-margin-top: 28px; }
+.hm-skills-section[data-open] { position: relative; z-index: 5; }
+.hm-card { position: absolute; z-index: 5; top: 100%; left: 0; width: min(344px, calc(100vw - 32px)); padding-top: 8px; }
+.hm-card[data-side="top"] { top: auto; bottom: 100%; padding: 0 0 8px; }
+.hm-card__box {
+  max-height: var(--card-room);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--underline);
+  border-radius: var(--r-card);
+  background: var(--panel);
+  animation: hm-card-in 180ms var(--ease-enter) both;
+}
+@keyframes hm-card-in { from { opacity: 0; transform: translateY(4px); } }
+.hm-card__head { display: flex; justify-content: space-between; gap: var(--s-3); align-items: baseline; padding: 12px 14px; color: var(--muted); font: 400 var(--fs-meta) / 16px var(--font-mono); }
+.hm-card__head strong { color: var(--ink); font: 500 var(--fs-label) / 20px var(--font-text); }
+.hm-skills__group .hm-card ul { display: block; margin: 0; }
+.hm-card__row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); }
+.hm-card__shot { display: grid; width: 96px; height: 60px; place-items: center; color: var(--muted); font: 400 var(--fs-fact) / 14px var(--font-text); overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--hover); }
+.hm-card__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.hm-card__row b, .hm-card__row b + span { display: block; font: 500 var(--fs-label) / 18px var(--font-text); color: var(--ink); }
+.hm-card__row b + span { margin-top: 2px; color: var(--muted); font-weight: 400; font-size: 13px; }
+.hm-card__all { display: flex; min-height: 44px; justify-content: space-between; align-items: center; padding-inline: 14px; border-top: 1px solid var(--line); color: var(--ink); font: 400 var(--fs-meta) / 16px var(--font-mono); }
+.hm-card__all svg { width: 14px; height: 14px; }
+.hm-card a { transition: background-color var(--t-fast) var(--ease-ui); }
+.hm-card a:focus-visible { outline-offset: -2px; }
+
+/* The day under the pointer in the activity graph. */
+.hm-graph__tip {
   position: absolute;
   z-index: 2;
   padding: 6px var(--s-2);
@@ -146,17 +185,6 @@
   font: 400 var(--fs-fact) / 16px var(--font-mono);
   pointer-events: none;
 }
-.hm-tip {
-  top: calc(100% + 6px);
-  left: 0;
-  width: max-content;
-  max-width: 224px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px);
-  transition: opacity 200ms var(--ease-ui), transform 200ms var(--ease-ui), visibility 0s 200ms;
-}
-.hm-chip--link:focus-visible + .hm-tip { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 
 /* === GITHUB ACTIVITY === */
 .hm-activity { padding-top: var(--s-5); }
@@ -187,24 +215,21 @@
 
 @media (hover: hover) {
   .hm-line:hover .hm-line__title, .hm-line:hover .hm-line__date { color: var(--ink); }
-  .hm-chip--link:hover { border-color: var(--control); color: var(--ink); }
-  .hm-chip--link:hover + .hm-tip { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  button.hm-chip--link:hover { border-color: var(--underline); background: var(--hover); }
+  .hm-card a:hover { background: var(--hover); }
   .hm-graph:hover { border-color: var(--control); }
 }
 @media (hover: none) {
-  .hm-chip--link { min-height: 44px; }
-  .hm-chip__count { display: inline; }
-  .hm-tip { display: none; }
 }
 @media (max-width: 639px) {
   .hm-line { grid-template-columns: minmax(0, 1fr); padding-block: var(--s-3); }
   .hm-line__date { order: 1; }
   .hm-line__note { order: 2; }
-  .hm-skills > div { grid-template-columns: minmax(0, 1fr); }
+  .hm-skills__group { grid-template-columns: minmax(0, 1fr); }
   .hm-graph { padding: var(--s-4); }
   .hm-activity__note { min-height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hm-graph .is-loading { animation: none; }
-  .hm-tip { transition: none; }
+  .hm-card__box { animation: none; }
 }

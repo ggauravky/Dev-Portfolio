@@ -45,7 +45,7 @@ test('every entry is unique, in a known group and goes somewhere', () => {
             assert.match(entry.url, /^(https:\/\/|mailto:|tel:|\/)/, entry.id)
             if (entry.url.startsWith('/')) assert.ok(existsSync(path.join(root, 'public', entry.url)), entry.url)
         } else if (entry.url.startsWith('/journey#')) assert.ok(journeyData.some((item) => `/journey#${item.id}` === entry.url), entry.url)
-        else if (!/^\/(projects|blog)\/./.test(entry.url)) assert.ok(app.includes(`path="${entry.url}"`), entry.url)
+        else if (!/^\/(projects|blog)\/./.test(entry.url)) assert.ok(app.includes(`path="${entry.url.replace(/#.*/, '')}"`), entry.url)
     }
 })
 

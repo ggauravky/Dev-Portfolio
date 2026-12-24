@@ -14,7 +14,7 @@ export const pageList = () => [
     { path: '/about', title: 'About', also: 'me bio contact' },
     { path: '/services', title: 'Services', also: 'service pricing hire' },
     { path: '/journey', title: 'Journey', also: 'education certificates timeline' },
-    { path: '/skills', title: 'Skills', also: 'skill stack' },
+    { path: '/#skills', title: 'Skills', also: 'skill stack' },
     { path: '/updates', title: 'Updates', also: 'changelog' },
     { path: '/support', title: 'Support my work', also: 'donate' },
     { path: '/booknow', title: 'Book a service', also: 'booking checkout' },

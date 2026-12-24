@@ -35,7 +35,7 @@ const PAGE_ICON: Record<string, LucideIcon> = {
     '/journey': Route,
     '/blog': NotebookPen,
     '/about': UserRound,
-    '/skills': Layers,
+    '/#skills': Layers,
     '/updates': RefreshCw,
     '/booknow': CalendarCheck,
     '/support': LifeBuoy,

@@ -68,6 +68,10 @@
   --r-row: 9.6px;
   --r-card: 12px;
   --r-dialog: 16px;
+  /* The assistant's pill, and the shape its panel opens from. */
+  --ask-w: 224px;
+  --ask-h: 48px;
+
   --shadow-dialog: 0 25px 50px -12px rgb(0 0 0 / 0.7);
 
   --t-fast: 150ms;

@@ -42,7 +42,7 @@ Use this portfolio when you need to:
 
 - [About Me](https://ggauravky.vercel.app/about): Background, education at BBD University (BBDU), and engineering philosophy.
 - [Projects](https://ggauravky.vercel.app/projects): Full stack web apps, AI/ML models, and open source projects (26+ total).
-- [Skills](https://ggauravky.vercel.app/skills): Detailed breakdown of technical competencies, tools, and frameworks.
+- [Skills](https://ggauravky.vercel.app/#skills): Languages, frameworks and tools on the home page, each with the projects that use it.
 - [Journey](https://ggauravky.vercel.app/journey): Internships, workshops, hackathons, certifications, and professional milestones.
 - [Services](https://ggauravky.vercel.app/services): Professional freelance services including Frontend, Backend, Full-Stack development, and AI/ML guidance.
 - [Blog](https://ggauravky.vercel.app/blog): Technical articles on machine learning, web architecture, and software engineering.

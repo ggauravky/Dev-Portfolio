@@ -43,7 +43,7 @@ The reference (avichal.me) is used for layout, spacing, motion and interaction q
 | `/` | Hero, collections map, About, Selected work, Skills, Notebook, Journey, Contact, Google One Tap | Adapt |
 | `/about` | Now, What I build, How I work, Practice, documents, Work together | Keep, restyle |
 | `/journey` | 25 entries by year, filters, hover images | Keep, restyle |
-| `/skills` | 10 groups in 3 areas, In use | Keep, restyle |
+| `/skills` | 10 groups in 3 areas, In use | Removed at the owner's request (2026-12-24, D-227): Home's Skills section is the only place |
 | `/projects`, 26 project pages | See above | Keep, restyle |
 | `/blog`, posts | Search and filters once there are enough posts | Keep, restyle |
 | `/services`, 4 service pages | Price list, how booking works, what is checked; scope, price questions, book, ask first | Keep, restyle |
@@ -62,7 +62,7 @@ The older addresses (`/frontend-development`, `/backend-development`, `/full-sta
 
 | Feature | Decision |
 |---|---|
-| Site assistant (answers, sources, "Ask about this" links) | Keep. The floating button moves into search, the footer and the "Ask about this" links. Approved. |
+| Site assistant (answers, sources, "Ask about this" links) | Keep. It opens from a pill at the bottom of every page (D-228), search, the footer and the "Ask about this" links. |
 | Google sign-in, One Tap, account menu, sign out | Keep. The bar shows your picture when signed in; "Sign in" moves from the bar to the footer and search. Approved. |
 | Phone menu | Replaced by the bar's main links, search and the footer. Approved. |
 | Support my work, support an article, copy email | Keep |

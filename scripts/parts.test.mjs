@@ -78,9 +78,20 @@ test('CopyButton has a name and a polite status', () => {
 test('every main page is in the navbar or footer, and every link there is a route', () => {
     const read = (file) => readFileSync(path.join(root, file), 'utf8')
     const links = new Set([...`${read('src/components/layout/Navbar.tsx')}${read('src/components/layout/Footer.tsx')}`
-        .matchAll(/['"](\/[a-z-]*)['"]/g)].map((match) => match[1]))
+        .matchAll(/['"](\/#?[a-z-]*)['"]/g)].map((match) => match[1]))
     const routes = new Set([...read('src/App.jsx').matchAll(/path="(\/[a-z-]*)"/g)].map((match) => match[1]))
-    for (const page of ['/', '/projects', '/services', '/journey', '/blog', '/about', '/skills', '/updates',
+    for (const page of ['/', '/projects', '/services', '/journey', '/blog', '/about', '/#skills', '/updates',
         '/support', '/my-activity', '/privacy', '/terms', '/refund']) assert.ok(links.has(page), page)
-    for (const link of links) assert.ok(routes.has(link), link)
+    for (const link of links) assert.ok(routes.has(link.replace(/#.*/, '')), link)
+})
+
+test('the assistant pill names the page, and stays off sign-in, booking and payment', async () => {
+    const { pillHidden, pillLabel } = await import('../src/components/chat/pillLabel.ts')
+    assert.equal(pillLabel('/'), 'Ask about my work')
+    assert.equal(pillLabel('/projects'), 'Ask about my work')
+    assert.equal(pillLabel('/projects/instax'), 'Ask about this project')
+    assert.equal(pillLabel('/blog/what-is-mcp'), 'Ask about this post')
+    assert.equal(pillLabel('/services/fullstack-development'), 'Ask about this service')
+    for (const page of ['/login', '/booknow', '/payment-success/abc', '/support']) assert.ok(pillHidden(page), page)
+    for (const page of ['/', '/projects', '/services/fullstack-development']) assert.ok(!pillHidden(page), page)
 })

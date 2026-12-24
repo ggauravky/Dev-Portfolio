@@ -15,6 +15,7 @@ import { emailHref } from '../data/siteStatus'
 import {
     CASE_STUDY_COUNT, CATEGORIES, PROJECTS_LEDE, PROJECTS_TITLE, RANKED_PROJECTS, RANK_BY_SLUG, isCaseStudy, projectPreview, projectSummary,
 } from '../lib/projects'
+import { findSkill, projectsUsing } from '../lib/skillUsage'
 import { useListMotion } from '../lib/listMotion'
 import { useFinePointer, useReducedMotion } from '../lib/motion'
 import { preloadCaseStudy } from '../lib/viewTransition'
@@ -78,7 +79,9 @@ export default function Projects() {
     const sort = SORTS.find(({ id }) => id === params.get('sort'))?.id ?? 'rank'
     const query = params.get('q') ?? ''
     const q = query.trim().toLowerCase()
-    const filtered = category !== 'All' || q !== ''
+    // From a skill on Home: only the projects that use it.
+    const skill = findSkill(params.get('skill'))
+    const filtered = category !== 'All' || q !== '' || skill !== null
     const grouped = !filtered && sort === 'rank'
 
     // A filter is a step the back button undoes; typing is not.
@@ -93,12 +96,12 @@ export default function Projects() {
     const clear = () => setParams({}, { preventScrollReset: true })
 
     const found = useMemo(
-        () => sorted(PROJECTS.filter((p) => (category === 'All' || p.categories.includes(category)) && matches(p, q)), sort),
-        [category, q, sort],
+        () => sorted((skill ? projectsUsing(skill) as typeof PROJECTS : PROJECTS).filter((p) => (category === 'All' || p.categories.includes(category)) && matches(p, q)), sort),
+        [category, q, sort, skill],
     )
 
     const list = useRef<HTMLDivElement>(null)
-    useListMotion(list, `${category}|${sort}|${q}|${showAll}`)
+    useListMotion(list, `${category}|${sort}|${q}|${skill}|${showAll}`)
 
     const preview = useRef<Preview>(null)
     const withPreview = useFinePointer() && !useReducedMotion()
@@ -135,7 +138,7 @@ export default function Projects() {
         else preview.current?.move(event.clientX, event.clientY)
     }
 
-    const where = category === 'All' ? '' : ` in ${category}`
+    const where = `${skill ? ` that use ${skill}` : ''}${category === 'All' ? '' : ` in ${category}`}`
     return (
         <Page>
             <BackRow href="/" label="Home" />
@@ -157,6 +160,8 @@ export default function Projects() {
             <p className={filtered ? 'pl-status ds-inset' : 'sr-only'} role="status">
                 {filtered ? `${found.length} of ${PROJECTS.length} projects${where}` : `${PROJECTS.length} projects`}
             </p>
+
+            {skill ? <p className="pl-skill ds-inset"><TextLink href="/projects">Show all projects</TextLink></p> : null}
 
             <div className="pl-list" ref={list} onPointerMove={withPreview ? onMove : undefined} onPointerLeave={hidePreview}>
                 {grouped ? (

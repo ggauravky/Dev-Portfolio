@@ -4,7 +4,7 @@
  *
  * The assistant panel (D-114): the page colour, a raised panel for the visitor's
  * question and the ask box, hairlines. Newsreader for the one start-screen
- * question. Motion: the wipe, the ask box's glide, the caret.
+ * question. Motion: the pill growing into the panel, the ask box's glide, the caret.
  */
 
 .chat {
@@ -18,43 +18,81 @@
   height: var(--chat-vh, 100dvh);
   background: var(--bg);
   color: var(--ink);
-  clip-path: inset(0 0 0 0);
 }
 
-/* The panel grows out of the Ask pill and folds back into it: the clip starts
-   and ends on the pill's own rounded rect (48px tall, 16px above the safe
-   area, at most 440px wide and centred). Opening stays opaque (the pill
-   fades under it); closing crossfades into the pill on the last stretch, so
-   the two read as one surface. */
+/* The panel is the pill, grown: it opens from the pill's own rounded rect
+   (AskPill, --ask-w by --ask-h, 16px above the safe area) and folds back into
+   it. The pill's label dissolves on the way out and returns on the way back. */
 .chat {
-  --ask-x: calc(50% - 220px);
-  --ask-clip: inset(calc(100% - 64px - env(safe-area-inset-bottom, 0px)) var(--ask-x) calc(16px + env(safe-area-inset-bottom, 0px)) var(--ask-x) round 24px);
+  --ask-up: calc(16px + env(safe-area-inset-bottom, 0px));
+  --ask-side: calc(50% - var(--ask-w) / 2);
+  --ask-clip: inset(calc(100% - var(--ask-h) - var(--ask-up)) var(--ask-side) var(--ask-up) var(--ask-side) round calc(var(--ask-h) / 2));
+  --open-clip: inset(0 0 0 0 round var(--r-dialog) var(--r-dialog) 0 0);
 }
-@media (max-width: 471.98px) {
-  .chat { --ask-x: 16px; }
+@media (min-width: 768px) {
+  .chat {
+    --ask-up: 0px;
+    --open-clip: inset(0 0 0 0 round var(--r-dialog));
+    top: auto;
+    bottom: 16px;
+    width: min(720px, 100% - 48px);
+    height: min(720px, var(--chat-vh, 100dvh) - 96px);
+    margin-inline: auto;
+    border: 1px solid var(--control);
+    border-radius: var(--r-dialog);
+  }
 }
-.chat--in { animation: chat-wipe-in var(--t-enter) var(--ease-enter) both; }
-.chat--out { animation: chat-wipe-out var(--t-enter) var(--ease-enter) both; pointer-events: none; }
-
-@keyframes chat-wipe-in { /* design-allow: DESIGN.md clip-path wipe, grown from the Ask pill (D-104) */
+.chat--in { animation: chat-grow var(--t-enter) var(--ease-enter) both; }
+.chat--out { animation: chat-fold var(--t-enter) var(--ease-enter) both; pointer-events: none; }
+@keyframes chat-grow { /* design-allow: clip-path, grown from the pill (D-228) */
   from { clip-path: var(--ask-clip); }
-  to { clip-path: inset(0 0 0 0 round 0); }
+  to { clip-path: var(--open-clip); }
 }
-@keyframes chat-wipe-out { /* design-allow: DESIGN.md clip-path wipe, folded into the Ask pill (D-104) */
-  from { clip-path: inset(0 0 0 0 round 0); opacity: 1; }
-  70% { opacity: 1; }
-  to { clip-path: var(--ask-clip); opacity: 0; }
+@keyframes chat-fold { /* design-allow: clip-path, folded into the pill (D-228) */
+  from { clip-path: var(--open-clip); }
+  to { clip-path: var(--ask-clip); }
 }
 
-/* The site recedes while the chat is open. */
-html.chat-open { overflow: hidden; }
-html.chat-open .ds-bar {
-  opacity: 0;
-  visibility: hidden;
+/* What is inside follows the shape: it rises in once there is room, and leaves first. */
+.chat--in > :not(.chat__pill) { animation: chat-content-in var(--t-base) var(--ease-enter) 60ms both; }
+.chat--out > :not(.chat__pill) { animation: chat-content-out var(--t-fast) var(--ease-ui) both; }
+@keyframes chat-content-in { from { opacity: 0; translate: 0 var(--rise); } }
+@keyframes chat-content-out { to { opacity: 0; } }
+
+.chat__pill {
+  position: absolute;
+  right: 0;
+  bottom: var(--ask-up);
+  left: 0;
+  display: flex;
+  width: var(--ask-w);
+  height: var(--ask-h);
+  gap: var(--s-2);
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+  border: 1px solid var(--underline);
+  border-radius: calc(var(--ask-h) / 2);
+  color: var(--ink);
+  font: 500 var(--fs-label) / 20px var(--font-text);
   pointer-events: none;
-  transition: opacity var(--t-base) var(--ease-enter), transform var(--t-base) var(--ease-enter), visibility 0s linear var(--t-base);
 }
-html.chat-open .ds-bar { transform: translate3d(0, -8px, 0); }
+.chat__pill svg { width: 16px; height: 16px; flex: none; }
+.chat--in > .chat__pill { animation: chat-content-out var(--t-fast) var(--ease-ui) both; }
+.chat--out > .chat__pill { animation: chat-pill-back var(--t-fast) var(--ease-ui) 220ms both; }
+@keyframes chat-pill-back { from { opacity: 0; } }
+
+/* No pill on this page (sign-in, booking): a plain rise and fade. */
+.chat--plain.chat--in { animation: chat-content-in var(--t-base) var(--ease-enter) both; }
+.chat--plain.chat--out { animation: chat-content-out var(--t-base) var(--ease-ui) both; }
+.chat--plain > .chat__pill { display: none; }
+
+.chat-scrim { position: fixed; inset: 0; z-index: 899; background: var(--scrim); animation: chat-scrim-in var(--t-base) var(--ease-ui) both; }
+.chat-scrim--out { opacity: 0; animation: none; transition: opacity var(--t-enter) var(--ease-ui); pointer-events: none; }
+@keyframes chat-scrim-in { from { opacity: 0; } }
+
+/* The page stays where it is behind the panel. */
+html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
 
 /* === Top bar: what this is, and the way out === */
 .chat__bar {
@@ -552,5 +590,5 @@ html.chat-open .ds-bar { transform: translate3d(0, -8px, 0); }
   .chat-suggest__item,
   .chat-next__item,
   .chat-sources .chat-link { transition: none; }
-  html.chat-open .ds-bar { transition: none; }
+  .chat > *, .chat-scrim { animation: none; transition: none; }
 }

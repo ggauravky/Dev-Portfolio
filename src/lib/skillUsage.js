@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 // Which projects use a skill. Read from each project's own tool list, never typed by hand.
-import { projectsData } from '../data/projectsData.js'
+import { RANKED_PROJECTS } from './projects.js'
 import { skillGroups } from '../data/skillsData.js'
 
 // Skills whose name differs from the tool name in projectsData.
@@ -14,19 +14,18 @@ const TOOL_NAMES = {
     'Scikit-learn': ['Scikit-Learn'],
 }
 
-/** The projects that use a skill, in the order of projectsData. */
+/** The projects that use a skill, best first (the order of /projects). */
 export function projectsUsing(skill) {
     const names = TOOL_NAMES[skill] || [skill]
-    return projectsData.filter((project) => project.techStack.some((tool) => names.includes(tool)))
+    return RANKED_PROJECTS.filter((project) => project.techStack.some((tool) => names.includes(tool)))
 }
 
-const MAIN_GROUPS = 5
+const ALL_SKILLS = skillGroups.flatMap(({ skills }) => skills)
 
-/** The groups Home shows: the first five of skillsData, each skill with its projects. */
-export const homeSkillGroups = () => skillGroups
-    .flatMap((group) => group.categories)
-    .slice(0, MAIN_GROUPS)
-    .map(({ title, skills }) => ({
-        title,
-        skills: skills.map((name) => ({ name, projects: projectsUsing(name).map(({ slug, title: project }) => ({ slug, title: project })) })),
-    }))
+/** The skill named in a link (/projects?skill=React.js), or null. */
+export const findSkill = (name) => ALL_SKILLS.find((skill) => skill === name) ?? null
+
+/** The groups as Home shows them: each skill with the number of projects that use it. */
+export const homeSkillGroups = () => skillGroups.map(({ id, title, skills }) => ({
+    id, title, skills: skills.map((name) => ({ name, count: projectsUsing(name).length })),
+}))

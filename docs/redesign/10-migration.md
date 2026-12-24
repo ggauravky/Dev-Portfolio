@@ -81,14 +81,15 @@ Check for remaining imports before each deletion.
 
 | Page | Suggestion |
 |---|---|
-| `/about`, `/journey`, `/skills` | Keep the URLs. Journey and About are in the navbar; Skills is on Home, in search and the footer |
+| `/about`, `/journey` | Keep the URLs. Both are in the navbar |
+| `/skills` | Permanent redirect to `/#skills` (D-227) |
 | `/services` | Keep. In the navbar, on Home, in search and the footer |
 | `/booknow`, `/support` and payment pages | Keep. Reached from Services, search and the footer |
 | `/recruiter` | Removed (D-207). Permanent redirect to `/about` |
 | `/contact` | Removed (D-207). Permanent redirect to `/about#contact`; every link is now an email link |
 | `/updates` | Keep |
 | `/login`, `/my-activity`, `/my-supports` | Keep. Account picture in the navbar when signed in; `Sign in` in the footer and search |
-| AI assistant | Move from the floating button into search as an action, `Ask about my work`, plus one footer link |
+| AI assistant | A pill at the bottom centre again (owner's request, D-228), plus search and the footer link |
 
 Removing the always-visible assistant button and account control from the top bar is the largest change for existing users.
 

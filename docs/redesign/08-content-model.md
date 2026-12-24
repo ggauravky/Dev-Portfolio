@@ -123,7 +123,7 @@ Today: complete. Keep the JSON files in `src/data/blogs/` and the selectors in `
 
 ## Skills
 
-Today: 10 groups in 3 areas in `src/data/skillsData.js`. Used as they are. A skill's projects are worked out from `techStack`, with aliases for mismatches such as `React` and `React.js`.
+5 groups in `src/data/skillsData.js`, each with one line taken from real projects (D-227; it was 10 groups in 3 areas). A skill's projects are worked out from `techStack`, with aliases for mismatches such as `React` and `React.js`.
 
 ## Live data
 

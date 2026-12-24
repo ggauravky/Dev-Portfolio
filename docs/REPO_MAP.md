@@ -27,7 +27,7 @@ Tree: `ErrorBoundary → OpeningContext → AppLayout (fixed #site-header Navbar
 | `/` | `Home` | 8 sections, see below |
 | `/about` | `About` | |
 | `/journey` | `Journey` | timeline/grid, filters, side navigator |
-| `/skills` | `Skills` | |
+| `/skills` | redirects to `/#skills` (D-227) | |
 | `/projects`, `/projects/:slug` | `Projects`, `ProjectDetail` | 26 projects, case-study template |
 | `/blog`, `/blog/:slug` | `Blog`, `BlogPost` | structured JSON articles |
 | `/updates` | `Updates` | |

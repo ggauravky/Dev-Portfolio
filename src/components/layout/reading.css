@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved. */
-/* The reading pages: About, Skills, Journey, Updates and the legal pages. */
+/* The reading pages: About, Journey, Updates and the legal pages. */
 
 .rd-section { margin-top: 56px; }
 .rd-actions { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); align-items: center; margin-top: var(--s-5); }
@@ -13,8 +13,6 @@
 .rd-note { color: var(--muted); font-size: 14px; line-height: 22px; }
 .rd-list { display: grid; gap: var(--s-2); padding-left: 18px; color: var(--muted); list-style: disc; }
 .rd-list li::marker { color: var(--meta); }
-.rd-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; }
-.rd-chip { display: inline-flex; min-height: 34px; align-items: center; padding-inline: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-control); color: var(--muted); font: 400 13px / 16px var(--font-mono); }
 
 /* Happening now: the running stitch, and only there. */
 .rd-now { padding-bottom: 3px; background: var(--stitch) bottom left / 100% 1px no-repeat; color: var(--strong); }

@@ -46,7 +46,7 @@ export function closestPage(pathname: string, pages: PageEntry[]): PageEntry | n
     let best: PageEntry | null = null
     let bestScore = 1
     for (const page of pages) {
-        const slug = page.path.split('/').at(-1) ?? ''
+        const slug = (page.path.split('/').at(-1) ?? '').replace('#', '')
         const far = edits(typed, slug) / Math.max(typed.length, slug.length)
         const named = words(`${slug} ${page.title} ${page.also ?? ''}`)
         // Every typed word is in the page's name: good, but behind a near-exact address.

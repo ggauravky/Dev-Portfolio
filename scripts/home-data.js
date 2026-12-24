@@ -1,13 +1,23 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 //
-// `virtual:home-data`: the result of src/components/home/homeData.ts as plain
-// data. Home then ships a few titles instead of every project, post and
+// Two virtual modules with the results of src/components/home/homeData.ts as
+// plain data. Home then ships a few titles instead of every project, post and
 // journey entry (D-224).
+//   virtual:home-data        what Home shows
+//   virtual:skill-projects   the skill preview cards, fetched when one opens
 import { readdirSync } from 'node:fs'
 import path from 'node:path'
 
-const ID = 'virtual:home-data'
-const RESOLVED = `\0${ID}`
+const MODULES = {
+    'virtual:home-data': {
+        run: (module) => module.homeData(),
+        isWhole: (data) => data.selected.length === 4 && data.posts.length > 0 && data.journey.length > 0 && data.skillGroups.length > 0,
+    },
+    'virtual:skill-projects': {
+        run: (module) => module.skillProjects(),
+        isWhole: (data) => Object.keys(data.skills).length > 0,
+    },
+}
 const SOURCES = ['src/data', 'src/data/blogs']
 
 export default function homeData() {
@@ -15,15 +25,14 @@ export default function homeData() {
     return {
         name: 'home-data',
         configureServer(server) { devServer = server },
-        resolveId: (id) => (id === ID ? RESOLVED : null),
+        resolveId: (id) => (id in MODULES ? `\0${id}` : null),
         async load(id) {
-            if (id !== RESOLVED) return null
+            const found = id.startsWith('\0') ? MODULES[id.slice(1)] : null
+            if (!found) return null
             // Imported here: build-server.js needs this plugin too.
             const { runModule } = await import('./build-server.js')
-            const data = await runModule(devServer, '/src/components/home/homeData.ts', (module) => module.homeData())
-            if (data.selected.length !== 4 || data.posts.length === 0 || data.journey.length === 0) {
-                throw new Error('home-data: a Home section came out empty')
-            }
+            const data = await runModule(devServer, '/src/components/home/homeData.ts', found.run)
+            if (!found.isWhole(data)) throw new Error(`${id.slice(1)}: a Home section came out empty`)
             for (const dir of SOURCES) {
                 for (const file of readdirSync(dir)) {
                     if (/\.(js|ts|json)$/.test(file)) this.addWatchFile(path.resolve(dir, file))

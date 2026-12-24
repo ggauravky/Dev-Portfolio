@@ -53,12 +53,6 @@ export const updatesHead = (releases) => ({
     lede: 'Follow my journey of building, refining, and scaling this personal portfolio platform.',
 })
 
-export const skillsHead = (groups) => ({
-    rail: [`${groups.length} groups`, `${groups.flatMap((g) => g.categories).reduce((n, c) => n + c.skills.length, 0)} skills`],
-    title: 'Skills',
-    lede: 'The languages, frameworks and tools I use to turn ideas into working code.',
-})
-
 export const journeyHead = (entries) => {
     // The year from the ISO string itself, so it can't shift with the time zone.
     const years = entries.map((item) => Number(item.date.slice(0, 4)))

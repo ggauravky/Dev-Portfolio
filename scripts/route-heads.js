@@ -39,7 +39,6 @@ import { FIGURE_SIZES, RANKED_PROJECTS, hasRealImage, hasUrl, projectSummary } f
 import { projectsData } from '../src/data/projectsData.js'
 import { getBlogBySlug, getPublishedBlogs } from '../src/data/blogsData.js'
 import { servicesData } from '../src/data/servicesData.js'
-import { skillGroups } from '../src/data/skillsData.js'
 import { journeyData } from '../src/data/journeyData.js'
 import { FOCUS, NOW, STEPS } from '../src/data/aboutData.js'
 
@@ -140,7 +139,7 @@ export function renderHead(seo) {
 // The main sections, most important first (same order as the footer's Pages
 // list and the home <noscript> in index.html). Labels are each page's name.
 const NAV = [
-    ['/', 'Home'], ['/projects', 'Projects'], ['/about', 'About'], ['/skills', 'Skills'],
+    ['/', 'Home'], ['/projects', 'Projects'], ['/about', 'About'], ['/#skills', 'Skills'],
     ['/journey', 'Journey'], ['/blog', 'Engineering Notes'], ['/services', 'Services'],
 ]
 
@@ -269,15 +268,11 @@ function routeContent(seo, textShown) {
             + section('Deliverables', (service.deliverables || []).filter((d) => typeof d === 'string').map(esc))
             + list([link('/booknow', 'Book this service'), link('/services', 'All services')])
     }
-    if (p === '/skills') {
-        return skillGroups.map((group) => `<h2>${esc(group.title)}</h2>`
-            + list(group.categories.map((c) => `${esc(c.title)}: ${c.skills.map(esc).join(', ')}`))).join('')
-    }
     if (p === '/about') {
         return section('Now', NOW.map((item) => `${esc(item.label)}: ${esc(item.title)}, ${esc(item.org)} (${esc(item.meta)}). ${esc(item.status)}.`))
             + FOCUS.map((area) => `<h2>${esc(`What I build: ${area.label}`)}</h2>${list(area.items.map(esc))}`).join('')
             + `<h2>How I work</h2><ol>${STEPS.map(([verb, detail]) => `<li>${esc(verb)} ${esc(detail)}</li>`).join('')}</ol>`
-            + list([link('/journey', 'The full journey'), link('/projects', 'Projects'), link('/skills', 'Skills')])
+            + list([link('/journey', 'The full journey'), link('/projects', 'Projects'), link('/#skills', 'Skills')])
     }
     if (p === '/journey') {
         return section('Milestones', journeyData.map((entry) => `${esc(entry.title)}${entry.organization ? `, ${esc(entry.organization)}` : ''}${entry.dateLabel ? ` (${esc(entry.dateLabel)})` : ''}${entry.status ? ` · ${esc(entry.status)}` : ''}`))

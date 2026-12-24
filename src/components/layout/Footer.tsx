@@ -22,7 +22,7 @@ const SITE: FooterLink[] = [
     ['Journey', '/journey'],
     ['Blog', '/blog'],
     ['About', '/about'],
-    ['Skills', '/skills'],
+    ['Skills', '/#skills'],
     ['Updates', '/updates'],
 ]
 

@@ -18,9 +18,9 @@ import { followSystemTheme } from './lib/theme'
 import NetworkStatusBanner from './components/NetworkStatusBanner'
 import { scheduleBackendWarmup } from './lib/backendWarmup'
 import { initializeAnalytics, trackPageView } from './utils/analytics'
-import { OPEN_CHAT_EVENT, loadChatSurface } from './components/chat/chatEvents'
+import { CHAT_ENABLED, OPEN_CHAT_EVENT, loadChatSurface } from './components/chat/chatEvents'
 import {
-    About, Blog, BlogPost, Journey, Privacy, Projects, ProjectDetail, Refund, ServiceDetail, Services, Skills, Terms, Updates,
+    About, Blog, BlogPost, Journey, Privacy, Projects, ProjectDetail, Refund, ServiceDetail, Services, Terms, Updates,
 } from './lib/routeChunks'
 
 import Home from './pages/Home'
@@ -29,6 +29,7 @@ const loadSearchDialog = () => import('./components/search/SearchDialog')
 const SearchDialog = lazy(loadSearchDialog)
 // The chat surface is its own lazy chunk, fetched on intent (P-chat-2, D-104).
 const ChatSurface = lazy(loadChatSurface)
+const AskPill = lazy(() => import('./components/chat/AskPill'))
 
 // The Projects page is the likeliest next click: fetched once this page is done
 // loading, so it never competes with it (D-224).
@@ -75,6 +76,31 @@ const readPositions = () => {
     try { return JSON.parse(sessionStorage.getItem(SCROLL_KEY)) || {} } catch { return {} }
 }
 
+/**
+ * Goes straight to a hash target on arriving at a page, and stays on it while
+ * the parts above it are still taking their final height (fonts, lazy parts).
+ * Any input from the visitor, or 2 s, ends it.
+ */
+const INPUTS = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+function holdInPlace(target) {
+    const go = () => target.scrollIntoView({ behavior: 'instant' })
+    go()
+    if (!('ResizeObserver' in window)) return () => {}
+    const observer = new ResizeObserver(go)
+    observer.observe(document.body)
+    // The rise of a section ends without changing any height.
+    const again = [100, 600].map((ms) => setTimeout(go, ms))
+    const stop = () => {
+        clearTimeout(timer)
+        observer.disconnect()
+        again.forEach(clearTimeout)
+        INPUTS.forEach((type) => window.removeEventListener(type, stop))
+    }
+    const timer = setTimeout(stop, 2000)
+    INPUTS.forEach((type) => window.addEventListener(type, stop, { passive: true }))
+    return stop
+}
+
 function ScrollManager() {
     const location = useLocation()
     const navType = useNavigationType()
@@ -82,6 +108,8 @@ function ScrollManager() {
     // Every full page load has the key "default", so it also needs its path:
     // otherwise one page opens at the position saved on another.
     const positionKey = key === 'default' ? `default:${pathname}` : key
+    // The page on screen, to tell a jump within it from arriving on it.
+    const shownPath = useRef(null)
 
     useEffect(() => {
         if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
@@ -115,6 +143,8 @@ function ScrollManager() {
     }, [positionKey])
 
     useEffect(() => {
+        const arriving = shownPath.current !== pathname
+        shownPath.current = pathname
         // An in-page `#hash` link makes a history entry the router didn't create,
         // so it has the same key ("default") as the page's first entry. Restoring
         // that key would cut the anchor's scroll short; let the hash scroll win.
@@ -145,20 +175,26 @@ function ScrollManager() {
             const id = decodeURIComponent(hash.slice(1))
             let tries = 0
             let timer = 0
+            let unpin = () => {}
             const find = () => {
                 const target = document.getElementById(id)
                 if (!target) {
                     if (tries++ < 60) timer = setTimeout(find, 50)
                     return
                 }
+                if (arriving) {
+                    revealInstantFor(1200)
+                    unpin = holdInPlace(target)
+                    return
+                }
                 target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
             }
             timer = setTimeout(find, 0)
-            return () => clearTimeout(timer)
+            return () => { clearTimeout(timer); unpin() }
         }
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
         return undefined
-    }, [key, positionKey, hash, navType])
+    }, [key, positionKey, hash, navType, pathname])
 
     return null
 }
@@ -228,7 +264,6 @@ function AppRoutes() {
             <Route path="/"                           element={<R><Home /></R>} />
             <Route path="/about"                      element={<R><About /></R>} />
             <Route path="/journey"                    element={<R><Journey /></R>} />
-            <Route path="/skills"                     element={<R><Skills /></R>} />
             <Route path="/projects"                   element={<R><Projects /></R>} />
             <Route path="/projects/:slug"              element={<R><ProjectDetail /></R>} />
             <Route path="/blog"                       element={<R><Blog /></R>} />
@@ -246,6 +281,7 @@ function AppRoutes() {
             <Route path="/ai-data-science-guidance"   element={<R><ServiceDetail forcedSlug="ai-data-guidance" /></R>} />
             {/* Removed pages (D-207). vercel.json redirects a direct visit; these catch links inside the app. */}
             <Route path="/contact"                    element={<Navigate to="/about#contact" replace />} />
+            <Route path="/skills"                     element={<Navigate to="/#skills" replace />} />
             <Route path="/recruiter"                  element={<Navigate to="/about" replace />} />
             <Route path="/login"                      element={<R><Login /></R>} />
             <Route path="/my-activity"               element={<R><ActivityTimeline /></R>} />
@@ -287,6 +323,19 @@ function App() {
             window.removeEventListener('open-command-palette', open)
             window.removeEventListener('keydown', onKeyDown)
         }
+    }, [])
+
+    // The assistant's pill waits until the page has settled: it is never part of the first paint.
+    const [pill, setPill] = useState(false)
+    useEffect(() => {
+        if (!CHAT_ENABLED) return undefined
+        const show = () => setPill(true)
+        if (!window.requestIdleCallback) {
+            const timer = setTimeout(show, 1200)
+            return () => clearTimeout(timer)
+        }
+        const idle = window.requestIdleCallback(show, { timeout: 2500 })
+        return () => window.cancelIdleCallback(idle)
     }, [])
 
     // Chat: mounted on first open (the chunk was prefetched on intent).
@@ -343,6 +392,7 @@ function App() {
                     <SearchDialog onClose={closeSearch} />
                 </Suspense>
             ) : null}
+            {pill ? <Suspense fallback={null}><AskPill open={chat.open} /></Suspense> : null}
             {chat.mounted ? (
                 <Suspense fallback={null}>
                     <ChatSurface open={chat.open} question={chat.question} context={chat.context} opened={chat.opened} onClose={closeChat} returnFocusTo={chat.opener} />

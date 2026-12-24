@@ -119,7 +119,7 @@ MINE: show 3, all three are published. Use `getPublishedBlogs()`, not the raw ar
 - The chip's accessible name already includes the project list.
 - On touch, tapping follows the link. The tooltip does not appear first.
 
-MINE: groups and names from `skillsData.js`; the 5 main groups on Home, all 10 on `/skills`. Build the usage list from `projectsData.js`. On touch, show the project count in the chip (`React 14`), since there is no hover. Tooltip at 200ms.
+MINE: groups and names from `skillsData.js`; all 5 groups, only on Home (`/skills` redirects to `/#skills`, D-227). No sentences or legend: the section fits one screen (D-228). Chips are 30px, mono 12px, 6px gap. Each skill shows its project count and opens a preview card (`SkillCard.tsx`). Build the usage list from `projectsData.js`. On touch, show the project count in the chip (`React 14`), since there is no hover. Tooltip at 200ms.
 
 ## 8. GitHub activity (REF: activity)
 

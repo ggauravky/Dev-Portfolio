@@ -20,6 +20,11 @@
             "permanent": true
         },
         {
+            "source": "/skills",
+            "destination": "/#skills",
+            "permanent": true
+        },
+        {
             "source": "/recruiter",
             "destination": "/about",
             "permanent": true
@@ -90,10 +95,6 @@
         {
             "source": "/journey",
             "destination": "/journey/index.html"
-        },
-        {
-            "source": "/skills",
-            "destination": "/skills/index.html"
         },
         {
             "source": "/projects",

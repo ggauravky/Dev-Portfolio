@@ -20,7 +20,7 @@ import { isLiveLink } from './linkStatus.js'
 // site until the owner supplies a real one, but never offered to search or
 // social previews as the project's image (they fall back to DEFAULT_OG).
 const PLACEHOLDER_IMAGES = new Set(['/images/projects/smart-lms.png'])
-const hasRealImage = (src) => Boolean(src) && !/comming-soon/.test(src) && !PLACEHOLDER_IMAGES.has(src)
+export const hasRealImage = (src) => Boolean(src) && !/comming-soon/.test(src) && !PLACEHOLDER_IMAGES.has(src)
 
 // Project links known not to work (404s, a private app) are listed once in
 // linkStatus.js, shared with the chat assistant. They stay in the data, but
@@ -213,11 +213,6 @@ export const STATIC = {
         description: 'Case studies by Gaurav Kumar Yadav, a BCA student at BBDU Lucknow: AI/ML and web development projects built with Python, React, Node.js and the MERN stack.',
         socialTitle: 'Selected work - Gaurav Kumar Yadav',
         socialDescription: 'Projects and case studies in full-stack development, AI and machine learning, with the stack and the decisions behind each one.',
-    },
-    '/skills': {
-        name: 'Skills',
-        title: 'Skills - Gaurav Kumar Yadav',
-        description: 'Technical skills of Gaurav Kumar Yadav: Python, AI/ML and data science with Pandas and NumPy, plus React, Node.js, MongoDB and modern full-stack web tools.',
     },
     '/journey': {
         name: 'Journey',
@@ -439,5 +434,5 @@ export const robotsContent = (noindex) => (noindex
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
 
 /** Markdown alternate for AI agents: the full knowledge base, linked from the key pages. */
-export const MARKDOWN_ALTERNATE_PATHS = ['/', '/about', '/projects', '/skills', '/journey', '/services']
+export const MARKDOWN_ALTERNATE_PATHS = ['/', '/about', '/projects', '/journey', '/services']
 export const MARKDOWN_ALTERNATE_HREF = `${SITE_URL}/llms-full.txt`
