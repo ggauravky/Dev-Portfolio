@@ -66,7 +66,7 @@ export const journeyHead = (entries) => {
 /** The subject of an email sent from the Services header. */
 export const SERVICES_SUBJECT = 'Question about your services'
 /** What the support button is, and is not. */
-export const SUPPORT_NOTE = 'Optional, and not payment for a service.'
+export const SUPPORT_NOTE = 'Like my work? You can support me. This is optional and is not payment for a service.'
 export const SUPPORT_ACCENT = '#fb7185'
 
 /** `priceRule` is servicesData's PRICE_RULE, so the header and the price list say the same. */

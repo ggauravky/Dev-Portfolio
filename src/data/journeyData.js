@@ -675,12 +675,13 @@ export const journeyData = [
       'Debugging',
       'Problem Solving'
     ],
-    coverImage: '/images/journey/ashokshoft.png',
-    images: ['/images/journey/ashokshoft.png'],
+    // The offer letter with the home address blacked out, as on the About page.
+    coverImage: '/images/about/ashok_offer_letter.png',
+    images: ['/images/about/ashok_offer_letter.png'],
     objectives: 'Gain hands-on experience with real-world full-stack development and professional software workflows.',
     outcomes: 'Completed the internship with practical experience across frontend, backend, API, database, debugging, and Git workflows, and received a completion certificate (issued 17 November 2026).',
     technologies: ['JavaScript', 'React', 'Node.js', 'Express.js', 'REST APIs', 'Git'],
-    certificateUrl: '/images/about/ashok_completion_cert.webp',
+    certificateUrl: '/images/about/ashok_completion_cert.png',
     relatedBlogSlug: ''
   },
   {

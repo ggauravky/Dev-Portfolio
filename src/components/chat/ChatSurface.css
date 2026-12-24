@@ -282,15 +282,15 @@ html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
 .chat-a p + div,
 .chat-a div + p { margin-top: 16px; }
 /* Prose lists only: the source chips and "Ask next" rows are lists too. */
-.chat-a ul:not(.chat-sources):not(.chat-next__list),
+.chat-a ul:not(.chat-sources):not(.chat-next__list):not(.chat-cards):not(.chat-actions),
 .chat-a ol { max-width: 66ch; margin: 8px 0 0; padding-left: 20px; }
-.chat-a ul:not(.chat-sources):not(.chat-next__list) { list-style: disc; }
+.chat-a ul:not(.chat-sources):not(.chat-next__list):not(.chat-cards):not(.chat-actions) { list-style: disc; }
 .chat-a ol { list-style: decimal; }
 .chat-a p + ul,
 .chat-a p + ol { margin-top: 8px; }
 .chat-a ul + p,
 .chat-a ol + p { margin-top: 16px; }
-.chat-a ul:not(.chat-sources):not(.chat-next__list) > li + li,
+.chat-a ul:not(.chat-sources):not(.chat-next__list):not(.chat-cards):not(.chat-actions) > li + li,
 .chat-a ol > li + li { margin-top: 6px; }
 /* Headings and tables in long answers (D-134): hairlines and type, no fills. */
 .chat-a .chat-h { margin: 24px 0 8px; color: var(--ink); font: 500 17px / 1.4 var(--font-sans); max-width: 68ch; }
@@ -366,8 +366,9 @@ html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-top: 24px;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 20px;
 }
 .chat-sources { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0; padding: 0; list-style: none; }
 .chat-sources .chat-link {
@@ -391,7 +392,35 @@ html.chat-open { overflow: hidden; scrollbar-gutter: stable; }
   .chat-sources .chat-link::after { content: ''; position: absolute; inset: -6px 0; }
 }
 .chat-sources span { color: var(--muted); font-size: 13px; }
-.chat-meta > .ds-copy { flex: none; margin: 8px 9px 0 0; }
+.chat-tools { display: flex; flex: none; align-items: center; gap: 4px; margin-left: auto; }
+.chat-tools > .ds-copy { margin: 0 9px 0 8px; }
+.chat-tools__note { order: -1; color: var(--muted); font-size: 13px; }
+/* The shared icon button; a chosen thumb stays inked. */
+.chat-tools { gap: 16px; }
+.chat-tool[aria-pressed='true'] { color: var(--ink); }
+.chat-tool[aria-pressed='true'] svg { fill: color-mix(in srgb, currentColor 24%, transparent); }
+
+/* What the answer is about: rows with hairlines, like "Ask next", not boxes. */
+.chat-a .chat-cards { margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.chat-cards li { border-bottom: 1px solid var(--line); }
+.chat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 10px 8px;
+  transition: background-color var(--t-base) var(--ease-enter);
+}
+.chat-card:hover,
+.chat-card:focus-visible { background: var(--panel); transition-duration: var(--t-fast); }
+.chat-card__text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.chat-card__title { color: var(--ink); font: 500 15px / 1.4 var(--font-sans); overflow-wrap: anywhere; }
+.chat-card__line { color: var(--muted); font: 400 13px / 1.45 var(--font-sans); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.chat-card__open { flex: none; color: var(--muted); font: 400 13px/1 var(--font-sans); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); text-underline-offset: 3px; }
+.chat-card:hover .chat-card__open,
+.chat-card:focus-visible .chat-card__open { color: var(--ink); }
+
+.chat-a .chat-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 20px 0 0; padding: 0; list-style: none; }
 
 /* "Ask next": full-width rows under the last answer. */
 .chat-next { margin-top: 32px; }

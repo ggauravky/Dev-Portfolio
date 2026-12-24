@@ -9,6 +9,8 @@ import './controls.css'
 type ButtonProps = {
     kind?: 'solid' | 'outline'
     disabled?: boolean
+    /** The id of a text that explains it. */
+    describedBy?: string
     children: ReactNode
 } & (
     | { href: string; external?: boolean; icon?: LucideIcon; onClick?: never; type?: never; loading?: never }
@@ -19,7 +21,7 @@ type ButtonProps = {
 
 /** The ref reaches the element only when it is a button, not a link. */
 export default forwardRef<HTMLButtonElement, ButtonProps>(function Button(props, ref) {
-    const { kind = 'outline', disabled = false, icon: Icon, children } = props
+    const { kind = 'outline', disabled = false, icon: Icon, describedBy, children } = props
     const className = `ds-button ds-button--${kind}`
 
     if (props.href !== undefined) {
@@ -33,7 +35,7 @@ export default forwardRef<HTMLButtonElement, ButtonProps>(function Button(props,
         // A link without an address can't be followed or focused.
         return disabled
             ? <a role="link" aria-disabled="true" className={className}>{content}</a>
-            : <Anchor href={props.href} external={props.external} className={className}>{content}</Anchor>
+            : <Anchor href={props.href} external={props.external} className={className} aria-describedby={describedBy}>{content}</Anchor>
     }
 
     const { onClick, type = 'button', loading = false } = props
@@ -50,6 +52,7 @@ export default forwardRef<HTMLButtonElement, ButtonProps>(function Button(props,
             className={className}
             aria-disabled={blocked || undefined}
             aria-busy={loading || undefined}
+            aria-describedby={describedBy}
             onClick={handleClick}
         >
             {loading ? <LoaderCircle aria-hidden="true" className="ds-spinner" /> : Icon ? <Icon aria-hidden="true" /> : null}

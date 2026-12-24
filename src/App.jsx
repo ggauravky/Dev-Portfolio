@@ -8,9 +8,10 @@ import { Navigate, Routes, Route, useLocation, useNavigationType } from 'react-r
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
 import PropTypes from 'prop-types'
 
-import { Toaster, ToastBar } from 'react-hot-toast'
+import toast, { Toaster, ToastBar } from 'react-hot-toast'
 import Footer from './components/layout/Footer'
 import ErrorBoundary from './components/ErrorBoundary'
+import Optional from './components/Optional'
 import Navbar from './components/layout/Navbar'
 import Router from './components/chrome/ViewTransitionRouter'
 import { revealInstantFor } from './lib/revealGate'
@@ -26,7 +27,7 @@ import {
 import Home from './pages/Home'
 
 const loadSearchDialog = () => import('./components/search/SearchDialog')
-const SearchDialog = lazy(loadSearchDialog)
+const searchDialog = () => lazy(loadSearchDialog)
 
 // The Projects page is the likeliest next click: fetched when the visitor first
 // does something and the browser is idle, so it never competes with the page
@@ -157,19 +158,26 @@ function ScrollManager() {
                 // The restored screen appears whole, without replaying reveals.
                 revealInstantFor(1200)
                 // Lazy routes grow after first paint: retry until the page is
-                // tall enough to reach the saved position (max ~1 s).
-                let tries = 0
+                // tall enough to reach the saved position. A slow phone can need
+                // a few seconds; the visitor's own scroll or tap ends the wait.
+                const until = performance.now() + 4000
                 let frame = 0
+                const stop = () => {
+                    cancelAnimationFrame(frame)
+                    INPUTS.forEach((type) => window.removeEventListener(type, stop))
+                }
+                INPUTS.forEach((type) => window.addEventListener(type, stop, { passive: true }))
                 const restore = () => {
                     const reachable = document.documentElement.scrollHeight - window.innerHeight >= target
-                    if (reachable || tries++ > 60) {
+                    if (reachable || performance.now() > until) {
+                        stop()
                         window.scrollTo({ top: target, left: 0, behavior: 'instant' })
                         return
                     }
                     frame = requestAnimationFrame(restore)
                 }
                 restore()
-                return () => cancelAnimationFrame(frame)
+                return stop
             }
         }
         if (hash) {
@@ -302,6 +310,13 @@ function App() {
     // on intent (D-056, D-125) and mounted only while open.
     const [searchOpen, setSearchOpen] = useState(false)
     const closeSearch = useCallback(() => setSearchOpen(false), [])
+    // A lazy component remembers a failed load, so the next press gets a new one.
+    const [SearchDialog, setSearchDialog] = useState(searchDialog)
+    const searchFailed = useCallback(() => {
+        setSearchOpen(false)
+        setSearchDialog(searchDialog)
+        toast.error(navigator.onLine === false ? 'You’re offline. Search opens when you’re back.' : 'Search couldn’t load. Reload the page and try again.')
+    }, [])
 
     // The static 404 has no search of its own: its Find link is /#find.
     useEffect(() => {
@@ -360,9 +375,11 @@ function App() {
             <AnalyticsRouteTracker />
             <BackendWarmup />
             {searchOpen ? (
-                <Suspense fallback={null}>
-                    <SearchDialog onClose={closeSearch} />
-                </Suspense>
+                <Optional onFail={searchFailed}>
+                    <Suspense fallback={null}>
+                        <SearchDialog onClose={closeSearch} />
+                    </Suspense>
+                </Optional>
             ) : null}
             <ChatHost />
             <NetworkStatusBanner />

@@ -365,7 +365,7 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - [![Lenovo LEAP Hackathon, photo 4 of 7](https://ggauravky.vercel.app/images/journey/lenhack5-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack5.JPG)
    - [![Lenovo LEAP Hackathon, photo 5 of 7](https://ggauravky.vercel.app/images/journey/lenhack6-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack6.JPG)
    - [![Lenovo LEAP Hackathon, photo 6 of 7](https://ggauravky.vercel.app/images/journey/lenhack7-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack7.JPG)
-   - [![Lenovo LEAP Hackathon, photo 7 of 7](https://ggauravky.vercel.app/images/journey/lenhack8-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack8.JPG)
+   - [Participation certificate](https://ggauravky.vercel.app/images/journey/lenhack8.JPG)
 5. - **Where**: Uttar Pradesh, India
    - **Length**: Ongoing
    - **Mode**: Community
@@ -416,8 +416,7 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - 📓 IDE & Workspace: Scalable data workflows, collaborative version control, and development with Jupyter Notebook, VS Code, and Git
    **Skills**
    Python, NumPy, Pandas, Matplotlib, Seaborn, BeautifulSoup4, Web Scraping, MySQL, SQL, Scikit-Learn, Joblib, Machine Learning, Deep Learning, PyTorch, TensorFlow, Keras, Flask, Generative AI, RAG, Vector Embeddings, OpenAI API, Jupyter Notebook, VS Code, Git
-   - [![The Ultimate Job-Ready Data Science Course, photo 1 of 1](https://ggauravky.vercel.app/images/journey/cert-data-sc-480.webp)](https://ggauravky.vercel.app/images/journey/cert-data-sc.png)
-   [Certificate](https://ggauravky.vercel.app/images/journey/cert-data-sc.png)
+   - [Course certificate](https://ggauravky.vercel.app/images/journey/cert-data-sc.png)
 8. - **Where**: Remote
    - **Length**: 3 Months
    - **Mode**: Remote
@@ -430,8 +429,8 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Following professional development and Git workflows
    **Skills**
    Full-Stack Development, JavaScript, React, Node.js, Express.js, REST APIs, Databases, Git, Debugging, Problem Solving
-   - [![FullStack Developer Intern, photo 1 of 1](https://ggauravky.vercel.app/images/journey/ashokshoft-480.webp)](https://ggauravky.vercel.app/images/journey/ashokshoft.png)
-   [Certificate](https://ggauravky.vercel.app/images/about/ashok_completion_cert.webp)
+   - [Offer letter](https://ggauravky.vercel.app/images/about/ashok_offer_letter.png)
+   - [Completion certificate](https://ggauravky.vercel.app/images/about/ashok_completion_cert.png)
 9. - **Where**: Lucknow, Uttar Pradesh
    - **Length**: 1 Day
    - **Mode**: Offline
@@ -461,7 +460,7 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
     Android Development, AI, Mobile Development, Networking, Tech Community
     - [![Android Nova 2.0, photo 1 of 4](https://ggauravky.vercel.app/images/journey/andriod3-480.webp)](https://ggauravky.vercel.app/images/journey/andriod3.jpg)
     - [![Android Nova 2.0, photo 2 of 4](https://ggauravky.vercel.app/images/journey/andriod1-480.webp)](https://ggauravky.vercel.app/images/journey/andriod1.jpg)
-    - [![Android Nova 2.0, photo 3 of 4](https://ggauravky.vercel.app/images/journey/certand-480.webp)](https://ggauravky.vercel.app/images/journey/certand.png)
+    - [Participation certificate](https://ggauravky.vercel.app/images/journey/certand.png)
     - [![Android Nova 2.0, photo 4 of 4](https://ggauravky.vercel.app/images/journey/andriod2-480.webp)](https://ggauravky.vercel.app/images/journey/andriod2.jpg)
 11. - **Where**: Remote Open Source Program
     - **Length**: 2 Months
@@ -488,10 +487,10 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
     **Skills**
     Industrial Workflows, Research & Analysis, System Engineering, Professional Networking
     - [![Samarth Internship 2.0, photo 1 of 5](https://ggauravky.vercel.app/images/journey/samathimg1-480.webp)](https://ggauravky.vercel.app/images/journey/samathimg1.png)
-    - [![Samarth Internship 2.0, photo 2 of 5](https://ggauravky.vercel.app/images/journey/samarthcert-480.webp)](https://ggauravky.vercel.app/images/journey/samarthcert.jpeg)
-    - [![Samarth Internship 2.0, photo 3 of 5](https://ggauravky.vercel.app/images/journey/lorsamarth-480.webp)](https://ggauravky.vercel.app/images/journey/lorsamarth.png)
+    - [Completion certificate](https://ggauravky.vercel.app/images/journey/samarthcert.jpeg)
+    - [Recommendation letter](https://ggauravky.vercel.app/images/journey/lorsamarth.png)
     - [![Samarth Internship 2.0, photo 4 of 5](https://ggauravky.vercel.app/images/journey/samarthallmember-480.webp)](https://ggauravky.vercel.app/images/journey/samarthallmember.jpeg)
-    - [![Samarth Internship 2.0, photo 5 of 5](https://ggauravky.vercel.app/images/journey/samarthoffer-480.webp)](https://ggauravky.vercel.app/images/journey/samarthoffer.png)
+    - [Acceptance letter](https://ggauravky.vercel.app/images/journey/samarthoffer.png)
     [Certificate](https://drive.google.com/drive/u/6/folders/1p9goopl7e5UtIaG2bZ3yM1mBfcHyTzoQ)
 13. - **Where**: Virtual Event
     - **Length**: 1 Day
@@ -550,7 +549,7 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
     **Skills**
     Product Development, Teamwork, Rapid Prototyping, Networking, Problem Solving
     - [![TechX26 Hackathon, photo 1 of 7](https://ggauravky.vercel.app/images/journey/techx2-480.webp)](https://ggauravky.vercel.app/images/journey/techx2.jpg)
-    - [![TechX26 Hackathon, photo 2 of 7](https://ggauravky.vercel.app/images/journey/techx1-480.webp)](https://ggauravky.vercel.app/images/journey/techx1.jpg)
+    - [Participation certificate](https://ggauravky.vercel.app/images/journey/techx1.jpg)
     - [![TechX26 Hackathon, photo 3 of 7](https://ggauravky.vercel.app/images/journey/techx3-480.webp)](https://ggauravky.vercel.app/images/journey/techx3.jpg)
     - [![TechX26 Hackathon, photo 4 of 7](https://ggauravky.vercel.app/images/journey/techx4-480.webp)](https://ggauravky.vercel.app/images/journey/techx4.jpg)
     - [![TechX26 Hackathon, photo 5 of 7](https://ggauravky.vercel.app/images/journey/techx5-480.webp)](https://ggauravky.vercel.app/images/journey/techx5.jpg)
@@ -567,7 +566,7 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
     - Structuring SaaS platform architectures for freelance collaboration
     **Skills**
     Startup Pitching, Product Strategy, Business Development, Presentation
-    - [![Launch Pad: Startup Screening, photo 1 of 1](https://ggauravky.vercel.app/images/journey/launchpad2026-480.webp)](https://ggauravky.vercel.app/images/journey/launchpad2026.png)
+    - [Participation certificate](https://ggauravky.vercel.app/images/journey/launchpad2026.png)
     [Certificate](https://drive.google.com/file/d/1umvCuPSg7HGSgIeWUxT9WJJgfHxvwXoX/view?usp=sharing)
 
 ### 2025
@@ -582,7 +581,7 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Configuring REST endpoints, middleware stacks, and backend security protocols
    **Skills**
    Web Development, Frontend Development, Backend Development, MERN Stack
-   - [![Ultimate Web Development Course, photo 1 of 1](https://ggauravky.vercel.app/images/journey/cwhmern-480.webp)](https://ggauravky.vercel.app/images/journey/cwhmern.png)
+   - [Course certificate](https://ggauravky.vercel.app/images/journey/cwhmern.png)
    [Certificate](https://drive.google.com/file/d/1wFSJVvnbbLylWy0zK52KMdn-AicItRJS/view)
 2. - **Where**: Online Course
    - **Length**: 2 Months
@@ -594,7 +593,7 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Building command line tools and automation processes
    **Skills**
    Python Programming, OOP, Scripting, Automation
-   - [![Complete Python Bootcamp, photo 1 of 1](https://ggauravky.vercel.app/images/journey/cwhpython-480.webp)](https://ggauravky.vercel.app/images/journey/cwhpython.png)
+   - [Course certificate](https://ggauravky.vercel.app/images/journey/cwhpython.png)
    [Certificate](https://drive.google.com/file/d/1QPni35DBkZKvfj79zK2PtorAlbZ5HEQD/view)
 3. - **Where**: Codec Technologies HQ
    - **Length**: 1 Month
@@ -607,7 +606,7 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Adhering to professional software deployment cycles
    **Skills**
    Full-Stack Development, Database Management, RESTful APIs, MERN Stack
-   - [![MERN Stack Internship, photo 1 of 1](https://ggauravky.vercel.app/images/journey/MERNStackInternship-480.webp)](https://ggauravky.vercel.app/images/journey/MERNStackInternship.png)
+   - [Internship certificate](https://ggauravky.vercel.app/images/journey/MERNStackInternship.png)
    [Certificate](https://drive.google.com/drive/u/6/folders/1p9goopl7e5UtIaG2bZ3yM1mBfcHyTzoQ)
 4. - **Where**: Google Cloud Skills Boost
    - **Length**: 1 Week
@@ -630,7 +629,7 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Engineered clean interface patterns for fast user onboarding
    **Skills**
    Hackathons, Rapid Prototyping, Problem Solving, Team Collaboration
-   - [![xto10x Hackathon Edition #3, photo 1 of 1](https://ggauravky.vercel.app/images/journey/iitmassai-h-480.webp)](https://ggauravky.vercel.app/images/journey/iitmassai-h.jpg)
+   - [Participation certificate](https://ggauravky.vercel.app/images/journey/iitmassai-h.jpg)
    [Certificate](https://drive.google.com/file/d/1wZmBXqZjElX6ww6WFXXsIWXEZXdrxtO3/view)
 6. - **Where**: Lucknow, Uttar Pradesh
    - **Length**: 2 Days
@@ -642,7 +641,7 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Netlify deployment workflows for static support dashboards
    **Skills**
    Netlify, Web Development, Competitive Programming, Frontend Development, Browser APIs, Web Extension Development, Git, GitHub, Team Collaboration, Team Leadership
-   - [![Kalpathon Coding Hackathon, photo 1 of 1](https://ggauravky.vercel.app/images/journey/Kalpathon2025-480.webp)](https://ggauravky.vercel.app/images/journey/Kalpathon2025.png)
+   - [Participation certificate](https://ggauravky.vercel.app/images/journey/Kalpathon2025.png)
    [Certificate](https://drive.google.com/file/d/1004-9Z7i3SiGfoAGIsZwZPVJBiRQHqCi/view)
 7. - **Where**: IIT Mandi, Himachal Pradesh (Virtual)
    - **Mode**: Online
@@ -654,7 +653,7 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Deploying AI models to web platforms and cloud infrastructure
    **Skills**
    Artificial Intelligence, Machine Learning, Deep Learning, Data Science, Model Deployment, Python
-   - [![Minor in Artificial Intelligence, photo 1 of 1](https://ggauravky.vercel.app/images/journey/iitmandiAI-480.webp)](https://ggauravky.vercel.app/images/journey/iitmandiAI.jpg)
+   - [Admission certificate](https://ggauravky.vercel.app/images/journey/iitmandiAI.jpg)
    [Documents](https://drive.google.com/drive/u/6/folders/1HLWovJQkfyap1uwX6-40fX_3Xx0gvtqs)
 
 ### 2024
@@ -698,7 +697,7 @@ gaurav.ky.work@gmail.com
 
 [Support my work](https://ggauravky.vercel.app/support)
 
-Optional, and not payment for a service.
+Like my work? You can support me. This is optional and is not payment for a service.
 
 ### Price list
 
@@ -1041,7 +1040,7 @@ The Ask assistant answers questions about my work from this site's own content. 
 
 - **Anonymous visitor cookie:** The first time you open or use the assistant, your browser gets a cookie named `chat_vid`. It holds a random ID, signed so it can't be forged, is not readable by page scripts (HttpOnly), and lasts 30 days. It is used to apply fair-use limits across all your chats and to keep each conversation's history available only to the browser that started it. It isn't linked to your name and isn't used for advertising.
 - **Network identifier:** To limit abuse and keep the service fair on shared networks, your IP address (for IPv6, its network prefix) is turned into a keyed hash. The assistant doesn't store the raw IP address. A keyed hash can still identify a network to someone who holds the key, so treat it as pseudonymous, not anonymous.
-- **What is stored:** Your questions (email addresses and phone numbers are replaced with placeholders, on a best-effort basis) and the assistant's answers, with technical details such as the sources used, response time, which AI provider answered and whether the answer was cached. Conversations are stored in MongoDB Atlas and deleted automatically after 180 days. Usage counters expire within about a day; cached general answers within 24 hours.
+- **What is stored:** Your questions (email addresses and phone numbers are replaced with placeholders, on a best-effort basis) and the assistant's answers, with technical details such as the sources used, response time, which AI provider answered and whether the answer was cached. If you press thumbs up or down, only that choice is saved with the answer, and pressing it again removes it. Conversations are stored in MongoDB Atlas and deleted automatically after 180 days. Usage counters expire within about a day; cached general answers within 24 hours.
 - **Conversation memory:** Within one conversation, the assistant reads its earlier messages to understand follow-ups, recall what you asked and summarise the conversation. "New chat" starts a new conversation for the assistant; it does not delete the earlier one from the server. Clearing this site's data in your browser removes the visible chat and the cookie from your browser only.
 - **AI providers:** To write answers, your question, relevant excerpts of this site's content and, for follow-ups, earlier messages of the same conversation are sent to Groq and to Google's Gemini API (Google also creates search embeddings of questions).
 - **Who can see it:** I can review stored conversations and usage statistics in a private admin panel, to operate the assistant, keep it secure and improve its answers.

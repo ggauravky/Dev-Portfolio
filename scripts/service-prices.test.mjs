@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import test from 'node:test'
 import { projectsData } from '../src/data/projectsData.js'
 import { PRICE_RULE, REFUND_RULE, servicesData } from '../src/data/servicesData.js'
+import { REFUND_POLICY } from '../src/data/bookingHelp.js'
 import { SUPPORT_NOTE, servicesHead } from '../src/lib/pageHeads.js'
 import { priceProblems } from './service-prices.mjs'
 
@@ -30,9 +31,11 @@ test('the refund and price rules are the same everywhere', () => {
         assert.ok(refund.answer.endsWith(REFUND_RULE), service.slug)
         assert.doesNotMatch(JSON.stringify(service), /INR \d+ - |badge/)
     }
-    assert.match(read('src/pages/Refund.tsx'), /\{REFUND_RULE\}/)
+    // The Refund page shows REFUND_POLICY (src/data/bookingHelp.js), which carries the rule.
+    assert.match(read('src/pages/Refund.tsx'), /REFUND_POLICY\.eligible/)
+    assert.ok(REFUND_POLICY.eligible.includes(REFUND_RULE))
     // The owner's own conditions: change them only with the owner's approval (D-208).
-    for (const kept of [/Partial refund may be considered/, /Missed sessions without prior notice/, /missing information from the client side/, /within 3 days of payment/, /If I do not deliver, you can ask at any time/]) assert.match(read('src/pages/Refund.tsx'), kept)
+    for (const kept of [/Partial refund may be considered/, /Missed sessions without prior notice/, /missing information from the client side/, /within 3 days of payment/, /If I do not deliver, you can ask at any time/]) assert.match(read('src/data/bookingHelp.js'), kept)
     assert.match(REFUND_RULE, /if I do not deliver, with no time limit/)
     for (const page of ['src/pages/Services.jsx', 'src/pages/ServiceDetail.jsx', 'src/components/home/HomeServices.tsx']) assert.match(read(page), /PRICE_RULE/)
     assert.ok(PRICE_RULE.length > 0)
@@ -45,7 +48,7 @@ test('the Services header agrees with the price list', () => {
     assert.ok(servicesData.some((s) => s.priceLabel.toLowerCase() === rail[1]))
     assert.ok(lede.includes('starting price') && lede.includes(PRICE_RULE))
     assert.doesNotMatch(lede, /fixed/)
-    assert.match(SUPPORT_NOTE, /Optional.*not payment for a service/)
+    assert.match(SUPPORT_NOTE, /optional and is not payment for a service/)
 })
 
 test('duplicate addresses redirect permanently, and nothing serves them any more (D-209)', () => {

@@ -46,6 +46,7 @@ const ARROW_OUT = '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'
 const MESSAGE = '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>'
 const HEART = '<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>'
 const COPY = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'
+const INFO = '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'
 const RSS = '<path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>'
 const ARROW_BACK = '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>'
 const button = (href, label, kind) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="ds-button ds-button--${kind}">${esc(label)}${icon('ds-arrow-out', ARROW_OUT)}<span class="sr-only"> (opens in a new tab)</span></a>`
@@ -111,7 +112,9 @@ const emailAction = (variant, label, subject, { solid = false } = {}) => {
 }
 const SERVICES_ACTIONS = linkButton('/booknow?service=fullstack-development', 'Book a service')
     + emailAction('button', 'Ask a question', SERVICES_SUBJECT)
-    + `<div class="sv-support" style="--accent-base:${SUPPORT_ACCENT}"><a href="/support" class="ds-button ds-button--outline">${icon('', HEART)}Support my work</a><p>${esc(SUPPORT_NOTE)}</p></div>`
+    + `<span class="su" style="--accent-base:${SUPPORT_ACCENT}"><a href="/support" class="ds-button ds-button--outline" aria-describedby="support-note">${icon('', HEART)}Support my work</a>`
+    // The info button answers only once the script runs; until then it holds its place.
+    + `<span class="su__info" aria-hidden="true">${icon('', INFO)}</span><span id="support-note" role="tooltip" class="su__note"><span class="su__card">${esc(SUPPORT_NOTE)}</span></span></span>`
 const serviceActions = (service) => linkButton(`/booknow?service=${service.slug}`, 'Book this service')
     + emailAction('text', 'Email a question first', `Question about ${service.title}`)
 const ABOUT_ACTIONS = button(siteStatus.resumeUrl, 'Resume', 'solid')

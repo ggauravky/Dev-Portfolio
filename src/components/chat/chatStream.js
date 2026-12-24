@@ -2,8 +2,9 @@
 // Source: https://github.com/ggauravky/Dev-Portfolio
 //
 // Client for POST /api/chat (D-103, D-134). Once a question is admitted, NDJSON lines:
+//   {"t":"status","v":"compare"} (a checked answer is being prepared), then
 //   {"t":"delta","v":"…"} … {"t":"done","sources":[…],"followUps":[…],"quota":{…}}
-// done may also carry citations {n: {title,url}}, unverified (count), cut with
+// done may also carry id (for a vote), entities, cards and actions (D-237), citations {n: {title,url}}, unverified (count), cut with
 // interrupted ("length"|"interrupted"), and clarify {choices}.
 // Refused before any work, a JSON error: 429 RATE_LIMITED (with retryAt and
 // scope) → onLimit, 429 BUSY → onBusy, 503 UNAVAILABLE → an error with retryAt.
@@ -58,7 +59,7 @@ export async function streamChat({ signal, silenceMs = SILENCE_MS, ...options })
     }
 }
 
-async function readStream({ sessionId, question, page, signal, alive, onDelta, onDone, onLimit, onBusy, fetchImpl = protectedFetch }) {
+async function readStream({ sessionId, question, page, signal, alive, onStatus, onDelta, onDone, onLimit, onBusy, fetchImpl = protectedFetch }) {
     const res = await fetchImpl(CHAT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -94,9 +95,14 @@ async function readStream({ sessionId, question, page, signal, alive, onDelta, o
         let event
         try { event = JSON.parse(line) } catch { return }
         if (event.t === 'delta' && typeof event.v === 'string') onDelta?.(event.v)
+        else if (event.t === 'status') onStatus?.(String(event.v || ''))
         else if (event.t === 'done') {
             finished = true
             onDone?.({
+                sid: typeof event.id === 'string' ? event.id : '',
+                entities: event.entities || [],
+                cards: event.cards || [],
+                actions: event.actions || [],
                 sources: event.sources || [],
                 followUps: event.followUps || [],
                 quota: event.quota || null,
@@ -186,5 +192,21 @@ export async function wakeAssistant({ sessionId, signal, fetchImpl = fetch, limi
         if (Date.now() + pauseMs >= until) throw failed('ASLEEP')
         await pause(pauseMs, signal)
         if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError')
+    }
+}
+
+/** Say whether an answer helped (D-237): 1, -1, or 0 to take it back. True once it is saved. */
+export async function sendVote({ sessionId, turn, vote, fetchImpl = fetch }) {
+    try {
+        const res = await fetchImpl(CHAT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sessionId, op: 'vote', turn, vote }),
+            credentials: 'same-origin',
+            signal: AbortSignal.timeout ? AbortSignal.timeout(10 * 1000) : undefined,
+        })
+        return res.ok && (await readJson(res))?.saved === true
+    } catch {
+        return false
     }
 }

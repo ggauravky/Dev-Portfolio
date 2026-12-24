@@ -1,4 +1,5 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
+import Optional from '../Optional'
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import type { FocusEvent, MouseEvent, PointerEvent } from 'react'
 import SectionHeader from '../layout/SectionHeader'
@@ -100,7 +101,7 @@ function Skill({ name, count, card }: { name: string; count: number; card: Skill
                 {name}
                 <span className="hm-chip__count">{count}<span className="sr-only"> {count === 1 ? 'project' : 'projects'}</span></span>
             </button>
-            {isOpen ? <Suspense fallback={null}><SkillCard id={cardId(name)} name={name} count={count} /></Suspense> : null}
+            {isOpen ? <Optional><Suspense fallback={null}><SkillCard id={cardId(name)} name={name} count={count} /></Suspense></Optional> : null}
         </li>
     )
 }

@@ -9,7 +9,7 @@ import { staticSeo } from '../lib/seo'
 import { STATIC_HEADS } from '../lib/pageHeads'
 import LegalPage, { LegalSection } from '../components/page/LegalPage'
 import EmailAction from '../components/controls/EmailAction'
-import { REFUND_RULE } from '../data/servicesData'
+import { REFUND_POLICY } from '../data/bookingHelp'
 
 const SEO = staticSeo('/refund')
 
@@ -21,35 +21,31 @@ function Refund() {
     return (
         <LegalPage head={STATIC_HEADS['/refund']}>
             <LegalSection title="Service delivery">
-                <p>Most services are delivered digitally via email, call, or direct support sessions. Development work timelines are shared before work starts.</p>
+                <p>{REFUND_POLICY.delivery}</p>
             </LegalSection>
 
             <LegalSection title="Refund eligibility">
                 <ul>
-                    <li>{REFUND_RULE}</li>
-                    <li>Partial refund may be considered for development services based on completed scope.</li>
-                    <li>No refund after full service delivery (for example, completed mentoring/review session).</li>
+                    {REFUND_POLICY.eligible.map((rule) => <li key={rule}>{rule}</li>)}
                 </ul>
             </LegalSection>
 
             <LegalSection title="Non-refundable cases">
                 <ul>
-                    <li>Missed sessions without prior notice.</li>
-                    <li>Change of mind after successful completion.</li>
-                    <li>Delays caused by missing information from the client side.</li>
+                    {REFUND_POLICY.notRefundable.map((rule) => <li key={rule}>{rule}</li>)}
                 </ul>
             </LegalSection>
 
             <LegalSection title="How to request a refund">
-                <p>If I do not deliver, you can ask at any time. For any other refund, send the request within 3 days of payment. Include your payment ID and issue summary.</p>
+                <p>{REFUND_POLICY.request}</p>
                 <p>
                     Email: <EmailAction /><br />
-                    Subject: Refund Request - Payment ID
+                    Subject: {REFUND_POLICY.subject}
                 </p>
             </LegalSection>
 
             <LegalSection title="Payment security note">
-                <p>Payments use Razorpay Standard Checkout. No card number, CVV, UPI PIN, or bank credential is stored on this website.</p>
+                <p>{REFUND_POLICY.security}</p>
             </LegalSection>
         </LegalPage>
     )

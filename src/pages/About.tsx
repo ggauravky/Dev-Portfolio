@@ -15,9 +15,10 @@ import Reveal from '../components/layout/Reveal'
 import Button from '../components/controls/Button'
 import EmailAction from '../components/controls/EmailAction'
 import TextLink from '../components/controls/TextLink'
+import DocumentLink from '../components/documents/DocumentLink'
 import './About.css'
 
-type Link = { label: string; href: string; external?: boolean }
+type Link = { label: string; href: string; external?: boolean; document?: string }
 type NowRow = { label: string; text: string; links?: Link[] }
 type Study = { years: string; title: string; org: string; note: string; status: string; link?: Link }
 
@@ -28,7 +29,9 @@ const PROFILES = [
 ]
 
 const Links = ({ links }: { links: Link[] }) => (
-    <p className="ab-links">{links.map((link) => <TextLink key={link.href} href={link.href} external={link.external}>{link.label}</TextLink>)}</p>
+    <p className="ab-links">{links.map((link) => (link.document
+        ? <DocumentLink key={link.href} src={link.href} title={link.document} className="ds-text-link">{link.label}</DocumentLink>
+        : <TextLink key={link.href} href={link.href} external={link.external}>{link.label}</TextLink>))}</p>
 )
 
 export default function About() {

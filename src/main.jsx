@@ -4,6 +4,7 @@
 // consent of the author. See LICENSE for details.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
+import { reloadOnce } from './lib/chunkRecovery'
 import './index.css'
 // All CSS ships as one render-blocking file (cssCodeSplit: false, D-046), so the
 // Home hero shell in index.html is styled before the app boots (D-044).
@@ -23,14 +24,8 @@ const boot = () => {
     booted = true
     import('./boot.jsx').catch(() => {
         // A stale-deploy chunk 404 or a network blip would leave the page dead:
-        // reload once per session to pick up the current build.
-        try {
-            if (sessionStorage.getItem('gky-boot-retry')) return
-            sessionStorage.setItem('gky-boot-retry', '1')
-        } catch {
-            return
-        }
-        window.location.reload()
+        // reload once to pick up the current build.
+        reloadOnce()
     })
 }
 

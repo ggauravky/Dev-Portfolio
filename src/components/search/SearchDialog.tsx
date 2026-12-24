@@ -9,7 +9,8 @@ import {
     House, Layers, LifeBuoy, Link2, LogIn, LogOut, Mail, MessagesSquare, NotebookPen, Phone, ReceiptText, RefreshCw,
     Route, Scale, Search, ShieldCheck, SunMoon, UserRound, X, type LucideIcon,
 } from 'lucide-react'
-import { CATEGORIES, getAllCommands } from '../../data/commandRegistry'
+import entryList from 'virtual:search-index'
+import { CATEGORIES } from '../../data/searchCategories'
 import { siteStatus } from '../../data/siteStatus'
 import useAuth from '../../hooks/useAuth'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
@@ -68,8 +69,6 @@ const iconFor = (entry: SearchEntry): LucideIcon => {
     return PAGE_ICON[entry.url ?? ''] ?? CATEGORY_ICON[entry.category] ?? FileText
 }
 
-const loadEntries = () => getAllCommands() as SearchEntry[]
-
 /** With nothing typed: where people go, the services, and what they can do here. */
 const startGroups = (entries: SearchEntry[]): SearchGroup[] =>
     [CATEGORIES.PAGES, CATEGORIES.SERVICES, CATEGORIES.ACTIONS].map((category) => ({
@@ -119,7 +118,7 @@ export default function SearchDialog({ onClose }: { onClose: () => void }) {
     const entries = useMemo(() => {
         // A returning visitor's session is still being checked: offer neither.
         const checking = !sessionResolved && hasSessionHint()
-        return loadEntries().filter((entry) => {
+        return entryList.filter((entry) => {
             if (entry.actionId === 'sign-in') return !isAuthenticated && !checking
             if (entry.actionId === 'sign-out') return isAuthenticated
             return true

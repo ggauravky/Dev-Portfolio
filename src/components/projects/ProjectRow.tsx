@@ -27,7 +27,7 @@ export default function ProjectRow({ project, summary, full = false }: { project
             to={`/projects/${slug}`}
             className={`pr-row ds-inset${full ? ' pr-row--full' : ''}`}
             style={accent ? { '--accent-base': accent } as CSSProperties : undefined}
-            aria-label={short ? `${title}: ${short}` : title}
+            aria-label={short ? `${title} ${short}` : title}
         >
             <span className="pr-row__year">{year ? `’${String(year).slice(2)}` : null}</span>
             <span className="pr-row__head">

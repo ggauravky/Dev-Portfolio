@@ -129,7 +129,7 @@ test('corpus: one chunk per project, journey entry, skill group and service', ()
 
 test('knowledge base (D-109): records, FAQ and profile become chunks with status', () => {
     const kb = data.kb
-    assert.equal(chunks.filter((c) => c.type === 'faq').length, kb.faq.length)
+    assert.equal(chunks.filter((c) => c.type === 'faq' && !c.id.startsWith('help:')).length, kb.faq.length)
     const faq = chunks.find((c) => c.id === 'faq:q023')
     assert.equal(faq.faq.question, 'What is TaskNexus?')
     assert.equal(faq.group, 'tasknexus')
@@ -626,14 +626,14 @@ test('intents: hacking, spam, personal, code help, compliments and contact', () 
 
 test('contact: profiles come from the site; a platform he does not list is said plainly', () => {
     const ig = contactReply(index.profiles, 'instagram')
-    assert.ok(ig.startsWith('Gaurav’s Instagram: [@ggauravky](https://instagram.com/ggauravky)'), ig.slice(0, 80))
+    assert.ok(ig.startsWith('Gaurav’s Instagram: [@ggauravky](https://www.instagram.com/ggauravky/)'), ig.slice(0, 80))
     assert.ok(ig.includes('**Phone / WhatsApp**: [+91 85420 36499](tel:+918542036499)'))
     assert.ok(ig.includes('[gaurav.ky.work@gmail.com](mailto:gaurav.ky.work@gmail.com)'))
     assert.ok(!ig.includes('/contact'))
     assert.ok(contactReply(index.profiles, 'facebook').startsWith('Gaurav doesn’t list a Facebook account on the site'))
     const blocks = parseAnswer(ig)
     const links = blocks.flatMap((b) => (b.type === 'p' ? [b.inline] : b.items)).flat().filter((p) => p.t === 'link')
-    assert.ok(links.some((l) => l.href === 'https://instagram.com/ggauravky' && l.v === '@ggauravky'))
+    assert.ok(links.some((l) => l.href === 'https://www.instagram.com/ggauravky/' && l.v === '@ggauravky'))
     assert.ok(links.some((l) => l.href === 'tel:+918542036499' && l.plain))
     assert.ok(links.some((l) => l.href.startsWith('mailto:') && l.plain))
     assert.equal(safeHref('tel:+91 82357'), null, 'tel only with digits')

@@ -64,7 +64,7 @@
 /* 26px to the eye, 44px to a finger. */
 @media (hover: none) {
   .ds-text-link { position: relative; }
-  .ds-text-link::after { content: ''; position: absolute; inset: -10px -4px; }
+  .ds-text-link::after { content: ''; position: absolute; inset: -12px -4px; }
 }
 
 /* === HOVER AND FOCUS === */

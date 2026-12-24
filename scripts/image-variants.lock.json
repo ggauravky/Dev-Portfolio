@@ -306,15 +306,6 @@
       "andriod3-1200.avif"
     ]
   },
-  "/images/journey/ashokshoft.png": {
-    "hash": "4b7922241cc512d95866e3bc800541414d6b9641",
-    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
-    "og": false,
-    "outputs": [
-      "ashokshoft-480.webp",
-      "ashokshoft-480.avif"
-    ]
-  },
   "/images/journey/bbdu.jpeg": {
     "hash": "50bde68df85d99e29f74572120e374fa5a9735b3",
     "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",

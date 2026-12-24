@@ -131,6 +131,8 @@ flowchart TD
   D -. Mongo down .-> P[Emergency: 3 model calls a minute per instance]
 ```
 
+**Order of answering (D-237):** fixed reply or exact answer from the records → cache → retrieval → model → check → plain record, FAQ answer or page links when no model is available. `handler.js` runs admission and logging; each kind of answer is a file in `lib/chat/operations/`. The help entries (`siteHelp.js`) are built from `src/data/bookingHelp.js`, services and prices. Score it with `node scripts/chat-score.mjs` (`--plain` without a model, `--live` with the real keys, `--cases scripts/chat-eval/holdout.mjs` for the untuned set).
+
 **Request path** (`POST /api/chat` → `api/chat.js` → `lib/chat/handler.js`)
 1. **Validation** (not a public API, D-108):
    - exact `Origin` allow-list (`CHAT_ALLOWED_ORIGINS`, default the production origin)
@@ -145,7 +147,7 @@ flowchart TD
    - one request at a time per visitor (`chat_locks`, TTL); a parallel one gets a `busy` event.
    Over a limit the stream carries one `limit` event with a retry time.
 5. **Retrieval** (`retrieve.js`, `knowledge.js`, D-109):
-   - Corpus (`lib/chat/corpus-index.json`, 317 chunks): the site's projects, journey, skills, services, blog sections, status and four overviews, plus the knowledge base's project records, roadmaps, 68 FAQ pairs and profile sections. Every knowledge-base chunk carries its status (documented, planned, user reported, historical), which goes to the model.
+   - Corpus (`lib/chat/corpus-index.json`, 364 chunks): the site's projects, journey, skills, services, blog sections, status and four overviews, plus the knowledge base's project records, roadmaps, 68 FAQ pairs and profile sections. Every knowledge-base chunk carries its status (documented, planned, user reported, historical), which goes to the model.
    - Hybrid `0.7·cosine + 0.3·BM25`; a project the question names gets a boost; at most 2 chunks per project or section in the context (3 for a named project).
    - FAQ: every FAQ question and alternate phrasing (108 keys) is embedded as a query and matched question-to-question. The owner's answer is sent as written (no model call) only for an equivalent question: exact wording, or cosine ≥ 0.92 with a 0.03 lead over the next FAQ, the same names, the same question type and no extra time or duty cue. Otherwise a match ≥ 0.78 leads the context (D-113).
    - Planner (`plan.js`): a question naming several projects, with several parts, or comparing, gets 2 chunks per named entity and 1 per part, up to 8 chunks and 7,000 characters, sources tagged with their entity. Simple questions use 5 chunks.
@@ -157,7 +159,7 @@ flowchart TD
    - A provider is skipped on no key, a refused quota, a cooldown, a non-2xx, no first token within 8 s, or a malformed or empty stream; it never switches after the first token, and a cut answer carries `cut` so the client offers a retry.
    - The model cites `[n]`; `cite.js` drops markers that point nowhere, builds the links from the cited sources, and flags numbers or a project's technologies missing from the evidence (a lexical check, not proof).
    - The system prompt fences context and question as data and has fixed decline phrases. A decline drops sources and follow-ups.
-7. **Response:** NDJSON, `delta` events then one `done` with at most 3 sources, 3 follow-ups, the visitor's quota (`left`, `limit`, `scope`, `resetAt`), `citations` (marker → source), and `unverified`/`cut` when they apply; a `limit` event says whether the 10-minute or the daily cap was hit; `busy` means a request is already running. Follow-ups are the owner's FAQ questions closest to the answer, picked with maximal marginal relevance and never one already asked; no extra model call.
+7. **Response:** NDJSON: a `status` event when an answer is checked before it is shown, `delta` events, then one `done` with its `id`, `entities`, `cards` and `actions` (`enrich.js`) with at most 3 sources, 3 follow-ups, the visitor's quota (`left`, `limit`, `scope`, `resetAt`), `citations` (marker → source), and `unverified`/`cut` when they apply; a `limit` event says whether the 10-minute or the daily cap was hit; `busy` means a request is already running. Follow-ups are the owner's FAQ questions closest to the answer, picked with maximal marginal relevance and never one already asked; no extra model call.
 8. **Storage:**
    - `chat_turns`: redacted question, answer, chunk ids, provider, latency, salted IP hash; TTL 180 days.
    - `chat_cache`: repeated first questions, 24 h, keyed by `CACHE_SCHEMA` and the corpus version.

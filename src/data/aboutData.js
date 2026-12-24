@@ -4,6 +4,8 @@
 // The About page facts, shared by src/pages/About.tsx and its no-JS copy
 // (scripts/route-heads.js) so the two never disagree.
 
+// A link with `document` opens in the popup under that heading (DocumentLink).
+
 export const NOW = [
     { label: 'Studying', text: 'The final year of a BCA, alongside a minor in AI and data science.' },
     { label: 'Open to', text: 'Internships, full-time roles, freelance work and collaborations.' },
@@ -13,8 +15,8 @@ export const NOW = [
         label: 'Just finished',
         text: 'A three-month full-stack internship at Ashoksoft Technologies, August to November 2026.',
         links: [
-            { label: 'Offer letter', href: '/images/about/ashok_offer_letter.png', external: true },
-            { label: 'Completion certificate', href: '/images/about/ashok_completion_cert.png', external: true },
+            { label: 'Offer letter', href: '/images/about/ashok_offer_letter.png', document: 'Offer letter, Ashoksoft Technologies' },
+            { label: 'Completion certificate', href: '/images/about/ashok_completion_cert.png', document: 'Completion certificate, Ashoksoft Technologies' },
             { label: 'The full journey', href: '/journey' },
         ],
     },
@@ -43,7 +45,7 @@ export const EDUCATION = [
         status: 'In progress',
         note: 'expected September 2027',
         // It confirms enrolment from 29 March 2025, not completion.
-        link: { label: 'Admission certificate', href: '/images/about/mandi_cert.png', external: true },
+        link: { label: 'Admission certificate', href: '/images/about/mandi_cert.png', document: 'Admission certificate, IIT Mandi × Masai' },
     },
 ]
 

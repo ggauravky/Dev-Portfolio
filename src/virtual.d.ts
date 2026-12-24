@@ -3,6 +3,11 @@ declare module 'virtual:home-data' {
     export default data
 }
 
+declare module 'virtual:search-index' {
+    const data: import('./lib/searchMatch').SearchEntry[]
+    export default data
+}
+
 declare module 'virtual:skill-projects' {
     const data: ReturnType<typeof import('./components/home/homeData').skillProjects>
     export default data

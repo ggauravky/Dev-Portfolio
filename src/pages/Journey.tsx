@@ -17,7 +17,7 @@ import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import { journeyHead } from '../lib/pageHeads'
 import { useFinePointer, useReducedMotion } from '../lib/motion'
-import { previewSrc } from '../lib/projects'
+import { documentOf } from '../data/documents'
 import { shortDateLabel } from '../lib/dates'
 import { journeyData } from '../data/journeyData'
 import POSTS from 'virtual:post-index'
@@ -25,6 +25,7 @@ import ReadingPage from '../components/layout/ReadingPage'
 import Section from '../components/layout/Section'
 import FilterBar from '../components/controls/FilterBar'
 import TextLink from '../components/controls/TextLink'
+import DocumentLink from '../components/documents/DocumentLink'
 import HoverPreview, { preloadPreviewImages } from '../components/projects/HoverPreview'
 import './Journey.css'
 
@@ -63,17 +64,19 @@ const UNTIL_FOUND = typeof document !== 'undefined' && 'onbeforematch' in docume
 
 // A bare domain is a placeholder in the data, not a real link.
 const isRealUrl = (url?: string): url is string => /^(https?:\/\/[^/]+\/.+|\/)/.test(url ?? '')
-const photosOf = (entry: JourneyEntry) => [...new Set([entry.coverImage, ...(entry.images ?? [])].filter((src): src is string => Boolean(src)))]
+// A certificate kept on this site is one of the pictures; one elsewhere is a link.
+const isOurs = (url?: string) => Boolean(url?.startsWith('/images/'))
+const photosOf = (entry: JourneyEntry) => [...new Set([entry.coverImage, ...(entry.images ?? []), isOurs(entry.certificateUrl) ? entry.certificateUrl : null].filter((src): src is string => Boolean(src)))]
 const previewOf = (entry: JourneyEntry) => {
     const [first] = photosOf(entry)
-    return { key: entry.id, src: first ? previewSrc(first) : null, label: entry.category }
+    return { key: entry.id, src: first ? documentOf(first).thumb : null, label: entry.category }
 }
 
 function linksOf(entry: JourneyEntry) {
     const links: { label: string; href: string }[] = []
     if (isRealUrl(entry.projectUrl)) links.push({ label: 'Live demo', href: entry.projectUrl })
     if (isRealUrl(entry.githubUrl)) links.push({ label: 'Source', href: entry.githubUrl })
-    if (isRealUrl(entry.certificateUrl) && entry.certificateUrl !== entry.projectUrl) links.push({ label: entry.certificateLabel ?? 'Certificate', href: entry.certificateUrl })
+    if (isRealUrl(entry.certificateUrl) && !isOurs(entry.certificateUrl) && entry.certificateUrl !== entry.projectUrl) links.push({ label: entry.certificateLabel ?? 'Certificate', href: entry.certificateUrl })
     return links
 }
 
@@ -112,24 +115,28 @@ function Details({ entry }: { entry: JourneyEntry }) {
                 </div>
             ) : null}
             {photos.length ? (
-                <ul className="jn-photos" aria-label={`Photos from ${entry.title}`}>
-                    {photos.map((src, i) => (
-                        <li key={src}>
-                            <a href={src} target="_blank" rel="noopener noreferrer">
-                                <img
-                                    src={previewSrc(src)}
-                                    data-original={src}
-                                    onError={onPhotoError}
-                                    alt={`${entry.title}, photo ${i + 1} of ${photos.length}`}
-                                    loading="lazy"
-                                    decoding="async"
-                                    width="192"
-                                    height="120"
-                                />
-                                <span className="sr-only"> (opens full size in a new tab)</span>
-                            </a>
-                        </li>
-                    ))}
+                <ul className="jn-photos" aria-label={`Photos and documents from ${entry.title}`}>
+                    {photos.map((src, i) => {
+                        const { label, title, thumb } = documentOf(src)
+                        const count = `photo ${i + 1} of ${photos.length}`
+                        return (
+                            <li key={src}>
+                                <DocumentLink src={src} title={title ?? `${label ? `${label}, ` : ''}${entry.title}${label ? '' : `, ${count}`}`}>
+                                    <img
+                                        src={thumb}
+                                        data-original={src}
+                                        onError={onPhotoError}
+                                        alt={label ? '' : `${entry.title}, ${count}`}
+                                        loading="lazy"
+                                        decoding="async"
+                                        width="192"
+                                        height="120"
+                                    />
+                                    {label ? <span className="jn-photos__label">{label}</span> : null}
+                                </DocumentLink>
+                            </li>
+                        )
+                    })}
                 </ul>
             ) : null}
             {links.length || post ? (

@@ -31,6 +31,7 @@ export const siteStatus = {
         leetcode: 'https://leetcode.com/u/gauravky/',
         // From the owner's knowledge base (lib/chat/knowledge-base.json).
         codechef: 'https://www.codechef.com/users/ggauravky',
+        instagram: 'https://www.instagram.com/ggauravky/',
         kaggle: 'https://www.kaggle.com/kgauravky',
     },
 }

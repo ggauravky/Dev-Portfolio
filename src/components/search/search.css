@@ -71,6 +71,8 @@
 .ds-search__panel .ds-search__list { flex: 0 1 auto; min-height: 0; max-height: min(420px, 60vh); padding: 0 8px 8px; overflow-y: auto; overscroll-behavior: contain; }
 .ds-search [cmdk-group-heading] { padding: 12px 12px 4px; color: var(--meta); font: 400 var(--fs-fact) / 16px var(--font-mono); }
 .ds-search__row {
+  content-visibility: auto; /* long result lists: rows out of view cost nothing */
+  contain-intrinsic-size: auto 41px;
   position: relative;
   display: flex;
   align-items: center;

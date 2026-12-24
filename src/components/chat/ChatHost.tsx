@@ -4,6 +4,7 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import type { ComponentType } from 'react'
 import toast from 'react-hot-toast'
+import Optional from '../Optional'
 import { CHAT_ENABLED, OPEN_CHAT_EVENT, loadChatSurface } from './chatEvents'
 
 const AskPill = lazy(() => import('./AskPill'))
@@ -48,7 +49,7 @@ export default function ChatHost() {
             loadChatSurface().then((module) => setSurface(() => module.default as unknown as ComponentType<SurfaceProps>)).catch(() => {
                 loading.current = false
                 setChat(CLOSED)
-                toast.error(navigator.onLine === false ? 'You’re offline. The assistant opens when you’re back.' : 'The assistant couldn’t load. Please try again.')
+                toast.error(navigator.onLine === false ? 'You’re offline. The assistant opens when you’re back.' : 'The assistant couldn’t load. Reload the page and try again.')
             })
         }
         window.addEventListener(OPEN_CHAT_EVENT, onOpen)
@@ -58,7 +59,7 @@ export default function ChatHost() {
 
     return (
         <>
-            {pill ? <Suspense fallback={null}><AskPill open={chat.open} loading={chat.open && !Surface} /></Suspense> : null}
+            {pill ? <Optional><Suspense fallback={null}><AskPill open={chat.open} loading={chat.open && !Surface} /></Suspense></Optional> : null}
             {Surface ? <Surface open={chat.open} question={chat.question} context={chat.context} opened={chat.opened} onClose={close} returnFocusTo={chat.opener} /> : null}
         </>
     )

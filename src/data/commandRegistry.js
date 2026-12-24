@@ -3,20 +3,13 @@
 // `desc` is the short hint on the right of the row.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
-import { projectsData } from './projectsData'
-import { getPublicBlogs } from './blogsData'
-import { siteStatus } from './siteStatus'
+// With extensions: the assistant's index is built from these entries in plain Node.
+import { projectsData } from './projectsData.js'
+import { getPublicBlogs } from './blogsData.js'
+import { CATEGORIES } from './searchCategories.js'
+import { siteStatus } from './siteStatus.js'
 
-// Each value is the group's heading, in display order.
-export const CATEGORIES = {
-    PAGES: 'Pages',
-    PROJECTS: 'Projects',
-    SERVICES: 'Services',
-    BLOG: 'Blog',
-    SKILLS: 'Skills',
-    SOCIAL: 'Profiles',
-    ACTIONS: 'Actions',
-}
+export { CATEGORIES }
 
 export const STATIC_COMMANDS = [
     // ── PAGES ────────────────────────────────────────────────────────────────
@@ -413,7 +406,7 @@ export const STATIC_COMMANDS = [
         category: CATEGORIES.SOCIAL,
         desc: '@ggauravky',
         type: 'external',
-        url: 'https://github.com/ggauravky',
+        url: siteStatus.links.github,
         priority: 85,
         aliases: ['gh', 'repos', 'open source', 'source code', 'ggauravky', 'git profile'],
         keywords: ['github', 'github profile', 'repo', 'repositories', 'code', 'git', 'open source', 'ggauravky', 'gh', 'source code', 'commits', 'projects', 'version control', 'fork', 'star'],
@@ -424,7 +417,7 @@ export const STATIC_COMMANDS = [
         category: CATEGORIES.SOCIAL,
         desc: 'gauravky',
         type: 'external',
-        url: 'https://linkedin.com/in/gauravky',
+        url: siteStatus.links.linkedin,
         priority: 82,
         aliases: ['linkdin', 'linkedin profile', 'lnkd', 'professional network', 'in'],
         keywords: ['linkedin', 'linkedin profile', 'professional network', 'connect', 'career', 'jobs', 'network', 'link', 'lnkd', 'in', 'professional', 'social', 'job', 'hire', 'recruiter', 'connection'],
@@ -435,7 +428,7 @@ export const STATIC_COMMANDS = [
         category: CATEGORIES.SOCIAL,
         desc: '@ggauravky',
         type: 'external',
-        url: 'https://instagram.com/ggauravky',
+        url: siteStatus.links.instagram,
         priority: 70,
         aliases: ['insta', 'ig', 'instagram profile', 'photos'],
         keywords: ['instagram', 'insta', 'social', 'photos', 'stories', 'media', 'ig', 'follow', 'photo', 'reel'],
@@ -446,7 +439,7 @@ export const STATIC_COMMANDS = [
         category: CATEGORIES.SOCIAL,
         desc: '@xgauravky',
         type: 'external',
-        url: 'https://x.com/xgauravky',
+        url: siteStatus.links.x,
         priority: 68,
         aliases: ['twitter', 'tweets', 'thread', 'twitter profile'],
         keywords: ['x', 'twitter', 'tweets', 'social', 'tech tweets', 'build in public', 'tweet', 'follow', 'twitter profile', 'thread'],
@@ -457,7 +450,7 @@ export const STATIC_COMMANDS = [
         category: CATEGORIES.SOCIAL,
         desc: 'gauravky',
         type: 'external',
-        url: 'https://leetcode.com/gauravky',
+        url: siteStatus.links.leetcode,
         priority: 65,
         aliases: ['lc', 'coding profile', 'dsa', 'algorithms', 'competitive coding'],
         keywords: ['leetcode', 'coding profile', 'dsa', 'problem solving', 'algorithms', 'contest', 'solutions', 'lc', 'competitive', 'coding', 'challenge', 'problems'],
@@ -477,9 +470,9 @@ export const STATIC_COMMANDS = [
         id: 'social-email',
         title: 'Send Email',
         category: CATEGORIES.ACTIONS,
-        desc: 'gaurav.ky.work@gmail.com',
+        desc: siteStatus.email,
         type: 'external',
-        url: 'mailto:gaurav.ky.work@gmail.com',
+        url: `mailto:${siteStatus.email}`,
         priority: 80,
         aliases: ['gmail', 'write mail', 'compose email', 'email address'],
         keywords: ['email', 'gmail', 'mail', 'write mail', 'message', 'send email', 'gaurav.ky.work@gmail.com', 'contact email', 'send mail', 'write', 'reach', 'mailto', 'inbox', 'compose'],

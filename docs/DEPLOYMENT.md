@@ -95,7 +95,7 @@ Server-only variables, set in Vercel for Production and Preview. None of them is
 | `CHAT_IP_HASH_SALT` | yes | 32+ random bytes (e.g. `openssl rand -hex 32`). It salts the stored IP hash and is the root of the keys for the anonymous visitor cookie and the conversation-owner binding (HKDF, one label per purpose; D-113, D-134). **In production the chat refuses to serve (503) when it is missing or shorter than 16 characters**, rather than fall back to a random per-instance key. Rotating it gives every visitor a new id and makes earlier conversations unreadable to their owners (the stored turns stay for the Admin). |
 | `CHAT_PROVIDER_ORDER` | no | Which free-tier models answer, in order: `groq,gemini` (default), `gemini,groq`, `groq`, `gemini`, or `none` (answers without a model only). Only models in `PROVIDERS` in `lib/chat/config.js` can be named. |
 | `CHAT_MONGODB_URI` | for logging and shared limits | Use a separate Atlas user with `readWrite` on the `portfolio_chat` database only. Atlas Network Access must allow Vercel's dynamic IPs. |
-| `CHAT_ALLOWED_ORIGINS` | no | A comma-separated list of exact origins. It defaults to `https://ggauravky.vercel.app`. |
+| `CHAT_ALLOWED_ORIGINS` | no | A comma-separated list of exact origins. It defaults to `https://ggauravky.vercel.app`. On Vercel the deployment's own preview, branch and production addresses are accepted too (needs "Automatically expose System Environment Variables", on by default); a custom domain that is not the production address goes here. |
 | `CHAT_ENABLED` | no | `0` makes the API reply with a "resting" message (kill switch). |
 
 When a variable is missing, the chat degrades instead of failing:

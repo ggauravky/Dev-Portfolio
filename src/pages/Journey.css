@@ -21,6 +21,8 @@
 .jn-photos { display: flex; flex-wrap: wrap; gap: var(--s-3); list-style: none; }
 .jn-photos a { display: block; border-radius: var(--r-control); }
 .jn-photos img { display: block; width: 144px; height: 90px; border: 1px solid var(--line); border-radius: var(--r-control); object-fit: cover; }
+.jn-photos__label { display: block; width: 144px; margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 18px; text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
+.jn-photos a:hover .jn-photos__label { color: var(--ink); }
 .jn-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
 
 @media (min-width: 640px) {

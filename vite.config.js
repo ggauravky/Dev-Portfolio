@@ -156,6 +156,9 @@ export default defineConfig({
           if (id.includes("virtual:home-data")) return "vendor-home-data";
           if (id.includes("virtual:skill-projects")) return "vendor-skill-projects";
           if (id.includes("virtual:post-index")) return "vendor-post-index";
+          // Search: its entries and its list library load when it opens (D-237).
+          if (id.includes("virtual:search-index")) return "vendor-search-index";
+          if (/[\\/]node_modules[\\/]cmdk[\\/]/.test(id)) return "vendor-search-list";
           // Loaded with the first protected request only, and not obfuscated (D-200).
           if (/[\\/]node_modules[\\/]botid[\\/]/.test(id)) return "vendor-botid";
         },

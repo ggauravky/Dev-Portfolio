@@ -13,12 +13,13 @@ import useSEO from '../hooks/useSEO'
 import { servicesListNode, staticSeo } from '../lib/seo'
 import ReadingPage from '../components/layout/ReadingPage'
 import Section from '../components/layout/Section'
-import { Heart } from 'lucide-react'
 import Button from '../components/controls/Button'
 import EmailAction from '../components/controls/EmailAction'
 import TextLink from '../components/controls/TextLink'
-import { SERVICES_SUBJECT, SUPPORT_ACCENT, SUPPORT_NOTE, servicesHead } from '../lib/pageHeads'
-import { PRICE_RULE, REFUND_RULE, servicesData } from '../data/servicesData'
+import SupportWork from '../components/support/SupportWork'
+import { SERVICES_SUBJECT, servicesHead } from '../lib/pageHeads'
+import { PRICE_RULE, servicesData } from '../data/servicesData'
+import { BOOKING_STEPS, BOOKING_TRUST } from '../data/bookingHelp'
 import { siteStatus } from '../data/siteStatus'
 import { displayRanges } from '../lib/format'
 import './Services.css'
@@ -28,20 +29,6 @@ const SEO_LIST = servicesListNode(servicesData)
 
 const HEAD = servicesHead(servicesData, PRICE_RULE)
 const BOOK_DEFAULT = '/booknow?service=fullstack-development'
-
-const STEPS = [
-    'Read the service page and confirm it fits.',
-    'Book with your preferred schedule and sign in.',
-    'Pay through Razorpay; the booking is confirmed once the server verifies the payment.',
-]
-
-const TRUST = [
-    ['Price', `${PRICE_RULE} The server sets the price and verifies the captured payment before confirming a booking.`],
-    ['Refunds', REFUND_RULE],
-    ['Card data', 'Razorpay Checkout handles payment details; this site stores only the identifiers needed to verify the transaction.'],
-    ['Your data', 'Booking details are used only for booking and delivery communication.'],
-    ['Proof', 'Projects and GitHub repositories are public, so you can check the work before booking.'],
-]
 
 function Services() {
     useSEO({ ...SEO, additionalJsonLd: SEO_LIST })
@@ -53,10 +40,7 @@ function Services() {
                 <>
                     <Button href={BOOK_DEFAULT} kind="solid">Book a service</Button>
                     <EmailAction variant="button" label="Ask a question" subject={SERVICES_SUBJECT} />
-                    <div className="sv-support" style={{ '--accent-base': SUPPORT_ACCENT }}>
-                        <Button href="/support" icon={Heart}>Support my work</Button>
-                        <p>{SUPPORT_NOTE}</p>
-                    </div>
+                    <SupportWork />
                 </>
             )}
         >
@@ -84,7 +68,7 @@ function Services() {
 
             <Section id="booking" label="How booking works">
                 <ol className="rd-rows ds-inset">
-                    {STEPS.map((step, i) => (
+                    {BOOKING_STEPS.map((step, i) => (
                         <li key={step} className="rd-row">
                             <span className="rd-label" aria-hidden="true">Step {i + 1}</span>
                             <span className="rd-note">{step}</span>
@@ -92,7 +76,7 @@ function Services() {
                     ))}
                 </ol>
                 <dl className="rd-rows ds-inset">
-                    {TRUST.map(([term, text]) => (
+                    {BOOKING_TRUST.map(([term, text]) => (
                         <div key={term} className="rd-row">
                             <dt className="rd-label">{term}</dt>
                             <dd className="rd-note">{text}</dd>
