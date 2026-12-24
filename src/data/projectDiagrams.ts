@@ -33,8 +33,8 @@ export const projectDiagrams: Readonly<Record<string, Diagram>> = {
         nodes: {
             app: [0, 0.75, 'React app', 'client'],
             socket: [1, 0, 'Socket.IO server', 'live messages'],
-            api: [1, 1.5, 'Express API', 'sign-in'],
-            db: [2, 1, 'MongoDB Atlas', 'users, sessions'],
+            api: [1, 1.5, 'Express API', 'sign-in, sending'],
+            db: [2, 1, 'MongoDB Atlas', 'users, messages'],
             cdn: [2, 2, 'Cloudinary', 'images'],
         },
         edges: [['app', 'socket'], ['app', 'api'], ['api', 'db'], ['api', 'cdn']],

@@ -6,6 +6,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { test } from 'node:test'
 import vm from 'node:vm'
 import { resolveTheme } from '../src/lib/theme.ts'
+import { edgeProgress, edgeX, presence, risePath, riseProgress } from '../src/lib/themeMotion.ts'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n')
 const html = read('index.html')
@@ -121,4 +122,60 @@ test('no Tailwind text size shares its name with a colour', async () => {
 test('the browser bar has the page colour from the first moment', () => {
     assert.equal(runHead({ stored: 'light', systemDark: true }).bar, '#FBFAF9')
     assert.equal(runHead({ stored: 'dark' }).bar, '#0C0C0C')
+})
+
+// --- the theme change ---------------------------------------------------------
+
+const SCREENS = [[320, 568, 285], [360, 740, 322], [740, 360, 700], [768, 1024, 650], [1366, 768, 948], [2560, 1300, 1545]]
+const TIMES = Array.from({ length: 201 }, (_, i) => i / 200)
+
+test('the edge starts off the screen, ends off the other side, and never turns back', () => {
+    for (const [w, h] of SCREENS) {
+        for (let y = 0; y <= h; y += h / 8) {
+            assert.ok(edgeX(y, edgeProgress(0), true, w, h) < 0, `${w} start`)
+            assert.ok(edgeX(y, edgeProgress(1), true, w, h) > w, `${w} end`)
+            let last = -Infinity
+            for (const k of TIMES) {
+                const x = edgeX(y, edgeProgress(k), true, w, h)
+                assert.ok(x >= last - 0.001, `${w} at ${k}`)
+                last = x
+                // Night is the same picture in a mirror.
+                assert.ok(Math.abs(edgeX(y, edgeProgress(k), false, w, h) - (w - x)) < 0.001)
+            }
+        }
+    }
+})
+
+test('the new sun or moon stays behind the edge and ends in the button', () => {
+    for (const [w, h, x] of SCREENS) {
+        for (const day of [true, false]) {
+            const size = Math.min(27, Math.max(17, w * 0.05))
+            const path = risePath(day, w, h, [x, 30], size)
+            for (const k of TIMES) {
+                const [px, py] = path(riseProgress(k))
+                if (py > h + size || k > 0.88) continue
+                const gap = (edgeX(py, edgeProgress(k), day, w, h) - px) * (day ? 1 : -1)
+                assert.ok(gap > size, `${w} ${day ? 'day' : 'night'} at ${k}: ${Math.round(gap)}px`)
+            }
+            assert.deepEqual(path(riseProgress(1)).map(Math.round), [x, 30])
+        }
+    }
+})
+
+test('the scene fades in and out without a jump', () => {
+    assert.equal(presence(0), 0)
+    assert.equal(presence(1), 0)
+    for (let i = 1; i < TIMES.length; i++) {
+        assert.ok(Math.abs(presence(TIMES[i]) - presence(TIMES[i - 1])) < 0.05)
+    }
+})
+
+test('the drawing is loaded only when it is needed, and the old thread is gone', () => {
+    const wipe = read('src/lib/themeWipe.ts')
+    assert.match(wipe, /import\('\.\/themeSky'\)/)
+    assert.doesNotMatch(wipe, /^import (?!type).*themeSky/m)
+    assert.match(wipe, /prefersReducedMotion\(\)/)
+    for (const file of ['src/lib/themeWipe.ts', 'src/components/controls/ThemeToggle.tsx', 'src/components/controls/controls.css']) {
+        assert.doesNotMatch(read(file), /needle|theme-thread|toggle__arc/, file)
+    }
 })

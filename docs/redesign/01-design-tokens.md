@@ -117,7 +117,7 @@ On a selected row (`--selected`), use `--muted` or stronger, not these two.
 
 ### Signature: the running stitch
 
-A dashed line, 6px on and 4px off, in the current text colour. It means *this is live or under your hand*: a hovered text link, the current navbar item, the avatar ring, active diagram paths, and the thread that draws the theme change. Resting dividers stay solid. It refers to the hand embroidery Lucknow is known for.
+A dashed line, 6px on and 4px off, in the current text colour. It means *this is live or under your hand*: a hovered text link, the current navbar item, the avatar ring and active diagram paths. Resting dividers stay solid. It refers to the hand embroidery Lucknow is known for.
 
 ### Avatar
 

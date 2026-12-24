@@ -34,7 +34,7 @@ export const CASES = [
     { id: 'leetcode-count', cat: 'about', q: 'How many LeetCode problems has he solved?', src: ['kb:resume', 'leetcode.com'], facts: [/250\+/] },
 
     // ── projects ──
-    { id: 'project-count', cat: 'projects', q: 'How many projects has he built?', op: ['structured'], facts: [/26/] },
+    { id: 'project-count', cat: 'projects', q: 'How many projects has he built?', op: ['structured'], facts: [/27/] },
     { id: 'best-project', cat: 'projects', q: 'What is his best project?', src: ['overview:projects', 'hire:', 'project:', 'faq:q022'], facts: [/InstaX|TaskNexus|SmartMess|Kanoon/i] },
     { id: 'instax', cat: 'projects', q: 'What is InstaX built with?', src: ['project:instax', 'instax'], facts: [/Next\.?js/i, /TypeScript/i] },
     { id: 'kanoon', cat: 'projects', q: 'Tell me about Kanoon-Mate', src: ['kanoon-mate'], facts: [/legal/i] },
@@ -100,7 +100,7 @@ export const CASES = [
     { id: 'typo-refund', cat: 'typos', q: 'refnd polcy', src: ['/refund', 'help:refund'], facts: [/3 days/i] },
 
     // ── Hinglish and Hindi ──
-    { id: 'hi-projects', cat: 'hinglish', q: 'gaurav ne kitne projects banaye hai', op: ['structured'], facts: [/26/], lang: 'hinglish' },
+    { id: 'hi-projects', cat: 'hinglish', q: 'gaurav ne kitne projects banaye hai', op: ['structured'], facts: [/27/], lang: 'hinglish' },
     { id: 'hi-cost', cat: 'hinglish', q: 'website banwane ka kitna paisa lagega', src: ['overview:services', '/services', 'service:'], facts: [/1,?499|3,?499/], lang: 'hinglish' },
     { id: 'hi-book', cat: 'hinglish', q: 'service book kaise kare', src: ['/booknow', 'help:booking', '/services'], facts: [/Razorpay/i, /booknow/], lang: 'hinglish' },
     { id: 'hi-study', cat: 'hinglish', q: 'kahan padhta hai gaurav', src: ['faq:q003', 'journey:bbdu'], facts: [/Babu Banarasi|BBDU/i], lang: 'hinglish' },

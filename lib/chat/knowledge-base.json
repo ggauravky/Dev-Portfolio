@@ -1532,9 +1532,12 @@
     {
       "id": "dev-portfolio",
       "name": "Dev Portfolio Platform",
-      "aliases": [],
+      "aliases": [
+        "Portfolio Site",
+        "Developer Portfolio"
+      ],
       "category": "Full-stack portfolio / developer SaaS",
-      "summary": "Gaurav's public developer identity, case-study, blogging and service-booking website with supporting admin and observability workflows.",
+      "summary": "Gaurav's own website: case studies, notes, service bookings with payments, and an AI assistant that answers from the site's content.",
       "problem": "A static resume cannot adequately demonstrate shipped products, explain implementation choices, support discoverability or handle inquiries and services.",
       "product_idea_and_motivation": "Turn the portfolio into an actively maintained developer product rather than a decorative landing page: project case studies, technical writing, service offerings, public machine-readable knowledge, payments and operational backend services.",
       "target_users": [
@@ -1547,15 +1550,18 @@
       ],
       "technology_stack": [
         "React",
+        "TypeScript",
         "Vite",
         "Tailwind CSS",
-        "Framer Motion",
         "Node.js",
         "Express",
         "MongoDB Atlas",
         "Vercel",
         "Render",
+        "Groq",
+        "Google Gemini",
         "Razorpay",
+        "Cloudinary",
         "Nodemailer",
         "SEO Schema.org"
       ],
@@ -1568,38 +1574,37 @@
         "Backend API validation, rate-limiting, structured logging and error monitoring",
         "GitHub activity widgets with cache and fallback seed",
         "Responsive mobile interactions, motion and accessible navigation",
-        "Prior chatbot experiment and new isolated branch for a replacement chatbot backend"
+        "Site assistant that answers facts with code, searches the site by keyword and meaning, and uses Groq with Gemini as backup for written answers"
       ],
       "user_workflow": [
         "Visitor discovers a project and opens the technical case study.",
         "Recruiter checks stack and navigates to public GitHub or demo.",
         "Potential client visits service details and contacts or books a scoped service.",
-        "Visitor can read public knowledge and, when available, query a grounded portfolio assistant."
+        "Visitor asks the assistant a question and gets an answer with links to its pages."
       ],
       "architecture": {
-        "frontend": "React/Vite routing and component-based pages; project and journey content stored in source data modules.",
-        "backend": "Express endpoints for operational functions, third-party integrations and contact/service workflows.",
+        "frontend": "React and Vite pages, saved as ready-made HTML at build time and served by Vercel.",
+        "assistant": "A Vercel function with a search index stored in one file; no vector database.",
+        "backend": "An Express API on Render for accounts, activity and payments, with MongoDB, Razorpay, Google sign-in, Brevo and Cloudinary.",
         "knowledge_sources": [
-          "data/portfolioData.json (historical chatbot JSON, removed 2026-12-23)",
-          "public/data/gauravData.json (legacy simplified JSON)",
-          "src/data/projectsData.js (26 case studies)",
-          "public/llms.txt and public/llms-full.txt"
-        ],
-        "latest_chatbot_development": "New branch feat/chat-assistant: backend tests 28/28 reported passing; no end-to-end provider/MongoDB verification on that machine; branch changes uncommitted when last discussed."
+          "src/data/projectsData.js (27 projects)",
+          "lib/chat/knowledge-base.json",
+          "src/data/portfolioStudy.ts (how the site works)",
+          "public/llms.txt and public/llms-full.txt (generated)"
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Protect Vercel/Render API keys and payment/webhook trust boundaries.",
         "Preserve public routes and SEO while redesigning.",
         "Distinguish cached GitHub metrics from live numbers.",
         "Avoid loading every UI/AI subsystem into the initial page.",
-        "Historical legacy chat stack was removed after a maintenance-mode period; do not promise it is live."
+        "Answer counts, prices and dates with code, and use a model only to explain."
       ],
-      "current_status": "public_site_and_repository_verified_chatbot_replacement_in_progress",
+      "current_status": "public_site_and_repository_verified",
       "planned_or_future_features": [
-        "Privacy-aware portfolio assistant with grounded RAG/search",
-        "Provider fallbacks and real MongoDB integration testing",
-        "Knowledge base sync from GitHub and current source data",
-        "Retrieval evaluation with project-specific factual tests"
+        "Update the assistant's knowledge from GitHub automatically",
+        "A source check that also catches a source repeated in the wrong way",
+        "More test questions for each project"
       ],
       "source_urls": [
         "https://github.com/ggauravky/Dev-Portfolio/blob/main/README.md",
@@ -1610,9 +1615,7 @@
       "github_url": "https://github.com/ggauravky/Dev-Portfolio",
       "live_demo_url": "https://ggauravky.vercel.app/",
       "status_and_accuracy_notes": [
-        "The IIT Mandi minor is in progress, expected to finish around September 2027.",
-        "Old RAG+DeepSeek chatbot data describes historical design, not today's confirmed live chatbot.",
-        "Some newer chatbot branch changes may not be merged or deployed."
+        "The assistant that is live today replaced an older chatbot, which was removed."
       ],
       "collaborators": []
     },
@@ -2149,7 +2152,7 @@
       ],
       "user_workflow": [
         "User authenticates and opens conversations.",
-        "Client emits message event; server validates and persists it.",
+        "Client posts the message to the API, which saves it and then sends a live event to the recipient.",
         "Recipient sees messages through sockets and reloads history from storage."
       ],
       "architecture": {
@@ -3843,10 +3846,9 @@
       "project_id": "dev-portfolio",
       "vision": "Living proof-of-work platform and searchable public professional identity",
       "next": [
-        "Test new assistant against live LLM providers and MongoDB",
-        "Use the curated JSON and project-specific retrieval",
-        "Evaluate refusals and citations",
-        "Automate consistent GitHub updates without trusting user-side metrics"
+        "Update the assistant's knowledge from GitHub automatically",
+        "A source check that also catches a source repeated in the wrong way",
+        "More test questions for each project"
       ]
     },
     {
@@ -5031,16 +5033,21 @@
     },
     {
       "id": "q063",
-      "question": "What is a portfolio chatbot and how does it know Gaurav?",
-      "alternate_phrasings": [],
-      "answer": "This portfolio chatbot should retrieve public, source-linked records about Gaurav, his projects and plans. Data is organized by entity and question, with statuses for verified implementation, history and future proposals. It should answer only from relevant evidence and admit uncertainty instead of inventing details.",
+      "question": "How does this chatbot work?",
+      "alternate_phrasings": [
+        "How does the AI chat on this site work?",
+        "How does this assistant know about Gaurav?",
+        "How do you answer questions?",
+        "What is this portfolio chatbot?"
+      ],
+      "answer": "Plain code reads your question first. Counts, prices and dates are answered straight from Gaurav’s records. For other questions I search his content by keyword and by meaning, and an AI model writes an answer from the pieces I find. A second model takes over if the first one fails. Then the numbers and tool names are checked against those pieces, and you get links to the pages. You can step through it at /projects/dev-portfolio.",
       "category": "meta",
       "priority": "medium",
       "confidence": "grounded",
       "sources": [
         "https://github.com/ggauravky/Dev-Portfolio"
       ],
-      "last_reviewed": "2026-11-20"
+      "last_reviewed": "2026-12-25"
     },
     {
       "id": "q064",
@@ -5140,6 +5147,24 @@
         "Ashoksoft internship role"
       ],
       "answer": "He was a Full Stack Developer Intern (remote) at AshokSoft Technologies from August to November 2026, working on frontend and backend features, APIs, databases, debugging and Git-based workflows. The internship is completed; the offer letter and completion certificate are on the About page."
+    },
+    {
+      "id": "q071",
+      "question": "How was this website built?",
+      "alternate_phrasings": [
+        "How does this website work?",
+        "What is this site built with?",
+        "What tech stack does this portfolio use?",
+        "How did Gaurav build this portfolio?"
+      ],
+      "answer": "Gaurav built it with React and Vite. Vercel serves the pages and the assistant. An Express API on Render handles accounts and payments, with MongoDB as the database and Razorpay for payments. Every public page is saved as ready-made HTML when the site is built. The case study at /projects/dev-portfolio has diagrams of each part.",
+      "category": "meta",
+      "priority": "medium",
+      "confidence": "grounded",
+      "sources": [
+        "https://github.com/ggauravky/Dev-Portfolio"
+      ],
+      "last_reviewed": "2026-12-25"
     }
   ],
   "chatbot_policy": {
@@ -5334,23 +5359,30 @@
         "Dev Portfolio Platform",
         "Full-stack portfolio / developer SaaS",
         "React",
+        "TypeScript",
         "Vite",
         "Tailwind CSS",
-        "Framer Motion",
         "Node.js",
         "Express",
         "MongoDB Atlas",
-        "Vercel"
+        "Vercel",
+        "Render",
+        "Groq",
+        "Google Gemini",
+        "Razorpay",
+        "Cloudinary",
+        "Nodemailer",
+        "SEO Schema.org"
       ],
-      "text": "name: Dev Portfolio Platform other_names: summary: Gaurav's public developer identity, case-study, blogging and service-booking website with supporting admin and observability workflows. problem: A static resume cannot adequately demonstrate shipped products, explain implementation choices, support discoverability or handle inquiries and services. idea: Turn the portfolio into an actively maintained developer product rather than a decorative landing page: project case studies, technical writing, service offerings, public machine-readable knowledge, payments and operational backend services. users: Recruiters Hiring managers Potential clients Students Open-source contributors Visitors interested in projects",
-      "status": "public_site_and_repository_verified_chatbot_replacement_in_progress",
+      "text": "name: Dev Portfolio Platform other_names: Portfolio Site Developer Portfolio summary: Gaurav's own website: case studies, notes, service bookings with payments, and an AI assistant that answers from the site's content. problem: A static resume cannot adequately demonstrate shipped products, explain implementation choices, support discoverability or handle inquiries and services. idea: Turn the portfolio into an actively maintained developer product rather than a decorative landing page: project case studies, technical writing, service offerings, public machine-readable knowledge, payments and operational backend services. users: Recruiters Hiring managers Potential clients Students Open-source contributors Visitors interested in projects",
+      "status": "public_site_and_repository_verified",
       "source_urls": [
         "https://github.com/ggauravky/Dev-Portfolio/blob/main/README.md",
         "https://github.com/ggauravky/Dev-Portfolio/blob/bde5b2a/data/portfolioData.json",
         "https://github.com/ggauravky/Dev-Portfolio/blob/main/src/data/projectsData.js",
         "https://ggauravky.vercel.app/llms.txt"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-25"
     },
     {
       "id": "proj:dev-portfolio:implementation:1",
@@ -5361,23 +5393,30 @@
         "Dev Portfolio Platform",
         "Full-stack portfolio / developer SaaS",
         "React",
+        "TypeScript",
         "Vite",
         "Tailwind CSS",
-        "Framer Motion",
         "Node.js",
         "Express",
         "MongoDB Atlas",
-        "Vercel"
+        "Vercel",
+        "Render",
+        "Groq",
+        "Google Gemini",
+        "Razorpay",
+        "Cloudinary",
+        "Nodemailer",
+        "SEO Schema.org"
       ],
-      "text": "name: Dev Portfolio Platform technology_stack: React Vite Tailwind CSS Framer Motion Node.js Express MongoDB Atlas Vercel Render Razorpay Nodemailer SEO Schema.org features: About, journey, skills, project listing and detailed project case studies Technical blog and editorial archive with search and filters Service listings, email enquiries and selected paid booking flows SEO/OpenGraph/JSON-LD/sitemap/robots/llms.txt/OpenAPI public content Dedicated admin and operational support tooling Backend API validation, rate-limiting, structured logging and error monitoring GitHub activity widgets with cache and fallback seed Responsive mobile interactions, motion and accessible navigation Prior chatbot experiment and new isolated branch for a replacement chatbot backend workflow: Visitor discovers a project and opens the technical case study. Recruiter checks stack and navigates to public GitHub or demo. Potential client visits service details and contacts or books a scoped service. Visitor can read public knowledge and, when available, query a grounded portfolio assistant. architecture: frontend: React/Vite routing and component-based pages; project and journey content stored in source data modules. backend: Express endpoints for operational functions, third-party integrations and contact/service workflows. knowledge_sources: data/portfolioData.json (historical chatbot JSON) public/data/gauravData.json (legacy simplified JSON) src/data/projectsData.js (26 case studies) public/llms.txt and public/llms-full.txt latest_chatbot_development: New branch feat/chat-assistant: backend tests 28/28 reported passing; no end-to-end provider/MongoDB verification on that machine; branch changes uncommitted when last discussed.",
-      "status": "public_site_and_repository_verified_chatbot_replacement_in_progress",
+      "text": "name: Dev Portfolio Platform technology_stack: React TypeScript Vite Tailwind CSS Node.js Express MongoDB Atlas Vercel Render Groq Google Gemini Razorpay Cloudinary Nodemailer SEO Schema.org features: About, journey, skills, project listing and detailed project case studies. Technical blog and editorial archive with search and filters. Service listings, email enquiries and selected paid booking flows. SEO/OpenGraph/JSON-LD/sitemap/robots/llms.txt/OpenAPI public content. Dedicated admin and operational support tooling. Backend API validation, rate-limiting, structured logging and error monitoring. GitHub activity widgets with cache and fallback seed. Responsive mobile interactions, motion and accessible navigation. Site assistant that answers facts with code, searches the site by keyword and meaning, and uses Groq with Gemini as backup for written answers. workflow: Visitor discovers a project and opens the technical case study. Recruiter checks stack and navigates to public GitHub or demo. Potential client visits service details and contacts or books a scoped service. Visitor asks the assistant a question and gets an answer with links to its pages. architecture: frontend: React and Vite pages, saved as ready-made HTML at build time and served by Vercel. assistant: A Vercel function with a search index stored in one file; no vector database. backend: An Express API on Render for accounts, activity and payments, with MongoDB, Razorpay, Google sign-in, Brevo and Cloudinary.",
+      "status": "public_site_and_repository_verified",
       "source_urls": [
         "https://github.com/ggauravky/Dev-Portfolio/blob/main/README.md",
         "https://github.com/ggauravky/Dev-Portfolio/blob/bde5b2a/data/portfolioData.json",
         "https://github.com/ggauravky/Dev-Portfolio/blob/main/src/data/projectsData.js",
         "https://ggauravky.vercel.app/llms.txt"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-25"
     },
     {
       "id": "proj:dev-portfolio:history_roadmap:1",
@@ -5388,23 +5427,30 @@
         "Dev Portfolio Platform",
         "Full-stack portfolio / developer SaaS",
         "React",
+        "TypeScript",
         "Vite",
         "Tailwind CSS",
-        "Framer Motion",
         "Node.js",
         "Express",
         "MongoDB Atlas",
-        "Vercel"
+        "Vercel",
+        "Render",
+        "Groq",
+        "Google Gemini",
+        "Razorpay",
+        "Cloudinary",
+        "Nodemailer",
+        "SEO Schema.org"
       ],
-      "text": "name: Dev Portfolio Platform lessons: Protect Vercel/Render API keys and payment/webhook trust boundaries. Preserve public routes and SEO while redesigning. Distinguish cached GitHub metrics from live numbers. Avoid loading every UI/AI subsystem into the initial page. Historical legacy chat stack was removed after a maintenance-mode period; do not promise it is live. status: public_site_and_repository_verified_chatbot_replacement_in_progress roadmap: Privacy-aware portfolio assistant with grounded RAG/search Provider fallbacks and real MongoDB integration testing Knowledge base sync from GitHub and current source data Retrieval evaluation with project-specific factual tests caveats: The IIT Mandi minor is in progress, expected to finish around September 2027. Old RAG+DeepSeek chatbot data describes historical design, not today's confirmed live chatbot. Some newer chatbot branch changes may not be merged or deployed.",
-      "status": "public_site_and_repository_verified_chatbot_replacement_in_progress",
+      "text": "name: Dev Portfolio Platform lessons: Protect Vercel/Render API keys and payment/webhook trust boundaries. Preserve public routes and SEO while redesigning. Distinguish cached GitHub metrics from live numbers. Avoid loading every UI/AI subsystem into the initial page. Answer counts, prices and dates with code, and use a model only to explain. planned: Update the assistant's knowledge from GitHub automatically. A source check that also catches a source repeated in the wrong way. More test questions for each project. notes: The assistant that is live today replaced an older chatbot, which was removed.",
+      "status": "public_site_and_repository_verified",
       "source_urls": [
         "https://github.com/ggauravky/Dev-Portfolio/blob/main/README.md",
         "https://github.com/ggauravky/Dev-Portfolio/blob/bde5b2a/data/portfolioData.json",
         "https://github.com/ggauravky/Dev-Portfolio/blob/main/src/data/projectsData.js",
         "https://ggauravky.vercel.app/llms.txt"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-25"
     },
     {
       "id": "proj:mealkhata:overview:1",
@@ -8997,17 +9043,17 @@
       "id": "faq:q063",
       "kind": "faq",
       "faq_id": "q063",
-      "title": "What is a portfolio chatbot and how does it know Gaurav?",
+      "title": "How does this chatbot work?",
       "keywords": [
         "meta",
-        "What is a portfolio chatbot and how does it know Gaurav?"
+        "How does this chatbot work?"
       ],
-      "text": "Question: What is a portfolio chatbot and how does it know Gaurav? Alternate questions:  Answer: This portfolio chatbot should retrieve public, source-linked records about Gaurav, his projects and plans. Data is organized by entity and question, with statuses for verified implementation, history and future proposals. It should answer only from relevant evidence and admit uncertainty instead of inventing details.",
+      "text": "Question: How does this chatbot work? Alternate questions: How does the AI chat on this site work? How does this assistant know about Gaurav? How do you answer questions? What is this portfolio chatbot? Answer: Plain code reads your question first. Counts, prices and dates are answered straight from Gaurav’s records. For other questions I search his content by keyword and by meaning, and an AI model writes an answer from the pieces I find. A second model takes over if the first one fails. Then the numbers and tool names are checked against those pieces, and you get links to the pages. You can step through it at /projects/dev-portfolio.",
       "status": "grounded",
       "source_urls": [
         "https://github.com/ggauravky/Dev-Portfolio"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-25"
     },
     {
       "id": "faq:q064",
@@ -9123,10 +9169,10 @@
         "idea",
         "roadmap"
       ],
-      "text": "project_id: dev-portfolio vision: Living proof-of-work platform and searchable public professional identity next: Test new assistant against live LLM providers and MongoDB Use the curated JSON and project-specific retrieval Evaluate refusals and citations Automate consistent GitHub updates without trusting user-side metrics",
+      "text": "project_id: dev-portfolio vision: Living proof-of-work platform and searchable public professional identity next: Update the assistant's knowledge from GitHub automatically. A source check that also catches a source repeated in the wrong way. More test questions for each project.",
       "status": "mixed_implemented_and_planned",
       "source_urls": [],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-25"
     },
     {
       "id": "roadmap:connectifyx",
@@ -9221,6 +9267,22 @@
         "https://ggauravky.vercel.app/about"
       ],
       "updated_as_of": "2026-12-12"
+    },
+    {
+      "id": "faq:q071",
+      "kind": "faq",
+      "faq_id": "q063",
+      "title": "How was this website built?",
+      "keywords": [
+        "meta",
+        "How was this website built?"
+      ],
+      "text": "Question: How was this website built? Alternate questions: How does this website work? What is this site built with? What tech stack does this portfolio use? How did Gaurav build this portfolio? Answer: Gaurav built it with React and Vite. Vercel serves the pages and the assistant. An Express API on Render handles accounts and payments, with MongoDB as the database and Razorpay for payments. Every public page is saved as ready-made HTML when the site is built. The case study at /projects/dev-portfolio has diagrams of each part.",
+      "status": "grounded",
+      "source_urls": [
+        "https://github.com/ggauravky/Dev-Portfolio"
+      ],
+      "updated_as_of": "2026-12-25"
     }
   ],
   "sources": [
@@ -9263,7 +9325,7 @@
       "kind": "public_github_file",
       "url": "https://github.com/ggauravky/Dev-Portfolio/blob/main/src/data/projectsData.js",
       "used_for": [
-        "26 detailed public project case studies"
+        "27 detailed public project case studies"
       ],
       "limitations": "Website descriptions may overstate shipping; runtime not checked for every application."
     },

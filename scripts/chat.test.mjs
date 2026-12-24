@@ -925,7 +925,7 @@ test('corpus: overview chunks answer list questions; ranking comes from src/lib/
     assert.match(projects.text, /Case studies, in Gaurav's own ranking \(strongest first\): 1\. Kanoon-Mate/)
     assert.match(projects.text, /Team projects \(\d+\):/)
     assert.ok(chunks.find((c) => c.id === 'overview:journey'))
-    assert.equal(data.caseStudySlugs.length, 6)
+    assert.equal(data.caseStudySlugs.length, 7)
     const q = 'Which projects were team builds?'
     assert.equal(withOverviews(index, rank(index, q), q).top.some((c) => c.id === 'overview:projects'), true)
 })

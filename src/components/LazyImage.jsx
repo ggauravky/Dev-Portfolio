@@ -146,6 +146,7 @@ function LazyImage({
             {isInView && !isFallback && webpSrcSet && <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />}
             <img
                 src={imageSrc}
+                data-src={src}
                 sizes={sizes}
                 alt={alt || ''}
                 className={`${className} ${isEager || (isLoaded && isInView) ? 'lazy-image-loaded' : 'lazy-image-loading'}`}

@@ -5,7 +5,7 @@
 // are also painted before JavaScript by scripts/route-shells.js: keep the two
 // in step. A chapter with nothing to say is left out.
 
-import { useEffect, useMemo } from 'react'
+import { Suspense, useEffect, useMemo } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react'
@@ -16,11 +16,14 @@ import { projectsData } from '../data/projectsData'
 import { servicesData } from '../data/servicesData'
 import { projectNotes, projectService, relatedProjects } from '../lib/related'
 import { projectDiagrams } from '../data/projectDiagrams'
+import { STUDY_SLUG } from '../data/portfolioStudySlug'
+import { PortfolioStudy } from '../lib/routeChunks'
 import {
     FIGURE_SIZES, RANKED_PROJECTS, RANK_BY_SLUG, hasRealImage, hasUrl, projectFacts, projectKicker, projectSummary, splitLead, splitPipeline,
 } from '../lib/projects'
 import { CHAT_ENABLED, openChat } from '../components/chat/chatEvents'
 import LazyImage from '../components/LazyImage'
+import Optional from '../components/Optional'
 import Anchor from '../components/controls/Anchor'
 import Button from '../components/controls/Button'
 import TextLink from '../components/controls/TextLink'
@@ -41,6 +44,8 @@ type Project = ListedProject & {
     team?: { name: string; role: string; portfolio?: string }[]
     problem?: string
     solution?: string
+    /** The three projects told in full. `shot` is one of `screenshots`. */
+    caseStudy?: { role: string; shot: string; caption: string; challenge: string; result: string; differently?: string }
     architecture?: string
     keyDecisions?: string[]
     lessonsLearned?: string[]
@@ -110,7 +115,7 @@ export default function ProjectDetail() {
     useSEO(seo)
     if (!project) return <NotFound />
 
-    const { title, accent, problem, solution, architecture, keyDecisions = [], lessonsLearned = [], techStack } = project
+    const { title, accent, problem, solution, caseStudy, architecture, keyDecisions = [], lessonsLearned = [], techStack } = project
     const index = (RANK_BY_SLUG.get(project.slug) ?? 1) - 1
     const previous = RANKED[(index - 1 + RANKED.length) % RANKED.length]
     const next = RANKED[(index + 1) % RANKED.length]
@@ -121,8 +126,8 @@ export default function ProjectDetail() {
     const source = hasUrl(project.github) ? project.github : undefined
     const diagram = projectDiagrams[project.slug]
     const cover = !diagram && hasRealImage(project.image) ? project.image : undefined
-    // The cover already shows its screenshot.
-    const screens = (project.screenshots ?? []).filter((src) => hasRealImage(src) && src !== cover)
+    // The cover and the case study already show theirs.
+    const screens = (project.screenshots ?? []).filter((src) => hasRealImage(src) && src !== cover && src !== caseStudy?.shot)
     const team = project.isCollaborative ? project.team ?? [] : []
 
     return (
@@ -164,11 +169,33 @@ export default function ProjectDetail() {
                         </ul>
                     </Chapter>
                 ) : null}
-                {problem ? <Chapter id="problem" title="Problem"><p>{problem}</p></Chapter> : null}
-                {solution ? <Chapter id="what-it-does" title="What it does"><p>{solution}</p></Chapter> : null}
-                {architecture ? <Chapter id="architecture" title="Architecture"><Steps text={architecture} /></Chapter> : null}
-                {keyDecisions.length ? <Chapter id="decisions" title="Key decisions"><Points items={keyDecisions} /></Chapter> : null}
-                {lessonsLearned.length ? <Chapter id="learned" title="What I learned"><Points items={lessonsLearned} /></Chapter> : null}
+                {project.slug === STUDY_SLUG ? (
+                    <Optional><Suspense fallback={<div className="pd-study-wait" />}><PortfolioStudy /></Suspense></Optional>
+                ) : (
+                    <>
+                        {problem ? <Chapter id="problem" title="Problem"><p>{problem}</p></Chapter> : null}
+                        {solution ? (
+                            <Chapter id="what-it-does" title={caseStudy ? 'What I built' : 'What it does'}>
+                                <p>{solution}</p>
+                                {caseStudy ? <p>{caseStudy.role}</p> : null}
+                            </Chapter>
+                        ) : null}
+                        {caseStudy ? (
+                            <>
+                                <figure className="pd-figure">
+                                    <LazyImage src={caseStudy.shot} alt={`Screenshot of ${title}`} width={1600} height={1000} sizes={FIGURE_SIZES} className="pd-figure__image pd-figure__image--whole" />
+                                    <figcaption>{caseStudy.caption}</figcaption>
+                                </figure>
+                                <Chapter id="challenge" title="The hard part"><p>{caseStudy.challenge}</p></Chapter>
+                                <Chapter id="result" title="The result"><p>{caseStudy.result}</p></Chapter>
+                                {caseStudy.differently ? <Chapter id="differently" title="What I’d do differently"><p>{caseStudy.differently}</p></Chapter> : null}
+                            </>
+                        ) : null}
+                        {architecture ? <Chapter id="architecture" title="Architecture"><Steps text={architecture} /></Chapter> : null}
+                        {keyDecisions.length ? <Chapter id="decisions" title="Key decisions"><Points items={keyDecisions} /></Chapter> : null}
+                        {lessonsLearned.length ? <Chapter id="learned" title="What I learned"><Points items={lessonsLearned} /></Chapter> : null}
+                    </>
+                )}
                 {techStack.length ? (
                     <Chapter id="stack" title="Stack">
                         <ul className="pd-stack">{techStack.map((tool) => <li key={tool}>{tool}</li>)}</ul>

@@ -13,7 +13,7 @@
         "sitemap": "node scripts/generate-sitemap.js",
         "test:blog": "node --test scripts/blog-data.test.mjs",
         "test:services": "node --test scripts/service-prices.test.mjs",
-        "test:ui": "node --test scripts/shell-gate.test.mjs scripts/route-shells.test.mjs scripts/copy-email.test.mjs",
+        "test:ui": "node --test scripts/shell-gate.test.mjs scripts/route-shells.test.mjs scripts/copy-email.test.mjs scripts/portfolio-study.test.mjs",
         "test:eggs": "node --test scripts/easter-eggs.test.mjs",
         "test:search": "node --test scripts/search.test.mjs",
         "test:home": "node --test scripts/home-sections.test.mjs",

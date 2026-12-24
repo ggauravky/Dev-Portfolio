@@ -1,93 +1,136 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
-// The theme change: a needle pulls a stitched thread across the screen, and the
-// new theme shows behind it (docs/redesign/03). View Transitions API; without
+// The theme change: day comes in from the left with a rising sun, night from
+// the right with a rising moon (docs/redesign/03). View Transitions API; without
 // it, or with reduced motion, the theme changes at once.
+//
+// The drawing is in themeSky.ts, loaded when the button is first reached for.
 
 import { flushSync } from 'react-dom'
-import { EASE_CSS, prefersReducedMotion } from './motion'
+import { prefersReducedMotion } from './motion'
 import { getTheme, setThemeChoice } from './theme'
 import type { Theme } from './theme'
 
-const FULL_MS = 900
-const SHORT_MS = 450
+const FULL_MS = 1700
+const SHORT_MS = 1000
 const FULL_RUNS = 2
-const MARGIN = 32 // room around the thread for the needle
+const DIP_MS = 110 // the icon settles before it leaves: --t in controls.css
+const LOAD_MS = 800 // a slower network than this gets the plain switch
 
+type Sky = typeof import('./themeSky')
+
+let sky: Promise<Sky | null> | null = null
 let running = false
 let runs = 0
+let clearLast = () => {}
 
-/** The thread lies along the edge of the wipe, just inside the new theme. */
-function makeThread(lean: number, height: number, toRight: boolean): HTMLElement {
-    const thread = document.createElement('div')
-    thread.className = 'theme-thread'
-    thread.setAttribute('aria-hidden', 'true')
-    const width = lean + MARGIN * 2
-    const top = toRight ? MARGIN + lean : MARGIN
-    const bottom = toRight ? MARGIN : MARGIN + lean
-    const angle = (Math.atan2(top - bottom, height) * 180) / Math.PI
-    // The needle points up the line and leads it.
-    thread.innerHTML = `
-        <svg width="${width}" height="${height}" fill="none">
-            <path d="M${top} 0L${bottom} ${height}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
-            <g transform="translate(${top + (bottom - top) * 0.3} ${height * 0.3}) rotate(${angle})">
-                <path d="M0 -36L2.5 -6V14A2.5 2.5 0 0 1 -2.5 14V-6Z" fill="currentColor" stroke="var(--bg)" stroke-width="2" paint-order="stroke"/>
-                <path d="M0 5V12" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round"/>
-            </g>
-        </svg>`
-    return thread
+const canAnimate = () => typeof document.startViewTransition === 'function'
+    && !prefersReducedMotion()
+    && document.visibilityState === 'visible'
+
+function loadSky(): Promise<Sky | null> {
+    sky ??= import('./themeSky').catch(() => {
+        sky = null // offline or a new deploy: try again next time
+        return null
+    })
+    return sky
 }
 
-/** The next painted frame, or 100ms where no frames come (a hidden tab). */
-const painted = () => new Promise<void>((resolve) => {
-    requestAnimationFrame(() => setTimeout(resolve))
-    setTimeout(resolve, 100)
-})
+/** Hover or focus: the drawing is ready by the time of the click. */
+export function preloadSky(): void {
+    if (canAnimate()) void loadSky()
+}
+
+const wait = (ms: number) => new Promise<null>((resolve) => { setTimeout(() => resolve(null), ms) })
+
+/**
+ * While a transition runs the browser gives every click to <html>. A click on
+ * the page ends the change at once and goes to what was pressed; another one on
+ * the theme button is ignored.
+ */
+function passClicksOn(transition: ViewTransition, button: HTMLElement | null): () => void {
+    const root = document.documentElement
+    const onClick = (event: MouseEvent) => {
+        if (event.target !== root || !event.isTrusted) return
+        const { clientX: x, clientY: y } = event
+        const box = button?.getBoundingClientRect()
+        if (box && x >= box.left - 8 && x <= box.right + 8 && y >= box.top - 8 && y <= box.bottom + 8) return
+        transition.skipTransition()
+        void transition.finished.then(() => {
+            const pressed = document.elementFromPoint(x, y)?.closest<HTMLElement>('a, button, input, textarea, select, summary, label')
+            pressed?.focus({ preventScroll: true })
+            pressed?.click()
+        })
+    }
+    root.addEventListener('click', onClick)
+    return () => root.removeEventListener('click', onClick)
+}
 
 export async function toggleTheme(): Promise<void> {
     if (running) return
     const next: Theme = getTheme() === 'dark' ? 'light' : 'dark'
-    if (typeof document.startViewTransition !== 'function' || prefersReducedMotion()) {
+    if (!canAnimate()) {
         setThemeChoice(next)
         return
     }
 
     running = true
     const root = document.documentElement
-    const { innerWidth: width, innerHeight: height } = window
-    const lean = Math.min(height * 0.35, width * 0.6)
-    const toRight = next === 'light'
-    const thread = makeThread(lean, height, toRight)
-    const timing: KeyframeAnimationOptions = {
-        duration: runs < FULL_RUNS ? FULL_MS : SHORT_MS,
-        easing: EASE_CSS,
-        fill: 'both',
-    }
-    runs += 1
+    const button = document.querySelector<HTMLElement>('.ds-theme-toggle')
+    // Capturing both themes takes a slow phone most of a second. The icon dips
+    // first, so the tap is answered at once.
+    button?.setAttribute('data-sky', 'dip')
+    const [drawing] = await Promise.all([Promise.race([loadSky(), wait(LOAD_MS)]), wait(DIP_MS)])
 
-    // Capturing both themes takes a slow phone most of a second. The button's
-    // pressed state shows first, so the tap is answered at once.
-    await painted()
-    root.classList.add('theme-wipe')
+    clearLast()
+    let scene: ReturnType<Sky['createScene']> | undefined
+    let stop = () => {}
+    let release = () => {}
     try {
-        const transition = document.startViewTransition(() => {
-            flushSync(() => setThemeChoice(next))
-            document.body.append(thread)
-        })
+        scene = drawing?.createScene(next, button)
+        if (!scene || !canAnimate()) {
+            setThemeChoice(next)
+            return
+        }
+        const { canvas, draw, clipFrames } = scene
+        const duration = runs < FULL_RUNS ? FULL_MS : SHORT_MS
+        draw(0)
+        root.classList.add('theme-wipe')
+        button?.setAttribute('data-sky', 'away')
+        document.body.append(canvas)
+        const transition = document.startViewTransition(() => flushSync(() => setThemeChoice(next)))
+        release = passClicksOn(transition, button)
         await transition.ready
+        runs += 1
 
-        // x is where the edge meets the bottom of the screen; its top runs ahead.
-        const [from, to] = toRight ? [-lean, width + MARGIN] : [width + lean, -MARGIN]
-        const region = (x: number) => (toRight
-            ? `polygon(-100px 0, ${x + lean}px 0, ${x}px 100%, -100px 100%)`
-            : `polygon(${x - lean}px 0, ${width + 100}px 0, ${width + 100}px 100%, ${x}px 100%)`)
-        const place = (x: number) => `translateX(${toRight ? x - MARGIN - 4 : x - MARGIN - lean + 4}px)`
-        root.animate({ clipPath: [region(from), region(to)] }, { ...timing, pseudoElement: '::view-transition-new(root)' })
-        root.animate({ transform: [place(from), place(to)] }, { ...timing, pseudoElement: '::view-transition-new(theme-thread)' })
+        // On a phone the snapshot also covers the address bar, so the page can
+        // start lower down in it than the canvas does.
+        const { transform } = getComputedStyle(root, '::view-transition-group(theme-sky)')
+        const top = transform.startsWith('matrix') ? new DOMMatrixReadOnly(transform).f : 0
+        const reveal = root.animate(
+            { clipPath: clipFrames(top) },
+            { duration, fill: 'both', pseudoElement: '::view-transition-new(root)' },
+        )
+        let frame = 0
+        const tick = () => {
+            const progress = Math.min(1, Number(reveal.currentTime ?? 0) / duration)
+            draw(progress)
+            if (progress < 1) frame = requestAnimationFrame(tick)
+        }
+        stop = () => cancelAnimationFrame(frame)
+        tick()
         await transition.finished
+        stop()
+        // A resize, a hidden tab or a page change ends it early: no ring then.
+        if (reveal.playState === 'finished') clearLast = scene.land()
+        else canvas.remove()
     } catch {
-        // Skipped (hidden tab, resize): the browser still applied the new theme.
+        // Skipped before it began. The browser still applied the new theme.
+        stop()
+        scene?.canvas.remove()
+        if (getTheme() !== next) setThemeChoice(next)
     } finally {
-        thread.remove()
+        release()
+        button?.removeAttribute('data-sky')
         root.classList.remove('theme-wipe')
         running = false
     }

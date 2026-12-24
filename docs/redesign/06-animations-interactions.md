@@ -135,7 +135,7 @@ Values come from computed styles, keyframes, `document.getAnimations()` and fram
 | Current navbar item | page opens | Dashed line draws from the left, 200ms |
 | Avatar ring | hover, focus | Dashes go once around, 600ms |
 | Active diagram path | playing | Dashes flow, 1.2s loop, 6 on and 4 off |
-| Theme change | click | Thread wipe, 900ms (450ms after two uses) |
+| Theme change | click | Sunrise or nightfall, 1700ms (1000ms after two uses) |
 | Open service row | click, tap, Enter, Space | Details open downward, 200ms; the plus becomes a minus |
 
 5. **Reduced motion:** everything above becomes instant. Content and state changes remain.

@@ -136,17 +136,19 @@ Gaps: Tab leaves the dialog, and focus is not returned to the opener on close.
 - The path varies each time, and about 40% of flights include a small trick.
 - With reduced motion, or without View Transitions, the theme switches at once.
 
-### MINE: the thread
+### MINE: sunrise and nightfall
 
-Same idea, a delightful theme change, with a different object. **Do not use a rocket.**
+Same idea, a delightful theme change, with a different object. **Do not use a rocket.** This replaced the needle and thread (D-239).
 
-1. Rest: a 16px sun or moon.
-2. Hover: a short stitched arc draws around the icon, 200ms.
-3. Click: a needle pulls a thread, in the ink colour, diagonally across the viewport. The new theme is revealed behind the thread as a straight-edged wipe (`clip-path: polygon`), not a circle.
-4. Dark to light runs left to right. Light to dark runs right to left.
-5. 900ms, `--ease-enter`. After two uses in a session, 450ms.
-6. Ignore repeat clicks while it runs.
-7. Reduced motion or no View Transitions: instant switch.
+1. Rest: a horizon with the light that is in the sky now, the sun in light and the moon in dark. 28px button, 44px to a finger.
+2. Hover or focus: it lifts 2px; the rays or two stars open.
+3. Click: a glowing, wavy edge crosses the page, bottom leading, and shows the new theme behind it. The old light leaves the button and sets ahead of the edge. The new one rises behind the edge and lands in the button with one ring.
+4. To light runs from the left, with birds and sun glints. To dark is its mirror image from the right, with stars, one shooting star and fireflies. Both have two ranges of hills, clouds, dust along the edge and a comet's tail.
+5. 1700ms for the first two, then 1000ms.
+6. Repeat clicks on the button are ignored. A click anywhere else ends the change at once and still does its job.
+7. Reduced motion, no View Transitions, or a drawing file that does not arrive in 800ms: instant switch.
+
+Files: `themeWipe.ts` (the switch), `themeMotion.ts` (timing and paths), `themeSky.ts` (the canvas, loaded on hover, focus or first click), `themeIcon.ts` (the shapes both use).
 
 `src/lib/viewTransition.js` already exists. Read it before adding a second helper.
 

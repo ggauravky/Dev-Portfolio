@@ -29,6 +29,10 @@ import { renderPostBodies } from './components/post/postShell'
 import { getPublishedBlogs } from './data/blogsData'
 import { projectsData } from './data/projectsData'
 import { servicesData } from './data/servicesData'
+import { PortfolioStudy } from './lib/routeChunks'
+
+// Loaded on demand in the browser; here it has to be ready before rendering.
+await PortfolioStudy.preload()
 
 // Effects never run here, so React's advice about layout effects is only noise.
 const report = console.error

@@ -6,6 +6,7 @@
 .pd-facts li:first-child { color: var(--accent); }
 .pd-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
 .pd-missing { margin-top: var(--s-5); }
+.pd-study-wait { min-height: 100vh; }
 
 /* === FIGURE === the diagram, or the main screenshot */
 .pd-figure { margin-top: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-card); }
@@ -19,6 +20,7 @@
 .pd-figure__scroll:focus-visible { outline-offset: -2px; }
 .pd-figure figcaption { padding: 10px var(--s-4); border-top: 1px solid var(--line); color: var(--meta); font: 400 var(--fs-fact) / 16px var(--font-mono); }
 .pd-figure__image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.pd-figure__image--whole { aspect-ratio: 16 / 10; object-fit: contain; background: var(--panel); }
 
 .pd-diagram { display: block; width: 100%; min-width: 520px; height: auto; }
 .pd-diagram marker path { fill: none; stroke: var(--meta); }
@@ -36,6 +38,7 @@
 .pd-chapter { margin-top: var(--s-5); }
 .pd-chapter__body { padding-top: var(--s-5); color: var(--text); font-size: var(--fs-body); line-height: var(--lh-body); }
 .pd-chapter__body > p { max-width: var(--measure-post); }
+.pd-chapter__body > p + p { margin-top: var(--s-4); }
 .pd-chapter__body ul, .pd-chapter__body ol { list-style: none; }
 .pd-steps { display: grid; gap: var(--s-4); counter-reset: step; }
 .pd-steps li { display: grid; max-width: var(--measure-post); grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--s-3); align-items: baseline; counter-increment: step; }

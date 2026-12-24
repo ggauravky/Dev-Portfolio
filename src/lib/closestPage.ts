@@ -51,7 +51,9 @@ export function closestPage(pathname: string, pages: PageEntry[]): PageEntry | n
         const named = words(`${slug} ${page.title} ${page.also ?? ''}`)
         // Every typed word is in the page's name: good, but behind a near-exact address.
         const inName = typedWords.length > 0 && typedWords.every((word) => named.includes(word))
-        const score = Math.min(far <= 0.34 ? far : 1, inName ? 0.35 + named.length / 1000 : 1)
+        // One of the page's other names, exactly: "portfolio" is the project list.
+        const otherName = words(page.also ?? '').includes(typed)
+        const score = Math.min(otherName ? 0.1 : 1, far <= 0.34 ? far : 1, inName ? 0.35 + named.length / 1000 : 1)
         if (score < bestScore) {
             best = page
             bestScore = score

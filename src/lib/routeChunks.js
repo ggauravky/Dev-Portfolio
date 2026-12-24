@@ -30,6 +30,8 @@ function lazyRoute(load) {
 
 export const Projects = lazyRoute(() => import('../pages/Projects'))
 export const ProjectDetail = lazyRoute(() => import('../pages/ProjectDetail'))
+// The case study of this website: only its own page loads it (D-241).
+export const PortfolioStudy = lazyRoute(() => import('../components/projects/study/PortfolioStudy'))
 // P5 pages with a header shell (src/lib/pageHeads.js).
 export const About = lazyRoute(() => import('../pages/About'))
 export const Journey = lazyRoute(() => import('../pages/Journey'))
@@ -44,6 +46,7 @@ export const Refund = lazyRoute(() => import('../pages/Refund'))
 
 const SHELL_ROUTES = [
     [/^\/projects\/?$/, Projects],
+    [/^\/projects\/dev-portfolio\/?$/, { preload: () => Promise.all([ProjectDetail.preload(), PortfolioStudy.preload()]) }],
     [/^\/projects\/[^/]+\/?$/, ProjectDetail],
     [/^\/about\/?$/, About],
     [/^\/journey\/?$/, Journey],

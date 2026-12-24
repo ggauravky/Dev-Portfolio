@@ -92,7 +92,7 @@ R: copy icon at 50%. H: 100%. A: check plus `copied` for 2s, announced politely.
 
 ### `ThemeToggle`
 
-No props. R, H (stitched arc), running (repeat clicks ignored). `aria-label`: `Switch to light theme` or `Switch to dark theme`.
+No props. R (sun in light, moon in dark), H (it lifts), running (repeat clicks ignored). `aria-label`: `Switch to light theme` or `Switch to dark theme`.
 
 ### `FilterBar`
 

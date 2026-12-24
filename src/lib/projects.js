@@ -8,10 +8,11 @@
 import { projectsData, projectCategories } from '../data/projectsData.js'
 import { isLiveLink } from './seo.js'
 
-/** The owner's case-study ranking (confirmed 2026-11-12, D-049). */
+/** The owner's case-study ranking (confirmed 2026-11-12, D-049; this site added third, D-241). */
 export const CASE_STUDY_SLUGS = [
     'kanoon-mate',
     'insightaudio',
+    'dev-portfolio',
     'rag-ai-teaching-assistant',
     'smart-lms',
     'smartmess',
@@ -24,7 +25,7 @@ const caseRank = (slug) => {
 }
 
 /**
- * The ranked index: the 6 case studies in the owner's order, then the other
+ * The ranked index: the case studies in the owner's order, then the other
  * `featured` projects, then the rest; ties go newest first (higher id).
  */
 export const RANKED_PROJECTS = [...projectsData].sort((a, b) =>
@@ -58,6 +59,7 @@ export const PROJECT_SUMMARIES = {
     'smart-lms': 'A course platform where educators publish courses and lectures, with a filterable catalog and Google sign-in.',
     smartmess: 'A hostel mess app for menus, one-click attendance, meal ratings and tracked complaints, with an admin dashboard.',
     'real-time-chat-app': 'Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads.',
+    'dev-portfolio': 'How this website works, from its AI assistant to its payments, with diagrams you can step through.',
 }
 
 export const projectSummary = (project) => PROJECT_SUMMARIES[project.slug] || project.description

@@ -136,9 +136,16 @@ export const projectsData = [
         demo: "https://chat-app-6ly8.onrender.com/",
         image: "/images/projects/chatapp.png",
         screenshots: ["/images/projects/chatapp.png"],
-        problem: "Building a real-time communication platform that handles dozens of concurrent WebSocket connections, secure user sessions, and media uploads - all on a free-tier infrastructure without sacrificing performance or UX.",
-        solution: "Used Socket.IO for event-driven bidirectional communication with automatic reconnection. JWT tokens secured in HTTP-only cookies handled auth without exposing credentials to JavaScript. Cloudinary offloaded all media storage, keeping the Node server stateless and horizontally scalable.",
-        architecture: "React SPA (Context + hooks) ↔ Express REST API for auth/profiles ↔ Socket.IO namespace for messages. MongoDB Atlas stores users and message history. Cloudinary CDN serves all media assets. Deployed on Render with auto-sleep on inactivity.",
+        problem: "People who chat expect messages and online status to appear straight away. An app that keeps asking the server for news feels slow.",
+        solution: "I built Chatty, a one-to-one chat app. You sign up, see who is online, and send text or images. It shows when someone is typing and when a message is delivered or read. You can also reply, delete, block, mute, post stories and change the theme.",
+        caseStudy: {
+            role: "This is a solo project. I built the React interface, the Express API, the Socket.IO events and the MongoDB models, and put it live on Render.",
+            shot: "/images/projects/chatapp.png",
+            caption: "The contact list with its online filter, before a chat is opened.",
+            challenge: "The hard part was keeping both people’s screens in step, because they are not always online together. A message can be sent, delivered or read. I save that status in MongoDB first, then send a live event if the other person is connected. If they are not, the right status is waiting when they come back.",
+            result: "The app is live. It runs on a free plan, so the first visit after a quiet spell can take about a minute to load."
+        },
+        architecture: "React app with Zustand stores ↔ Express API for sign-in, messages and profiles ↔ Socket.IO for live events ↔ MongoDB Atlas for users and messages ↔ Cloudinary for images",
         diagrams: {
             system: `graph TD
     Client[React SPA Client] <-->|Socket.IO Bidirectional WebSockets| WSServer[Socket.IO Server Namespace]
@@ -168,16 +175,14 @@ export const projectsData = [
     }`
         },
         keyDecisions: [
-            "Socket.IO over raw WebSockets - automatic reconnection and room management out of the box",
-            "HTTP-only cookies for JWT instead of localStorage to prevent XSS token theft",
-            "Cloudinary for media - zero storage cost, global CDN, and on-the-fly image transformations",
-            "MongoDB for messages - flexible schema accommodates text, images, and future message types without migrations"
+            "Socket.IO over raw WebSockets - It reconnects by itself when the connection drops",
+            "JWT in an HTTP-only cookie - Scripts on the page cannot read the token",
+            "Cloudinary for images - The database stores a link, not the file",
+            "Older messages on request - A chat loads 30 messages at a time"
         ],
         lessonsLearned: [
-            "Socket listeners must be cleaned up in useEffect return to prevent memory leaks and duplicate event handlers",
-            "CORS headers must be configured separately for HTTP and WebSocket handshake origins",
-            "Optimistic UI updates (showing messages instantly before server confirmation) dramatically improve perceived speed",
-            "Rate-limiting Socket.IO events is essential - without it, a single client can flood the server"
+            "Socket listeners must be removed when a chat closes, or old ones keep running",
+            "CORS has to be set for the API and for the socket connection separately"
         ]
     },
     {
@@ -710,9 +715,16 @@ export const projectsData = [
             "/images/projects/rag1.png",
             "/images/projects/rag2.png"
         ],
-        problem: "Students watching long video lecture courses spend hours searching through dozens of video files to find specific concepts, formulas, or explanations. Traditional video search lacks semantic understanding, keyword search fails on speech variations, and standard LLMs hallucinate inaccurate details without exact timestamp references to course material.",
-        solution: "Engineered RAG-Based AI Teaching Assistant, a high-performance Retrieval-Augmented Generation (RAG) system built specifically for video course lecture processing. It turns long video lectures into an intelligent, queryable AI knowledge base. Students can ask natural language questions about any course topic and instantly receive grounded explanations complete with exact video numbers, titles, and precise timestamps (MM:SS).",
-        architecture: "Automated Audio Pipeline (FFmpeg) ➔ Speech-to-Text Transcription & Timestamping (OpenAI Whisper Large-v2) ➔ Custom 5-Chunk Context Merging (merge_chunks.py) ➔ Multilingual Embeddings (BGE-M3 via Ollama API) ➔ Vector Storage (embeddings.joblib via Pandas) ➔ High-speed Similarity Retrieval (Scikit-Learn Cosine Similarity) ➔ Context-Grounded Reasoning & Timestamped Response (Google Gemini 2.5 Flash API).",
+        problem: "Students on a long video course often know a topic was taught, but not in which video or at what minute. Searching hours of lectures is slow, and a general chatbot can invent details that the course never covered.",
+        solution: "I built a Python pipeline that turns course videos into something you can ask. It takes the audio from each video, transcribes it with timestamps and finds the parts closest to your question. Gemini answers from those parts, and names the video and the minute.",
+        caseStudy: {
+            role: "This is a solo project. I built every step, from taking out the audio to the final prompt. The lectures come from the Sigma Web Development Course.",
+            shot: "/images/projects/rag2.png",
+            caption: "Four questions asked in the terminal. Each answer names the video and the time.",
+            challenge: "Whisper returns very short pieces of text, about ten words each. That is too little context to match a question well. I merged every five pieces into one chunk of about 50 words, and kept the start time of the first piece and the end time of the last. The search gets more context, and every answer can still point to an exact moment in a video.",
+            result: "It searches 18 lectures, about four hours of video, stored as 1,474 chunks. In the run above, all four answers came with a video and a time. It runs in a terminal for now, and it has no accuracy test yet."
+        },
+        architecture: "FFmpeg takes the audio from each video ➔ Whisper large-v2 turns the Hindi speech into English text with timestamps ➔ A script merges every five short pieces into one chunk ➔ BGE-M3, running in Ollama, turns each chunk into a vector ➔ Joblib saves the vectors in one file ➔ Cosine similarity finds the five closest chunks ➔ Gemini 2.5 Flash writes the answer from them",
         diagrams: {
             system: `graph TD
     Videos[Course Videos .mp4 / .webm] -->|FFmpeg Pipeline| Audio[MP3 Audio Files]
@@ -734,17 +746,13 @@ export const projectsData = [
     Google Gemini 2.5 Flash-->>Student: Return Grounded Explanation with Video #, Title & Timestamp (MM:SS)`
         },
         keyDecisions: [
-            "Automated Audio Pipeline: Extracts MP3 audio from .webm/.mp4 course videos using FFmpeg for lightweight processing",
-            "Speech-to-Text Transcription: Uses OpenAI Whisper (Large-v2) to translate & transcribe course audio into timestamped subtitle chunks",
-            "Smart 5-Chunk Merging: Merges 5 small ~10-word transcript segments into 1 rich context chunk (~50 words), dramatically boosting vector retrieval accuracy",
-            "Dense Multilingual Vector Embeddings: Uses Ollama's bge-m3 model to generate 1024-dim dense vector embeddings stored in embeddings.joblib",
-            "Lightning-Fast Similarity Search: Employs scikit-learn Cosine Similarity to find top matching lecture chunks in milliseconds",
-            "Context-Grounded LLM Answers: Integrates Google Gemini 2.5 Flash API to deliver polite, structured, timestamped answers directly to the student"
+            "Search runs locally: The vectors are made and compared on my own machine, and only the final answer needs the Gemini API",
+            "One file instead of a database: Joblib and a Pandas table are enough for one course",
+            "A strict prompt: Gemini must name the video, give the time as MM:SS and turn down questions that are not about the course"
         ],
         lessonsLearned: [
-            "Single-sentence transcript chunks (~10 words) lack sufficient context for vector search; merging 5 adjacent chunks creates optimal context windows (~50 words) for semantic RAG",
-            "Local vector serialization with Joblib and Pandas DataFrames offers sub-millisecond retrieval speeds for course-level lecture datasets",
-            "Prompt engineering requiring explicit timestamp grounding in Gemini prevents model hallucination and forces strict adherence to video course timestamps"
+            "The size of a chunk decides how well the search works",
+            "Timestamps have to survive every step, or the answer cannot point back to the video"
         ]
     },
     {
@@ -977,8 +985,16 @@ export const projectsData = [
             "/images/projects/insight3.png",
             "/images/projects/insight4.png"
         ],
-        problem: "Taking notes from long meetings, lectures and videos is slow, and recordings that mix Hindi and English are harder to transcribe.",
-        solution: "InsightAudio takes a YouTube link or an audio or video file and transcribes it with Whisper for English or Sarvam AI for Hindi and Hinglish. Gemini, called through LangChain, writes the summary and lists action items, decisions and open questions. The transcript is indexed in ChromaDB, so a chat can answer from it, and the results download as a Markdown report or a plain transcript.",
+        problem: "Students, remote teams and anyone who learns from video spend a lot of time taking notes by hand. Recordings that mix Hindi and English are harder still, because one speech model does not suit every language.",
+        solution: "I built a Streamlit app that takes a YouTube link, or an audio or video file, and returns a transcript, a summary, action items, decisions and open questions. A chat then answers from that transcript, and the results download as a Markdown report or plain text.",
+        caseStudy: {
+            role: "This is a solo project. I built the whole pipeline in Python: preparing the audio, turning speech into text, the Gemini prompts, the search over the transcript and the app itself.",
+            shot: "/images/projects/insight1.png",
+            caption: "A finished run on an English YouTube video. The summary is open; the other tabs hold the decisions, chat, transcript and export.",
+            challenge: "Hindi and Hinglish audio was the hard part. I use Whisper for English, and send mixed-language recordings to Sarvam AI instead. The Sarvam API I call only accepts clips of up to 30 seconds, but my app works with 10-minute parts. So I cut each part again into 25-second pieces, send them one at a time and join the text in order. Each temporary piece is deleted, even when a request fails.",
+            result: "It works from link to answers. The run in the screenshot turned a YouTube video into a 1,417-word transcript with a summary, ready for questions.",
+            differently: "I would separate the speakers in each transcript, support more languages, and test how accurate the summaries and answers are."
+        },
         architecture: "Streamlit app ↔ audio preparation (yt-dlp, FFmpeg, pydub) ↔ speech to text (Whisper or Sarvam AI) ↔ LangChain with Google Gemini ↔ ChromaDB with all-MiniLM-L6-v2 embeddings ↔ Markdown and text downloads.",
         keyDecisions: [
             "Two speech engines: Whisper runs locally for English, and the Sarvam AI API handles Hindi and Hinglish",
@@ -988,9 +1004,39 @@ export const projectsData = [
             "Answers from the transcript only: The chat is told to say so when the transcript does not contain the answer"
         ],
         lessonsLearned: [
-            "One speech model does not suit every language, so the user picks the engine before processing",
             "Long transcripts have to be split and summarised in parts before a final summary is written",
             "Speech to text and search can run locally, but the summary and chat still need the Gemini API"
+        ]
+    },
+    {
+        id: 27,
+        slug: "dev-portfolio",
+        year: 2026,
+        short: "this website and its AI assistant",
+        language: "typescript",
+        accent: "#fdba74",
+        featured: true,
+        title: "Portfolio Website",
+        description: "The website you are reading: case studies, notes, bookings and an AI assistant that answers from its own content.",
+        techStack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Vercel", "Render", "Groq", "Google Gemini", "Razorpay", "Cloudinary"],
+        categories: ["Full Stack", "AI/ML"],
+        github: "https://github.com/ggauravky/Dev-Portfolio",
+        demo: "#",
+        image: "/images/projects/portfolio.png",
+        screenshots: [],
+        problem: "A résumé can list projects, but it can't show how they were built or answer questions about them.",
+        solution: "One site with case studies, notes, an AI assistant that answers from my own content, and services that can be booked and paid for.",
+        architecture: "Static pages and small functions on Vercel ↔ Express API on Render ↔ MongoDB, Razorpay, Google sign-in, Brevo and Cloudinary.",
+        keyDecisions: [
+            "Code for facts, AI for explaining: Counts, prices and dates come from records, never from a model",
+            "No vector database: The search index is one file that ships with the assistant",
+            "Two AI providers: Groq usually answers first and Gemini is the backup",
+            "The server decides the price: The browser can't set an amount or confirm a payment",
+            "Pages printed at build time: Every public page has its text and links before any script runs"
+        ],
+        lessonsLearned: [
+            "A safety rule that pauses the chat also needs enough time for a slow start",
+            "A payment status should change in one update, so a late message can't undo it"
         ]
     }
 ]

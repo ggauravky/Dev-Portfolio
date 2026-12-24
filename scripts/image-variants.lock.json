@@ -1209,6 +1209,20 @@
       "pdf-audio-1200.png"
     ]
   },
+  "/images/projects/portfolio.png": {
+    "hash": "67bd6210be329c8457cafb52c2f727a4cead2074",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "portfolio-480.webp",
+      "portfolio-480.avif",
+      "portfolio-768.webp",
+      "portfolio-768.avif",
+      "portfolio-1200.webp",
+      "portfolio-1200.avif",
+      "portfolio-1200.png"
+    ]
+  },
   "/images/projects/prod.png": {
     "hash": "c8abe3878d48c315cdcbbaec5cedea9ba96c5c3c",
     "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",

@@ -110,16 +110,22 @@
   font: 500 11px / 1 var(--font-text);
 }
 
-/* === THEME TOGGLE === a stitched arc is drawn round the icon */
-.ds-theme-toggle .ds-theme-toggle__arc {
-  position: absolute;
-  inset: 0;
-  width: 28px;
-  height: 28px;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 200ms var(--ease-enter);
-}
-.ds-theme-toggle:focus-visible .ds-theme-toggle__arc { clip-path: inset(0); }
+/* === THEME TOGGLE === a horizon with the sun or moon on it, which lifts under
+   the pointer or on focus. Shapes: src/lib/themeIcon.ts */
+.ds-theme-toggle { --lift: 0px; }
+.ds-icon-button.ds-theme-toggle svg { width: 19px; height: 19px; overflow: visible; }
+.ds-theme-toggle__body { transform: translateY(var(--lift)); transition: transform var(--t-enter) var(--ease-enter); }
+.ds-theme-toggle__spark { opacity: 0; transform: translateY(2px); transition: opacity 200ms var(--ease-ui), transform var(--t-enter) var(--ease-enter); }
+.ds-theme-toggle__sun .ds-theme-toggle__spark { opacity: 1; transform: none; }
+.ds-theme-toggle__moon, :root.dark .ds-theme-toggle__sun { display: none; }
+:root.dark .ds-theme-toggle__moon { display: inline; }
+.ds-theme-toggle:focus-visible { --lift: -2px; }
+.ds-theme-toggle:focus-visible g .ds-theme-toggle__spark { opacity: 1; transform: translateY(-2px); }
+/* Before a change it settles; then the canvas has it until it is back. */
+.ds-theme-toggle[data-sky] { --lift: 0px; }
+.ds-theme-toggle[data-sky] .ds-theme-toggle__body { transition-duration: 100ms; }
+.ds-theme-toggle[data-sky] g .ds-theme-toggle__spark { opacity: 0; transform: translateY(2px); transition-duration: 80ms; }
+.ds-theme-toggle[data-sky='away'] .ds-theme-toggle__body { opacity: 0; }
 
 /* === SEARCH BUTTON === */
 .ds-search-button {
@@ -150,28 +156,33 @@
 }
 @media (hover: hover) {
   .ds-icon-button:hover, .ds-search-button:hover { color: var(--ink); }
-  .ds-theme-toggle:hover .ds-theme-toggle__arc { clip-path: inset(0); }
+  .ds-theme-toggle:not([data-sky]):hover { --lift: -2px; }
+  .ds-theme-toggle:not([data-sky]):hover g .ds-theme-toggle__spark { opacity: 1; transform: translateY(-2px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ds-theme-toggle .ds-theme-toggle__arc { transition: none; }
+  .ds-theme-toggle__body, .ds-theme-toggle__spark { transition: none; }
 }
 
-/* === THEME CHANGE === src/lib/themeWipe.ts moves the clip and the thread */
+/* === THEME CHANGE === src/lib/themeWipe.ts moves the clip; themeSky.ts draws the light */
 .theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
-.theme-thread {
+.theme-sky {
   position: fixed;
-  inset: 0 auto auto 0;
+  inset: 0;
   z-index: 10001;
-  color: var(--ink);
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
-html.theme-wipe :not(.theme-thread) { view-transition-name: none !important; }
-html.theme-wipe .theme-thread { view-transition-name: theme-thread; }
+html.theme-wipe :not(.theme-sky) { view-transition-name: none !important; }
+html.theme-wipe .theme-sky { view-transition-name: theme-sky; }
+/* The page can be scrolled and pressed while it changes (passClicksOn). */
+html.theme-wipe::view-transition { pointer-events: none; }
 html.theme-wipe::view-transition-group(root),
 html.theme-wipe::view-transition-old(root),
 html.theme-wipe::view-transition-new(root),
-html.theme-wipe::view-transition-group(theme-thread),
-html.theme-wipe::view-transition-new(theme-thread) { animation: none; mix-blend-mode: normal; }
+html.theme-wipe::view-transition-group(theme-sky),
+html.theme-wipe::view-transition-new(theme-sky) { animation: none; mix-blend-mode: normal; }
+html.theme-wipe::view-transition-old(theme-sky) { display: none; }
 
 /* === FILTER BAR === one choice of several, each with its count */
 .ds-filter { display: flex; flex-wrap: wrap; gap: 6px; }

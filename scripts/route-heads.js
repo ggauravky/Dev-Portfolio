@@ -227,6 +227,7 @@ function routeContent(seo, textShown) {
             link('/projects', 'All projects'),
         ].filter(Boolean)
         // The same case-study sections ProjectDetail.jsx renders, in its order.
+        const study = project.caseStudy
         const prose = (title, text) => (text ? `<h2>${esc(title)}</h2><p>${esc(text)}</p>` : '')
         const team = project.isCollaborative && project.team?.length
             ? section('Team', project.team.map((m) => `${esc(m.name)}, ${esc(m.role)}`))
@@ -234,7 +235,11 @@ function routeContent(seo, textShown) {
         return (project.description && project.description !== seo.description ? `<p>${esc(project.description)}</p>` : '')
             + prose('Problem', project.problem)
             + team
-            + prose('What it does', project.solution)
+            + prose(study ? 'What I built' : 'What it does', project.solution)
+            + (study ? `<p>${esc(study.role)}</p>` : '')
+            + prose('The hard part', study?.challenge)
+            + prose('The result', study?.result)
+            + prose('What I’d do differently', study?.differently)
             + prose('Architecture', project.architecture)
             + section('Key decisions', (project.keyDecisions || []).map(esc))
             + section('What I learned', (project.lessonsLearned || []).map(esc))

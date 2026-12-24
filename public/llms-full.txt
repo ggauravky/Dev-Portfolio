@@ -26,13 +26,13 @@ Lucknow, India
 
 [More about me](https://ggauravky.vercel.app/about)
 
-I’m a BCA student at BBD University (BBDU), Lucknow, working towards AI/ML and web development by solving real problems with practical, user-first software.
+I like taking an idea all the way to a working product: the interface, the API, the database and the deployment. I build machine learning projects in Python and web apps with React, Node.js and MongoDB, and I bring the two together where AI makes the work easier.
 
-I build beginner machine learning projects, data science foundations and production web interfaces with React, Node.js and the MERN stack, with Python on the ML side.
+I learn by building. I study the basics, use them in a real project, test it, fix what breaks and publish the result. I’m now working on data structures, system design and applied AI, alongside a minor in AI and data science.
 
 ### Selected work
 
-[All 26 projects](https://ggauravky.vercel.app/projects)
+[All 27 projects](https://ggauravky.vercel.app/projects)
 
 - [’26 InsightAudio meeting and video summaries python Turns YouTube links and local recordings into summaries, task lists and a transcript you can question, built in Python. Python Streamlit OpenAI Whisper Sarvam AI API](https://ggauravky.vercel.app/projects/insightaudio)
 - [’26 RAG-Based AI Teaching Assistant answers with lecture timestamps python Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp. Python OpenAI Whisper Google Gemini API Ollama](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant)
@@ -241,7 +241,7 @@ gaurav.ky.work@gmail.com
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-26 projects, 6 case studies
+27 projects, 7 case studies
 
 AI/ML and web development projects, built with Python, React, Node.js and the MERN stack. Ranked, with the case studies first.
 
@@ -249,6 +249,7 @@ AI/ML and web development projects, built with Python, React, Node.js and the ME
 
 - [’26 Kanoon-Mate AI Legal Assistance Platform plain-language legal help javascript Reads legal notices, summons and FIR copies through OCR and explains them in plain Hindi and English with Gemini, mapped to BNS sections. React Vite Tailwind CSS Framer Motion Google Gemini API Express.js Node.js MongoDB Tesseract.js PDF-Parse Web Speech API](https://ggauravky.vercel.app/projects/kanoon-mate)
 - [’26 InsightAudio meeting and video summaries python Turns YouTube links and local recordings into summaries, task lists and a transcript you can question, built in Python. Python Streamlit OpenAI Whisper Sarvam AI API LangChain Google Gemini API ChromaDB Sentence-Transformers yt-dlp FFmpeg PyTorch](https://ggauravky.vercel.app/projects/insightaudio)
+- [’26 Portfolio Website this website and its AI assistant typescript How this website works, from its AI assistant to its payments, with diagrams you can step through. React TypeScript Vite Tailwind CSS Node.js Express MongoDB Vercel Render Groq Google Gemini Razorpay Cloudinary](https://ggauravky.vercel.app/projects/dev-portfolio)
 - [’26 RAG-Based AI Teaching Assistant answers with lecture timestamps python Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp. Python OpenAI Whisper Google Gemini API Ollama Scikit-Learn Pandas Joblib FFmpeg](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant)
 - [’26 Smart LMS (SaaS Platform) online course platform javascript A course platform where educators publish courses and lectures, with a filterable catalog and Google sign-in. React Tailwind CSS Redux Toolkit Node.js Express MongoDB Mongoose JWT Firebase Cloudinary Nodemailer](https://ggauravky.vercel.app/projects/smart-lms)
 - [’26 SmartMess hostel mess management javascript A hostel mess app for menus, one-click attendance, meal ratings and tracked complaints, with an admin dashboard. React Node.js Express MongoDB JWT Vercel](https://ggauravky.vercel.app/projects/smartmess)
@@ -1277,7 +1278,7 @@ Payments use Razorpay Standard Checkout. No card number, CVV, UPI PIN, or bank c
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-5 of 26, case study
+6 of 27, case study
 
 A hostel mess app for menus, one-click attendance, meal ratings and tracked complaints, with an admin dashboard.
 
@@ -1337,13 +1338,13 @@ SmartMess is a full-stack digital platform bridging students and mess administra
 
 ### Screens
 
-![SmartMess, screen 1 of 1](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![SmartMess, screen 1 of 1](https://ggauravky.vercel.app/images/projects/smartmess.png)
 
 ### Related
 
 - [Dev Portfolio Admin Panel](https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel) admin for this portfolio
+- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
-- [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
@@ -1356,7 +1357,7 @@ SmartMess is a full-stack digital platform bridging students and mess administra
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-15 of 26
+16 of 27
 
 Blazing-fast admin panel for managing portfolio backend data - contact messages, newsletter subscriptions - with JWT auth, smart filtering, full CRUD operations, and a professional analytics dashboard.
 
@@ -1410,9 +1411,9 @@ Built a purpose-built admin panel that provides instant access to all contact me
 
 ### Related
 
+- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
 - [SmartMess](https://ggauravky.vercel.app/projects/smartmess) hostel mess management
-- [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
@@ -1425,7 +1426,7 @@ Built a purpose-built admin panel that provides instant access to all contact me
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-6 of 26, case study
+7 of 27, case study
 
 Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads.
 
@@ -1440,31 +1441,45 @@ How Real-Time Chat App fits together
 
 ### Problem
 
-Building a real-time communication platform that handles dozens of concurrent WebSocket connections, secure user sessions, and media uploads - all on a free-tier infrastructure without sacrificing performance or UX.
+People who chat expect messages and online status to appear straight away. An app that keeps asking the server for news feels slow.
 
-### What it does
+### What I built
 
-Used Socket.IO for event-driven bidirectional communication with automatic reconnection. JWT tokens secured in HTTP-only cookies handled auth without exposing credentials to JavaScript. Cloudinary offloaded all media storage, keeping the Node server stateless and horizontally scalable.
+I built Chatty, a one-to-one chat app. You sign up, see who is online, and send text or images. It shows when someone is typing and when a message is delivered or read. You can also reply, delete, block, mute, post stories and change the theme.
+
+This is a solo project. I built the React interface, the Express API, the Socket.IO events and the MongoDB models, and put it live on Render.
+
+![Screenshot of Real-Time Chat App](https://ggauravky.vercel.app/images/projects/chatapp.png)
+
+The contact list with its online filter, before a chat is opened.
+
+### The hard part
+
+The hard part was keeping both people’s screens in step, because they are not always online together. A message can be sent, delivered or read. I save that status in MongoDB first, then send a live event if the other person is connected. If they are not, the right status is waiting when they come back.
+
+### The result
+
+The app is live. It runs on a free plan, so the first visit after a quiet spell can take about a minute to load.
 
 ### Architecture
 
-1. React SPA (Context + hooks)
-2. Express REST API for auth/profiles
-3. Socket.IO namespace for messages. MongoDB Atlas stores users and message history. Cloudinary CDN serves all media assets. Deployed on Render with auto-sleep on inactivity.
+1. React app with Zustand stores
+2. Express API for sign-in, messages and profiles
+3. Socket.IO for live events
+4. MongoDB Atlas for users and messages
+5. Cloudinary for images
 
 ### Key decisions
 
-- Socket.IO over raw WebSockets - automatic reconnection and room management out of the box
-- HTTP-only cookies for JWT instead of localStorage to prevent XSS token theft
-- Cloudinary for media - zero storage cost, global CDN, and on-the-fly image transformations
-- MongoDB for messages - flexible schema accommodates text, images, and future message types without migrations
+- **Socket.IO over raw WebSockets**: It reconnects by itself when the connection drops
+- **JWT in an HTTP-only cookie**: Scripts on the page cannot read the token
+- **Cloudinary for images**: The database stores a link, not the file
+- **Older messages on request**: A chat loads 30 messages at a time
 
 ### What I learned
 
-- Socket listeners must be cleaned up in useEffect return to prevent memory leaks and duplicate event handlers
-- CORS headers must be configured separately for HTTP and WebSocket handshake origins
-- Optimistic UI updates (showing messages instantly before server confirmation) dramatically improve perceived speed
-- Rate-limiting Socket.IO events is essential - without it, a single client can flood the server
+- Socket listeners must be removed when a chat closes, or old ones keep running
+- CORS has to be set for the API and for the socket connection separately
 
 ### Stack
 
@@ -1474,10 +1489,6 @@ Used Socket.IO for event-driven bidirectional communication with automatic recon
 - MongoDB
 - JWT
 - Cloudinary
-
-### Screens
-
-![Real-Time Chat App, screen 1 of 1](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
 
 ### Related
 
@@ -1497,7 +1508,7 @@ Used Socket.IO for event-driven bidirectional communication with automatic recon
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-26 of 26
+27 of 27
 
 Modern e-commerce product management system with CRUD operations, dark/light mode toggle, smooth Framer Motion animations, and responsive design using Chakra UI.
 
@@ -1549,8 +1560,8 @@ Leveraged Chakra UI's built-in dark/light mode with localStorage persistence. Fr
 ### Related
 
 - [Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate) plain-language legal help
+- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
-- [SmartMess](https://ggauravky.vercel.app/projects/smartmess) hostel mess management
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
@@ -1563,7 +1574,7 @@ Leveraged Chakra UI's built-in dark/light mode with localStorage persistence. Fr
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-25 of 26
+26 of 27
 
 Full-featured notes application with add, edit, delete functionality. Shows updated timestamps with complete backend integration and MongoDB database for secure storage.
 
@@ -1610,9 +1621,9 @@ Built a clean MERN stack app where each note is stored in MongoDB with createdAt
 
 ### Related
 
+- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
 - [SmartMess](https://ggauravky.vercel.app/projects/smartmess) hostel mess management
-- [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
@@ -1625,7 +1636,7 @@ Built a clean MERN stack app where each note is stored in MongoDB with createdAt
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-24 of 26
+25 of 27
 
 Turns uploaded images and a short text into a vertical video with a spoken voiceover. Built with Flask, ElevenLabs for the speech and ffmpeg for the video.
 
@@ -1689,7 +1700,7 @@ You upload images and type the text on one page. ElevenLabs reads the text aloud
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-23 of 26
+24 of 27
 
 A beautiful, responsive calculator with glass-morphism design and full functionality. Features backdrop blur effects, smooth animations, keyboard support, and complete mathematical operations. Built with vanilla HTML, CSS, and JavaScript, showcasing advanced CSS techniques.
 
@@ -1751,7 +1762,7 @@ Single HTML file with embedded CSS (CSS variables + Grid + backdrop-filter) and 
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-22 of 26
+23 of 27
 
 A secure and interactive CAPTCHA generator with random character generation and real-time verification. Creates secure 6-character verification codes with textured background overlay, reload functionality, and instant verification feedback.
 
@@ -1816,7 +1827,7 @@ Generated a random alphanumeric string and rendered it on an HTML5 Canvas with n
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-21 of 26
+22 of 27
 
 A comprehensive, modern todo list application with dark mode, focus timer, and AI-inspired features. Features natural language input processing, drag-and-drop task management, focus timer (Pomodoro technique), advanced filtering, search, and comprehensive statistics tracking.
 
@@ -1881,7 +1892,7 @@ Stored all task data in localStorage with a versioned JSON schema to support fut
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-20 of 26
+21 of 27
 
 A fun browser-based Flappy Bird clone built using HTML, CSS, and JavaScript. Features smooth gameplay, gravity mechanics, collision detection, score tracking, and a restart option.
 
@@ -1945,7 +1956,7 @@ Used requestAnimationFrame for a smooth 60fps game loop. Gravity is applied as a
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-19 of 26
+20 of 27
 
 A Python tool that converts PDF documents into audiobooks using text-to-speech. Extracts text from PDF files and converts it into natural-sounding speech, making reading more accessible and convenient.
 
@@ -2008,7 +2019,7 @@ Used PyPDF2 for text extraction and gTTS (offline-capable mode) for TTS conversi
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-18 of 26
+19 of 27
 
 A responsive e-commerce shopping website with product browsing, cart management, and modern UI/UX design. Features a clean homepage with product categories, promotional banner, newsletter subscription popup, and intuitive cart management.
 
@@ -2074,7 +2085,7 @@ Cart state managed in a JavaScript object synced to sessionStorage. Product cata
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-17 of 26
+18 of 27
 
 A responsive and animated food delivery website with seamless UI/UX and interactivity. Features an interactive meal catalog, add-to-cart functionality, animated navigation, and a secure login/registration system.
 
@@ -2139,7 +2150,7 @@ Implemented CSS scroll snap for the meal category carousel. Cart total recalcula
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-16 of 26
+17 of 27
 
 A grocery store app for managing products and taking orders, built with Python, Flask and MySQL. Its pages, server and database are kept apart.
 
@@ -2203,7 +2214,7 @@ Three pages: a dashboard with total products, orders and revenue; a page to add,
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-14 of 26
+15 of 27
 
 Production-oriented collaboration platform for colleges to manage hackathons, team formation, join requests, and team workspaces with secure role-based access.
 
@@ -2273,7 +2284,7 @@ Built a full-stack platform where students can discover hackathons, create teams
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-13 of 26
+14 of 27
 
 AI-powered real-time attention monitor that detects sustained phone-looking behavior from webcam input and triggers alerts to reduce distraction and mindless scrolling.
 
@@ -2340,7 +2351,7 @@ Built a webcam-based monitoring pipeline that combines face detection and phone 
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-12 of 26
+13 of 27
 
 Secure digital certificate issuance and verification platform with QR-based public validation, tamper detection, analytics, and issuer dashboard workflows.
 
@@ -2396,7 +2407,7 @@ Developed a SaaS-style issuance system where authenticated issuers generate cert
 
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
 - [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
-- [SmartMess](https://ggauravky.vercel.app/projects/smartmess) hostel mess management
+- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
@@ -2409,7 +2420,7 @@ Developed a SaaS-style issuance system where authenticated issuers generate cert
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-11 of 26
+12 of 27
 
 Real-time computer-vision fire detection pipeline that analyzes webcam streams and triggers instant audio alerts using multi-stage confirmation logic.
 
@@ -2478,7 +2489,7 @@ Implemented a layered vision approach combining HSV color filtering, brightness 
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-10 of 26
+11 of 27
 
 A full-stack URL shortener project built with Flask, SQLite, Tailwind CSS, and Jinja2. Automatically generates collision-resistant short codes, redirects users to target destinations, and tracks click counts via a unified dashboard.
 
@@ -2540,7 +2551,7 @@ Flask framework handling server-side request routing and redirection. SQLite3 se
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-9 of 26
+10 of 27
 
 High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM, Neon PostgreSQL, Clerk OAuth, and UploadThing edge storage. Features optimistic client updates, drag-and-drop media uploads, and real-time-like notifications.
 
@@ -2593,8 +2604,8 @@ Next.js 16 App Router with React Server Components (RSC) fetching data directly 
 ### Related
 
 - [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
+- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate) plain-language legal help
-- [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
@@ -2607,7 +2618,7 @@ Next.js 16 App Router with React Server Components (RSC) fetching data directly 
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-3 of 26, case study
+4 of 27, case study
 
 Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp.
 
@@ -2622,36 +2633,46 @@ How RAG-Based AI Teaching Assistant fits together
 
 ### Problem
 
-Students watching long video lecture courses spend hours searching through dozens of video files to find specific concepts, formulas, or explanations. Traditional video search lacks semantic understanding, keyword search fails on speech variations, and standard LLMs hallucinate inaccurate details without exact timestamp references to course material.
+Students on a long video course often know a topic was taught, but not in which video or at what minute. Searching hours of lectures is slow, and a general chatbot can invent details that the course never covered.
 
-### What it does
+### What I built
 
-Engineered RAG-Based AI Teaching Assistant, a high-performance Retrieval-Augmented Generation (RAG) system built specifically for video course lecture processing. It turns long video lectures into an intelligent, queryable AI knowledge base. Students can ask natural language questions about any course topic and instantly receive grounded explanations complete with exact video numbers, titles, and precise timestamps (MM:SS).
+I built a Python pipeline that turns course videos into something you can ask. It takes the audio from each video, transcribes it with timestamps and finds the parts closest to your question. Gemini answers from those parts, and names the video and the minute.
+
+This is a solo project. I built every step, from taking out the audio to the final prompt. The lectures come from the Sigma Web Development Course.
+
+![Screenshot of RAG-Based AI Teaching Assistant](https://ggauravky.vercel.app/images/projects/rag2.png)
+
+Four questions asked in the terminal. Each answer names the video and the time.
+
+### The hard part
+
+Whisper returns very short pieces of text, about ten words each. That is too little context to match a question well. I merged every five pieces into one chunk of about 50 words, and kept the start time of the first piece and the end time of the last. The search gets more context, and every answer can still point to an exact moment in a video.
+
+### The result
+
+It searches 18 lectures, about four hours of video, stored as 1,474 chunks. In the run above, all four answers came with a video and a time. It runs in a terminal for now, and it has no accuracy test yet.
 
 ### Architecture
 
-1. Automated Audio Pipeline (FFmpeg)
-2. Speech-to-Text Transcription & Timestamping (OpenAI Whisper Large-v2)
-3. Custom 5-Chunk Context Merging (merge_chunks.py)
-4. Multilingual Embeddings (BGE-M3 via Ollama API)
-5. Vector Storage (embeddings.joblib via Pandas)
-6. High-speed Similarity Retrieval (Scikit-Learn Cosine Similarity)
-7. Context-Grounded Reasoning & Timestamped Response (Google Gemini 2.5 Flash API).
+1. FFmpeg takes the audio from each video
+2. Whisper large-v2 turns the Hindi speech into English text with timestamps
+3. A script merges every five short pieces into one chunk
+4. BGE-M3, running in Ollama, turns each chunk into a vector
+5. Joblib saves the vectors in one file
+6. Cosine similarity finds the five closest chunks
+7. Gemini 2.5 Flash writes the answer from them
 
 ### Key decisions
 
-- **Automated Audio Pipeline**: Extracts MP3 audio from.webm/.mp4 course videos using FFmpeg for lightweight processing
-- **Speech-to-Text Transcription**: Uses OpenAI Whisper (Large-v2) to translate & transcribe course audio into timestamped subtitle chunks
-- **Smart 5-Chunk Merging**: Merges 5 small ~10-word transcript segments into 1 rich context chunk (~50 words), dramatically boosting vector retrieval accuracy
-- **Dense Multilingual Vector Embeddings**: Uses Ollama's bge-m3 model to generate 1024-dim dense vector embeddings stored in embeddings.joblib
-- **Lightning-Fast Similarity Search**: Employs scikit-learn Cosine Similarity to find top matching lecture chunks in milliseconds
-- **Context-Grounded LLM Answers**: Integrates Google Gemini 2.5 Flash API to deliver polite, structured, timestamped answers directly to the student
+- **Search runs locally**: The vectors are made and compared on my own machine, and only the final answer needs the Gemini API
+- **One file instead of a database**: Joblib and a Pandas table are enough for one course
+- **A strict prompt**: Gemini must name the video, give the time as MM:SS and turn down questions that are not about the course
 
 ### What I learned
 
-- Single-sentence transcript chunks (~10 words) lack sufficient context for vector search; merging 5 adjacent chunks creates optimal context windows (~50 words) for semantic RAG
-- Local vector serialization with Joblib and Pandas DataFrames offers sub-millisecond retrieval speeds for course-level lecture datasets
-- Prompt engineering requiring explicit timestamp grounding in Gemini prevents model hallucination and forces strict adherence to video course timestamps
+- The size of a chunk decides how well the search works
+- Timestamps have to survive every step, or the answer cannot point back to the video
 
 ### Stack
 
@@ -2666,9 +2687,7 @@ Engineered RAG-Based AI Teaching Assistant, a high-performance Retrieval-Augment
 
 ### Screens
 
-![RAG-Based AI Teaching Assistant, screen 1 of 2](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
-
-![RAG-Based AI Teaching Assistant, screen 2 of 2](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![RAG-Based AI Teaching Assistant, screen 1 of 1](https://ggauravky.vercel.app/images/projects/rag1.png)
 
 ### Related
 
@@ -2686,7 +2705,7 @@ Engineered RAG-Based AI Teaching Assistant, a high-performance Retrieval-Augment
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-8 of 26
+9 of 27
 
 Professional networking app built with the MERN stack. It has JWT sign-in, editable profiles, connection requests, a feed with image posts, likes and comments, in-app notifications and email alerts.
 
@@ -2747,17 +2766,17 @@ Users build a profile with a banner, photo, experience, education, skills and ce
 
 ### Screens
 
-![LinkedIn Clone (MERN Stack), screen 1 of 3](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![LinkedIn Clone (MERN Stack), screen 1 of 3](https://ggauravky.vercel.app/images/projects/linkedin1.png)
 
-![LinkedIn Clone (MERN Stack), screen 2 of 3](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![LinkedIn Clone (MERN Stack), screen 2 of 3](https://ggauravky.vercel.app/images/projects/linkedin2.png)
 
-![LinkedIn Clone (MERN Stack), screen 3 of 3](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![LinkedIn Clone (MERN Stack), screen 3 of 3](https://ggauravky.vercel.app/images/projects/linkedin3.png)
 
 ### Related
 
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
 - [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
-- [TrueCert](https://ggauravky.vercel.app/projects/truecert) certificate issue and verification
+- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
@@ -2770,7 +2789,7 @@ Users build a profile with a banner, photo, experience, education, skills and ce
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-7 of 26
+8 of 27
 
 Music streaming app built with React, TypeScript, Node.js, Express, MongoDB, Socket.io and Cloudinary. It has its own playback controls and queue, live listening activity, real-time chat and an admin dashboard.
 
@@ -2826,17 +2845,17 @@ Users browse albums and songs, play, pause, seek, change the volume and move thr
 
 ### Screens
 
-![Spotify Clone, screen 1 of 3](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![Spotify Clone, screen 1 of 3](https://ggauravky.vercel.app/images/projects/spotify1.png)
 
-![Spotify Clone, screen 2 of 3](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![Spotify Clone, screen 2 of 3](https://ggauravky.vercel.app/images/projects/spotify2.png)
 
-![Spotify Clone, screen 3 of 3](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![Spotify Clone, screen 3 of 3](https://ggauravky.vercel.app/images/projects/spotify3.png)
 
 ### Related
 
+- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
 - [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
-- [TrueCert](https://ggauravky.vercel.app/projects/truecert) certificate issue and verification
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
@@ -2849,7 +2868,7 @@ Users browse albums and songs, play, pause, seek, change the volume and move thr
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-1 of 26, case study
+1 of 27, case study
 
 Reads legal notices, summons and FIR copies through OCR and explains them in plain Hindi and English with Gemini, mapped to BNS sections.
 
@@ -2915,17 +2934,17 @@ Engineered Kanoon-Mate, an intelligent legal AI platform that ingests digital PD
 
 ### Screens
 
-![Kanoon-Mate AI Legal Assistance Platform, screen 1 of 3](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![Kanoon-Mate AI Legal Assistance Platform, screen 1 of 3](https://ggauravky.vercel.app/images/projects/kanoon1.png)
 
-![Kanoon-Mate AI Legal Assistance Platform, screen 2 of 3](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![Kanoon-Mate AI Legal Assistance Platform, screen 2 of 3](https://ggauravky.vercel.app/images/projects/kanoon2.png)
 
-![Kanoon-Mate AI Legal Assistance Platform, screen 3 of 3](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![Kanoon-Mate AI Legal Assistance Platform, screen 3 of 3](https://ggauravky.vercel.app/images/projects/kanoon3.png)
 
 ### Related
 
+- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
 - [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
-- [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
 - [AI / Data Science Guidance](https://ggauravky.vercel.app/ai-data-science-guidance) Service
 
 ---
@@ -2938,7 +2957,7 @@ Engineered Kanoon-Mate, an intelligent legal AI platform that ingests digital PD
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-4 of 26, case study
+5 of 27, case study
 
 A course platform where educators publish courses and lectures, with a filterable catalog and Google sign-in.
 
@@ -3002,13 +3021,13 @@ Smart LMS has two roles. Educators create, edit, publish and remove courses, and
 
 ### Screens
 
-![Smart LMS (SaaS Platform), screen 1 of 1](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![Smart LMS (SaaS Platform), screen 1 of 1](https://ggauravky.vercel.app/images/projects/smart-lms.png)
 
 ### Related
 
 - [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
 - [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
-- [TrueCert](https://ggauravky.vercel.app/projects/truecert) certificate issue and verification
+- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
@@ -3021,7 +3040,7 @@ Smart LMS has two roles. Educators create, edit, publish and remove courses, and
 - Author: Gaurav Kumar Yadav
 - Last updated: 2026-12-24
 
-2 of 26, case study
+2 of 27, case study
 
 Turns YouTube links and local recordings into summaries, task lists and a transcript you can question, built in Python.
 
@@ -3036,11 +3055,29 @@ How InsightAudio fits together
 
 ### Problem
 
-Taking notes from long meetings, lectures and videos is slow, and recordings that mix Hindi and English are harder to transcribe.
+Students, remote teams and anyone who learns from video spend a lot of time taking notes by hand. Recordings that mix Hindi and English are harder still, because one speech model does not suit every language.
 
-### What it does
+### What I built
 
-InsightAudio takes a YouTube link or an audio or video file and transcribes it with Whisper for English or Sarvam AI for Hindi and Hinglish. Gemini, called through LangChain, writes the summary and lists action items, decisions and open questions. The transcript is indexed in ChromaDB, so a chat can answer from it, and the results download as a Markdown report or a plain transcript.
+I built a Streamlit app that takes a YouTube link, or an audio or video file, and returns a transcript, a summary, action items, decisions and open questions. A chat then answers from that transcript, and the results download as a Markdown report or plain text.
+
+This is a solo project. I built the whole pipeline in Python: preparing the audio, turning speech into text, the Gemini prompts, the search over the transcript and the app itself.
+
+![Screenshot of InsightAudio](https://ggauravky.vercel.app/images/projects/insight1.png)
+
+A finished run on an English YouTube video. The summary is open; the other tabs hold the decisions, chat, transcript and export.
+
+### The hard part
+
+Hindi and Hinglish audio was the hard part. I use Whisper for English, and send mixed-language recordings to Sarvam AI instead. The Sarvam API I call only accepts clips of up to 30 seconds, but my app works with 10-minute parts. So I cut each part again into 25-second pieces, send them one at a time and join the text in order. Each temporary piece is deleted, even when a request fails.
+
+### The result
+
+It works from link to answers. The run in the screenshot turned a YouTube video into a 1,417-word transcript with a summary, ready for questions.
+
+### What I’d do differently
+
+I would separate the speakers in each transcript, support more languages, and test how accurate the summaries and answers are.
 
 ### Architecture
 
@@ -3061,7 +3098,6 @@ InsightAudio takes a YouTube link or an audio or video file and transcribes it w
 
 ### What I learned
 
-- One speech model does not suit every language, so the user picks the engine before processing
 - Long transcripts have to be split and summarised in parts before a final summary is written
 - Speech to text and search can run locally, but the summary and chat still need the Gemini API
 
@@ -3081,18 +3117,231 @@ InsightAudio takes a YouTube link or an audio or video file and transcribes it w
 
 ### Screens
 
-![InsightAudio, screen 1 of 4](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![InsightAudio, screen 1 of 3](https://ggauravky.vercel.app/images/projects/insight2.png)
 
-![InsightAudio, screen 2 of 4](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![InsightAudio, screen 2 of 3](https://ggauravky.vercel.app/images/projects/insight3.png)
 
-![InsightAudio, screen 3 of 4](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
-
-![InsightAudio, screen 4 of 4](data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%230f172a" width="400" height="300"/%3E%3C/svg%3E)
+![InsightAudio, screen 3 of 3](https://ggauravky.vercel.app/images/projects/insight4.png)
 
 ### Related
 
 - [RAG-Based AI Teaching Assistant](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant) answers with lecture timestamps
 - [What is MCP? A Simple Guide to the Model Context Protocol](https://ggauravky.vercel.app/blog/what-is-mcp) Engineering note
+- [AI / Data Science Guidance](https://ggauravky.vercel.app/ai-data-science-guidance) Service
+
+---
+
+## Portfolio Website
+
+> The website you are reading: case studies, notes, bookings and an AI assistant that answers from its own content. Built with React, TypeScript, Vite.
+
+- Page: https://ggauravky.vercel.app/projects/dev-portfolio
+- Author: Gaurav Kumar Yadav
+- Last updated: 2026-12-24
+
+3 of 27, case study
+
+How this website works, from its AI assistant to its payments, with diagrams you can step through.
+
+- typescript
+- 2026
+- Full Stack / AI/ML
+- Solo
+
+[Source on GitHub](https://github.com/ggauravky/Dev-Portfolio)
+
+![Screenshot of Portfolio Website](https://ggauravky.vercel.app/images/projects/portfolio.png)
+
+### Why I built it
+
+A résumé can list my projects, but it can’t show how I build them. I wanted one place where anyone can open a project, see how it works and ask questions about it.
+
+So I treat this site as a product, not a landing page. It has case studies, notes, an AI assistant that answers from my own content, and services you can book and pay for.
+
+### The whole system
+
+The site runs in two places. Vercel serves the pages and a few small functions. Render runs my API, which handles accounts and payments.
+
+- Opening a page
+  1. **Browser**React app
+  2. **Pages**ready-made HTML
+- Asking the assistant
+  1. **Browser**React app
+  2. **Assistant**function
+  3. **Groq**main AI model **Google Gemini**backup, search **MongoDB**database
+- Signing in, booking and paying
+  1. **Browser**React app
+  2. **Account gateway**function
+  3. **Express API**accounts, payments
+  4. **MongoDB**database **Razorpay**payments **Google**sign-in **Brevo**email **Cloudinary**profile photos
+- Showing my GitHub graph
+  1. **Browser**React app
+  2. **GitHub graph**function
+  3. **GitHub**my activity
+
+Razorpay also messages the API directly after a payment. Its payment window and Google’s sign-in window open in the browser.
+
+Read this as text
+
+- Opening a page: The browser gets a page that was already built, with its text and links inside.
+- Asking the assistant: The assistant is its own function. It talks to two AI providers and keeps conversations in its own database.
+- Signing in, booking and paying: These requests go through my own site address to the API. The API talks to the database, Razorpay, Google, the email service and photo storage.
+- Showing my GitHub graph: A small function fetches my public activity, and Vercel keeps a copy so GitHub isn’t asked on every visit.
+- Razorpay also messages the API directly after a payment. Its payment window and Google’s sign-in window open in the browser.
+
+### How the AI chat works
+
+The AI model is one of the last steps, not the first. Plain code reads each question and answers it from my data whenever it can.
+
+1. **You ask a question**
+   The page sends it to the assistant’s function on Vercel.
+   **Connection drops**The chat says so and lets you try again.
+2. **Safety checks**
+   It checks that the message is valid and comes from a person using my site.
+   **Check not passed**It stops here with a short message.
+3. **Fair-use limits**
+   Each visitor gets a fair share, so one person can’t use up the free AI plans.
+   **Limit reached**It tells you when you can ask again. If usage can’t be counted, the chat pauses.
+4. **Code picks a path**
+   Rules, not AI, decide what the question needs: a fixed reply, a fact or a written answer.
+   **Asks for secrets or harm**A fixed reply refuses. No AI model sees the question.
+5. **Ready answer from my data**
+   Counts, prices, dates and lists are worked out by code from my records, then sent.
+   **Not a fact question**It moves on to the next step.
+6. **Saved answer**
+   If the same question already has a checked answer, that one is sent again.
+   **Nothing saved**It moves on to search.
+7. **Search my content**
+   It looks for matching keywords and for similar meaning (embeddings), then keeps the best pieces. If I already wrote that exact answer, it is sent as I wrote it.
+   **Meaning search is down**Keywords work alone. If nothing matches, it says so and suggests other questions.
+8. **An AI model writes**
+   The model gets the question and only the pieces that were found. Groq usually goes first and Gemini is the backup. For long comparisons it’s the other way round.
+   **Both models fail**You get a plain summary or links from my data, and the question isn’t counted.
+9. **Check the sources**
+   Code compares the numbers, years, prices and tools in the answer with the pieces it came from.
+   **Something doesn’t match**A note asks you to check the linked pages, and the answer is never saved for reuse.
+10. **Answer with links**
+    You see the answer, links to the pages behind it and questions you could ask next.
+
+Read this as text
+
+Your question goes to a function on Vercel. It checks the message and the fair-use limits. Then plain code decides what the question needs. Requests for secrets get a fixed refusal. Counts, prices and dates are answered from my records. Other questions first look for a saved answer. If there is none, the assistant searches my content by keyword and by meaning. If I have already written the answer, it sends mine. Otherwise an AI model writes one from the pieces that were found, and a second provider takes over if the first fails. Most answers appear while they are being written and are checked right after. Comparisons and evaluations are checked before you see them. Answers from my content come with links to their pages.
+
+### Follow a question
+
+Pick a question and watch the path it takes. This is a recorded walkthrough, so no AI is called.
+
+1 of 6
+
+1. The page sends it to the assistant’s function on Vercel.
+2. It checks that the message is valid and comes from a person using my site.
+3. Each visitor gets a fair share, so one person can’t use up the free AI plans.
+4. Rules, not AI, decide what the question needs: a fixed reply, a fact or a written answer.
+5. Counts, prices, dates and lists are worked out by code from my records, then sent.
+6. If the same question already has a checked answer, that one is sent again.
+7. It looks for matching keywords and for similar meaning (embeddings), then keeps the best pieces. If I already wrote that exact answer, it is sent as I wrote it.
+8. The model gets the question and only the pieces that were found. Groq usually goes first and Gemini is the backup. For long comparisons it’s the other way round.
+9. Code compares the numbers, years, prices and tools in the answer with the pieces it came from.
+10. You see the answer, links to the pages behind it and questions you could ask next.
+
+No AI model was used, so the number can’t be made up.
+
+### How a booking and payment works
+
+The browser is never trusted with money. It can’t set the price, and it can’t say that a payment went through.
+
+1. **You choose a service**
+   You sign in with Google and describe what you need.
+   **Not signed in**Google sign-in opens first. The form stays as it is.
+2. **My server sets the price**
+   The API reads the price from its own list and asks Razorpay for an order. Any amount sent by the browser is ignored.
+   **Razorpay is down**You’re told to try again shortly. Nothing is charged.
+3. **You pay on Razorpay**
+   Razorpay’s own window opens and takes the payment.
+   **Window closed**The booking is not confirmed and no receipt is made.
+4. **My server checks it**
+   The API checks Razorpay’s signature. Then it asks Razorpay for the payment and compares the order, amount and currency.
+   **Anything differs**It’s refused. If the payment is still processing, it stays pending.
+5. **Razorpay reports it too**
+   Razorpay also sends the API a signed message, so a payment still counts if you close the tab.
+   **Sent twice**The second message changes nothing.
+6. **Paid, once**
+   Both routes end in the same code. It marks the payment as paid and creates one booking and one receipt.
+7. **Emails go out**
+   You get the receipt and I get a notice about the booking.
+   **Email fails**It’s tried again. The payment stays paid.
+
+Read this as text
+
+You sign in with Google, choose a service and describe what you need. My server looks up the price and creates one order with Razorpay. You pay in Razorpay’s window. My server then checks the signature and asks Razorpay whether the order, amount and currency match. Razorpay also sends my server its own signed message, in case you close the tab. Both routes end in the same code, which marks the payment as paid once, creates one booking and sends the emails. If an email fails, the payment is still paid.
+
+### How a page is built and deployed
+
+I write content once, as data. The build turns it into pages, a sitemap and files that AI tools can read.
+
+1. **I edit my data**
+   Projects, posts, services and the assistant’s knowledge are files in the code.
+2. **I update the search index**
+   A command cuts the content into small pieces and adds embeddings, so the assistant can search by meaning.
+   **I forget**The build stops, so the assistant can’t go live with old facts.
+3. **The build checks the data**
+   Shown prices must equal checkout prices, and share images must match their pages.
+   **Something differs**The build stops.
+4. **It writes the AI files**
+   Every public page is rendered once. Its text goes into the files for AI tools and dates the sitemap.
+5. **It prerenders each page**
+   Vite bundles the app. Then every public page is saved as HTML with its own title, text and links, plus a Markdown copy.
+6. **It checks the result**
+   Each page in the sitemap is checked for its title, address, share image and structured data. GitHub runs the same build and the tests.
+   **A check fails**The build stops with the reason.
+7. **It goes live**
+   Vercel serves the pages and functions. The API is deployed separately on Render.
+
+Read this as text
+
+I edit my data, then run a command that updates the assistant’s search index. The build first checks prices, share images and the index. It renders every public page once to write the AI files and the sitemap dates. Then Vite bundles the app, and every public page is saved as ready-made HTML with a Markdown copy. Last, the build checks each page in the sitemap. If any check fails, the build stops. Vercel serves the result, and the API is deployed separately on Render.
+
+### The hard parts
+
+- **The assistant went down when it was quiet**: After a quiet spell, the function had to connect to MongoDB again. The connection and the first request shared one short time limit, so slow starts failed. The chat is built to pause when it can’t count usage, so visitors got an error. The production logs showed the cause. I gave the connection its own time limit and stopped a slow setup task from failing the request.
+- **One booking could create several orders**: In a test, six clicks at the same moment created six Razorpay orders. Another test showed a late failure message overwriting a payment that had succeeded. Now each checkout carries one key, and the database allows one order per key. Each status change is a single update that can’t undo a paid one.
+
+### Why I chose this
+
+- **Code for facts, AI for explaining**: A model can get a count or a price wrong. Code that reads my records can’t invent one.
+- **No vector database**: All my content fits in one file that ships with the assistant. Searching all of it is quick, and there is one less service to run.
+- **Two AI providers**: I use free plans, and they get busy. When one provider can’t answer, the other one can.
+- **The server decides the price**: Anything in a browser can be changed by the person using it, so the price and the proof of payment stay on my server.
+- **Pages printed at build time**: Search engines and AI tools can read the full text without running my JavaScript.
+- **Accounts through my own address**: Some browsers block cookies from other sites. Sending account requests through this site keeps people signed in.
+
+### What I’d improve next
+
+- **Keep my facts fresh automatically**: I still update the assistant’s knowledge by hand. I want it to pick up changes from GitHub.
+- **A smarter source check**: Today it compares numbers and names. It can miss a sentence that repeats a source in the wrong way.
+- **More test questions**: I already score the assistant on a fixed set of questions. I want more of them for each project.
+
+### Stack
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Node.js
+- Express
+- MongoDB
+- Vercel
+- Render
+- Groq
+- Google Gemini
+- Razorpay
+- Cloudinary
+
+### Related
+
+- [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
+- [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
+- [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
 - [AI / Data Science Guidance](https://ggauravky.vercel.app/ai-data-science-guidance) Service
 
 ---
@@ -3171,7 +3420,7 @@ Reschedule before development starts is allowed. Full refund if work has not sta
 
 Check code quality, component structure, and deployment readiness in live repositories.
 
-[Book this service](https://ggauravky.vercel.app/booknow?service=frontend-development)[See frontend delivery examples](https://github.com/ggauravky)[Example: InstaX](https://ggauravky.vercel.app/projects/instax)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms)[SmartMess](https://ggauravky.vercel.app/projects/smartmess)[All projects](https://ggauravky.vercel.app/projects)
+[Book this service](https://ggauravky.vercel.app/booknow?service=frontend-development)[See frontend delivery examples](https://github.com/ggauravky)[Example: InstaX](https://ggauravky.vercel.app/projects/instax)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio)[Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms)[All projects](https://ggauravky.vercel.app/projects)
 
 ---
 
@@ -3249,7 +3498,7 @@ Reschedule before coding starts is allowed. Full refund if work has not started 
 
 Review endpoint design, data models, and security patterns in production-style repos.
 
-[Book this service](https://ggauravky.vercel.app/booknow?service=backend-development)[Inspect backend architecture samples](https://github.com/ggauravky)[Example: TrueCert](https://ggauravky.vercel.app/projects/truecert)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms)[SmartMess](https://ggauravky.vercel.app/projects/smartmess)[All projects](https://ggauravky.vercel.app/projects)
+[Book this service](https://ggauravky.vercel.app/booknow?service=backend-development)[Inspect backend architecture samples](https://github.com/ggauravky)[Example: TrueCert](https://ggauravky.vercel.app/projects/truecert)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio)[Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms)[All projects](https://ggauravky.vercel.app/projects)
 
 ---
 
@@ -3327,7 +3576,7 @@ Reschedule is possible before milestone start. Full refund if work has not start
 
 Check real full stack repositories and architecture decisions before booking.
 
-[Book this service](https://ggauravky.vercel.app/booknow?service=fullstack-development)[Open full stack project proof](https://github.com/ggauravky)[Example: BuildMyTeam](https://ggauravky.vercel.app/projects/buildmyteam)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms)[SmartMess](https://ggauravky.vercel.app/projects/smartmess)[All projects](https://ggauravky.vercel.app/projects)
+[Book this service](https://ggauravky.vercel.app/booknow?service=fullstack-development)[Open full stack project proof](https://github.com/ggauravky)[Example: BuildMyTeam](https://ggauravky.vercel.app/projects/buildmyteam)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio)[Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms)[All projects](https://ggauravky.vercel.app/projects)
 
 ---
 
@@ -3405,7 +3654,7 @@ Reschedule before call start is allowed. Full refund if work has not started and
 
 Public repositories show project structure and practical implementation standards.
 
-[Book this service](https://ggauravky.vercel.app/booknow?service=ai-data-guidance)[Review AI and data project references](https://github.com/ggauravky)[Example: InsightAudio](https://ggauravky.vercel.app/projects/insightaudio)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[RAG-Based AI Teaching Assistant](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant)[Fire Detection Alert System](https://ggauravky.vercel.app/projects/fire-detection-alert-system)[All projects](https://ggauravky.vercel.app/projects)
+[Book this service](https://ggauravky.vercel.app/booknow?service=ai-data-guidance)[Review AI and data project references](https://github.com/ggauravky)[Example: InsightAudio](https://ggauravky.vercel.app/projects/insightaudio)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio)[RAG-Based AI Teaching Assistant](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant)[All projects](https://ggauravky.vercel.app/projects)
 
 ---
 

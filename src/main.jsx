@@ -41,6 +41,7 @@ const shellEl = () => document.getElementById('home-shell') || document.getEleme
 // (D-056); App's route loader reuses the same module (src/lib/routeChunks.js).
 const ROUTE_CHUNKS = [
     [/^\/projects\/?$/, () => import('./pages/Projects')],
+    [/^\/projects\/dev-portfolio\/?$/, () => Promise.all([import('./pages/ProjectDetail'), import('./components/projects/study/PortfolioStudy')])],
     [/^\/projects\/[^/]+\/?$/, () => import('./pages/ProjectDetail')],
     [/^\/about\/?$/, () => import('./pages/About')],
     [/^\/journey\/?$/, () => import('./pages/Journey')],

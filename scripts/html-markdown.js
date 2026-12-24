@@ -52,7 +52,7 @@ export function toMarkdown(html, { base, skip = () => false } = {}) {
         if (typeof node === 'string') return node.replace(/\s+/g, ' ')
         if (gone(node) || (node.tag === 'a' && node.attrs.href?.startsWith('#'))) return ''
         if (node.tag === 'br') return ' '
-        if (node.tag === 'img') return node.attrs.alt ? `![${node.attrs.alt}](${href(node.attrs.src)})` : ''
+        if (node.tag === 'img') return node.attrs.alt ? `![${node.attrs.alt}](${href(node.attrs['data-src'] || node.attrs.src)})` : ''
         const text = inline(node.children)
         const bare = text.trim()
         if (!bare) return text
