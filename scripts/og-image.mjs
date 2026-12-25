@@ -11,7 +11,7 @@
 //                                     when the template changed or the file
 //                                     is missing
 //
-// The file is named by its bytes, so a new image is a new URL: images are
+// The file is named by its bytes, so a new image is a new URL and the old one stays: images are
 // served `immutable` for a year (vercel.json) and platforms cache per URL.
 // src/lib/ogImage.json records { url, alt, input, bytes, pages }; `input` hashes
 // the template, and `pages` the page covers' text too (it is their folder name),
@@ -84,7 +84,16 @@ async function render(page, tmp, html) {
         if (!fonts.includes(family)) throw new Error(`og-image: ${family} did not load (${fonts.join(', ')})`)
     }
     const { data } = await page.send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 1200, height: 630, scale: 1 } })
-    const cut = await page.evaluate(`(() => { const box = (q) => document.querySelector(q)?.getBoundingClientRect(); const who = box('.who'), foot = box('.foot'); return document.body.scrollHeight > 630 || (who && box('h1').top < who.bottom + 20) || (foot && (box('main').bottom > foot.top - 12 || foot.bottom > 600)) })()`)
+    // Nothing may be cut: two lines at most for the title and the line, and one for the address.
+    const cut = await page.evaluate(`(() => {
+        const at = (q) => document.querySelector(q)
+        const box = (q) => at(q)?.getBoundingClientRect()
+        const lines = (q) => at(q) ? Math.round(at(q).offsetHeight / parseFloat(getComputedStyle(at(q)).lineHeight)) : 0
+        const wide = [...document.querySelectorAll('h1, .line, .role, .foot')].some((e) => e.scrollWidth > e.clientWidth)
+        const above = box('.who') || box('.photo'), foot = box('.foot'), last = box('.line') || box('.role') || box('h1')
+        return lines('h1') > 2 || lines('.line') > 2 || lines('.role') > 2 || wide
+            || box('h1').top < above.bottom + 16 || last.bottom > foot.top - 8 || foot.bottom > 600
+    })()`)
     if (cut) throw new Error(`og-image: the text does not fit: ${await page.evaluate(`document.querySelector('h1').textContent`)}`)
     let quality = 90
     let jpeg
@@ -116,10 +125,7 @@ try {
         fs.writeFileSync(path.join(folder, cover.name), image)
         total += image.length
     }
-    // Page images from before are named by version too; only the current set ships.
-    for (const entry of fs.readdirSync(outDir, { withFileTypes: true })) {
-        if (entry.isDirectory() && /^[a-f0-9]{8}$/.test(entry.name) && entry.name !== pagesVersion) fs.rmSync(path.join(outDir, entry.name), { recursive: true })
-    }
+    // Earlier folders stay: links shared before still ask for their images (D-252).
     console.log(`og-image: ${pageCovers.length} page images in /og/${pagesVersion} (${Math.round(total / 1024)} KB)`)
 } finally {
     await browser.close()

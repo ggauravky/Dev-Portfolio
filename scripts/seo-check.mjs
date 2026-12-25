@@ -88,8 +88,8 @@ async function socialProblems(html, seo) {
     if ((tag['og:description'] || '').length > 200) out.push('og:description is over 200 characters')
     const image = tag['og:image'] || ''
     if (image !== (seo.ogImage?.url ?? PORTRAIT_IMAGE)) out.push(`og:image ${image} is not this page's share image`)
-    if (seo.noindex && image !== PORTRAIT_IMAGE) out.push('a private page must use the portrait share image')
-    if (seo.markdown && hasCover(seo.path) && image === PORTRAIT_IMAGE) out.push('a public page has no share image of its own')
+    if (seo.noindex && !hasCover(seo.path) && image !== PORTRAIT_IMAGE) out.push('a private page must use the portrait share image')
+    if (seo.path && hasCover(seo.path) && !(seo.noindex && seo.path.startsWith('/blog/')) && image === PORTRAIT_IMAGE) out.push('a public page has no share image of its own')
     if (tag['og:image:secure_url'] !== image || tag['twitter:image'] !== image) out.push('og:image, og:image:secure_url and twitter:image differ')
     if (!image.startsWith(`${SITE}/`)) return out
     const local = path.join(dist, decodeURIComponent(new URL(image).pathname))
@@ -237,6 +237,7 @@ for (const loc of locs) {
     // Its text as a crawler reads it (hidden copies included): once, not repeated.
     const h1Text = textOf(pick(markup, /<h1\b[^>]*>([\s\S]*?)<\/h1>/) || '')
     if (!h1Text) fail(route, 'empty <h1>')
+    else if (route !== '/' && textOf(tagValues(html, 'property', 'og:title')[0] || '') !== `${h1Text} - Gaurav Kumar Yadav`) fail(route, `share: og:title is not the page's heading "${h1Text}"`)
     else if (isRepeated(h1Text)) fail(route, `<h1> text repeats itself: "${h1Text}"`)
 
     // Open Graph agrees with the head.

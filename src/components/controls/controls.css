@@ -182,6 +182,7 @@ html.theme-wipe::view-transition-old(root),
 html.theme-wipe::view-transition-new(root),
 html.theme-wipe::view-transition-group(theme-sky),
 html.theme-wipe::view-transition-new(theme-sky) { animation: none; mix-blend-mode: normal; }
+html.theme-wipe::view-transition-old(root) { z-index: auto; } /* index.css lifts the old page; here the new one is uncovered over it */
 html.theme-wipe::view-transition-old(theme-sky) { display: none; }
 
 /* === FILTER BAR === one choice of several, each with its count */

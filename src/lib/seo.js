@@ -59,8 +59,9 @@ export const DEFAULT_OG = {
     alt: OG_IMAGE.alt,
 }
 
-/** Pages with their own share image (D-234): every public page but Home. */
-export const hasCover = (path) => path !== '/' && !STATIC[path]?.noindex
+/** Pages with their own share image (D-234): every page but Home and the private ones. */
+const HOME_COVER = new Set(['/', '/login', '/my-activity', '/payment-success'])
+export const hasCover = (path) => !HOME_COVER.has(path)
 export const coverPath = (path) => `/og/${OG_IMAGE.pages}/${path.slice(1).replace(/\//g, '-')}.jpg`
 
 /**
@@ -73,6 +74,9 @@ const shareImage = (path, title, source) => ({
     ...(hasCover(path) ? { url: `${SITE_URL}${coverPath(path)}`, alt: `${title}. Gaurav Kumar Yadav, ${SITE_URL.replace('https://', '')}` } : null),
     ...(source ? { source } : null),
 })
+
+/** The title of a shared link: the page's own heading, as on its image (D-252). */
+export const sharedTitle = (heading) => `${heading} - Gaurav Kumar Yadav`
 
 /** Public profiles. */
 export const SAME_AS = [
@@ -217,7 +221,7 @@ export const STATIC = {
         page: 'ProfilePage',
         title: 'About Gaurav Kumar Yadav',
         description: 'Gaurav Kumar Yadav is a BCA student at BBD University, Lucknow, specialising in AI and Data Science, who completed a full-stack internship at Ashoksoft Technologies.',
-        socialTitle: 'About Gaurav Kumar Yadav',
+        heading: 'About',
         socialDescription: 'BCA student at BBD University, Lucknow, specialising in AI and Data Science, with a full-stack internship at Ashoksoft Technologies.',
     },
     '/projects': {
@@ -225,59 +229,67 @@ export const STATIC = {
         page: 'CollectionPage',
         title: 'Projects and case studies - Gaurav Kumar Yadav',
         description: 'Projects and case studies by Gaurav Kumar Yadav: AI tools, machine learning and full-stack web apps built with Python, React, Node.js, Express and MongoDB.',
-        socialTitle: 'Selected work - Gaurav Kumar Yadav',
+        heading: 'Projects I have built',
         socialDescription: 'Projects and case studies in full-stack development, AI and machine learning, with the stack and the decisions behind each one.',
     },
     '/journey': {
         name: 'Journey',
         title: 'Experience, education and certificates - Gaurav Kumar Yadav',
         description: 'Internships, workshops, hackathons, conferences, certifications and industrial visits from the path of Gaurav Kumar Yadav, an AI/ML and web developer.',
-        socialTitle: 'Journey - Gaurav Kumar Yadav',
+        heading: 'Journey',
         socialDescription: 'Experience, education and achievements: internships, hackathons, workshops, conferences and certifications along the way.',
     },
     '/services': {
         name: 'Services',
         page: 'CollectionPage',
         title: 'Web development and AI services - Gaurav Kumar Yadav',
+        heading: 'Services',
         description: 'Frontend, backend, full-stack and AI or data science services by Gaurav Kumar Yadav, done remotely, with a starting price and clear deliverables for each.',
     },
     '/blog': {
         name: 'Engineering Notes',
         page: 'CollectionPage',
         title: 'Engineering notes on system design and AI - Gaurav Kumar Yadav',
+        heading: 'Engineering notes',
         description: 'Engineering notes by Gaurav Kumar Yadav on system design, software engineering and practical lessons from building web applications and AI-powered products.',
         socialDescription: 'Notes on system design, software engineering and lessons from building web applications and AI-powered products.',
     },
     '/updates': {
         name: 'Updates',
         title: 'Updates and changelog - Gaurav Kumar Yadav',
+        heading: 'Updates',
         description: 'Product updates, feature releases and the changelog of the portfolio platform built by Gaurav Kumar Yadav, with what changed in each version.',
     },
     '/booknow': {
         name: 'Book a service',
         noindex: true,
         title: 'Book a service - Gaurav Kumar Yadav',
+        heading: 'Book a service',
         description: 'Book a frontend, backend, full-stack or AI and data science service with Gaurav Kumar Yadav, using secure Razorpay checkout with server-verified pricing.',
     },
     '/support': {
         name: 'Support',
         noindex: true,
         title: 'Support my work - Gaurav Kumar Yadav',
+        heading: 'Help me keep building',
         description: 'Support the work of Gaurav Kumar Yadav through secure Razorpay checkout, with server-side payment verification and a downloadable receipt for each payment.',
     },
     '/privacy': {
         name: 'Privacy Policy',
         title: 'Privacy Policy - Gaurav Kumar Yadav',
+        heading: 'Privacy policy',
         description: 'Privacy Policy for the portfolio website of Gaurav Kumar Yadav: how personal information is collected, used and protected when you visit or get in touch.',
     },
     '/terms': {
         name: 'Terms of Service',
         title: 'Terms of Service - Gaurav Kumar Yadav',
+        heading: 'Terms of service',
         description: 'Terms of Service for the portfolio website of Gaurav Kumar Yadav: the conditions for using the site, viewing its content and getting in touch about services.',
     },
     '/refund': {
         name: 'Refund Policy',
         title: 'Refund Policy - Gaurav Kumar Yadav',
+        heading: 'Refund policy',
         description: 'Refund and cancellation policy for the frontend, backend, full-stack and AI or data science services booked through the portfolio of Gaurav Kumar Yadav.',
     },
     // Private or transactional: never indexed.
@@ -303,12 +315,12 @@ export function staticSeo(path) {
         path: path,
         title: entry.title,
         description: entry.description,
-        socialTitle: entry.socialTitle,
+        socialTitle: entry.socialTitle || (entry.heading && sharedTitle(entry.heading)),
         socialDescription: entry.socialDescription,
         noindex: Boolean(entry.noindex),
         markdown: !entry.noindex,
         page: entry.page || 'WebPage',
-        ogImage: shareImage(path, entry.name),
+        ogImage: shareImage(path, entry.heading || entry.name),
         crumbs: path === '/' ? [] : [crumb(entry.name, path)],
     }
 }
@@ -332,6 +344,7 @@ export function projectSeo(project) {
     return {
         path,
         title: `${project.title} case study - Gaurav Kumar Yadav`,
+        socialTitle: sharedTitle(project.title),
         description: fitDescription(project.description, [
             ['A case study by Gaurav Kumar Yadav.', 'By Gaurav Kumar Yadav.'],
             // Skip the stack when the description already lists it.
@@ -371,6 +384,7 @@ export function blogSeo(blog) {
         path,
         // seoTitle: an optional shorter <title> when the headline is too long for results.
         title: `${blog.seoTitle || blog.title} - Gaurav Kumar Yadav`,
+        socialTitle: sharedTitle(blog.title),
         description: fitDescription(blog.excerpt || blog.subtitle, [['Engineering notes by Gaurav Kumar Yadav.', 'By Gaurav Kumar Yadav.']]),
         type: 'article',
         noindex: blog.status === 'preview' || blog.status === 'draft',
@@ -378,7 +392,7 @@ export function blogSeo(blog) {
         publishedTime: published || undefined,
         modifiedTime: blog.updatedDate || undefined,
         tags: blog.tags || [],
-        ogImage: blog.status === 'published' ? shareImage(path, blog.title, image) : { ...DEFAULT_OG, source: image },
+        ogImage: blog.status === 'published' || blog.status === 'archived' ? shareImage(path, blog.title, image) : { ...DEFAULT_OG, source: image },
         crumbs: [crumb('Engineering Notes', '/blog'), crumb(blog.title, path)],
         nodes: [post],
     }
@@ -389,6 +403,7 @@ export function serviceSeo(service) {
     return {
         path: service.path,
         title: `${service.title} services - Gaurav Kumar Yadav`,
+        socialTitle: sharedTitle(service.title),
         description: fitDescription(service.summary, [
             ['Offered remotely by Gaurav Kumar Yadav.', 'By Gaurav Kumar Yadav.'],
             [`${service.priceLabel}.`],
