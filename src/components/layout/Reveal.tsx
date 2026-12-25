@@ -17,6 +17,44 @@ const FAIL_SAFE_MS = 1200
 const MAX_ORDER = 4
 const INSIDE_PX = 50
 
+/** Hides `el` until it scrolls into view. Returns the way back to plain. */
+function riseOnView(el: HTMLElement) {
+    const settle = () => el.removeAttribute('data-rise')
+    const onEnd = (event: TransitionEvent) => {
+        if (event.target === el && event.propertyName === 'transform') settle()
+    }
+    el.setAttribute('data-rise', 'wait')
+    el.addEventListener('transitionend', onEnd)
+
+    const failSafe = window.setTimeout(settle, FAIL_SAFE_MS)
+    const observer = new IntersectionObserver((entries) => {
+        window.clearTimeout(failSafe)
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        observer.disconnect()
+        // Back and Forward restore the scroll position: show that screen whole.
+        if (revealIsInstant()) settle()
+        else el.setAttribute('data-rise', 'in')
+    }, { rootMargin: `-${INSIDE_PX}px` })
+    observer.observe(el)
+
+    return () => {
+        window.clearTimeout(failSafe)
+        observer.disconnect()
+        el.removeEventListener('transitionend', onEnd)
+        settle()
+    }
+}
+
+// Every Reveal of one render is measured first and hidden after, still before the
+// paint. One by one, each would lay the page out again (D-250).
+let queue: { el: HTMLElement; start: () => void }[] = []
+function flush() {
+    const all = queue
+    queue = []
+    const line = window.innerHeight - INSIDE_PX
+    all.filter(({ el }) => el.isConnected && el.getBoundingClientRect().top >= line).forEach(({ start }) => start())
+}
+
 /**
  * Rises once when it scrolls into view. Content is visible by default: it is
  * hidden only here, after mount, and only when it is still below the screen. So
@@ -31,31 +69,12 @@ export default function Reveal({ order = 0, as = 'div', className, children }: R
     useLayoutEffect(() => {
         const el = ref.current
         if (!el || !('IntersectionObserver' in window) || prefersReducedMotion()) return
-        if (el.getBoundingClientRect().top < window.innerHeight - INSIDE_PX) return
-
-        const settle = () => el.removeAttribute('data-rise')
-        const onEnd = (event: TransitionEvent) => {
-            if (event.target === el && event.propertyName === 'transform') settle()
-        }
-        el.setAttribute('data-rise', 'wait')
-        el.addEventListener('transitionend', onEnd)
-
-        const failSafe = window.setTimeout(settle, FAIL_SAFE_MS)
-        const observer = new IntersectionObserver((entries) => {
-            window.clearTimeout(failSafe)
-            if (!entries.some((entry) => entry.isIntersecting)) return
-            observer.disconnect()
-            // Back and Forward restore the scroll position: show that screen whole.
-            if (revealIsInstant()) settle()
-            else el.setAttribute('data-rise', 'in')
-        }, { rootMargin: `-${INSIDE_PX}px` })
-        observer.observe(el)
-
+        let undo: (() => void) | null = null
+        const item = { el, start: () => { undo = riseOnView(el) } }
+        if (queue.push(item) === 1) queueMicrotask(flush)
         return () => {
-            window.clearTimeout(failSafe)
-            observer.disconnect()
-            el.removeEventListener('transitionend', onEnd)
-            settle()
+            queue = queue.filter((other) => other !== item)
+            undo?.()
         }
     }, [])
 

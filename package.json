@@ -21,6 +21,8 @@
         "test:theme": "node --test scripts/theme.test.mjs",
         "test:documents": "node --test scripts/documents.test.mjs",
     "test:fold": "node --test scripts/services-fold.test.mjs",
+    "test:arrival": "node --test scripts/page-arrival.test.mjs",
+    "test:journey": "node --test scripts/journey.test.mjs",
         "test:unfold": "node --test scripts/unfold.test.mjs",
         "test:copy": "node --test scripts/copy-button.test.mjs",
         "test:menu": "node --test scripts/phone-menu.test.mjs",

@@ -90,7 +90,7 @@ function useSlidingLine(pathname: string) {
 
 /** Narrower screens have the menu button (stitched.css). */
 function useNarrow() {
-    const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 719.98px)').matches)
+    const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 719.98px)').matches)
     useEffect(() => {
         const query = window.matchMedia('(max-width: 719.98px)')
         const update = () => setNarrow(query.matches)
@@ -140,7 +140,7 @@ export default function Navbar() {
                                     </Anchor>
                                 </li>
                             ))}
-                            <li ref={line} className="st-line ds-bar__wide" role="presentation" />
+                            <li ref={line} className="st-line ds-bar__wide" aria-hidden="true" />
                         </ul>
                     </nav>
                     <div className="ds-bar__controls">

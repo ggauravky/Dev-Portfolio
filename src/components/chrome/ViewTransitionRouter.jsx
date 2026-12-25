@@ -5,10 +5,10 @@
 // view-transition support (only its data routers do), so this is the same
 // component (history + listen + <Router>) with one change: a link or
 // navigate() (PUSH/REPLACE to a new path) commits inside
-// document.startViewTransition. The browser holds the old page on screen
-// until the new one has rendered, then crossfades them (index.css
-// "Page transitions"): no blank frame, no layout shift, and the navbar and
-// Ask pill are their own still groups.
+// document.startViewTransition. The next page downloads first, with the old one
+// still live, so the screen is held only while React draws. The old page then
+// fades out (index.css "PAGE CHANGES") and the new text comes in
+// (src/lib/pageArrival.js, D-250). A newer change ends the last one.
 //
 // Plain update (as <BrowserRouter>, in a React transition) when:
 // - Back/Forward (POP): ScrollManager restores the position at once;
@@ -22,12 +22,20 @@ import { startTransition, useCallback, useLayoutEffect, useRef, useState } from 
 import { flushSync } from 'react-dom'
 import PropTypes from 'prop-types'
 import { Router, UNSAFE_createBrowserHistory as createBrowserHistory } from 'react-router-dom'
+import { preloadRoute } from '../../lib/routeChunks'
 import { canViewTransition } from '../../lib/viewTransition'
 
-const PAGE_CLASS = 'vt-page'
 const WAIT_FOR_PAGE_MS = 800
 
 let sequence = 0
+let active = null
+
+/** Every change, Back included, first ends the last one. */
+function endLast() {
+    window.pageArrival?.stop()
+    active?.skipTransition()
+    active = null
+}
 
 const currentPage = () => {
     const page = document.getElementById('main-content')?.firstElementChild
@@ -60,6 +68,8 @@ function ViewTransitionRouter({ basename, children }) {
     const pathRef = useRef(history.location.pathname)
 
     const setState = useCallback((next) => {
+        const id = ++sequence
+        endLast()
         const samePage = next.location.pathname === pathRef.current
         pathRef.current = next.location.pathname
         // Behind the phone menu's cloth: draw the page now, then the cloth lifts (D-246).
@@ -76,20 +86,22 @@ function ViewTransitionRouter({ basename, children }) {
             return
         }
 
-        const root = document.documentElement
-        const previous = currentPage()
-        const id = ++sequence
-        root.classList.add(PAGE_CLASS)
-        const transition = document.startViewTransition(async () => {
-            // Sync, so ScrollManager's scroll-to-top also lands before the new
-            // snapshot is taken (the page arrives already at the top).
-            flushSync(() => setStateImpl(next))
-            await waitForPage(previous)
-        })
-        transition.finished.catch(() => {}).finally(() => {
-            if (id !== sequence) return // a newer navigation owns the flags
-            root.classList.remove(PAGE_CLASS)
-        })
+        const show = () => {
+            if (id !== sequence) return // a newer change took over while this one downloaded
+            const previous = currentPage()
+            const transition = document.startViewTransition(async () => {
+                // Sync, so ScrollManager's scroll-to-top also lands before the new
+                // snapshot is taken (the page arrives already at the top).
+                flushSync(() => setStateImpl(next))
+                await waitForPage(previous)
+                if (id === sequence) window.pageArrival?.play(currentPage(), true)
+            })
+            active = transition
+            transition.ready.catch(() => {}) // skipped by a newer change
+            transition.finished.catch(() => {}).finally(() => { if (active === transition) { active = null } })
+        }
+        const slow = new Promise((resolve) => { window.setTimeout(resolve, WAIT_FOR_PAGE_MS) })
+        void Promise.race([preloadRoute(next.location.pathname), slow]).then(show)
     }, [])
 
     useLayoutEffect(() => history.listen(setState), [history, setState])

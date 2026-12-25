@@ -125,7 +125,8 @@ Values come from computed styles, keyframes, `document.getAnimations()` and fram
 ## MINE: motion rules
 
 1. **Match the feel:** 400ms, 10px, `--ease-enter`, 80ms stagger, once. Hovers 150-300ms.
-2. **Reveal fewer things.** The hero does not animate in: it is painted on the first frame. Rows and section headers reveal on scroll.
+2. **Page arrival (D-250):** on load and refresh the text on screen rises 8px and fades in from 20% (never from nothing, so it counts as painted on the first frame), 300ms each, 40ms apart, 460ms in all; the title and lede only rise. On a page change the old page fades out in 80ms, then the text comes in, 300ms in all. Back, a returning tab and reduced motion show it at once. The numbers are in `src/lib/pageArrival.js`, because it runs before any bundle.
+   **Reveal fewer things.** Rows and section headers reveal on scroll.
 3. **Never hide content without script.** Add the hidden state only from JavaScript, with a 1200ms fail-safe. `src/components/Reveal.jsx` and `src/lib/revealGate.js` already follow this idea.
 4. **Signature:** the stitch.
 

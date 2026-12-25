@@ -604,6 +604,19 @@
       "nerdhack1-1200.avif"
     ]
   },
+  "/images/journey/nerdhack2-upright.png": {
+    "hash": "c8968290731c0be7745fc64ceaa24771962934fa",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "nerdhack2-upright-480.webp",
+      "nerdhack2-upright-480.avif",
+      "nerdhack2-upright-768.webp",
+      "nerdhack2-upright-768.avif",
+      "nerdhack2-upright-1200.webp",
+      "nerdhack2-upright-1200.avif"
+    ]
+  },
   "/images/journey/nerdhack2.png": {
     "hash": "abc979212804736eec781aacbb03405fd621dfe0",
     "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",

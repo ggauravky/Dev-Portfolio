@@ -371,7 +371,7 @@ export const journeyData = [
     objectives: 'Develop a high-impact, fully functional software solution to solve mess administration challenges within 24 hours.',
     outcomes: 'Successfully developed and deployed SmartMess live, establishing connections with fellow developers.',
     technologies: ['React', 'Node.js', 'Tailwind CSS', 'MongoDB', 'Git'],
-    certificateUrl: 'https://github.com/ggauravky/SmartMess',
+    githubUrl: 'https://github.com/ggauravky/SmartMess',
     relatedBlogSlug: ''
   },
   {
@@ -632,16 +632,16 @@ export const journeyData = [
     coverImage: '/images/journey/nerdhack4.jpeg',
     images: [
       '/images/journey/nerdhack1.png',
-      '/images/journey/nerdhack2.png',
+      // The original is saved sideways; this copy is upright.
+      '/images/journey/nerdhack2-upright.png',
       '/images/journey/nerdhack3.png',
       '/images/journey/nerdhack4.jpeg'
     ],
     objectives: 'Build an accessible AI legal assistant that simplifies complex legal jargon, extracts document text, and provides automated notice risk tracking.',
     outcomes: 'Successfully developed and deployed Kanoon-Mate live on Vercel with Google Gemini intelligence and OCR document analysis.',
     technologies: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'Google Gemini API'],
-    projectUrl: 'https://realkanoonmate.vercel.app',
+    projectUrl: 'https://realkanoonmate.vercel.app/',
     githubUrl: 'https://github.com/ggauravky/Kanoon-Mate-HackethonProject',
-    certificateUrl: 'https://realkanoonmate.vercel.app',
     relatedBlogSlug: ''
   },
   {

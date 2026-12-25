@@ -31,6 +31,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { journeyData } from "../src/data/journeyData.js";
+import { isBig, stripCopy, stripPhotoOf } from "../src/lib/journey.js";
 import { SITE_URL } from "../src/lib/seo.js";
 import { allRouteSeo } from "../src/lib/seoRoutes.js";
 
@@ -178,6 +180,17 @@ const orphanVariants = (planned) => {
   return orphans;
 };
 
+// The small squares in the Journey page's strip (D-251), beside their photo.
+const stripFiles = () => journeyData.filter(isBig).map(stripPhotoOf)
+  .map((src) => [src, stripCopy(src)].map((url) => path.join(ROOT, "public", url)));
+const makeStrip = async () => {
+  for (const [source, out] of stripFiles()) {
+    if (!force && fs.existsSync(out)) continue;
+    await sharp(source).rotate().resize(96, 96, { fit: "cover" }).webp({ quality: 70 }).toFile(out);
+    console.log(`Generated ${toUrl(out)}`);
+  }
+};
+
 const run = async () => {
   const lock = fs.existsSync(LOCK_PATH) ? JSON.parse(fs.readFileSync(LOCK_PATH, "utf8")) : {};
   const og = ogSources();
@@ -209,6 +222,8 @@ const run = async () => {
     console.log(`Generated ${job.outputs.length} variants for ${url}`);
   }
 
+  if (!check) await makeStrip();
+  else stale.push(...stripFiles().filter(([, out]) => !fs.existsSync(out)).map(([, out]) => toUrl(out)));
   const orphans = orphanVariants(planned);
   const tiersJson = `${JSON.stringify(Object.fromEntries(Object.entries(tiersMap).sort()), null, 2)}\n`;
   const lockJson = `${JSON.stringify(Object.fromEntries(Object.entries(nextLock).sort()), null, 2)}\n`;

@@ -15,6 +15,8 @@ Frontend (repo root, ESM):
 - `npm run test:copy` - the shared `CopyButton` in real Chrome: success, failure, repeated presses, reduced motion. Copy only through it (D-230). Offer the email only through `EmailAction` (D-232)
 - `npm run test:menu` - the stitched phone menu in real Chrome: open, choose a page, Esc, fast taps, back, widening (D-246). Its motion is in `menuMotion.ts`; never measure an SVG path while it moves
 - `npm run test:fold` - Home's folded services in real Chrome: folded first, opening, closing, focus, the visit (D-247)
+- `npm run test:arrival` - how a page arrives on refresh and page change, in real Chrome (D-250). Its script, `src/lib/pageArrival.js`, is inlined in every page: after changing it run `npm run build:csp`
+- `npm run test:journey` - Journey's groups, photo sizes, certificates and rows, and the popup's previous and next in real Chrome (D-251). A new Journey picture goes in `src/data/journeyPhotos.js` with its size; its strip copy is made by `scripts/generate-image-variants.js`
 - `npm run test:unfold` - sections that open and close, in real Chrome. Use `controls/Disclosure` or `lib/unfold.ts` for a new one (D-245)
 - `npm run test:documents` - certificates and letters: files, light copies. Link to one only through `DocumentLink` and list it in `src/data/documents.js` (D-238)
 - `npm run test:home` - Home's skill links and GitHub graph squares

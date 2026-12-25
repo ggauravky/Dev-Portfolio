@@ -18,6 +18,7 @@
 }
 .dv::backdrop { background: var(--scrim); animation: dv-fade var(--t-base) var(--ease-enter) both; }
 .dv__panel {
+  position: relative;
   display: grid;
   height: 100%;
   grid-template-rows: auto minmax(0, 1fr);
@@ -31,6 +32,11 @@
 .dv__download svg { width: 14px; height: 14px; }
 .dv__close { display: grid; width: 44px; height: 44px; flex: none; place-items: center; border-radius: var(--r-control); color: var(--ink); cursor: pointer; }
 .dv__close svg { width: 20px; height: 20px; }
+
+/* Previous and next, over the edges of the picture. */
+.dv__step { position: absolute; top: calc(50% + var(--head) / 2 - 22px); left: calc(var(--s-2) + env(safe-area-inset-left)); display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--panel); color: var(--ink); cursor: pointer; }
+.dv__step--next { right: calc(var(--s-2) + env(safe-area-inset-right)); left: auto; }
+.dv__step svg { width: 20px; height: 20px; }
 
 /* One cell for the document and the notes. Auto margins centre the document
    and still let every edge of a zoomed one be reached. */
@@ -47,7 +53,7 @@
 /* Only a wait worth mentioning is mentioned. */
 .dv__note--loading { pointer-events: none; animation: dv-fade var(--t-base) 250ms both; }
 
-@media (hover: hover) { .dv__close:hover { background: var(--selected); } }
+@media (hover: hover) { .dv__close:hover { background: var(--selected); } .dv__step:hover { background: var(--cloth); } }
 
 /* A turned phone is short, so it stays full screen and gives up header height. */
 @media (max-height: 480px) {

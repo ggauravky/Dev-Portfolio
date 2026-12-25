@@ -42,7 +42,7 @@ The reference (avichal.me) is used for layout, spacing, motion and interaction q
 |---|---|---|
 | `/` | Hero, collections map, About, Selected work, Skills, Notebook, Journey, Contact, Google One Tap | Adapt |
 | `/about` | Now, What I build, How I work, Practice, documents, Work together | Keep, restyle |
-| `/journey` | 25 entries by year, filters, hover images | Keep, restyle |
+| `/journey` | 25 entries by year, five filters, photos always visible, a strip of small photos (D-251, owner-approved; no hover images) | Rebuilt |
 | `/skills` | 10 groups in 3 areas, In use | Removed at the owner's request (2026-12-24, D-227): Home's Skills section is the only place |
 | `/projects`, 26 project pages | See above | Keep, restyle |
 | `/blog`, posts | Search and filters once there are enough posts | Keep, restyle |

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent, PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
-import { Download, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Download, X } from 'lucide-react'
 import './documentViewer.css'
 
 type DocumentViewerProps = {
@@ -14,6 +14,8 @@ type DocumentViewerProps = {
     /** Its width and height, so the popup has its final shape before it loads. */
     size?: number[]
     onClose: () => void
+    /** One of a set: -1 shows the one before, 1 the next. */
+    onStep?: (by: number) => void
 }
 
 const MAX_ZOOM = 5
@@ -24,7 +26,7 @@ const MAX_FIT = 1.6
 type Anchor = { fx: number; fy: number; x: number; y: number }
 
 /** One document over the page: whole at first, then click, pinch or Ctrl and wheel to zoom. */
-export default function DocumentViewer({ title, original, view, size, onClose }: DocumentViewerProps) {
+export default function DocumentViewer({ title, original, view, size, onClose, onStep }: DocumentViewerProps) {
     const dialog = useRef<HTMLDialogElement>(null)
     const closeButton = useRef<HTMLButtonElement>(null)
     const stage = useRef<HTMLDivElement>(null)
@@ -34,6 +36,18 @@ export default function DocumentViewer({ title, original, view, size, onClose }:
     const [natural, setNatural] = useState(size ?? [1200, 850])
     const [box, setBox] = useState([0, 0])
     const [zoom, setZoom] = useState(1)
+
+    // The next picture of the set starts like the first: whole, and loading.
+    const [current, setCurrent] = useState(view)
+    if (current !== view) {
+        setCurrent(view)
+        setNatural(size ?? [1200, 850])
+        setZoom(1)
+        setStatus('loading')
+    }
+    // For the listeners below, which are added once.
+    const step = useRef<DocumentViewerProps['onStep']>(undefined)
+    useLayoutEffect(() => { step.current = zoom > 1.01 ? undefined : onStep })
 
     const [width, height] = natural
     const fit = Math.max(0, Math.min(box[0] / width, box[1] / height, MAX_FIT))
@@ -52,7 +66,13 @@ export default function DocumentViewer({ title, original, view, size, onClose }:
         root.style.overflow = 'hidden'
         if (bar) root.style.paddingRight = `${bar}px`
         // Shortcuts of the page behind stay asleep.
-        const quiet = (event: KeyboardEvent) => event.stopPropagation()
+        const quiet = (event: KeyboardEvent) => {
+            event.stopPropagation()
+            const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
+            if (!by || !step.current || event.altKey || event.ctrlKey || event.metaKey) return
+            event.preventDefault()
+            step.current(by)
+        }
         node.addEventListener('keydown', quiet)
         return () => {
             node.removeEventListener('keydown', quiet)
@@ -97,8 +117,17 @@ export default function DocumentViewer({ title, original, view, size, onClose }:
         const node = stage.current
         if (!node) return undefined
         let gap = 0
+        let swipe: Touch | null = null
         const span = ([a, b]: TouchList | Touch[]) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
         const onTouch = (event: TouchEvent) => {
+            // One finger across a whole picture: the next or the one before.
+            if (event.type === 'touchstart') swipe = event.touches.length === 1 ? event.touches[0] : null
+            else if (event.type === 'touchend' && swipe) {
+                const dx = event.changedTouches[0].clientX - swipe.clientX
+                const dy = event.changedTouches[0].clientY - swipe.clientY
+                swipe = null
+                if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step.current?.(dx < 0 ? 1 : -1)
+            }
             if (event.touches.length !== 2) { gap = 0; return }
             event.preventDefault()
             const [a, b] = [...event.touches]
@@ -165,7 +194,8 @@ export default function DocumentViewer({ title, original, view, size, onClose }:
             ref={dialog}
             className="dv"
             aria-label={title}
-            style={{ '--ratio': width / height } as CSSProperties}
+            // A set keeps one shape, so its buttons stay under the pointer.
+            style={{ '--ratio': onStep ? 4 / 3 : width / height } as CSSProperties}
             onClickCapture={onEarlyClick}
             onCancel={(event) => { event.preventDefault(); onClose() }}
             onClose={() => { if (!dialog.current?.open) onClose() }}
@@ -174,7 +204,7 @@ export default function DocumentViewer({ title, original, view, size, onClose }:
         >
             <div className="dv__panel">
                 <header className="dv__head">
-                    <h2 className="dv__title">{title}</h2>
+                    <h2 className="dv__title" aria-live={onStep ? 'polite' : undefined}>{title}</h2>
                     <a className="ds-button ds-button--outline dv__download" href={original} download={`${title}.${extension}`} aria-label={`Download ${title}`}>
                         <Download aria-hidden="true" /><span>Download</span>
                     </a>
@@ -198,6 +228,7 @@ export default function DocumentViewer({ title, original, view, size, onClose }:
                             onClick={onZoom}
                         >
                             <img
+                                key={view}
                                 src={view}
                                 alt=""
                                 draggable={false}
@@ -209,6 +240,12 @@ export default function DocumentViewer({ title, original, view, size, onClose }:
                     )}
                     {status === 'loading' ? <p className="dv__note dv__note--loading" role="status">Loading the document</p> : null}
                 </div>
+                {onStep ? (
+                    <>
+                        <button type="button" className="dv__step" aria-label="Previous" onClick={() => onStep(-1)}><ChevronLeft aria-hidden="true" /></button>
+                        <button type="button" className="dv__step dv__step--next" aria-label="Next" onClick={() => onStep(1)}><ChevronRight aria-hidden="true" /></button>
+                    </>
+                ) : null}
             </div>
         </dialog>,
         document.body,

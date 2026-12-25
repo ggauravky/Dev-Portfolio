@@ -4,21 +4,22 @@
 // consent of the author. See LICENSE for details.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
-// The journey, newest first and grouped by year. Each entry opens in place; a
+// The journey, newest first and grouped by year. An entry with two photos or
+// more shows them large; the rest are short. The longer text opens in place; a
 // closed one is `hidden="until-found"`, so the browser's own search still
-// reaches it. The category lives in the address (?category=), and
-// /journey#<id> opens and scrolls to that entry.
+// reaches it. The group lives in the address (?category=), and /journey#<id>
+// opens and scrolls to that entry. The rules are in lib/journey.js (D-251).
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { FocusEvent, PointerEvent, SyntheticEvent, MutableRefObject } from 'react'
+import type { CSSProperties, MouseEvent, SyntheticEvent, MutableRefObject } from 'react'
 import { useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
-import { ChevronDown } from 'lucide-react'
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import { journeyHead } from '../lib/pageHeads'
-import { useFinePointer, useReducedMotion } from '../lib/motion'
+import { variantSrcSet } from '../lib/imageVariants'
+import { GROUPS, briefOf, documentsOf, groupOf, isBig, photosOf, rowsOf, stripCopy, stripPhotoOf } from '../lib/journey'
 import { documentOf } from '../data/documents'
-import { shortDateLabel } from '../lib/dates'
+import { PICTURE_SIZES } from '../data/journeyPhotos'
 import { unfold } from '../lib/unfold'
 import { journeyData } from '../data/journeyData'
 import POSTS from 'virtual:post-index'
@@ -27,7 +28,6 @@ import Section from '../components/layout/Section'
 import FilterBar from '../components/controls/FilterBar'
 import TextLink from '../components/controls/TextLink'
 import DocumentLink from '../components/documents/DocumentLink'
-import HoverPreview, { preloadPreviewImages } from '../components/projects/HoverPreview'
 import '../styles/unfold.css'
 import './Journey.css'
 
@@ -53,101 +53,76 @@ type JourneyEntry = {
     certificateLabel?: string
     relatedBlogSlug?: string
 }
-type Preview = { show: (content: unknown, x: number, y: number) => void; showBeside: (content: unknown, el: Element) => void; move: (x: number, y: number) => void; hide: () => void }
+type Picture = { src: string; title: string; size: number[]; label?: string }
 
 const SEO = staticSeo('/journey')
 const HEAD = journeyHead(journeyData)
 const ENTRIES = [...(journeyData as JourneyEntry[])].sort((a, b) => (a.date < b.date ? 1 : -1))
-const FILTERS = ['All', ...[...new Set(ENTRIES.map((entry) => entry.category))].sort()].map((id) => ({
-    id, label: id, count: id === 'All' ? ENTRIES.length : ENTRIES.filter((entry) => entry.category === id).length,
+const FILTERS = ['All', ...Object.keys(GROUPS)].map((id) => ({
+    id, label: id, count: id === 'All' ? ENTRIES.length : ENTRIES.filter((entry) => groupOf(entry.category) === id).length,
 }))
 // Browsers without `hidden="until-found"` get plain `hidden`.
 const UNTIL_FOUND = typeof document !== 'undefined' && 'onbeforematch' in document.documentElement
 
-// A bare domain is a placeholder in the data, not a real link.
-const isRealUrl = (url?: string): url is string => /^(https?:\/\/[^/]+\/.+|\/)/.test(url ?? '')
-// A certificate kept on this site is one of the pictures; one elsewhere is a link.
-const isOurs = (url?: string) => Boolean(url?.startsWith('/images/'))
-const photosOf = (entry: JourneyEntry) => [...new Set([entry.coverImage, ...(entry.images ?? []), isOurs(entry.certificateUrl) ? entry.certificateUrl : null].filter((src): src is string => Boolean(src)))]
-const previewOf = (entry: JourneyEntry) => {
-    const [first] = photosOf(entry)
-    return { key: entry.id, src: first ? documentOf(first).thumb : null, label: entry.category }
-}
-
-function linksOf(entry: JourneyEntry) {
-    const links: { label: string; href: string }[] = []
-    if (isRealUrl(entry.projectUrl)) links.push({ label: 'Live demo', href: entry.projectUrl })
-    if (isRealUrl(entry.githubUrl)) links.push({ label: 'Source', href: entry.githubUrl })
-    if (isRealUrl(entry.certificateUrl) && !isOurs(entry.certificateUrl) && entry.certificateUrl !== entry.projectUrl) links.push({ label: entry.certificateLabel ?? 'Certificate', href: entry.certificateUrl })
-    return links
-}
+const sizeOf = (src: string): number[] => (PICTURE_SIZES as Record<string, number[]>)[src] ?? [4, 3]
+const picturesOf = (entry: JourneyEntry): Picture[] => photosOf(entry).map((src, i, all) => ({
+    src, size: sizeOf(src), title: all.length > 1 ? `${entry.title}, photo ${i + 1} of ${all.length}` : entry.title,
+}))
+const papersOf = (entry: JourneyEntry): Picture[] => documentsOf(entry).map((src) => {
+    const { label, title } = documentOf(src)
+    return { src, size: sizeOf(src), label, title: title ?? `${label}, ${entry.title}` }
+})
+/** A certificate on another site. A bare domain is a placeholder in the data, not a real link. */
+const certificateOf = (entry: JourneyEntry) => (/^https?:\/\/[^/]+\/.+/.test(entry.certificateUrl ?? '') ? entry.certificateUrl : undefined)
 
 // A missing small version falls back to the original once.
 const onPhotoError = (event: SyntheticEvent<HTMLImageElement>) => {
     const img = event.currentTarget
-    const original = img.dataset.original
-    if (original && img.getAttribute('src') !== original) img.src = original
+    const original = img.closest('a')?.getAttribute('href')
+    if (!original || img.getAttribute('src') === original) return
+    img.removeAttribute('srcset')
+    img.src = original
 }
 
-function Details({ entry }: { entry: JourneyEntry }) {
-    const photos = photosOf(entry)
-    const links = linksOf(entry)
-    // Two entries name posts that are not written yet: link only what exists.
-    const post = entry.relatedBlogSlug ? POSTS.posts.find(({ slug }) => slug === entry.relatedBlogSlug) : null
-    const facts = [['Where', entry.location], ['Length', entry.duration], ['Mode', entry.mode]].filter(([, value]) => value)
+// The text's width on a laptop, in px, and how tall a single row may get there.
+const WIDTH = 688
+const PHOTOS_TALLEST = 400
+const PAPERS_TALLEST = 260
 
+/** Rows of photos, each at one height and in its own shape: up to four on a laptop, two on a phone. */
+function Pictures({ pictures, label }: { pictures: Picture[]; label: string }) {
+    const ratios = pictures.map(({ size: [width, height] }) => width / height)
+    const wide = rowsOf(ratios, 4)
+    const narrow = rowsOf(ratios, 2)
+    const papers = Boolean(pictures[0].label)
+    // Few and tall: held to a height, so the row ends before the edge.
+    const height = (WIDTH - wide[0].gaps * 8) / ratios.reduce((a, b) => a + b, 0)
+    const held = ratios.length > 4 ? 1 : Math.min(1, (papers ? PAPERS_TALLEST : PHOTOS_TALLEST) / height)
     return (
-        <div className="jn-details">
-            {facts.length ? (
-                <dl className="jn-facts">
-                    {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-                </dl>
-            ) : null}
-            {entry.description ? <p>{entry.description}</p> : null}
-            {entry.whatILearned?.length ? (
-                <div>
-                    <h4 className="rd-label">{entry.category === 'Education' ? 'Areas of study' : 'What I learned'}</h4>
-                    <ul className="rd-list">{entry.whatILearned.map((point) => <li key={point}>{point}</li>)}</ul>
-                </div>
-            ) : null}
-            {entry.skills?.length ? (
-                <div>
-                    <h4 className="rd-label">Skills</h4>
-                    <p>{entry.skills.join(', ')}</p>
-                </div>
-            ) : null}
-            {photos.length ? (
-                <ul className="jn-photos" aria-label={`Photos and documents from ${entry.title}`}>
-                    {photos.map((src, i) => {
-                        const { label, title, thumb } = documentOf(src)
-                        const count = `photo ${i + 1} of ${photos.length}`
-                        return (
-                            <li key={src}>
-                                <DocumentLink src={src} title={title ?? `${label ? `${label}, ` : ''}${entry.title}${label ? '' : `, ${count}`}`}>
-                                    <img
-                                        src={thumb}
-                                        data-original={src}
-                                        onError={onPhotoError}
-                                        alt={label ? '' : `${entry.title}, ${count}`}
-                                        loading="lazy"
-                                        decoding="async"
-                                        width="192"
-                                        height="120"
-                                    />
-                                    {label ? <span className="jn-photos__label">{label}</span> : null}
-                                </DocumentLink>
-                            </li>
-                        )
-                    })}
-                </ul>
-            ) : null}
-            {links.length || post ? (
-                <p className="jn-links">
-                    {links.map((link) => <TextLink key={link.label} href={link.href} external>{link.label}<span className="sr-only">: {entry.title}</span></TextLink>)}
-                    {post ? <TextLink href={`/blog/${post.slug}`}>Read the post<span className="sr-only">: {entry.title}</span></TextLink> : null}
-                </p>
-            ) : null}
-        </div>
+        <ul className="jn-photos" aria-label={label}>
+            {pictures.map(({ src, title, size, label: name }, i) => {
+                const share = wide[i].share * held
+                const file = documentOf(src)
+                return (
+                    <li key={src} style={{ '--w': share.toFixed(3), '--g': wide[i].gaps, '--pw': narrow[i].share.toFixed(3), '--pg': narrow[i].gaps } as CSSProperties}>
+                        <DocumentLink src={src} title={title} size={size} among={pictures}>
+                            <img
+                                src={name ? file.view : file.thumb}
+                                srcSet={name ? undefined : variantSrcSet(src, 'webp', [480, 768])}
+                                sizes={name ? undefined : `(min-width: 640px) ${Math.ceil(share * WIDTH / 100) * 100}px, ${narrow[i].share > 0.6 ? 90 : 50}vw`}
+                                onError={onPhotoError}
+                                alt={name ? '' : title}
+                                loading="lazy"
+                                decoding="async"
+                                width={size[0]}
+                                height={size[1]}
+                            />
+                            {name ? <span className="jn-photos__label">{name}</span> : null}
+                        </DocumentLink>
+                    </li>
+                )
+            })}
+        </ul>
     )
 }
 
@@ -157,15 +132,11 @@ type EntryProps = {
     /** Entries a link or the browser's search opened: shown at once. */
     atOnce: MutableRefObject<Set<string>>
     onToggle: (id: string, force?: boolean) => void
-    onEnter: (event: PointerEvent, entry: JourneyEntry) => void
-    onFocus: (event: FocusEvent, entry: JourneyEntry) => void
-    onLeave: () => void
 }
 
-function Entry({ entry, open, atOnce, onToggle, onEnter, onFocus, onLeave }: EntryProps) {
+function Entry({ entry, open, atOnce, onToggle }: EntryProps) {
     const panel = useRef<HTMLDivElement>(null)
     const panelId = `journey-panel-${entry.id}`
-
     const drawn = useRef(false)
 
     useLayoutEffect(() => {
@@ -193,31 +164,166 @@ function Entry({ entry, open, atOnce, onToggle, onEnter, onFocus, onLeave }: Ent
         return () => el?.removeEventListener('beforematch', onMatch)
     }, [entry.id, onToggle, atOnce])
 
+    const big = isBig(entry)
+    const photos = picturesOf(entry)
+    const papers = papersOf(entry)
+    const certificate = certificateOf(entry)
+    // The text is on the page once: what the entry shows is not repeated below it.
+    const [brief, rest] = big || entry.category === 'Internships' ? briefOf(entry.description) : ['', entry.description]
+    // Without event photos, two papers stand side by side; otherwise one small picture.
+    const showPapers = !big && papers.length > 1
+    const small = big || showPapers ? undefined : photos[0] ?? papers[0]
+    // Two entries name posts that are not written yet: link only what exists.
+    const post = entry.relatedBlogSlug ? POSTS.posts.find(({ slug }) => slug === entry.relatedBlogSlug) : null
+    const facts = [['Length', entry.duration], ['Mode', entry.mode]].filter(([, value]) => value)
+
     return (
-        <li id={entry.id} className="jn-entry">
-            <h3 id={`journey-${entry.id}`}>
-                <button
-                    type="button"
-                    className="jn-row ds-inset"
-                    aria-expanded={open}
-                    aria-controls={panelId}
-                    onClick={() => onToggle(entry.id)}
-                    onPointerEnter={(event) => onEnter(event, entry)}
-                    onPointerLeave={onLeave}
-                    onFocus={(event) => onFocus(event, entry)}
-                    onBlur={onLeave}
-                >
-                    <span className="jn-row__title">{entry.title}</span>
-                    <span className="jn-row__date">{shortDateLabel(entry.dateLabel)}</span>
-                    <span className="jn-row__note">
-                        {entry.organization}, {entry.category.toLowerCase()}
-                        {entry.status === 'In Progress' ? <span className="jn-row__now"><span className="rd-now">Now</span></span> : null}
-                    </span>
-                    <ChevronDown aria-hidden="true" />
+        <li id={entry.id} className={`jn-entry ds-inset${big ? ' jn-entry--big' : ''}`}>
+            <div className="jn-top">
+                <div>
+                    <p className="jn-when"><span>{entry.dateLabel}</span>{entry.location ? <span>{entry.location}</span> : null}</p>
+                    <h3 id={`journey-${entry.id}`} className="jn-title">{entry.title}</h3>
+                    <p className="jn-org">
+                        {entry.organization}
+                        {entry.status === 'In Progress' ? <span className="jn-now"><span className="rd-now">Now</span></span> : null}
+                    </p>
+                </div>
+                {small ? (
+                    <DocumentLink src={small.src} title={small.title} size={small.size} className="jn-small">
+                        <img src={documentOf(small.src).thumb} onError={onPhotoError} alt={small.title} loading="lazy" decoding="async" width={small.size[0]} height={small.size[1]} style={{ width: Math.round(Math.min(104, 72 * small.size[0] / small.size[1])) }} />
+                    </DocumentLink>
+                ) : null}
+            </div>
+            {brief ? <p className="jn-brief">{brief}</p> : null}
+            {big ? <Pictures pictures={photos} label={`Photos from ${entry.title}`} /> : null}
+            {showPapers ? <Pictures pictures={papers} label={`Documents from ${entry.title}`} /> : null}
+            <div className="jn-foot">
+                <button type="button" className="jn-more" aria-expanded={open} aria-controls={panelId} onClick={() => onToggle(entry.id)}>
+                    <span>{open ? 'Show less' : big ? 'What I did' : 'Details'}</span><span className="sr-only">: {entry.title}</span>
                 </button>
-            </h3>
-            <div ref={panel} id={panelId} className="ds-unfold"><div className="ds-inset"><Details entry={entry} /></div></div>
+                {showPapers ? null : papers.map((paper) => (
+                    <DocumentLink key={paper.src} id={`${paper.src}#button`} src={paper.src} title={paper.title} size={paper.size} among={papers} className="jn-more">
+                        <span>{paper.label}</span><span className="sr-only">: {entry.title}</span>
+                    </DocumentLink>
+                ))}
+                {certificate && !papers.length ? (
+                    <a className="jn-more" href={certificate} target="_blank" rel="noopener noreferrer">
+                        <span>{entry.certificateLabel ?? 'Certificate'}</span><span className="sr-only">: {entry.title} (opens in a new tab)</span>
+                    </a>
+                ) : null}
+            </div>
+            <div ref={panel} id={panelId} className="ds-unfold">
+                <div>
+                    <div className="jn-details">
+                        {rest ? <p>{rest}</p> : null}
+                        {entry.whatILearned?.length ? (
+                            <div>
+                                <h4 className="rd-label">{entry.category === 'Education' ? 'Areas of study' : 'What I learned'}</h4>
+                                <ul className="rd-list">{entry.whatILearned.map((point) => <li key={point}>{point}</li>)}</ul>
+                            </div>
+                        ) : null}
+                        {entry.skills?.length ? (
+                            <div>
+                                <h4 className="rd-label">Skills</h4>
+                                <p>{entry.skills.join(', ')}</p>
+                            </div>
+                        ) : null}
+                        {facts.length ? (
+                            <dl className="jn-facts">
+                                {facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
+                            </dl>
+                        ) : null}
+                        {entry.projectUrl || entry.githubUrl || post || (certificate && papers.length) ? (
+                            <p className="jn-links">
+                                {entry.projectUrl ? <TextLink href={entry.projectUrl} external>Live demo<span className="sr-only">: {entry.title}</span></TextLink> : null}
+                                {entry.githubUrl ? <TextLink href={entry.githubUrl} external>Source<span className="sr-only">: {entry.title}</span></TextLink> : null}
+                                {certificate && papers.length ? <TextLink href={certificate} external>{entry.certificateLabel ?? 'Certificate'}<span className="sr-only">: {entry.title}</span></TextLink> : null}
+                                {post ? <TextLink href={`/blog/${post.slug}`}>Read the post<span className="sr-only">: {entry.title}</span></TextLink> : null}
+                            </p>
+                        ) : null}
+                    </div>
+                </div>
+            </div>
         </li>
+    )
+}
+
+const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+/** Where an entry becomes the current one: just under where a jump leaves its top. */
+const LINE = 140
+
+/** Every entry in order: a small photo, or a tick. The browser reports which entry crosses the line. */
+function Strip({ entries }: { entries: JourneyEntry[] }) {
+    const nav = useRef<HTMLElement>(null)
+    const [now, setNow] = useState(entries[0]?.id)
+    // A jump keeps its own mark until the next scroll: the last entries cannot reach the line.
+    const jumped = useRef(false)
+
+    useEffect(() => {
+        let observer: IntersectionObserver
+        const read = () => {
+            if (jumped.current) return
+            // The last one above the line, wherever the page has jumped to.
+            const above = entries.filter(({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= LINE)
+            setNow((above.pop() ?? entries[0])?.id)
+        }
+        const watch = () => {
+            observer?.disconnect()
+            observer = new IntersectionObserver(read, { rootMargin: `-${LINE}px 0px -${Math.max(0, window.innerHeight - LINE - 1)}px 0px` })
+            for (const { id } of entries) {
+                const el = document.getElementById(id)
+                if (el) observer.observe(el)
+            }
+        }
+        const release = () => { jumped.current = false }
+        // Between two years no entry is on the line, so a scroll's end is read too.
+        const settled = () => { if (jumped.current) release(); else read() }
+        const freeing = ['wheel', 'touchmove', 'keydown', 'pointerdown']
+        release()
+        watch()
+        window.addEventListener('resize', watch)
+        window.addEventListener('scrollend', settled)
+        freeing.forEach((type) => window.addEventListener(type, release, { passive: true }))
+        return () => {
+            freeing.forEach((type) => window.removeEventListener(type, release))
+            observer.disconnect()
+            window.removeEventListener('resize', watch)
+            window.removeEventListener('scrollend', settled)
+        }
+    }, [entries])
+
+    // The current entry's dot, and its mark kept in sight.
+    useEffect(() => {
+        const el = document.getElementById(now ?? '')
+        el?.setAttribute('data-now', '')
+        const row = nav.current
+        const mark = row?.querySelector<HTMLElement>('[aria-current]')
+        if (row && mark && row.scrollWidth > row.clientWidth) row.scrollTo({ left: mark.offsetLeft - row.clientWidth / 2 + 18, behavior: calm() ? 'instant' : 'smooth' })
+        return () => el?.removeAttribute('data-now')
+    }, [now, entries])
+
+    const jump = (event: MouseEvent, id: string) => {
+        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        const el = document.getElementById(id)
+        if (!el) return
+        event.preventDefault()
+        jumped.current = true
+        el.scrollIntoView({ behavior: calm() ? 'instant' : 'smooth' })
+        el.querySelector('button')?.focus({ preventScroll: true })
+        setNow(id)
+    }
+
+    return (
+        <nav ref={nav} className="jn-strip" aria-label="Entries">
+            {entries.map((entry) => {
+                const photo = isBig(entry) ? stripPhotoOf(entry) : undefined
+                return (
+                    <a key={entry.id} href={`#${entry.id}`} aria-label={entry.title} aria-current={entry.id === now ? 'true' : undefined} onClick={(event) => jump(event, entry.id)}>
+                        {photo ? <img src={stripCopy(photo)} alt="" width="36" height="36" decoding="async" /> : null}
+                    </a>
+                )
+            })}
+        </nav>
     )
 }
 
@@ -234,12 +340,11 @@ export default function Journey() {
     const navType = useNavigationType()
     const location = useLocation()
     const linked = linkedEntry(location.hash)
-    const asked = params.get('category') ?? 'All'
-    const category = FILTERS.some((filter) => filter.id === asked) ? asked : 'All'
+    const category = groupOf(params.get('category')) ?? 'All'
     const [openIds, setOpenIds] = useState<ReadonlySet<string>>(() => new Set(linked ? [linked] : []))
     const atOnce = useRef(new Set<string>())
 
-    const shown = useMemo(() => (category === 'All' ? ENTRIES : ENTRIES.filter((entry) => entry.category === category)), [category])
+    const shown = useMemo(() => (category === 'All' ? ENTRIES : ENTRIES.filter((entry) => groupOf(entry.category) === category)), [category])
     const years = useMemo(() => {
         const groups = new Map<string, JourneyEntry[]>()
         // The year from the date string itself, so it cannot shift with the time zone.
@@ -262,28 +367,6 @@ export default function Journey() {
             return next
         })
     }, [])
-
-    // The photo beside the pointer, or beside the title on keyboard focus.
-    const preview = useRef<Preview>(null)
-    const finePointer = useFinePointer()
-    const withPreview = !useReducedMotion() && finePointer
-    const hidePreview = useCallback(() => preview.current?.hide(), [])
-    useEffect(hidePreview, [category, hidePreview])
-    useEffect(() => {
-        if (!withPreview) return undefined
-        const id = window.setTimeout(() => preloadPreviewImages(ENTRIES.map((entry) => previewOf(entry).src)), 1200)
-        return () => window.clearTimeout(id)
-    }, [withPreview])
-    const onEnter = useCallback((event: PointerEvent, entry: JourneyEntry) => {
-        if (event.pointerType === 'mouse') preview.current?.show(previewOf(entry), event.clientX, event.clientY)
-    }, [])
-    const onFocus = useCallback((event: FocusEvent, entry: JourneyEntry) => {
-        const title = event.currentTarget.matches(':focus-visible') ? event.currentTarget.querySelector('.jn-row__title') : null
-        if (title) preview.current?.showBeside(previewOf(entry), title)
-    }, [])
-    const onMove = (event: PointerEvent) => {
-        if (event.pointerType === 'mouse') preview.current?.move(event.clientX, event.clientY)
-    }
 
     // In place before the first paint: this page can load after ScrollManager has started looking.
     useLayoutEffect(() => {
@@ -315,21 +398,21 @@ export default function Journey() {
     return (
         <ReadingPage head={HEAD}>
             <div className="jn-controls ds-inset">
-                <FilterBar label="Filter by category" options={FILTERS} value={category} onChange={setCategory} />
+                <FilterBar label="Filter by kind" options={FILTERS} value={category} onChange={setCategory} />
                 <p role="status" className={category === 'All' ? 'sr-only' : 'rd-label'}>{shown.length} of {ENTRIES.length} entries</p>
             </div>
-            <div onPointerMove={onMove}>
+            <div className="jn-body">
+                <Strip entries={shown} />
                 {years.map(([year, entries]) => (
                     <Section key={year} id={`year-${year}`} label={year}>
                         <ol className="jn-list">
                             {entries.map((entry) => (
-                                <Entry key={entry.id} entry={entry} open={openIds.has(entry.id)} atOnce={atOnce} onToggle={onToggle} onEnter={onEnter} onFocus={onFocus} onLeave={hidePreview} />
+                                <Entry key={entry.id} entry={entry} open={openIds.has(entry.id)} atOnce={atOnce} onToggle={onToggle} />
                             ))}
                         </ol>
                     </Section>
                 ))}
             </div>
-            {withPreview ? <HoverPreview ref={preview} crossfade /> : null}
         </ReadingPage>
     )
 }

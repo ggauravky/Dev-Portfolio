@@ -9,6 +9,7 @@
 // single step holds up the first tap on a phone (D-234).
 
 import { Fragment, startTransition, useEffect, useState } from 'react'
+import { useNavigationType } from 'react-router-dom'
 import useSEO from '../hooks/useSEO'
 import { staticSeo } from '../lib/seo'
 import HomeTop from '../components/home/HomeTop'
@@ -28,7 +29,9 @@ const LOWER = [
 ]
 
 function LowerSections() {
-    const [shown, setShown] = useState(0)
+    // Refreshed or come back to further down: all of it at once, so the place is kept.
+    const navType = useNavigationType()
+    const [shown, setShown] = useState(() => (navType === 'POP' && window.scrollY > 0 ? LOWER.length : 0))
     useEffect(() => {
         if (shown === LOWER.length) return undefined
         const timer = setTimeout(() => startTransition(() => setShown(shown + 1)), 0)

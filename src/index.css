@@ -137,38 +137,17 @@ a, button {
   to { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.98); }
 }
 
-/* === OPENING === once per load (html.intro is set by the script in index.html).
-   Only the static shell in index.html animates, never React's copy of it, so
-   nothing replays when React takes over (main.jsx waits for these to finish).
-   The name and the lede are the LCP candidates: they paint at full opacity on
-   the first frame and only rise. */
-@media (prefers-reduced-motion: no-preference) {
-  .intro #home-shell :is(.hm-hero__text, .hm-hero__meta, .hm-hero__actions) { animation: enter-up var(--t-enter) var(--ease-enter) both; }
-  .intro #home-shell :is(.hm-hero__name, .hm-hero__lead) { animation: enter-rise var(--t-enter) var(--ease-enter) both; }
-  .intro #home-shell :is(.hm-hero__lead, .hm-hero__text) { animation-delay: var(--stagger); }
-  .intro #home-shell :is(.hm-hero__meta, .hm-hero__actions) { animation-delay: calc(2 * var(--stagger)); }
-}
-@keyframes enter-up {
-  from { opacity: 0; transform: translate3d(0, var(--rise), 0); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes enter-rise {
-  from { transform: translate3d(0, var(--rise), 0); }
-  to { transform: none; }
-}
-
-/* === PAGE CHANGES === (ViewTransitionRouter) the old page leaves quickly, the
-   new one rises in. The navbar is its own group with no animation, so it stays
-   still. Scoped to html.vt-page: an image that travels between two pages
-   (src/lib/viewTransition.js) keeps its own timing. */
+/* === PAGE CHANGES === (ViewTransitionRouter, D-250) the old page fades out on top
+   of the new one, 80ms; then pageArrival.js brings in the new text. The navbar is
+   its own group with no animation, so it stays still. No class on <html> for this:
+   it made the browser restyle the whole page twice. The theme change has stronger
+   rules of its own (controls.css). */
 ::view-transition-group(site-chrome),
 ::view-transition-new(site-chrome) { animation: none; }
 ::view-transition-old(site-chrome) { display: none; }
-html.vt-page::view-transition-old(root) { animation: vt-page-out var(--t-fast) var(--ease-ui) both; }
-html.vt-page::view-transition-new(root) { animation: vt-page-in var(--t-enter) var(--ease-enter) 60ms both; }
+::view-transition-group(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; animation: vt-page-out 80ms linear both; mix-blend-mode: normal; }
 @keyframes vt-page-out {
-  to { opacity: 0; transform: translate3d(0, -8px, 0); }
-}
-@keyframes vt-page-in {
-  from { opacity: 0; transform: translate3d(0, var(--rise), 0); }
+  to { opacity: 0; }
 }

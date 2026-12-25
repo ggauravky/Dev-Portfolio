@@ -97,7 +97,7 @@ Today: complete for 4 services in `src/data/servicesData.js`. Do not copy it any
 
 ## Journey
 
-Today: 25 entries in `src/data/journeyData.js`, 3 of them internships. Used as it is.
+Today: 25 entries in `src/data/journeyData.js`, 3 of them internships. The page's five groups, and which pictures count as photos, are in `src/lib/journey.js` (D-251). Picture sizes are in `src/data/journeyPhotos.js`. `certificateUrl` holds only a real certificate; an app or a repository goes in `projectUrl` or `githubUrl`.
 
 ## Post
 

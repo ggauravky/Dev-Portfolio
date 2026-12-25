@@ -305,10 +305,14 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
 
 ### 2026
 
-1. - **Where**: Shri Ramswaroop College of Engineering and Management, Lucknow, Uttar Pradesh
-   - **Length**: 4 Hours
-   - **Mode**: Offline
-   Attended OSEN Lucknow: Copilot Dev Days, part of the GitHub Dev Days 2026 community initiative. The hands-on event focused on using GitHub Copilot in real software-development workflows for writing code, understanding existing codebases, accelerating everyday tasks, and improving developer productivity.
+1. October 1, 2026 Shri Ramswaroop College of Engineering and Management, Lucknow, Uttar Pradesh
+   **OSEN Lucknow: Copilot Dev Days**
+   OSEN Lucknow
+   Attended OSEN Lucknow: Copilot Dev Days, part of the GitHub Dev Days 2026 community initiative.
+   - [![OSEN Lucknow: Copilot Dev Days, photo 1 of 3](https://ggauravky.vercel.app/images/journey/ram1-480.webp)](https://ggauravky.vercel.app/images/journey/ram1.jpeg)
+   - [![OSEN Lucknow: Copilot Dev Days, photo 2 of 3](https://ggauravky.vercel.app/images/journey/ram2-480.webp)](https://ggauravky.vercel.app/images/journey/ram2.jpeg)
+   - [![OSEN Lucknow: Copilot Dev Days, photo 3 of 3](https://ggauravky.vercel.app/images/journey/ram3-480.webp)](https://ggauravky.vercel.app/images/journey/ram3.jpeg)
+   The hands-on event focused on using GitHub Copilot in real software-development workflows for writing code, understanding existing codebases, accelerating everyday tasks, and improving developer productivity.
    **What I learned**
    - Hands-on experience with GitHub Copilot
    - AI-assisted coding workflows
@@ -319,13 +323,15 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Exposure to modern AI-powered development workflows
    **Skills**
    GitHub Copilot, AI-Assisted Development, Software Development, Developer Productivity, Open Source, Networking
-   - [![OSEN Lucknow: Copilot Dev Days, photo 1 of 3](https://ggauravky.vercel.app/images/journey/ram1-480.webp)](https://ggauravky.vercel.app/images/journey/ram1.jpeg)
-   - [![OSEN Lucknow: Copilot Dev Days, photo 2 of 3](https://ggauravky.vercel.app/images/journey/ram2-480.webp)](https://ggauravky.vercel.app/images/journey/ram2.jpeg)
-   - [![OSEN Lucknow: Copilot Dev Days, photo 3 of 3](https://ggauravky.vercel.app/images/journey/ram3-480.webp)](https://ggauravky.vercel.app/images/journey/ram3.jpeg)
-2. - **Where**: Edubuk Technologies Private Limited, Gomti Nagar, Lucknow, Uttar Pradesh
-   - **Length**: 1 Day
+   - **Length**: 4 Hours
    - **Mode**: Offline
-   Attended the Qualcomm AI Hub Developer Meetup in Lucknow, a developer-focused event exploring on-device artificial intelligence and optimized AI deployment. The sessions covered the Qualcomm AI Hub ecosystem, generative AI, model optimization, and practical deployment approaches for supported hardware, with demonstrations highlighting latency, privacy, efficiency, and real-time performance.
+2. September 27, 2026 Edubuk Technologies Private Limited, Gomti Nagar, Lucknow, Uttar Pradesh
+   **Qualcomm AI Hub Developer Meetup - Lucknow**
+   Qualcomm AI Hub
+   Attended the Qualcomm AI Hub Developer Meetup in Lucknow, a developer-focused event exploring on-device artificial intelligence and optimized AI deployment.
+   - [![Qualcomm AI Hub Developer Meetup - Lucknow, photo 1 of 2](https://ggauravky.vercel.app/images/journey/qua1-480.webp)](https://ggauravky.vercel.app/images/journey/qua1.jpg)
+   - [![Qualcomm AI Hub Developer Meetup - Lucknow, photo 2 of 2](https://ggauravky.vercel.app/images/journey/qua2-480.webp)](https://ggauravky.vercel.app/images/journey/qua2.jpg)
+   The sessions covered the Qualcomm AI Hub ecosystem, generative AI, model optimization, and practical deployment approaches for supported hardware, with demonstrations highlighting latency, privacy, efficiency, and real-time performance.
    **What I learned**
    - Introduction to the Qualcomm AI Hub ecosystem
    - Understanding on-device AI workflows
@@ -336,12 +342,15 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Networking with AI and machine learning developers
    **Skills**
    On-Device AI, Machine Learning, Model Optimization, Edge AI, AI Deployment, Generative AI, Networking
-   - [![Qualcomm AI Hub Developer Meetup - Lucknow, photo 1 of 2](https://ggauravky.vercel.app/images/journey/qua1-480.webp)](https://ggauravky.vercel.app/images/journey/qua1.jpg)
-   - [![Qualcomm AI Hub Developer Meetup - Lucknow, photo 2 of 2](https://ggauravky.vercel.app/images/journey/qua2-480.webp)](https://ggauravky.vercel.app/images/journey/qua2.jpg)
-3. - **Where**: Edubuk Technologies Private Limited, Gomti Nagar, Lucknow, Uttar Pradesh
    - **Length**: 1 Day
    - **Mode**: Offline
-   Attended the HeyGen Community Event in Lucknow, a community-focused session on AI-powered video creation and digital storytelling. Explored how AI avatars, synthetic voices, multilingual content, and automated video generation can simplify professional content workflows for creators, developers, educators, marketers, and businesses.
+3. September 27, 2026 Edubuk Technologies Private Limited, Gomti Nagar, Lucknow, Uttar Pradesh
+   **HeyGen Community Event - Lucknow**
+   HeyGen Community
+   Attended the HeyGen Community Event in Lucknow, a community-focused session on AI-powered video creation and digital storytelling.
+   - [![HeyGen Community Event - Lucknow, photo 1 of 2](https://ggauravky.vercel.app/images/journey/hey1-480.webp)](https://ggauravky.vercel.app/images/journey/hey1.jpg)
+   - [![HeyGen Community Event - Lucknow, photo 2 of 2](https://ggauravky.vercel.app/images/journey/hey2-480.webp)](https://ggauravky.vercel.app/images/journey/hey2.jpg)
+   Explored how AI avatars, synthetic voices, multilingual content, and automated video generation can simplify professional content workflows for creators, developers, educators, marketers, and businesses.
    **What I learned**
    - AI-powered video generation using HeyGen
    - Working with AI avatars and digital presenters
@@ -351,12 +360,20 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Networking with the local AI and technology community
    **Skills**
    Generative AI, AI Video Generation, AI Avatars, Voice AI, Digital Storytelling, Networking
-   - [![HeyGen Community Event - Lucknow, photo 1 of 2](https://ggauravky.vercel.app/images/journey/hey1-480.webp)](https://ggauravky.vercel.app/images/journey/hey1.jpg)
-   - [![HeyGen Community Event - Lucknow, photo 2 of 2](https://ggauravky.vercel.app/images/journey/hey2-480.webp)](https://ggauravky.vercel.app/images/journey/hey2.jpg)
-4. - **Where**: AKTU, Lucknow, Uttar Pradesh
    - **Length**: 1 Day
    - **Mode**: Offline
-   Attended the Lenovo LEAP Hackathon at AKTU, Lucknow, where I presented TaskNexus, a service marketplace concept connecting clients with skilled freelancers while simplifying task assignment, quality checks, and delivery. The hands-on event focused on learning, building, exploring ideas, and collaborating in a strong developer environment, with supportive mentors throughout the experience.
+4. September 18, 2026 AKTU, Lucknow, Uttar Pradesh
+   **Lenovo LEAP Hackathon**
+   Lenovo LEAP
+   Attended the Lenovo LEAP Hackathon at AKTU, Lucknow, where I presented TaskNexus, a service marketplace concept connecting clients with skilled freelancers while simplifying task assignment, quality checks, and delivery.
+   - [![Lenovo LEAP Hackathon, photo 1 of 6](https://ggauravky.vercel.app/images/journey/lenhack2-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack2.JPG)
+   - [![Lenovo LEAP Hackathon, photo 2 of 6](https://ggauravky.vercel.app/images/journey/lenhack3-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack3.JPG)
+   - [![Lenovo LEAP Hackathon, photo 3 of 6](https://ggauravky.vercel.app/images/journey/lenhack4-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack4.JPG)
+   - [![Lenovo LEAP Hackathon, photo 4 of 6](https://ggauravky.vercel.app/images/journey/lenhack5-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack5.JPG)
+   - [![Lenovo LEAP Hackathon, photo 5 of 6](https://ggauravky.vercel.app/images/journey/lenhack6-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack6.JPG)
+   - [![Lenovo LEAP Hackathon, photo 6 of 6](https://ggauravky.vercel.app/images/journey/lenhack7-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack7.JPG)
+   [Participation certificate](https://ggauravky.vercel.app/images/journey/lenhack8.JPG)
+   The hands-on event focused on learning, building, exploring ideas, and collaborating in a strong developer environment, with supportive mentors throughout the experience.
    **What I learned**
    - Working and building effectively in a fast-paced hackathon environment
    - Exploring and refining ideas under limited time
@@ -367,16 +384,12 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Understanding how hackathon ideas move from concept toward a working solution
    **Skills**
    Hackathons, Problem Solving, Rapid Prototyping, Team Collaboration, Innovation, Networking, Communication, Product Thinking, Technical Exploration
-   - [![Lenovo LEAP Hackathon, photo 1 of 7](https://ggauravky.vercel.app/images/journey/lenhack2-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack2.JPG)
-   - [![Lenovo LEAP Hackathon, photo 2 of 7](https://ggauravky.vercel.app/images/journey/lenhack3-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack3.JPG)
-   - [![Lenovo LEAP Hackathon, photo 3 of 7](https://ggauravky.vercel.app/images/journey/lenhack4-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack4.JPG)
-   - [![Lenovo LEAP Hackathon, photo 4 of 7](https://ggauravky.vercel.app/images/journey/lenhack5-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack5.JPG)
-   - [![Lenovo LEAP Hackathon, photo 5 of 7](https://ggauravky.vercel.app/images/journey/lenhack6-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack6.JPG)
-   - [![Lenovo LEAP Hackathon, photo 6 of 7](https://ggauravky.vercel.app/images/journey/lenhack7-480.webp)](https://ggauravky.vercel.app/images/journey/lenhack7.JPG)
-   - [Participation certificate](https://ggauravky.vercel.app/images/journey/lenhack8.JPG)
-5. - **Where**: Uttar Pradesh, India
-   - **Length**: Ongoing
-   - **Mode**: Community
+   - **Length**: 1 Day
+   - **Mode**: Offline
+5. September 7, 2026 - Present Uttar Pradesh, India
+   **Uttar Pradesh State Lead**
+   Open Source Connect India (OSCI) Now
+   [![Uttar Pradesh State Lead](https://ggauravky.vercel.app/images/journey/opens-480.webp)](https://ggauravky.vercel.app/images/journey/opens.png)
    Selected as the Uttar Pradesh State Lead for Open Source Connect India (OSCI), alongside Vaishnavi Mishra. The role focuses on growing the state's open-source ecosystem by connecting developers, students, contributors, colleges, and technology communities while promoting collaboration and open-source participation.
    **What I learned**
    - Representing Open Source Connect India across Uttar Pradesh
@@ -389,11 +402,16 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Working alongside community leaders and contributors
    **Skills**
    Open Source, Community Leadership, Developer Relations, Community Building, Collaboration, GitHub, Technology Communities, Networking, Leadership
-   - [![Uttar Pradesh State Lead, photo 1 of 1](https://ggauravky.vercel.app/images/journey/opens-480.webp)](https://ggauravky.vercel.app/images/journey/opens.png)
-6. - **Where**: Paytm Office, Noida, Uttar Pradesh
-   - **Length**: 1 Day
-   - **Mode**: Offline
+   - **Length**: Ongoing
+   - **Mode**: Community
+6. August 9, 2026 Paytm Office, Noida, Uttar Pradesh
+   **Build With Swytchcode: SupportPilot AI**
+   Swytchcode × Paytm Office
    Attended the Build With Swytchcode buildathon at the Paytm Office, Noida, where I built and shipped SupportPilot AI-an autonomous AI-powered customer support agent capable of taking real-world technical and administrative actions under a tight deadline.
+   - [![Build With Swytchcode: SupportPilot AI, photo 1 of 4](https://ggauravky.vercel.app/images/journey/paytmhack1-480.webp)](https://ggauravky.vercel.app/images/journey/paytmhack1.png)
+   - [![Build With Swytchcode: SupportPilot AI, photo 2 of 4](https://ggauravky.vercel.app/images/journey/paytmhack2-480.webp)](https://ggauravky.vercel.app/images/journey/paytmhack2.png)
+   - [![Build With Swytchcode: SupportPilot AI, photo 3 of 4](https://ggauravky.vercel.app/images/journey/paytmhack3-480.webp)](https://ggauravky.vercel.app/images/journey/paytmhack3.png)
+   - [![Build With Swytchcode: SupportPilot AI, photo 4 of 4](https://ggauravky.vercel.app/images/journey/love-480.webp)](https://ggauravky.vercel.app/images/journey/love.png)
    **What I learned**
    - Built SupportPilot AI: An autonomous customer support agent leveraging Google Gemini for email intent & context analysis
    - Connected company knowledge retrieval from Notion and technical codebase investigation via GitHub API integration
@@ -403,13 +421,13 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Pitched and live-demoed the product to mentors and industry professionals at Paytm Office, Noida
    **Skills**
    Generative AI, Google Gemini API, AI Agent Architecture, Notion API, GitHub API Integration, Jira API Escalation, Resend Email API, MongoDB, Swytchcode Integration, Rapid Prototyping, Product Pitching
-   - [![Build With Swytchcode: SupportPilot AI, photo 1 of 4](https://ggauravky.vercel.app/images/journey/love-480.webp)](https://ggauravky.vercel.app/images/journey/love.png)
-   - [![Build With Swytchcode: SupportPilot AI, photo 2 of 4](https://ggauravky.vercel.app/images/journey/paytmhack1-480.webp)](https://ggauravky.vercel.app/images/journey/paytmhack1.png)
-   - [![Build With Swytchcode: SupportPilot AI, photo 3 of 4](https://ggauravky.vercel.app/images/journey/paytmhack2-480.webp)](https://ggauravky.vercel.app/images/journey/paytmhack2.png)
-   - [![Build With Swytchcode: SupportPilot AI, photo 4 of 4](https://ggauravky.vercel.app/images/journey/paytmhack3-480.webp)](https://ggauravky.vercel.app/images/journey/paytmhack3.png)
-7. - **Where**: CodeWithHarry (Online)
-   - **Length**: 11 Months
-   - **Mode**: Online
+   - **Length**: 1 Day
+   - **Mode**: Offline
+7. September 14, 2025 - August 4, 2026 CodeWithHarry (Online)
+   **The Ultimate Job-Ready Data Science Course**
+   Code With Harry
+   [![Course certificate, The Ultimate Job-Ready Data Science Course](https://ggauravky.vercel.app/images/journey/cert-data-sc-480.webp)](https://ggauravky.vercel.app/images/journey/cert-data-sc.png)
+   [Course certificate](https://ggauravky.vercel.app/images/journey/cert-data-sc.png)
    Successfully completed "The Ultimate Job-Ready Data Science Course" by Code With Harry (September 14, 2025 – August 4, 2026). Mastered comprehensive data science pipelines, statistical computing, web scraping, relational databases, supervised & unsupervised machine learning, neural networks, Flask web services, and Generative AI with RAG architectures.
    **What I learned**
    - 💻 Programming Language: Mastered Python 3.11+ syntax, data structures, OOPs, and modular scripting
@@ -424,11 +442,14 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - 📓 IDE & Workspace: Scalable data workflows, collaborative version control, and development with Jupyter Notebook, VS Code, and Git
    **Skills**
    Python, NumPy, Pandas, Matplotlib, Seaborn, BeautifulSoup4, Web Scraping, MySQL, SQL, Scikit-Learn, Joblib, Machine Learning, Deep Learning, PyTorch, TensorFlow, Keras, Flask, Generative AI, RAG, Vector Embeddings, OpenAI API, Jupyter Notebook, VS Code, Git
-   - [Course certificate](https://ggauravky.vercel.app/images/journey/cert-data-sc.png)
-8. - **Where**: Remote
-   - **Length**: 3 Months
-   - **Mode**: Remote
+   - **Length**: 11 Months
+   - **Mode**: Online
+8. August 2026 - November 2026 Remote
+   **FullStack Developer Intern**
+   Ashoksoft Technologies
    Completed a three-month remote internship as a FullStack Developer Intern at Ashoksoft Technologies, gaining hands-on experience with real-world web development, backend systems, APIs, databases, debugging, and practical software-development workflows.
+   - [Offer letter](https://ggauravky.vercel.app/images/about/ashok_offer_letter.png)
+   - [Completion certificate](https://ggauravky.vercel.app/images/about/ashok_completion_cert.png)
    **What I learned**
    - Working with real-world full-stack application workflows
    - Building and integrating frontend and backend functionality
@@ -437,12 +458,16 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Following professional development and Git workflows
    **Skills**
    Full-Stack Development, JavaScript, React, Node.js, Express.js, REST APIs, Databases, Git, Debugging, Problem Solving
-   - [Offer letter](https://ggauravky.vercel.app/images/about/ashok_offer_letter.png)
-   - [Completion certificate](https://ggauravky.vercel.app/images/about/ashok_completion_cert.png)
-9. - **Where**: Lucknow, Uttar Pradesh
-   - **Length**: 1 Day
-   - **Mode**: Offline
+   - **Length**: 3 Months
+   - **Mode**: Remote
+9. July 26, 2026 Lucknow, Uttar Pradesh
+   **Nerds Hack Days: Building Kanoon-Mate**
+   Nerds Community Lucknow
    Participated in the Nerds Hack Days offline hackathon in Lucknow, collaborating with developers, designers, and AI builders to engineer Kanoon-Mate-an intelligent AI legal assistance platform designed to simplify complex legal documents into easy-to-understand Hindi and English.
+   - [![Nerds Hack Days: Building Kanoon-Mate, photo 1 of 4](https://ggauravky.vercel.app/images/journey/nerdhack1-480.webp)](https://ggauravky.vercel.app/images/journey/nerdhack1.png)
+   - [![Nerds Hack Days: Building Kanoon-Mate, photo 2 of 4](https://ggauravky.vercel.app/images/journey/nerdhack2-upright-480.webp)](https://ggauravky.vercel.app/images/journey/nerdhack2-upright.png)
+   - [![Nerds Hack Days: Building Kanoon-Mate, photo 3 of 4](https://ggauravky.vercel.app/images/journey/nerdhack3-480.webp)](https://ggauravky.vercel.app/images/journey/nerdhack3.png)
+   - [![Nerds Hack Days: Building Kanoon-Mate, photo 4 of 4](https://ggauravky.vercel.app/images/journey/nerdhack4-480.webp)](https://ggauravky.vercel.app/images/journey/nerdhack4.jpeg)
    **What I learned**
    - Engineered Kanoon-Mate AI legal help platform with Google Gemini, OCR text extraction, and automated law mapping
    - Integrated text-to-speech voice dictation and read-aloud accessibility tools for an inclusive user experience
@@ -450,15 +475,18 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Collaborated with local Lucknow developer and AI builder community under high-tempo hackathon constraints
    **Skills**
    Generative AI, Google Gemini API, OCR Integration, Legal Tech Architecture, Voice Accessibility, Rapid Prototyping, Full-Stack Web Development, Team Collaboration
-   - [![Nerds Hack Days: Building Kanoon-Mate, photo 1 of 4](https://ggauravky.vercel.app/images/journey/nerdhack4-480.webp)](https://ggauravky.vercel.app/images/journey/nerdhack4.jpeg)
-   - [![Nerds Hack Days: Building Kanoon-Mate, photo 2 of 4](https://ggauravky.vercel.app/images/journey/nerdhack1-480.webp)](https://ggauravky.vercel.app/images/journey/nerdhack1.png)
-   - [![Nerds Hack Days: Building Kanoon-Mate, photo 3 of 4](https://ggauravky.vercel.app/images/journey/nerdhack2-480.webp)](https://ggauravky.vercel.app/images/journey/nerdhack2.png)
-   - [![Nerds Hack Days: Building Kanoon-Mate, photo 4 of 4](https://ggauravky.vercel.app/images/journey/nerdhack3-480.webp)](https://ggauravky.vercel.app/images/journey/nerdhack3.png)
-   [Source](https://github.com/ggauravky/Kanoon-Mate-HackethonProject)
-10. - **Where**: Lucknow, Uttar Pradesh
-    - **Length**: 1 Day
-    - **Mode**: Offline
-    Attended Android Nova 2.0 today, and it was an amazing experience! Great to learn about Android Development, AI, and future technologies, while connecting with passionate developers and tech enthusiasts.
+   - **Length**: 1 Day
+   - **Mode**: Offline
+   [Live demo](https://realkanoonmate.vercel.app/)[Source](https://github.com/ggauravky/Kanoon-Mate-HackethonProject)
+10. July 17, 2026 Lucknow, Uttar Pradesh
+    **Android Nova 2.0**
+    Cyber Intelligence Community Lucknow
+    Attended Android Nova 2.0 today, and it was an amazing experience!
+    - [![Android Nova 2.0, photo 1 of 3](https://ggauravky.vercel.app/images/journey/andriod1-480.webp)](https://ggauravky.vercel.app/images/journey/andriod1.jpg)
+    - [![Android Nova 2.0, photo 2 of 3](https://ggauravky.vercel.app/images/journey/andriod2-480.webp)](https://ggauravky.vercel.app/images/journey/andriod2.jpg)
+    - [![Android Nova 2.0, photo 3 of 3](https://ggauravky.vercel.app/images/journey/andriod3-480.webp)](https://ggauravky.vercel.app/images/journey/andriod3.jpg)
+    [Participation certificate](https://ggauravky.vercel.app/images/journey/certand.png)
+    Great to learn about Android Development, AI, and future technologies, while connecting with passionate developers and tech enthusiasts.
     **What I learned**
     - Android Development fundamentals and future platform roadmap
     - Integrating AI and modern technologies into mobile app ecosystems
@@ -466,27 +494,32 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
     - Special insights from organizers: Cyber Intelligence Community Lucknow, Dhaval Vaish, and Raj Kumar
     **Skills**
     Android Development, AI, Mobile Development, Networking, Tech Community
-    - [![Android Nova 2.0, photo 1 of 4](https://ggauravky.vercel.app/images/journey/andriod3-480.webp)](https://ggauravky.vercel.app/images/journey/andriod3.jpg)
-    - [![Android Nova 2.0, photo 2 of 4](https://ggauravky.vercel.app/images/journey/andriod1-480.webp)](https://ggauravky.vercel.app/images/journey/andriod1.jpg)
-    - [Participation certificate](https://ggauravky.vercel.app/images/journey/certand.png)
-    - [![Android Nova 2.0, photo 4 of 4](https://ggauravky.vercel.app/images/journey/andriod2-480.webp)](https://ggauravky.vercel.app/images/journey/andriod2.jpg)
-11. - **Where**: Remote Open Source Program
-    - **Length**: 2 Months
-    - **Mode**: Online
-    Accepted as an Open Source Contributor for the Elite Coders Summer of Code (ECSoC) 2026, contributing to the UI Components track. Collaborating with a global developer community to build, improve, and optimize reusable frontend modules.
+    - **Length**: 1 Day
+    - **Mode**: Offline
+11. July 15, 2026 Remote Open Source Program
+    **Elite Coders Summer of Code (ECSoC) 2026**
+    Elite Coders
+    Accepted as an Open Source Contributor for the Elite Coders Summer of Code (ECSoC) 2026, contributing to the UI Components track.
+    - [![Elite Coders Summer of Code (ECSoC) 2026, photo 1 of 3](https://ggauravky.vercel.app/images/journey/contr1-480.webp)](https://ggauravky.vercel.app/images/journey/contr1.png)
+    - [![Elite Coders Summer of Code (ECSoC) 2026, photo 2 of 3](https://ggauravky.vercel.app/images/journey/contr2-480.webp)](https://ggauravky.vercel.app/images/journey/contr2.png)
+    - [![Elite Coders Summer of Code (ECSoC) 2026, photo 3 of 3](https://ggauravky.vercel.app/images/journey/contr3-480.webp)](https://ggauravky.vercel.app/images/journey/contr3.png)
+    Collaborating with a global developer community to build, improve, and optimize reusable frontend modules.
     **What I learned**
     - Contributing to real-world open-source repositories under the UI Components track
     - Collaborating with experienced open-source maintainers and developer teams
     - Refining modular React component architecture and frontend code conventions
     **Skills**
     Open Source, UI Components, React, Git, GitHub, Collaboration, Frontend Development
-    - [![Elite Coders Summer of Code (ECSoC) 2026, photo 1 of 3](https://ggauravky.vercel.app/images/journey/contr1-480.webp)](https://ggauravky.vercel.app/images/journey/contr1.png)
-    - [![Elite Coders Summer of Code (ECSoC) 2026, photo 2 of 3](https://ggauravky.vercel.app/images/journey/contr2-480.webp)](https://ggauravky.vercel.app/images/journey/contr2.png)
-    - [![Elite Coders Summer of Code (ECSoC) 2026, photo 3 of 3](https://ggauravky.vercel.app/images/journey/contr3-480.webp)](https://ggauravky.vercel.app/images/journey/contr3.png)
-12. - **Where**: Lucknow, Uttar Pradesh
-    - **Length**: 1.5 Months
-    - **Mode**: Offline
-    Successfully completed the Samarth 2.0 Internship, a comprehensive industrial program involving visits and technical evaluations at premier institutions like CSIR-CDRI, AKTU Labs, Organic Textile Factories, and CCS Airport. Explored advanced research infrastructure, logistics control systems, and automated production pipelines, culminating in a Certificate of Completion and Letter of Recommendation (LOR).
+    - **Length**: 2 Months
+    - **Mode**: Online
+12. June 1, 2026 - July 15, 2026 Lucknow, Uttar Pradesh
+    **Samarth Internship 2.0**
+    AKTU Labs & CSIR-CDRI
+    Successfully completed the Samarth 2.0 Internship, a comprehensive industrial program involving visits and technical evaluations at premier institutions like CSIR-CDRI, AKTU Labs, Organic Textile Factories, and CCS Airport.
+    - [![Samarth Internship 2.0, photo 1 of 2](https://ggauravky.vercel.app/images/journey/samathimg1-480.webp)](https://ggauravky.vercel.app/images/journey/samathimg1.png)
+    - [![Samarth Internship 2.0, photo 2 of 2](https://ggauravky.vercel.app/images/journey/samarthallmember-480.webp)](https://ggauravky.vercel.app/images/journey/samarthallmember.jpeg)
+    [Completion certificate](https://ggauravky.vercel.app/images/journey/samarthcert.jpeg) [Recommendation letter](https://ggauravky.vercel.app/images/journey/lorsamarth.png) [Acceptance letter](https://ggauravky.vercel.app/images/journey/samarthoffer.png)
+    Explored advanced research infrastructure, logistics control systems, and automated production pipelines, culminating in a Certificate of Completion and Letter of Recommendation (LOR).
     **What I learned**
     - CSIR-CDRI: Explored state-of-the-art drug discovery labs, chemical synthesizers, and advanced research equipment.
     - Lucknow Museum & Book Fair: Studied history, culture, and information management systems.
@@ -494,15 +527,14 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
     - Cold Storage Industry & CCS Airport: Inspected thermal control logistics, smart baggage routing systems, and aviation control procedures.
     **Skills**
     Industrial Workflows, Research & Analysis, System Engineering, Professional Networking
-    - [![Samarth Internship 2.0, photo 1 of 5](https://ggauravky.vercel.app/images/journey/samathimg1-480.webp)](https://ggauravky.vercel.app/images/journey/samathimg1.png)
-    - [Completion certificate](https://ggauravky.vercel.app/images/journey/samarthcert.jpeg)
-    - [Recommendation letter](https://ggauravky.vercel.app/images/journey/lorsamarth.png)
-    - [![Samarth Internship 2.0, photo 4 of 5](https://ggauravky.vercel.app/images/journey/samarthallmember-480.webp)](https://ggauravky.vercel.app/images/journey/samarthallmember.jpeg)
-    - [Acceptance letter](https://ggauravky.vercel.app/images/journey/samarthoffer.png)
+    - **Length**: 1.5 Months
+    - **Mode**: Offline
     [Certificate](https://drive.google.com/drive/u/6/folders/1p9goopl7e5UtIaG2bZ3yM1mBfcHyTzoQ)
-13. - **Where**: Virtual Event
-    - **Length**: 1 Day
-    - **Mode**: Online
+13. April 8, 2026 Virtual Event
+    **Open Source Connect Global 2026**
+    Open Source Connect Global
+    [![Open Source Connect Global 2026](https://ggauravky.vercel.app/images/journey/contri-480.webp)](https://ggauravky.vercel.app/images/journey/contri.jpg)
+    [Certificate](https://app.truscholar.io/profile?credId=69d5ba30a0a1d70eaf46910d)
     Officially selected as a Contributor for Open Source Connect Global 2026. Highlighted topics include open source collaboration, community contribution, global networking, and practical development.
     **What I learned**
     - Global open source project contribution guidelines
@@ -510,12 +542,18 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
     - Working with large scale code repos, pull requests, and code reviews
     **Skills**
     Open Source, Git, GitHub, Collaboration, Networking
-    - [![Open Source Connect Global 2026, photo 1 of 1](https://ggauravky.vercel.app/images/journey/contri-480.webp)](https://ggauravky.vercel.app/images/journey/contri.jpg)
-    [Certificate](https://app.truscholar.io/profile?credId=69d5ba30a0a1d70eaf46910d)
-14. - **Where**: Integral University, Lucknow, Uttar Pradesh
     - **Length**: 1 Day
-    - **Mode**: Offline
+    - **Mode**: Online
+14. March 28, 2026 Integral University, Lucknow, Uttar Pradesh
+    **Learning Beyond Code at Product Builder's Day**
+    Google Developer Groups Lucknow
     A refreshing break from regular coding, focused on builder mindset, entrepreneurship, networking, and AI-powered systems.
+    - [![Learning Beyond Code at Product Builder's Day, photo 1 of 6](https://ggauravky.vercel.app/images/blogs/build1-480.webp)](https://ggauravky.vercel.app/images/blogs/build1.jpg)
+    - [![Learning Beyond Code at Product Builder's Day, photo 2 of 6](https://ggauravky.vercel.app/images/blogs/build2-480.webp)](https://ggauravky.vercel.app/images/blogs/build2.jpg)
+    - [![Learning Beyond Code at Product Builder's Day, photo 3 of 6](https://ggauravky.vercel.app/images/blogs/build3-480.webp)](https://ggauravky.vercel.app/images/blogs/build3.jpg)
+    - [![Learning Beyond Code at Product Builder's Day, photo 4 of 6](https://ggauravky.vercel.app/images/blogs/build4-480.webp)](https://ggauravky.vercel.app/images/blogs/build4.jpg)
+    - [![Learning Beyond Code at Product Builder's Day, photo 5 of 6](https://ggauravky.vercel.app/images/blogs/build5-480.webp)](https://ggauravky.vercel.app/images/blogs/build5.jpg)
+    - [![Learning Beyond Code at Product Builder's Day, photo 6 of 6](https://ggauravky.vercel.app/images/blogs/build6-480.webp)](https://ggauravky.vercel.app/images/blogs/build6.jpg)
     **What I learned**
     - Developer-to-builder and founder mindset insights
     - Practical networking strategies for student developers
@@ -523,16 +561,17 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
     - Real-world implementation workshop with Gemini Code Assist
     **Skills**
     Generative AI, Gemini Code Assist, Networking, Entrepreneurship, System Design
-    - [![Learning Beyond Code at Product Builder's Day, photo 1 of 6](https://ggauravky.vercel.app/images/blogs/build1-480.webp)](https://ggauravky.vercel.app/images/blogs/build1.jpg)
-    - [![Learning Beyond Code at Product Builder's Day, photo 2 of 6](https://ggauravky.vercel.app/images/blogs/build2-480.webp)](https://ggauravky.vercel.app/images/blogs/build2.jpg)
-    - [![Learning Beyond Code at Product Builder's Day, photo 3 of 6](https://ggauravky.vercel.app/images/blogs/build3-480.webp)](https://ggauravky.vercel.app/images/blogs/build3.jpg)
-    - [![Learning Beyond Code at Product Builder's Day, photo 4 of 6](https://ggauravky.vercel.app/images/blogs/build4-480.webp)](https://ggauravky.vercel.app/images/blogs/build4.jpg)
-    - [![Learning Beyond Code at Product Builder's Day, photo 5 of 6](https://ggauravky.vercel.app/images/blogs/build5-480.webp)](https://ggauravky.vercel.app/images/blogs/build5.jpg)
-    - [![Learning Beyond Code at Product Builder's Day, photo 6 of 6](https://ggauravky.vercel.app/images/blogs/build6-480.webp)](https://ggauravky.vercel.app/images/blogs/build6.jpg)
-15. - **Where**: Lucknow, Uttar Pradesh
     - **Length**: 1 Day
     - **Mode**: Offline
+15. March 14, 2026 Lucknow, Uttar Pradesh
+    **Cybersecurity Learning Day at HackWithSmile.In**
+    AiCyber.Guru
     A full-day cybersecurity conference and workshop focused on real-world security practices beyond coding routines.
+    - [![Cybersecurity Learning Day at HackWithSmile.In, photo 1 of 4](https://ggauravky.vercel.app/images/blogs/cy1-480.webp)](https://ggauravky.vercel.app/images/blogs/cy1.jpg)
+    - [![Cybersecurity Learning Day at HackWithSmile.In, photo 2 of 4](https://ggauravky.vercel.app/images/blogs/cy2-480.webp)](https://ggauravky.vercel.app/images/blogs/cy2.jpg)
+    - [![Cybersecurity Learning Day at HackWithSmile.In, photo 3 of 4](https://ggauravky.vercel.app/images/blogs/cy3-480.webp)](https://ggauravky.vercel.app/images/blogs/cy3.jpg)
+    - [![Cybersecurity Learning Day at HackWithSmile.In, photo 4 of 4](https://ggauravky.vercel.app/images/blogs/cy4-480.webp)](https://ggauravky.vercel.app/images/blogs/cy4.jpg)
+    [Certificate](https://drive.google.com/file/d/1yhweA_jKblHV0EkbR18cvi5PZftwl0EK/view?usp=sharing)
     **What I learned**
     - Responsible Bug Bounty workflows and ethical vulnerability reporting
     - Drone Forensics fundamentals for digital investigations
@@ -541,32 +580,33 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
     - Hands-on understanding of security beyond textbooks
     **Skills**
     Cybersecurity, Bug Bounty, Drone Forensics, Offensive Security, Network Security
-    - [![Cybersecurity Learning Day at HackWithSmile.In, photo 1 of 4](https://ggauravky.vercel.app/images/blogs/cy4-480.webp)](https://ggauravky.vercel.app/images/blogs/cy4.jpg)
-    - [![Cybersecurity Learning Day at HackWithSmile.In, photo 2 of 4](https://ggauravky.vercel.app/images/blogs/cy1-480.webp)](https://ggauravky.vercel.app/images/blogs/cy1.jpg)
-    - [![Cybersecurity Learning Day at HackWithSmile.In, photo 3 of 4](https://ggauravky.vercel.app/images/blogs/cy2-480.webp)](https://ggauravky.vercel.app/images/blogs/cy2.jpg)
-    - [![Cybersecurity Learning Day at HackWithSmile.In, photo 4 of 4](https://ggauravky.vercel.app/images/blogs/cy3-480.webp)](https://ggauravky.vercel.app/images/blogs/cy3.jpg)
-    [Certificate](https://drive.google.com/file/d/1yhweA_jKblHV0EkbR18cvi5PZftwl0EK/view?usp=sharing)
-16. - **Where**: Lucknow, Uttar Pradesh
-    - **Length**: 24 Hours
+    - **Length**: 1 Day
     - **Mode**: Offline
+16. February 2026 Lucknow, Uttar Pradesh
+    **TechX26 Hackathon**
+    BBD University
     SmartMess is a smart hostel mess management platform designed to streamline meal tracking, feedback, attendance, and administrative operations.
+    - [![TechX26 Hackathon, photo 1 of 6](https://ggauravky.vercel.app/images/journey/techx2-480.webp)](https://ggauravky.vercel.app/images/journey/techx2.jpg)
+    - [![TechX26 Hackathon, photo 2 of 6](https://ggauravky.vercel.app/images/journey/techx3-480.webp)](https://ggauravky.vercel.app/images/journey/techx3.jpg)
+    - [![TechX26 Hackathon, photo 3 of 6](https://ggauravky.vercel.app/images/journey/techx4-480.webp)](https://ggauravky.vercel.app/images/journey/techx4.jpg)
+    - [![TechX26 Hackathon, photo 4 of 6](https://ggauravky.vercel.app/images/journey/techx5-480.webp)](https://ggauravky.vercel.app/images/journey/techx5.jpg)
+    - [![TechX26 Hackathon, photo 5 of 6](https://ggauravky.vercel.app/images/journey/techx6-480.webp)](https://ggauravky.vercel.app/images/journey/techx6.jpg)
+    - [![TechX26 Hackathon, photo 6 of 6](https://ggauravky.vercel.app/images/journey/techx7-480.webp)](https://ggauravky.vercel.app/images/journey/techx7.jpg)
+    [Participation certificate](https://ggauravky.vercel.app/images/journey/techx1.jpg)
     **What I learned**
     - Building production apps under 24-hour hackathon constraints
     - Effective teamwork, task distribution, and version integration
     - Solving high-pressure bugs and preparing live product demonstrations
     **Skills**
     Product Development, Teamwork, Rapid Prototyping, Networking, Problem Solving
-    - [![TechX26 Hackathon, photo 1 of 7](https://ggauravky.vercel.app/images/journey/techx2-480.webp)](https://ggauravky.vercel.app/images/journey/techx2.jpg)
-    - [Participation certificate](https://ggauravky.vercel.app/images/journey/techx1.jpg)
-    - [![TechX26 Hackathon, photo 3 of 7](https://ggauravky.vercel.app/images/journey/techx3-480.webp)](https://ggauravky.vercel.app/images/journey/techx3.jpg)
-    - [![TechX26 Hackathon, photo 4 of 7](https://ggauravky.vercel.app/images/journey/techx4-480.webp)](https://ggauravky.vercel.app/images/journey/techx4.jpg)
-    - [![TechX26 Hackathon, photo 5 of 7](https://ggauravky.vercel.app/images/journey/techx5-480.webp)](https://ggauravky.vercel.app/images/journey/techx5.jpg)
-    - [![TechX26 Hackathon, photo 6 of 7](https://ggauravky.vercel.app/images/journey/techx6-480.webp)](https://ggauravky.vercel.app/images/journey/techx6.jpg)
-    - [![TechX26 Hackathon, photo 7 of 7](https://ggauravky.vercel.app/images/journey/techx7-480.webp)](https://ggauravky.vercel.app/images/journey/techx7.jpg)
-    [Certificate](https://github.com/ggauravky/SmartMess)
-17. - **Where**: BBD University Campus, Lucknow
-    - **Length**: 1 Day
+    - **Length**: 24 Hours
     - **Mode**: Offline
+    [Source](https://github.com/ggauravky/SmartMess)
+17. January 30, 2026 BBD University Campus, Lucknow
+    **Launch Pad: Startup Screening**
+    School of Computer Applications, BBD University
+    [![Participation certificate, Launch Pad: Startup Screening](https://ggauravky.vercel.app/images/journey/launchpad2026-480.webp)](https://ggauravky.vercel.app/images/journey/launchpad2026.png)
+    [Participation certificate](https://ggauravky.vercel.app/images/journey/launchpad2026.png)
     Task Nexus is an AI-powered service marketplace that connects clients with skilled freelancers while simplifying collaboration, project management, and service delivery.
     **What I learned**
     - Pitching product concepts and business models to academic screening panels
@@ -574,14 +614,17 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
     - Structuring SaaS platform architectures for freelance collaboration
     **Skills**
     Startup Pitching, Product Strategy, Business Development, Presentation
-    - [Participation certificate](https://ggauravky.vercel.app/images/journey/launchpad2026.png)
+    - **Length**: 1 Day
+    - **Mode**: Offline
     [Certificate](https://drive.google.com/file/d/1umvCuPSg7HGSgIeWUxT9WJJgfHxvwXoX/view?usp=sharing)
 
 ### 2025
 
-1. - **Where**: Online Course
-   - **Length**: 3 Months
-   - **Mode**: Online
+1. October 2025 Online Course
+   **Ultimate Web Development Course**
+   CodeWithHarry
+   [![Course certificate, Ultimate Web Development Course](https://ggauravky.vercel.app/images/journey/cwhmern-480.webp)](https://ggauravky.vercel.app/images/journey/cwhmern.png)
+   [Course certificate](https://ggauravky.vercel.app/images/journey/cwhmern.png)
    Completed an end-to-end modern web development curriculum covering HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Git, and practical project development.
    **What I learned**
    - Modern web application layouts, responsive grids, and flexible containers
@@ -589,11 +632,14 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Configuring REST endpoints, middleware stacks, and backend security protocols
    **Skills**
    Web Development, Frontend Development, Backend Development, MERN Stack
-   - [Course certificate](https://ggauravky.vercel.app/images/journey/cwhmern.png)
-   [Certificate](https://drive.google.com/file/d/1wFSJVvnbbLylWy0zK52KMdn-AicItRJS/view)
-2. - **Where**: Online Course
-   - **Length**: 2 Months
+   - **Length**: 3 Months
    - **Mode**: Online
+   [Certificate](https://drive.google.com/file/d/1wFSJVvnbbLylWy0zK52KMdn-AicItRJS/view)
+2. September 12, 2025 Online Course
+   **Complete Python Bootcamp**
+   CodeWithHarry
+   [![Course certificate, Complete Python Bootcamp](https://ggauravky.vercel.app/images/journey/cwhpython-480.webp)](https://ggauravky.vercel.app/images/journey/cwhpython.png)
+   [Course certificate](https://ggauravky.vercel.app/images/journey/cwhpython.png)
    Completed a comprehensive Python programming bootcamp covering core language syntax, object-oriented programming, file handling, and automated scripting.
    **What I learned**
    - Writing modular, readable scripts utilizing OOP principles
@@ -601,12 +647,15 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Building command line tools and automation processes
    **Skills**
    Python Programming, OOP, Scripting, Automation
-   - [Course certificate](https://ggauravky.vercel.app/images/journey/cwhpython.png)
+   - **Length**: 2 Months
+   - **Mode**: Online
    [Certificate](https://drive.google.com/file/d/1QPni35DBkZKvfj79zK2PtorAlbZ5HEQD/view)
-3. - **Where**: Codec Technologies HQ
-   - **Length**: 1 Month
-   - **Mode**: Offline
+3. July 20, 2025 - August 19, 2025 Codec Technologies HQ
+   **MERN Stack Internship**
+   Codec Technologies
+   [![Internship certificate, MERN Stack Internship](https://ggauravky.vercel.app/images/journey/MERNStackInternship-480.webp)](https://ggauravky.vercel.app/images/journey/MERNStackInternship.png)
    Successfully completed a one-month internship focused on MERN Stack development, industry workflows, and full-stack web applications under an AICTE and ICAC approved internship program.
+   [Internship certificate](https://ggauravky.vercel.app/images/journey/MERNStackInternship.png)
    **What I learned**
    - Structuring scalable server architectures using Express and Node
    - Integrating database schemas and data models in MongoDB
@@ -614,11 +663,13 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Adhering to professional software deployment cycles
    **Skills**
    Full-Stack Development, Database Management, RESTful APIs, MERN Stack
-   - [Internship certificate](https://ggauravky.vercel.app/images/journey/MERNStackInternship.png)
+   - **Length**: 1 Month
+   - **Mode**: Offline
    [Certificate](https://drive.google.com/drive/u/6/folders/1p9goopl7e5UtIaG2bZ3yM1mBfcHyTzoQ)
-4. - **Where**: Google Cloud Skills Boost
-   - **Length**: 1 Week
-   - **Mode**: Online
+4. July 7, 2025 Google Cloud Skills Boost
+   **Gemini for Data Scientists and Analysts**
+   Google
+   [Certificate](https://www.skills.google/public_profiles/6200d726-48c5-4f34-ba9b-d14c5bc60a84/badges/16854798)
    Earned Google certification in Gemini for Data Scientists and Analysts, mastering prompt engineering, data analysis automation, and AI-driven analytics workflows.
    **What I learned**
    - Advanced prompt engineering for structured code generation
@@ -626,10 +677,13 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Integrating Large Language Models into analytical notebook pipelines
    **Skills**
    Prompt Engineering, Generative AI, Data Analysis, AI Analytics
-   [Certificate](https://www.skills.google/public_profiles/6200d726-48c5-4f34-ba9b-d14c5bc60a84/badges/16854798)
-5. - **Where**: Virtual Hackathon
-   - **Length**: 3 Days
+   - **Length**: 1 Week
    - **Mode**: Online
+5. June 23, 2025 Virtual Hackathon
+   **xto10x Hackathon Edition #3**
+   Masai School
+   [![Participation certificate, xto10x Hackathon Edition #3](https://ggauravky.vercel.app/images/journey/iitmassai-h-480.webp)](https://ggauravky.vercel.app/images/journey/iitmassai-h.jpg)
+   [Participation certificate](https://ggauravky.vercel.app/images/journey/iitmassai-h.jpg)
    Participated in the prestigious xto10x Hackathon Edition #3, building solutions in collaboration with team members and demonstrating rapid prototyping skills.
    **What I learned**
    - Rapid web application prototyping under strict time constraints
@@ -637,11 +691,14 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Engineered clean interface patterns for fast user onboarding
    **Skills**
    Hackathons, Rapid Prototyping, Problem Solving, Team Collaboration
-   - [Participation certificate](https://ggauravky.vercel.app/images/journey/iitmassai-h.jpg)
+   - **Length**: 3 Days
+   - **Mode**: Online
    [Certificate](https://drive.google.com/file/d/1wZmBXqZjElX6ww6WFXXsIWXEZXdrxtO3/view)
-6. - **Where**: Lucknow, Uttar Pradesh
-   - **Length**: 2 Days
-   - **Mode**: Offline
+6. April 12, 2025 Lucknow, Uttar Pradesh
+   **Kalpathon Coding Hackathon**
+   BBD University
+   [![Participation certificate, Kalpathon Coding Hackathon](https://ggauravky.vercel.app/images/journey/Kalpathon2025-480.webp)](https://ggauravky.vercel.app/images/journey/Kalpathon2025.png)
+   [Participation certificate](https://ggauravky.vercel.app/images/journey/Kalpathon2025.png)
    Built a browser extension that tracks and analyzes the amount of time spent across websites to improve productivity and browsing awareness. Worked collaboratively within a team while learning practical browser extension development.
    **What I learned**
    - Collaborative extension development and Chrome API integration
@@ -649,10 +706,14 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Netlify deployment workflows for static support dashboards
    **Skills**
    Netlify, Web Development, Competitive Programming, Frontend Development, Browser APIs, Web Extension Development, Git, GitHub, Team Collaboration, Team Leadership
-   - [Participation certificate](https://ggauravky.vercel.app/images/journey/Kalpathon2025.png)
+   - **Length**: 2 Days
+   - **Mode**: Offline
    [Certificate](https://drive.google.com/file/d/1004-9Z7i3SiGfoAGIsZwZPVJBiRQHqCi/view)
-7. - **Where**: IIT Mandi, Himachal Pradesh (Virtual)
-   - **Mode**: Online
+7. March 2025 - September 2027 (expected) IIT Mandi, Himachal Pradesh (Virtual)
+   **Minor in Artificial Intelligence**
+   IIT Mandi × NSDC × Masai School Now
+   [![Admission certificate, Minor in Artificial Intelligence](https://ggauravky.vercel.app/images/journey/iitmandiAI-480.webp)](https://ggauravky.vercel.app/images/journey/iitmandiAI.jpg)
+   [Admission certificate](https://ggauravky.vercel.app/images/journey/iitmandiAI.jpg)
    Currently studying for a Minor in Artificial Intelligence, covering AI fundamentals, machine learning, deep learning, data science, model deployment, and practical AI applications.
    **What I learned**
    - AI fundamentals, supervised and unsupervised learning techniques
@@ -661,14 +722,15 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Deploying AI models to web platforms and cloud infrastructure
    **Skills**
    Artificial Intelligence, Machine Learning, Deep Learning, Data Science, Model Deployment, Python
-   - [Admission certificate](https://ggauravky.vercel.app/images/journey/iitmandiAI.jpg)
+   - **Mode**: Online
    [Documents](https://drive.google.com/drive/u/6/folders/1HLWovJQkfyap1uwX6-40fX_3Xx0gvtqs)
 
 ### 2024
 
-1. - **Where**: Lucknow, Uttar Pradesh
-   - **Length**: 3 Years
-   - **Mode**: Offline
+1. September 2024 - September 2027 (expected) Lucknow, Uttar Pradesh
+   **Bachelor of Computer Applications (BCA)**
+   Babu Banarasi Das University Now
+   [![Bachelor of Computer Applications (BCA)](https://ggauravky.vercel.app/images/journey/bbdu-480.webp)](https://ggauravky.vercel.app/images/journey/bbdu.jpeg)
    Currently pursuing a Bachelor of Computer Applications (BCA) with a strong focus on Artificial Intelligence, Machine Learning, Full-Stack Web Development, and practical software engineering. Alongside academics, actively building production-grade projects, participating in hackathons, internships, workshops, and open-source programs.
    **Areas of study**
    - Programming: Foundations in Python, JavaScript, and C
@@ -681,7 +743,8 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
    - Software Engineering: Clean code patterns, system development lifecycle, and rapid problem-solving
    **Skills**
    Python, JavaScript, React, Node.js, MongoDB, Git, SQL, Problem Solving, Teamwork, AI/ML, Communication
-   - [![Bachelor of Computer Applications (BCA), photo 1 of 1](https://ggauravky.vercel.app/images/journey/bbdu-480.webp)](https://ggauravky.vercel.app/images/journey/bbdu.jpeg)
+   - **Length**: 3 Years
+   - **Mode**: Offline
 
 ---
 
