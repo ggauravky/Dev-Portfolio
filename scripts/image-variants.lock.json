@@ -1358,6 +1358,57 @@
       "spotify3-1200.png"
     ]
   },
+  "/images/projects/taptrail1.jpg": {
+    "hash": "802287a947e467776ad36ce50d05040b71e908ee",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": true,
+    "outputs": [
+      "taptrail1-480.webp",
+      "taptrail1-480.avif",
+      "taptrail1-768.webp",
+      "taptrail1-768.avif",
+      "taptrail1-1200.webp",
+      "taptrail1-1200.avif",
+      "taptrail1-1200.jpg"
+    ]
+  },
+  "/images/projects/taptrail2.jpg": {
+    "hash": "cf2473a9681055c458aa69feb465916064ac3424",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "taptrail2-480.webp",
+      "taptrail2-480.avif",
+      "taptrail2-768.webp",
+      "taptrail2-768.avif",
+      "taptrail2-1200.webp",
+      "taptrail2-1200.avif"
+    ]
+  },
+  "/images/projects/taptrail3.jpg": {
+    "hash": "139400aa9a9478ebf82187478e8a39c227cde304",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "taptrail3-480.webp",
+      "taptrail3-480.avif",
+      "taptrail3-768.webp",
+      "taptrail3-768.avif",
+      "taptrail3-1200.webp",
+      "taptrail3-1200.avif"
+    ]
+  },
+  "/images/projects/taptrail4.jpg": {
+    "hash": "854d51731a366cecb81df1dbf96e6288fa5207d6",
+    "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",
+    "og": false,
+    "outputs": [
+      "taptrail4-480.webp",
+      "taptrail4-480.avif",
+      "taptrail4-768.webp",
+      "taptrail4-768.avif"
+    ]
+  },
   "/images/projects/todo-advanced.png": {
     "hash": "6f7e3b509992043c329032b942d919f1b3a4b8c5",
     "pipeline": "2:webp80:avif50:png9-pal90-1mb:jpeg-src",

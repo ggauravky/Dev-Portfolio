@@ -10,35 +10,43 @@
 
 /* === FIGURE === the diagram, or the main screenshot */
 .pd-figure { margin-top: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-card); }
-.pd-figure__scroll { overflow-x: auto; padding: var(--s-4); background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 16px 16px; scrollbar-width: none; } /* design-allow: dot grid, doc 01 */
-/* More of the drawing to the right. */
-.pd-figure__scroll[data-more] { mask-image: linear-gradient(to left, transparent, #000 40px); } /* design-allow: edge fade, doc 02 */
-.pd-figure__scroll[data-paused] .pd-edge--live { animation-play-state: paused; }
+.pd-figure__frame { padding: var(--s-4); background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 16px 16px; } /* design-allow: dot grid, doc 01 */
 .pd-figure--diagram { animation: pd-rise var(--t-enter) var(--ease-enter) var(--stagger) backwards; }
 @keyframes pd-rise { from { opacity: 0; transform: translateY(var(--rise)); } }
-.pd-figure__scroll::-webkit-scrollbar { display: none; }
-.pd-figure__scroll:focus-visible { outline-offset: -2px; }
 .pd-figure figcaption { padding: 10px var(--s-4); border-top: 1px solid var(--line); color: var(--meta); font: 400 var(--fs-fact) / 16px var(--font-mono); }
 .pd-figure__image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 .pd-figure__image--whole { aspect-ratio: 16 / 10; object-fit: contain; background: var(--panel); }
 
-.pd-diagram { display: block; width: 100%; min-width: 520px; height: auto; }
-/* Drawn twice when it fits a phone: across, and in two columns. */
-.pd-diagram--narrow { display: none; min-width: 0; max-width: 340px; margin-inline: auto; }
+.pd-diagram { display: block; width: 100%; height: auto; }
+/* Drawn twice: across, and in two columns for phones. */
+.pd-diagram--narrow { display: none; max-width: 340px; margin-inline: auto; }
 @media (max-width: 639px) {
-  .pd-figure--fits .pd-diagram { display: none; }
-  .pd-figure--fits .pd-diagram--narrow { display: block; }
+  .pd-diagram { display: none; }
+  .pd-diagram--narrow { display: block; }
 }
 .pd-diagram marker path { fill: none; stroke: var(--meta); }
-.pd-edge { fill: none; stroke: var(--meta); stroke-opacity: 0.6; }
-.pd-edge--live { stroke: var(--accent); stroke-opacity: 1; stroke-dasharray: 6 4; animation: pd-flow 1.2s linear infinite; }
-.pd-node rect { fill: var(--panel); stroke: var(--control); }
+.pd-edge, .pd-node { transition: opacity 200ms; }
+.pd-edge__line { fill: none; stroke: var(--meta); stroke-opacity: 0.6; }
+.pd-edge__line--dashed { stroke-dasharray: 6 4; }
+.pd-edge text { fill: var(--meta); font: 400 10px var(--font-mono); }
+.pd-edge--on .pd-edge__line { stroke: var(--strong); stroke-opacity: 1; }
+/* The dot that travels the lines. Its place and light come from lib/diagram.ts. */
+.pd-dot { opacity: 0; }
+.pd-dot circle { fill: var(--strong); }
+.pd-dot circle:first-child { fill-opacity: 0.16; }
+.pd-node__box { fill: var(--panel); stroke: var(--control); }
+.pd-node__lit { opacity: 0; fill: none; stroke: var(--strong); stroke-width: 1.5; }
 .pd-node text { fill: var(--strong); font: 500 12px var(--font-sans); text-anchor: middle; }
 .pd-node .pd-node__role { fill: var(--meta); font: 400 10px var(--font-mono); }
-.pd-node--key rect { fill: var(--accent); stroke: var(--accent); }
+.pd-node--key .pd-node__box { fill: var(--accent); stroke: var(--accent); }
 .pd-node--key text, .pd-node--key .pd-node__role { fill: var(--bg); }
-@keyframes pd-flow { to { stroke-dashoffset: -20; } } /* design-allow: diagram flow, doc 05 */
-@media (prefers-reduced-motion: reduce) { .pd-edge--live, .pd-figure--diagram { animation: none; } }
+/* One box is under the pointer or in focus: its lines and neighbours stay, the rest steps back. */
+.pd-diagram[data-held] :is(.pd-edge, .pd-node) { opacity: 0.28; }
+.pd-diagram[data-held] :is(.pd-edge--on, .pd-node--on) { opacity: 1; }
+.pd-diagram[data-held] :is(.pd-dot, .pd-node__lit) { visibility: hidden; }
+.pd-node:focus-visible { outline-offset: 3px; }
+.pd-node:not(:focus-visible) { outline: none; }
+@media (prefers-reduced-motion: reduce) { .pd-figure--diagram { animation: none; } .pd-edge, .pd-node { transition: none; } }
 
 /* === CHAPTERS === */
 .pd-chapter { margin-top: var(--s-5); }
@@ -61,6 +69,7 @@
 .pd-team li > span:last-child { color: var(--meta); font-size: 14px; }
 .pd-stack { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .pd-stack li { padding: 5px 10px; border: 1px solid var(--line); border-radius: var(--r-control); color: var(--muted); font: 400 var(--fs-fact) / 16px var(--font-mono); }
+.pd-screens__note { margin-bottom: var(--s-4); }
 .pd-screens { display: grid; gap: var(--s-4); }
 .pd-screens__image { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-card); aspect-ratio: 16 / 10; object-fit: contain; background: var(--panel); }
 

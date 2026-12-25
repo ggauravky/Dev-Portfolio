@@ -1038,6 +1038,48 @@ export const projectsData = [
             "A safety rule that pauses the chat also needs enough time for a slow start",
             "A payment status should change in one update, so a late message can't undo it"
         ]
+    },
+    {
+        id: 28,
+        slug: "taptrail",
+        year: 2026,
+        short: "links, QR codes and click stats",
+        language: "typescript",
+        accent: "#86efac",
+        featured: true,
+        title: "TapTrail",
+        description: "A link shortener with honest click counts. Shorten an address, share it or print its QR code, and see where the clicks come from.",
+        techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Base UI", "PostgreSQL", "Neon", "Prisma", "Upstash Redis", "Clerk", "Cloudflare Turnstile", "Sentry", "Vercel"],
+        categories: ["Full Stack"],
+        github: "https://github.com/ggauravky/TapTrail",
+        demo: "https://usetaptrail.vercel.app",
+        image: "/images/projects/taptrail1.jpg",
+        screenshots: [
+            "/images/projects/taptrail1.jpg",
+            "/images/projects/taptrail2.jpg",
+            "/images/projects/taptrail3.jpg",
+            "/images/projects/taptrail4.jpg"
+        ],
+        screensNote: "All screenshots use sample data.",
+        problem: "A long address is hard to share, and once it is printed or posted it can't be changed. Click counts can also mislead, because bots, chat previews and browser preloads look like visits.",
+        solution: "TapTrail turns a long address into a short link. You share the link or print its QR code, change where it goes later, and see where the clicks come from.",
+        features: [
+            "Custom aliases: Pick your own short name, or take a random 7-character code",
+            "Links you can edit: Send a link somewhere new, or turn it off, and the short address stays the same",
+            "QR codes: Download one as a PNG or SVG. Scans are counted apart from other clicks",
+            "Expiry and click limits: A link can stop on a date or after a number of clicks, even when many people arrive at once",
+            "Passwords: Only a salted hash of the password is stored, and wrong tries are limited",
+            "Private click stats: See clicks and unique visitors by day, country, device, browser and referrer. IP addresses are never stored",
+            "Bots left out: Known bots, chat previews and browser preloads are not counted as clicks"
+        ],
+        architecture: "A short link or its QR code opens the Next.js redirect route ↔ The route looks for the link in Upstash Redis ↔ If it is not there, Neon Postgres has it, and Redis keeps a copy ↔ The visitor is sent on with a 302 ↔ The click is saved in Postgres after the reply ↔ The dashboard shows the stats",
+        keyDecisions: [
+            "Redis before Postgres: A link is looked up in a fast cache first. The database is read only when the cache does not have it",
+            "Strict links skip the cache: Postgres checks a password or click limit each time, and counts the click in the same update, so a limit can't be passed",
+            "The visitor goes first: The redirect is sent, and the click is saved after it",
+            "Preloads get no address: A browser that asks early has to ask again, so the real visit is still counted",
+            "Unique visitors without IP addresses: Each visitor becomes a keyed hash that changes every day, and opening a link sets no cookies"
+        ]
     }
 ]
 

@@ -97,7 +97,7 @@ Values come from computed styles, keyframes, `document.getAnimations()` and fram
 | Minutes left | Post | scroll | full time | counts down | text | instant | - | - | JS | Same |
 | Contents bar | Post | first H2 passes top | 100% up, hidden | 0, visible | translate, opacity | 300ms | ui | 0 | CSS + JS | Below 1024 only |
 | Contents sheet | Post | tap bar | - | open | - | instant | - | - | React | Below 1024 only |
-| Diagram flow | Project | time | dash offset 0 | -20px | stroke-dashoffset | 1.2s loop | linear | 0 | CSS | Same |
+| Diagram dot (D-253) | Project | time | first box | along each line, path by path, 1.5s rest, repeat | transform, opacity | by length, 0.4 to 1s a line | slow at both ends | 0 | browser animation | Full drawing, still |
 | Diagram pulse | Project | time | 0.35 | 1 | opacity | 2.4s loop | ease-in-out | 0 | CSS | Same |
 | Caret | Project, 404 | time | visible | hidden | opacity | 1.1s loop | step-end | 0 | CSS | Same |
 | Diagram draw | Project | time | undrawn | drawn at 55%, holds | stroke-dashoffset | 4s loop | ease-out | 0 | CSS | Same |
@@ -139,7 +139,7 @@ Values come from computed styles, keyframes, `document.getAnimations()` and fram
 | Footer hem | scroll | Swings on a spring (130/9), at most 24px |
 | Back to top | click | The thread flies to the bar, 850-1300ms |
 | Avatar ring | hover, focus | Dashes go once around, 600ms |
-| Active diagram path | playing | Dashes flow, 1.2s loop, 6 on and 4 off |
+| Diagram | playing | A dot travels the solid lines; the box it reaches brightens, then fades. Hover, focus or tap: that box and its lines stay, the rest dims (D-253) |
 | Theme change | click | Sunrise or nightfall, 1700ms (1000ms after two uses) |
 | Home's folded services | click, tap, Enter, Space | Unfold to their real height, 450ms, rows 80ms apart; fold in 360ms |
 | Open service row | click, tap, Enter, Space | Details open downward, 200ms; the plus becomes a minus |

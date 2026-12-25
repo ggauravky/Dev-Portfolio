@@ -922,10 +922,10 @@ test('intents: follow-up detection', () => {
 test('corpus: overview chunks answer list questions; ranking comes from src/lib/projects.js', () => {
     const projects = chunks.find((c) => c.id === 'overview:projects')
     assert.ok(projects && projects.contextChars > 700)
-    assert.match(projects.text, /Case studies, in Gaurav's own ranking \(strongest first\): 1\. Kanoon-Mate/)
+    assert.match(projects.text, /Case studies, in Gaurav's own ranking \(strongest first\): 1\. TapTrail/)
     assert.match(projects.text, /Team projects \(\d+\):/)
     assert.ok(chunks.find((c) => c.id === 'overview:journey'))
-    assert.equal(data.caseStudySlugs.length, 7)
+    assert.equal(data.caseStudySlugs.length, 8)
     const q = 'Which projects were team builds?'
     assert.equal(withOverviews(index, rank(index, q), q).top.some((c) => c.id === 'overview:projects'), true)
 })

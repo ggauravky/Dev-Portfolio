@@ -24,11 +24,11 @@
       "Never describe proposed TaskNexus AI functionality as already implemented just because it appears in a hackathon presentation."
     ],
     "counts": {
-      "detailed_project_records": 41,
-      "github_public_repositories": 57,
+      "detailed_project_records": 42,
+      "github_public_repositories": 58,
       "sample_verified_recent_commits": 36,
-      "chatbot_faq_pairs": 68,
-      "retrieval_records": 198,
+      "chatbot_faq_pairs": 73,
+      "retrieval_records": 202,
       "product_roadmaps": 6,
       "blogs_and_writing_topics": 9,
       "professional_services": 8,
@@ -464,8 +464,8 @@
     "username": "ggauravky",
     "profile_url": "https://github.com/ggauravky",
     "snapshot_date": "2026-11-20",
-    "accessible_repositories_observed": 58,
-    "public_repositories_indexed": 57,
+    "accessible_repositories_observed": 59,
+    "public_repositories_indexed": 58,
     "private_repositories_omitted": 1,
     "commit_metrics": {
       "claimed_commits": {
@@ -1064,6 +1064,16 @@
         "summary": "Flask/SQLite URL shortening and click analytics.",
         "source": "GitHub repository index and selected public READMEs",
         "coverage": "short_repository_profile"
+      },
+      {
+        "repository": "TapTrail",
+        "url": "https://github.com/ggauravky/TapTrail",
+        "commits_url": "https://github.com/ggauravky/TapTrail/commits",
+        "visibility": "public",
+        "kind": "application_or_tool",
+        "summary": "Next.js link shortener with QR codes, link rules and private click stats.",
+        "source": "GitHub repository README and code",
+        "coverage": "full_project_case_study_elsewhere"
       }
     ],
     "selected_recent_commits": [
@@ -3736,6 +3746,83 @@
       "live_demo_url": null,
       "status_and_accuracy_notes": [],
       "collaborators": []
+    },
+    {
+      "id": "taptrail",
+      "name": "TapTrail",
+      "aliases": [
+        "Tap Trail"
+      ],
+      "category": "Link shortener / click analytics",
+      "summary": "A link shortener with honest click counts. Shorten an address, share it or print its QR code, and see where the clicks come from.",
+      "problem": "A long address is hard to share, and once it is printed or posted it can't be changed. Click counts can also mislead, because bots, chat previews and browser preloads look like visits.",
+      "product_idea_and_motivation": "Short links with honest click counts. TapTrail is a newer, separate project from ZipLink, the older Flask URL shortener.",
+      "target_users": [
+        "People who share links",
+        "People who print QR codes"
+      ],
+      "technology_stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Base UI",
+        "PostgreSQL",
+        "Neon",
+        "Prisma",
+        "Upstash Redis",
+        "Clerk",
+        "Cloudflare Turnstile",
+        "Sentry",
+        "Vercel"
+      ],
+      "implemented_or_documented_features": [
+        "Custom aliases - Pick your own short name, or take a random 7-character code",
+        "Links you can edit - Send a link somewhere new, or turn it off, and the short address stays the same",
+        "QR codes - Download one as a PNG or SVG. Scans are counted apart from other clicks",
+        "Expiry and click limits - A link can stop on a date or after a number of clicks, even when many people arrive at once",
+        "Passwords - Only a salted hash of the password is stored, and wrong tries are limited",
+        "Private click stats - See clicks and unique visitors by day, country, device, browser and referrer. IP addresses are never stored",
+        "Bots left out - Known bots, chat previews and browser preloads are not counted as clicks",
+        "Tagged copies of a link, tags, search and CSV export without IP addresses",
+        "Light and dark themes"
+      ],
+      "user_workflow": [
+        "Paste a long address and pick a short name or take a random code.",
+        "Share the short link or print its QR code.",
+        "Change the destination, set an expiry, click limit or password if needed.",
+        "See clicks and unique visitors on the dashboard."
+      ],
+      "architecture": {
+        "pipeline": [
+          "A short link or its QR code opens the Next.js redirect route",
+          "The route looks for the link in Upstash Redis",
+          "If it is not there, Neon Postgres has it, and Redis keeps a copy",
+          "The visitor is sent on with a 302",
+          "The click is saved in Postgres after the reply",
+          "The dashboard shows the stats"
+        ],
+        "deployment": "Live on Vercel.",
+        "privacy": "IP addresses are never stored and opening a short link sets no cookies."
+      },
+      "engineering_lessons_and_tradeoffs": [
+        "Redis before Postgres - A link is looked up in a fast cache first. The database is read only when the cache does not have it",
+        "Strict links skip the cache - Postgres checks a password or click limit each time, and counts the click in the same update, so a limit can't be passed",
+        "The visitor goes first - The redirect is sent, and the click is saved after it",
+        "Preloads get no address - A browser that asks early has to ask again, so the real visit is still counted",
+        "Unique visitors without IP addresses - Each visitor becomes a keyed hash that changes every day, and opening a link sets no cookies"
+      ],
+      "current_status": "public_repository_documented",
+      "planned_or_future_features": [],
+      "source_urls": [
+        "https://github.com/ggauravky/TapTrail/blob/main/README.md"
+      ],
+      "github_url": "https://github.com/ggauravky/TapTrail",
+      "live_demo_url": "https://usetaptrail.vercel.app",
+      "status_and_accuracy_notes": [
+        "All screenshots use sample data, so their numbers are not real traffic. Text checked against the README and code on GitHub, December 2026."
+      ],
+      "collaborators": []
     }
   ],
   "project_relationships": [
@@ -4471,7 +4558,7 @@
       "id": "q022",
       "question": "What are Gaurav's most important projects?",
       "alternate_phrasings": [],
-      "answer": "Major work includes TaskNexus, ConnectifyX, MealKhata, Dev Portfolio, InstaX, SmartMess, InsightAudio, the RAG-Based AI Teaching Assistant, TrueCert, BuildMyTeam and the synthetic Flipkart ML capstone. Each shows a different product/design or AI engineering capability.",
+      "answer": "Major work includes TapTrail, TaskNexus, ConnectifyX, MealKhata, Dev Portfolio, InstaX, SmartMess, InsightAudio, the RAG-Based AI Teaching Assistant, TrueCert, BuildMyTeam and the synthetic Flipkart ML capstone. Each shows a different product/design or AI engineering capability.",
       "category": "projects",
       "priority": "high",
       "confidence": "grounded",
@@ -5163,6 +5250,34 @@
       "confidence": "grounded",
       "sources": [
         "https://github.com/ggauravky/Dev-Portfolio"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "id": "q072",
+      "question": "What is TapTrail?",
+      "alternate_phrasings": [
+        "Tell me about TapTrail"
+      ],
+      "answer": "A link shortener with honest click counts. Shorten an address, share it or print its QR code, and see where the clicks come from. You can pick your own short name, change a link after sharing it, and add an expiry date, a click limit or a password. Bots are not counted and IP addresses are never stored. It is built with Next.js, TypeScript, Neon Postgres and Upstash Redis.",
+      "category": "taptrail",
+      "priority": "high",
+      "confidence": "grounded",
+      "sources": [
+        "https://github.com/ggauravky/TapTrail/blob/main/README.md"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "id": "q073",
+      "question": "How is TapTrail different from ZipLink?",
+      "alternate_phrasings": [],
+      "answer": "Both shorten links. ZipLink is an older project built with Flask and SQLite that counts clicks. TapTrail is newer, built with Next.js, Neon Postgres and Upstash Redis, and adds editable links, QR codes, expiry, click limits, passwords and click stats that leave out bots.",
+      "category": "taptrail",
+      "priority": "high",
+      "confidence": "grounded",
+      "sources": [
+        "https://github.com/ggauravky/TapTrail/blob/main/README.md"
       ],
       "last_reviewed": "2026-12-25"
     }
@@ -9281,6 +9396,64 @@
       "status": "grounded",
       "source_urls": [
         "https://github.com/ggauravky/Dev-Portfolio"
+      ],
+      "updated_as_of": "2026-12-25"
+    },
+    {
+      "id": "proj:taptrail:overview:1",
+      "kind": "project",
+      "project_id": "taptrail",
+      "title": "TapTrail - Overview",
+      "keywords": [
+        "TapTrail",
+        "link shortener",
+        "URL shortener",
+        "short links",
+        "QR code",
+        "click stats",
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Base UI",
+        "PostgreSQL",
+        "Neon",
+        "Prisma",
+        "Upstash Redis"
+      ],
+      "text": "name: TapTrail summary: A link shortener with honest click counts. Shorten an address, share it or print its QR code, and see where the clicks come from. problem: A long address is hard to share, and once it is printed or posted it can't be changed. Click counts can also mislead, because bots, chat previews and browser preloads look like visits. what it does: TapTrail turns a long address into a short link. You share the link or print its QR code, change where it goes later, and see where the clicks come from. It is separate from ZipLink, the older Flask URL shortener.",
+      "status": "public_repository_documented",
+      "source_urls": [
+        "https://github.com/ggauravky/TapTrail/blob/main/README.md"
+      ],
+      "updated_as_of": "2026-12-25"
+    },
+    {
+      "id": "proj:taptrail:implementation:1",
+      "kind": "project",
+      "project_id": "taptrail",
+      "title": "TapTrail - Implementation",
+      "keywords": [
+        "TapTrail",
+        "link shortener",
+        "URL shortener",
+        "short links",
+        "QR code",
+        "click stats",
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Base UI",
+        "PostgreSQL",
+        "Neon",
+        "Prisma",
+        "Upstash Redis"
+      ],
+      "text": "name: TapTrail technology_stack: Next.js React TypeScript Tailwind CSS Base UI PostgreSQL Neon Prisma Upstash Redis Clerk Cloudflare Turnstile Sentry Vercel features: Custom aliases - Pick your own short name, or take a random 7-character code. Links you can edit - Send a link somewhere new, or turn it off, and the short address stays the same. QR codes - Download one as a PNG or SVG. Scans are counted apart from other clicks. Expiry and click limits - A link can stop on a date or after a number of clicks, even when many people arrive at once. Passwords - Only a salted hash of the password is stored, and wrong tries are limited. Private click stats - See clicks and unique visitors by day, country, device, browser and referrer. IP addresses are never stored. Bots left out - Known bots, chat previews and browser preloads are not counted as clicks. workflow: A short link or its QR code opens the Next.js redirect route. The route looks for the link in Upstash Redis. If it is not there, Neon Postgres has it, and Redis keeps a copy. The visitor is sent on with a 302. The click is saved in Postgres after the reply. The dashboard shows the stats. decisions: Redis before Postgres - A link is looked up in a fast cache first. The database is read only when the cache does not have it. Strict links skip the cache - Postgres checks a password or click limit each time, and counts the click in the same update, so a limit can't be passed. The visitor goes first - The redirect is sent, and the click is saved after it. Preloads get no address - A browser that asks early has to ask again, so the real visit is still counted. Unique visitors without IP addresses - Each visitor becomes a keyed hash that changes every day, and opening a link sets no cookies.",
+      "status": "public_repository_documented",
+      "source_urls": [
+        "https://github.com/ggauravky/TapTrail/blob/main/README.md"
       ],
       "updated_as_of": "2026-12-25"
     }

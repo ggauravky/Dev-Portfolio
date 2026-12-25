@@ -19,7 +19,7 @@ export const skillGroups = [
     {
         id: 'frontend',
         title: 'Frontend',
-        note: 'React for apps such as Smart LMS and Kanoon Mate, most of them styled with Tailwind CSS, and Next.js for InstaX.',
+        note: 'React for apps such as Smart LMS and Kanoon Mate, most of them styled with Tailwind CSS, and Next.js for TapTrail and InstaX.',
         skills: ['React.js', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'HTML5 & CSS3', 'Responsive Design', 'Bootstrap'],
     },
     {
@@ -31,7 +31,7 @@ export const skillGroups = [
     {
         id: 'databases',
         title: 'Databases',
-        note: 'MongoDB for my MERN apps, MySQL for a grocery store system, and Prisma with PostgreSQL for InstaX.',
+        note: 'MongoDB for my MERN apps, MySQL for a grocery store system, and Prisma with PostgreSQL for TapTrail and InstaX.',
         skills: ['MongoDB', 'PostgreSQL', 'MySQL', 'Prisma'],
     },
     {

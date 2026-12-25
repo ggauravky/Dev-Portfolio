@@ -10,7 +10,7 @@ Generated from the pages at https://ggauravky.vercel.app. The short index is htt
 
 - Page: https://ggauravky.vercel.app/
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
 Full-stack developer working with AI and machine learning.
 
@@ -38,9 +38,9 @@ I learn by building. I study the basics, use them in a real project, test it, fi
 
 ### Selected work
 
-[All 27 projects](https://ggauravky.vercel.app/projects)
+[All 28 projects](https://ggauravky.vercel.app/projects)
 
-- [’26 InsightAudio meeting and video summaries python Turns YouTube links and local recordings into summaries, task lists and a transcript you can question, built in Python. Python Streamlit OpenAI Whisper Sarvam AI API](https://ggauravky.vercel.app/projects/insightaudio)
+- [’26 TapTrail links, QR codes and click stats typescript A link shortener with custom names, QR codes, passwords and expiry, and click stats that leave out bots. Next.js React TypeScript Tailwind CSS](https://ggauravky.vercel.app/projects/taptrail)
 - [’26 RAG-Based AI Teaching Assistant answers with lecture timestamps python Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp. Python OpenAI Whisper Google Gemini API Ollama](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant)
 - [’25 Real-Time Chat App live chat with presence javascript Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads. React Node.js Socket.IO MongoDB](https://ggauravky.vercel.app/projects/real-time-chat-app)
 - [’26 InstaX social media app typescript High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM, Neon PostgreSQL, Clerk OAuth, and UploadThing edge storage. Features optimistic client updates, drag-and-drop media uploads, and real-time-like notifications. Next.js React TypeScript Tailwind CSS](https://ggauravky.vercel.app/projects/instax)
@@ -246,18 +246,19 @@ gaurav.ky.work@gmail.com
 
 - Page: https://ggauravky.vercel.app/projects
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-27 projects, 7 case studies
+28 projects, 8 case studies
 
 AI/ML and web development projects, built with Python, React, Node.js and the MERN stack. Ranked, with the case studies first.
 
 ### Case studies
 
-- [’26 Kanoon-Mate AI Legal Assistance Platform plain-language legal help javascript Reads legal notices, summons and FIR copies through OCR and explains them in plain Hindi and English with Gemini, mapped to BNS sections. React Vite Tailwind CSS Framer Motion Google Gemini API Express.js Node.js MongoDB Tesseract.js PDF-Parse Web Speech API](https://ggauravky.vercel.app/projects/kanoon-mate)
+- [’26 TapTrail links, QR codes and click stats typescript A link shortener with custom names, QR codes, passwords and expiry, and click stats that leave out bots. Next.js React TypeScript Tailwind CSS Base UI PostgreSQL Neon Prisma Upstash Redis Clerk Cloudflare Turnstile Sentry Vercel](https://ggauravky.vercel.app/projects/taptrail)
 - [’26 InsightAudio meeting and video summaries python Turns YouTube links and local recordings into summaries, task lists and a transcript you can question, built in Python. Python Streamlit OpenAI Whisper Sarvam AI API LangChain Google Gemini API ChromaDB Sentence-Transformers yt-dlp FFmpeg PyTorch](https://ggauravky.vercel.app/projects/insightaudio)
 - [’26 Portfolio Website this website and its AI assistant typescript How this website works, from its AI chat to its payments, in three diagrams. React TypeScript Vite Tailwind CSS Node.js Express MongoDB Vercel Render Groq Google Gemini Razorpay Cloudinary](https://ggauravky.vercel.app/projects/dev-portfolio)
 - [’26 RAG-Based AI Teaching Assistant answers with lecture timestamps python Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp. Python OpenAI Whisper Google Gemini API Ollama Scikit-Learn Pandas Joblib FFmpeg](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant)
+- [’26 Kanoon-Mate AI Legal Assistance Platform plain-language legal help javascript Reads legal notices, summons and FIR copies through OCR and explains them in plain Hindi and English with Gemini, mapped to BNS sections. React Vite Tailwind CSS Framer Motion Google Gemini API Express.js Node.js MongoDB Tesseract.js PDF-Parse Web Speech API](https://ggauravky.vercel.app/projects/kanoon-mate)
 - [’26 Smart LMS (SaaS Platform) online course platform javascript A course platform where educators publish courses and lectures, with a filterable catalog and Google sign-in. React Tailwind CSS Redux Toolkit Node.js Express MongoDB Mongoose JWT Firebase Cloudinary Nodemailer](https://ggauravky.vercel.app/projects/smart-lms)
 - [’26 SmartMess hostel mess management javascript A hostel mess app for menus, one-click attendance, meal ratings and tracked complaints, with an admin dashboard. React Node.js Express MongoDB JWT Vercel](https://ggauravky.vercel.app/projects/smartmess)
 - [’25 Real-Time Chat App live chat with presence javascript Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads. React Node.js Socket.IO MongoDB JWT Cloudinary](https://ggauravky.vercel.app/projects/real-time-chat-app)
@@ -1349,9 +1350,9 @@ Payments use Razorpay Standard Checkout. No card number, CVV, UPI PIN, or bank c
 
 - Page: https://ggauravky.vercel.app/projects/smartmess
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-6 of 27, case study
+7 of 28, case study
 
 A hostel mess app for menus, one-click attendance, meal ratings and tracked complaints, with an admin dashboard.
 
@@ -1428,9 +1429,9 @@ SmartMess is a full-stack digital platform bridging students and mess administra
 
 - Page: https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-16 of 27
+17 of 28
 
 Blazing-fast admin panel for managing portfolio backend data - contact messages, newsletter subscriptions - with JWT auth, smart filtering, full CRUD operations, and a professional analytics dashboard.
 
@@ -1497,9 +1498,9 @@ Built a purpose-built admin panel that provides instant access to all contact me
 
 - Page: https://ggauravky.vercel.app/projects/real-time-chat-app
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-7 of 27, case study
+8 of 28, case study
 
 Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads.
 
@@ -1579,9 +1580,9 @@ The app is live. It runs on a free plan, so the first visit after a quiet spell 
 
 - Page: https://ggauravky.vercel.app/projects/mern-product-store
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-27 of 27
+28 of 28
 
 Modern e-commerce product management system with CRUD operations, dark/light mode toggle, smooth Framer Motion animations, and responsive design using Chakra UI.
 
@@ -1632,8 +1633,8 @@ Leveraged Chakra UI's built-in dark/light mode with localStorage persistence. Fr
 
 ### Related
 
-- [Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate) plain-language legal help
 - [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
+- [Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate) plain-language legal help
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
@@ -1645,9 +1646,9 @@ Leveraged Chakra UI's built-in dark/light mode with localStorage persistence. Fr
 
 - Page: https://ggauravky.vercel.app/projects/notes-app
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-26 of 27
+27 of 28
 
 Full-featured notes application with add, edit, delete functionality. Shows updated timestamps with complete backend integration and MongoDB database for secure storage.
 
@@ -1707,9 +1708,9 @@ Built a clean MERN stack app where each note is stored in MongoDB with createdAt
 
 - Page: https://ggauravky.vercel.app/projects/aireel-studio
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-25 of 27
+26 of 28
 
 Turns uploaded images and a short text into a vertical video with a spoken voiceover. Built with Flask, ElevenLabs for the speech and ffmpeg for the video.
 
@@ -1771,9 +1772,9 @@ You upload images and type the text on one page. ElevenLabs reads the text aloud
 
 - Page: https://ggauravky.vercel.app/projects/glass-morphism-calculator
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-24 of 27
+25 of 28
 
 A beautiful, responsive calculator with glass-morphism design and full functionality. Features backdrop blur effects, smooth animations, keyboard support, and complete mathematical operations. Built with vanilla HTML, CSS, and JavaScript, showcasing advanced CSS techniques.
 
@@ -1833,9 +1834,9 @@ Single HTML file with embedded CSS (CSS variables + Grid + backdrop-filter) and 
 
 - Page: https://ggauravky.vercel.app/projects/custom-captcha-generator
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-23 of 27
+24 of 28
 
 A secure and interactive CAPTCHA generator with random character generation and real-time verification. Creates secure 6-character verification codes with textured background overlay, reload functionality, and instant verification feedback.
 
@@ -1898,9 +1899,9 @@ Generated a random alphanumeric string and rendered it on an HTML5 Canvas with n
 
 - Page: https://ggauravky.vercel.app/projects/taskmaster-pro
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-22 of 27
+23 of 28
 
 A comprehensive, modern todo list application with dark mode, focus timer, and AI-inspired features. Features natural language input processing, drag-and-drop task management, focus timer (Pomodoro technique), advanced filtering, search, and comprehensive statistics tracking.
 
@@ -1963,9 +1964,9 @@ Stored all task data in localStorage with a versioned JSON schema to support fut
 
 - Page: https://ggauravky.vercel.app/projects/flappy-bird-game
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-21 of 27
+22 of 28
 
 A fun browser-based Flappy Bird clone built using HTML, CSS, and JavaScript. Features smooth gameplay, gravity mechanics, collision detection, score tracking, and a restart option.
 
@@ -2027,9 +2028,9 @@ Used requestAnimationFrame for a smooth 60fps game loop. Gravity is applied as a
 
 - Page: https://ggauravky.vercel.app/projects/pdf-to-audio-book
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-20 of 27
+21 of 28
 
 A Python tool that converts PDF documents into audiobooks using text-to-speech. Extracts text from PDF files and converts it into natural-sounding speech, making reading more accessible and convenient.
 
@@ -2090,9 +2091,9 @@ Used PyPDF2 for text extraction and gTTS (offline-capable mode) for TTS conversi
 
 - Page: https://ggauravky.vercel.app/projects/shopease
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-19 of 27
+20 of 28
 
 A responsive e-commerce shopping website with product browsing, cart management, and modern UI/UX design. Features a clean homepage with product categories, promotional banner, newsletter subscription popup, and intuitive cart management.
 
@@ -2156,9 +2157,9 @@ Cart state managed in a JavaScript object synced to sessionStorage. Product cata
 
 - Page: https://ggauravky.vercel.app/projects/dishdash
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-18 of 27
+19 of 28
 
 A responsive and animated food delivery website with seamless UI/UX and interactivity. Features an interactive meal catalog, add-to-cart functionality, animated navigation, and a secure login/registration system.
 
@@ -2221,9 +2222,9 @@ Implemented CSS scroll snap for the meal category carousel. Cart total recalcula
 
 - Page: https://ggauravky.vercel.app/projects/python-grocery-store
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-17 of 27
+18 of 28
 
 A grocery store app for managing products and taking orders, built with Python, Flask and MySQL. Its pages, server and database are kept apart.
 
@@ -2285,9 +2286,9 @@ Three pages: a dashboard with total products, orders and revenue; a page to add,
 
 - Page: https://ggauravky.vercel.app/projects/buildmyteam
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-15 of 27
+16 of 28
 
 Production-oriented collaboration platform for colleges to manage hackathons, team formation, join requests, and team workspaces with secure role-based access.
 
@@ -2355,9 +2356,9 @@ Built a full-stack platform where students can discover hackathons, create teams
 
 - Page: https://ggauravky.vercel.app/projects/focusguard
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-14 of 27
+15 of 28
 
 AI-powered real-time attention monitor that detects sustained phone-looking behavior from webcam input and triggers alerts to reduce distraction and mindless scrolling.
 
@@ -2422,9 +2423,9 @@ Built a webcam-based monitoring pipeline that combines face detection and phone 
 
 - Page: https://ggauravky.vercel.app/projects/truecert
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-13 of 27
+14 of 28
 
 Secure digital certificate issuance and verification platform with QR-based public validation, tamper detection, analytics, and issuer dashboard workflows.
 
@@ -2491,9 +2492,9 @@ Developed a SaaS-style issuance system where authenticated issuers generate cert
 
 - Page: https://ggauravky.vercel.app/projects/fire-detection-alert-system
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-12 of 27
+13 of 28
 
 Real-time computer-vision fire detection pipeline that analyzes webcam streams and triggers instant audio alerts using multi-stage confirmation logic.
 
@@ -2560,9 +2561,9 @@ Implemented a layered vision approach combining HSV color filtering, brightness 
 
 - Page: https://ggauravky.vercel.app/projects/ziplink
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-11 of 27
+12 of 28
 
 A full-stack URL shortener project built with Flask, SQLite, Tailwind CSS, and Jinja2. Automatically generates collision-resistant short codes, redirects users to target destinations, and tracks click counts via a unified dashboard.
 
@@ -2622,9 +2623,9 @@ Flask framework handling server-side request routing and redirection. SQLite3 se
 
 - Page: https://ggauravky.vercel.app/projects/instax
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-10 of 27
+11 of 28
 
 High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM, Neon PostgreSQL, Clerk OAuth, and UploadThing edge storage. Features optimistic client updates, drag-and-drop media uploads, and real-time-like notifications.
 
@@ -2676,9 +2677,9 @@ Next.js 16 App Router with React Server Components (RSC) fetching data directly 
 
 ### Related
 
+- [TapTrail](https://ggauravky.vercel.app/projects/taptrail) links, QR codes and click stats
 - [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
 - [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
-- [Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate) plain-language legal help
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
@@ -2689,9 +2690,9 @@ Next.js 16 App Router with React Server Components (RSC) fetching data directly 
 
 - Page: https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-4 of 27, case study
+4 of 28, case study
 
 Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp.
 
@@ -2776,9 +2777,9 @@ It searches 18 lectures, about four hours of video, stored as 1,474 chunks. In t
 
 - Page: https://ggauravky.vercel.app/projects/mern-linkedin-clone
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-9 of 27
+10 of 28
 
 Professional networking app built with the MERN stack. It has JWT sign-in, editable profiles, connection requests, a feed with image posts, likes and comments, in-app notifications and email alerts.
 
@@ -2860,9 +2861,9 @@ Users build a profile with a banner, photo, experience, education, skills and ce
 
 - Page: https://ggauravky.vercel.app/projects/spotify-clone
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-8 of 27
+9 of 28
 
 Music streaming app built with React, TypeScript, Node.js, Express, MongoDB, Socket.io and Cloudinary. It has its own playback controls and queue, live listening activity, real-time chat and an admin dashboard.
 
@@ -2939,9 +2940,9 @@ Users browse albums and songs, play, pause, seek, change the volume and move thr
 
 - Page: https://ggauravky.vercel.app/projects/kanoon-mate
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-1 of 27, case study
+5 of 28, case study
 
 Reads legal notices, summons and FIR copies through OCR and explains them in plain Hindi and English with Gemini, mapped to BNS sections.
 
@@ -3028,9 +3029,9 @@ Engineered Kanoon-Mate, an intelligent legal AI platform that ingests digital PD
 
 - Page: https://ggauravky.vercel.app/projects/smart-lms
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-5 of 27, case study
+6 of 28, case study
 
 A course platform where educators publish courses and lectures, with a filterable catalog and Google sign-in.
 
@@ -3111,9 +3112,9 @@ Smart LMS has two roles. Educators create, edit, publish and remove courses, and
 
 - Page: https://ggauravky.vercel.app/projects/insightaudio
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-2 of 27, case study
+2 of 28, case study
 
 Turns YouTube links and local recordings into summaries, task lists and a transcript you can question, built in Python.
 
@@ -3210,9 +3211,9 @@ I would separate the speakers in each transcript, support more languages, and te
 
 - Page: https://ggauravky.vercel.app/projects/dev-portfolio
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
-3 of 27, case study
+3 of 28, case study
 
 How this website works, from its AI chat to its payments, in three diagrams.
 
@@ -3266,7 +3267,7 @@ Clicking Pay twice or refreshing reopens the same unpaid order, so you aren’t 
 
 - **chat tests**: 377
 - **payment tests**: 74
-- **pages checked in every build**: 56
+- **pages checked in every build**: 57
 
 All passing on 25 December 2026.
 
@@ -3317,13 +3318,106 @@ I write content once, as data. The build turns it into pages, a sitemap and file
 
 ---
 
+## TapTrail
+
+> A link shortener with honest click counts. Shorten an address, share it or print its QR code, and see where the clicks come from. Built with Next.js, React.
+
+- Page: https://ggauravky.vercel.app/projects/taptrail
+- Author: Gaurav Kumar Yadav
+- Last updated: 2026-12-25
+
+1 of 28, case study
+
+A link shortener with custom names, QR codes, passwords and expiry, and click stats that leave out bots.
+
+- typescript
+- 2026
+- Full Stack
+- Solo
+
+[Live demo](https://usetaptrail.vercel.app/)[Source on GitHub](https://github.com/ggauravky/TapTrail)
+
+Links with a password or a click limit are never answered from Redis. Postgres checks them each time.
+
+### Problem
+
+A long address is hard to share, and once it is printed or posted it can't be changed. Click counts can also mislead, because bots, chat previews and browser preloads look like visits.
+
+### What it does
+
+TapTrail turns a long address into a short link. You share the link or print its QR code, change where it goes later, and see where the clicks come from.
+
+### Main features
+
+- **Custom aliases**: Pick your own short name, or take a random 7-character code
+- **Links you can edit**: Send a link somewhere new, or turn it off, and the short address stays the same
+- **QR codes**: Download one as a PNG or SVG. Scans are counted apart from other clicks
+- **Expiry and click limits**: A link can stop on a date or after a number of clicks, even when many people arrive at once
+- **Passwords**: Only a salted hash of the password is stored, and wrong tries are limited
+- **Private click stats**: See clicks and unique visitors by day, country, device, browser and referrer. IP addresses are never stored
+- **Bots left out**: Known bots, chat previews and browser preloads are not counted as clicks
+
+### Architecture
+
+1. A short link or its QR code opens the Next.js redirect route
+2. The route looks for the link in Upstash Redis
+3. If it is not there, Neon Postgres has it, and Redis keeps a copy
+4. The visitor is sent on with a 302
+5. The click is saved in Postgres after the reply
+6. The dashboard shows the stats
+
+### Key decisions
+
+- **Redis before Postgres**: A link is looked up in a fast cache first. The database is read only when the cache does not have it
+- **Strict links skip the cache**: Postgres checks a password or click limit each time, and counts the click in the same update, so a limit can't be passed
+- **The visitor goes first**: The redirect is sent, and the click is saved after it
+- **Preloads get no address**: A browser that asks early has to ask again, so the real visit is still counted
+- **Unique visitors without IP addresses**: Each visitor becomes a keyed hash that changes every day, and opening a link sets no cookies
+
+### Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Base UI
+- PostgreSQL
+- Neon
+- Prisma
+- Upstash Redis
+- Clerk
+- Cloudflare Turnstile
+- Sentry
+- Vercel
+
+### Screens
+
+All screenshots use sample data.
+
+![TapTrail, screen 1 of 4](https://ggauravky.vercel.app/images/projects/taptrail1.jpg)
+
+![TapTrail, screen 2 of 4](https://ggauravky.vercel.app/images/projects/taptrail2.jpg)
+
+![TapTrail, screen 3 of 4](https://ggauravky.vercel.app/images/projects/taptrail3.jpg)
+
+![TapTrail, screen 4 of 4](https://ggauravky.vercel.app/images/projects/taptrail4.jpg)
+
+### Related
+
+- [InstaX](https://ggauravky.vercel.app/projects/instax) social media app
+- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
+- [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
+- [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
+
+---
+
 ## Frontend Development
 
 > Modern, responsive frontend experiences with clean component architecture and performance-focused implementation. By Gaurav Kumar Yadav. Starting at ₹1,499.
 
 - Page: https://ggauravky.vercel.app/frontend-development
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
 Build Services, Starting at ₹1,499
 
@@ -3391,7 +3485,7 @@ Reschedule before development starts is allowed. Full refund if work has not sta
 
 Check code quality, component structure, and deployment readiness in live repositories.
 
-[Book this service](https://ggauravky.vercel.app/booknow?service=frontend-development)[See frontend delivery examples](https://github.com/ggauravky)[Example: InstaX](https://ggauravky.vercel.app/projects/instax)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio)[Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms)[All projects](https://ggauravky.vercel.app/projects)
+[Book this service](https://ggauravky.vercel.app/booknow?service=frontend-development)[See frontend delivery examples](https://github.com/ggauravky)[Example: InstaX](https://ggauravky.vercel.app/projects/instax)[TapTrail](https://ggauravky.vercel.app/projects/taptrail)[Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[All projects](https://ggauravky.vercel.app/projects)
 
 ---
 
@@ -3401,7 +3495,7 @@ Check code quality, component structure, and deployment readiness in live reposi
 
 - Page: https://ggauravky.vercel.app/backend-development
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
 Build Services, Starting at ₹1,499
 
@@ -3469,7 +3563,7 @@ Reschedule before coding starts is allowed. Full refund if work has not started 
 
 Review endpoint design, data models, and security patterns in production-style repos.
 
-[Book this service](https://ggauravky.vercel.app/booknow?service=backend-development)[Inspect backend architecture samples](https://github.com/ggauravky)[Example: TrueCert](https://ggauravky.vercel.app/projects/truecert)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio)[Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms)[All projects](https://ggauravky.vercel.app/projects)
+[Book this service](https://ggauravky.vercel.app/booknow?service=backend-development)[Inspect backend architecture samples](https://github.com/ggauravky)[Example: TrueCert](https://ggauravky.vercel.app/projects/truecert)[Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms)[All projects](https://ggauravky.vercel.app/projects)
 
 ---
 
@@ -3479,7 +3573,7 @@ Review endpoint design, data models, and security patterns in production-style r
 
 - Page: https://ggauravky.vercel.app/full-stack-development
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
 Build Services, Starting at ₹3,499
 
@@ -3547,7 +3641,7 @@ Reschedule is possible before milestone start. Full refund if work has not start
 
 Check real full stack repositories and architecture decisions before booking.
 
-[Book this service](https://ggauravky.vercel.app/booknow?service=fullstack-development)[Open full stack project proof](https://github.com/ggauravky)[Example: BuildMyTeam](https://ggauravky.vercel.app/projects/buildmyteam)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio)[Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms)[All projects](https://ggauravky.vercel.app/projects)
+[Book this service](https://ggauravky.vercel.app/booknow?service=fullstack-development)[Open full stack project proof](https://github.com/ggauravky)[Example: BuildMyTeam](https://ggauravky.vercel.app/projects/buildmyteam)[TapTrail](https://ggauravky.vercel.app/projects/taptrail)[Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[All projects](https://ggauravky.vercel.app/projects)
 
 ---
 
@@ -3557,7 +3651,7 @@ Check real full stack repositories and architecture decisions before booking.
 
 - Page: https://ggauravky.vercel.app/ai-data-science-guidance
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
 Specialized Guidance, Starting at ₹499
 
@@ -3625,7 +3719,7 @@ Reschedule before call start is allowed. Full refund if work has not started and
 
 Public repositories show project structure and practical implementation standards.
 
-[Book this service](https://ggauravky.vercel.app/booknow?service=ai-data-guidance)[Review AI and data project references](https://github.com/ggauravky)[Example: InsightAudio](https://ggauravky.vercel.app/projects/insightaudio)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio)[RAG-Based AI Teaching Assistant](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant)[All projects](https://ggauravky.vercel.app/projects)
+[Book this service](https://ggauravky.vercel.app/booknow?service=ai-data-guidance)[Review AI and data project references](https://github.com/ggauravky)[Example: InsightAudio](https://ggauravky.vercel.app/projects/insightaudio)[Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio)[RAG-Based AI Teaching Assistant](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant)[Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate)[All projects](https://ggauravky.vercel.app/projects)
 
 ---
 

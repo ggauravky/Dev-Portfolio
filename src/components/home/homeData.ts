@@ -12,7 +12,7 @@ import { hasRealImage } from '../../lib/seo'
 import type { Project } from '../projects/ProjectRow'
 
 /** Chosen by the owner, in this order (docs/redesign/04-home-sections.md). */
-const SELECTED = ['insightaudio', 'rag-ai-teaching-assistant', 'real-time-chat-app', 'instax']
+const SELECTED = ['taptrail', 'rag-ai-teaching-assistant', 'real-time-chat-app', 'instax']
 const LATEST_ROLE = 'ashoksoft-fullstack-intern-2026'
 
 const latestRole = () => {

@@ -40,10 +40,13 @@ type Project = ListedProject & {
     demo?: string
     image?: string
     screenshots?: string[]
+    screensNote?: string
     isCollaborative?: boolean
     team?: { name: string; role: string; portfolio?: string }[]
     problem?: string
     solution?: string
+    /** "Name: What it does" */
+    features?: string[]
     /** The three projects told in full. `shot` is one of `screenshots`. */
     caseStudy?: { role: string; shot: string; caption: string; challenge: string; result: string; differently?: string }
     architecture?: string
@@ -115,7 +118,7 @@ export default function ProjectDetail() {
     useSEO(seo)
     if (!project) return <NotFound />
 
-    const { title, accent, problem, solution, caseStudy, architecture, keyDecisions = [], lessonsLearned = [], techStack } = project
+    const { title, accent, problem, solution, caseStudy, architecture, features = [], keyDecisions = [], lessonsLearned = [], techStack } = project
     const index = (RANK_BY_SLUG.get(project.slug) ?? 1) - 1
     const previous = RANKED[(index - 1 + RANKED.length) % RANKED.length]
     const next = RANKED[(index + 1) % RANKED.length]
@@ -192,6 +195,7 @@ export default function ProjectDetail() {
                                 {caseStudy.differently ? <Chapter id="differently" title="What I’d do differently"><p>{caseStudy.differently}</p></Chapter> : null}
                             </>
                         ) : null}
+                        {features.length ? <Chapter id="features" title="Main features"><Points items={features} /></Chapter> : null}
                         {architecture ? <Chapter id="architecture" title="Architecture"><Steps text={architecture} /></Chapter> : null}
                         {keyDecisions.length ? <Chapter id="decisions" title="Key decisions"><Points items={keyDecisions} /></Chapter> : null}
                         {lessonsLearned.length ? <Chapter id="learned" title="What I learned"><Points items={lessonsLearned} /></Chapter> : null}
@@ -205,6 +209,7 @@ export default function ProjectDetail() {
                 ) : null}
                 {screens.length ? (
                     <Chapter id="screens" title="Screens">
+                        {project.screensNote ? <p className="pd-screens__note">{project.screensNote}</p> : null}
                         <div className="pd-screens">
                             {screens.map((src, i) => (
                                 <LazyImage key={src} src={src} alt={`${title}, screen ${i + 1} of ${screens.length}`} width={1600} height={1000} sizes={FIGURE_SIZES} className="pd-screens__image" />

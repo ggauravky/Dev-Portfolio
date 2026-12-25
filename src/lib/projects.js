@@ -8,12 +8,14 @@
 import { projectsData, projectCategories } from '../data/projectsData.js'
 import { isLiveLink } from './seo.js'
 
-/** The owner's case-study ranking (confirmed 2026-11-12, D-049; this site added third, D-241). */
+/** The owner's case-study ranking (confirmed 2026-11-12, D-049; this site added third, D-241;
+ * TapTrail first and Kanoon-Mate lower, D-253). */
 export const CASE_STUDY_SLUGS = [
-    'kanoon-mate',
+    'taptrail',
     'insightaudio',
     'dev-portfolio',
     'rag-ai-teaching-assistant',
+    'kanoon-mate',
     'smart-lms',
     'smartmess',
     'real-time-chat-app',
@@ -53,6 +55,7 @@ export const PROJECTS_LEDE =
  * "production-ready / high-performance" openers, so it can show unclamped.
  */
 export const PROJECT_SUMMARIES = {
+    taptrail: 'A link shortener with custom names, QR codes, passwords and expiry, and click stats that leave out bots.',
     'kanoon-mate': 'Reads legal notices, summons and FIR copies through OCR and explains them in plain Hindi and English with Gemini, mapped to BNS sections.',
     insightaudio: 'Turns YouTube links and local recordings into summaries, task lists and a transcript you can question, built in Python.',
     'rag-ai-teaching-assistant': 'Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp.',

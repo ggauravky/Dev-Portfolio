@@ -1,15 +1,15 @@
 {
     "/": {
-        "hash": "774d0054dc54",
-        "date": "2026-12-24"
+        "hash": "f227237a2f2e",
+        "date": "2026-12-25"
     },
     "/about": {
         "hash": "0fb2102f1511",
         "date": "2026-12-24"
     },
     "/projects": {
-        "hash": "04f41da885c5",
-        "date": "2026-12-24"
+        "hash": "199fe6b71768",
+        "date": "2026-12-25"
     },
     "/journey": {
         "hash": "b7af2223f1e5",
@@ -40,128 +40,132 @@
         "date": "2026-12-23"
     },
     "/projects/smartmess": {
-        "hash": "53f0d3e42a75",
-        "date": "2026-12-24"
+        "hash": "7c3a9ba8c284",
+        "date": "2026-12-25"
     },
     "/projects/dev-portfolio-admin-panel": {
-        "hash": "e2f8c1fca711",
-        "date": "2026-12-24"
+        "hash": "c9c469d59ffe",
+        "date": "2026-12-25"
     },
     "/projects/real-time-chat-app": {
-        "hash": "b6a2fb1ce5d3",
-        "date": "2026-12-24"
+        "hash": "5e98ec4306fb",
+        "date": "2026-12-25"
     },
     "/projects/mern-product-store": {
-        "hash": "ed6bfe3ecc79",
-        "date": "2026-12-24"
+        "hash": "8c967c83c357",
+        "date": "2026-12-25"
     },
     "/projects/notes-app": {
-        "hash": "ac8bb52036c6",
-        "date": "2026-12-24"
+        "hash": "cc8ea486e8f1",
+        "date": "2026-12-25"
     },
     "/projects/aireel-studio": {
-        "hash": "7f59f297220b",
-        "date": "2026-12-24"
+        "hash": "453c4345e44b",
+        "date": "2026-12-25"
     },
     "/projects/glass-morphism-calculator": {
-        "hash": "2a6d7d7e004f",
-        "date": "2026-12-24"
+        "hash": "bffdb36599c9",
+        "date": "2026-12-25"
     },
     "/projects/custom-captcha-generator": {
-        "hash": "1559b5ec8f23",
-        "date": "2026-12-24"
+        "hash": "583d6f5970a2",
+        "date": "2026-12-25"
     },
     "/projects/taskmaster-pro": {
-        "hash": "9e377ccdd8a4",
-        "date": "2026-12-24"
+        "hash": "fa4a9cff2204",
+        "date": "2026-12-25"
     },
     "/projects/flappy-bird-game": {
-        "hash": "6af0636f53a8",
-        "date": "2026-12-24"
+        "hash": "44800c61446e",
+        "date": "2026-12-25"
     },
     "/projects/pdf-to-audio-book": {
-        "hash": "b01570f420b0",
-        "date": "2026-12-24"
+        "hash": "18f43be3e09d",
+        "date": "2026-12-25"
     },
     "/projects/shopease": {
-        "hash": "1d6c41d71f70",
-        "date": "2026-12-24"
+        "hash": "51ac31f15a47",
+        "date": "2026-12-25"
     },
     "/projects/dishdash": {
-        "hash": "7b74071ad219",
-        "date": "2026-12-24"
+        "hash": "66402e54254f",
+        "date": "2026-12-25"
     },
     "/projects/python-grocery-store": {
-        "hash": "29eddffd1a22",
-        "date": "2026-12-24"
+        "hash": "09876a653553",
+        "date": "2026-12-25"
     },
     "/projects/buildmyteam": {
-        "hash": "22a963c17085",
-        "date": "2026-12-24"
+        "hash": "145bacc99941",
+        "date": "2026-12-25"
     },
     "/projects/focusguard": {
-        "hash": "9ca4ab43c731",
-        "date": "2026-12-24"
+        "hash": "94bf5c43a75f",
+        "date": "2026-12-25"
     },
     "/projects/truecert": {
-        "hash": "59b70fe8eb82",
-        "date": "2026-12-24"
+        "hash": "94b9902cae01",
+        "date": "2026-12-25"
     },
     "/projects/fire-detection-alert-system": {
-        "hash": "87c38558386e",
-        "date": "2026-12-24"
+        "hash": "40723a6c045e",
+        "date": "2026-12-25"
     },
     "/projects/ziplink": {
-        "hash": "ce375d6ff214",
-        "date": "2026-12-24"
+        "hash": "8abfd2f3ee1d",
+        "date": "2026-12-25"
     },
     "/projects/instax": {
-        "hash": "52aa9641786e",
-        "date": "2026-12-24"
+        "hash": "c955ddb7e70b",
+        "date": "2026-12-25"
     },
     "/projects/rag-ai-teaching-assistant": {
-        "hash": "21ce1bcb1663",
-        "date": "2026-12-24"
+        "hash": "fbef1de9084c",
+        "date": "2026-12-25"
     },
     "/projects/mern-linkedin-clone": {
-        "hash": "98c8e7eedf5f",
-        "date": "2026-12-24"
+        "hash": "531f3acef38a",
+        "date": "2026-12-25"
     },
     "/projects/spotify-clone": {
-        "hash": "3b3caffb6d27",
-        "date": "2026-12-24"
+        "hash": "00a64f09c10a",
+        "date": "2026-12-25"
     },
     "/projects/kanoon-mate": {
-        "hash": "00f7a98c8d4b",
-        "date": "2026-12-24"
+        "hash": "152c776606a9",
+        "date": "2026-12-25"
     },
     "/projects/smart-lms": {
-        "hash": "5f99ba4625ba",
-        "date": "2026-12-24"
+        "hash": "41689b33428b",
+        "date": "2026-12-25"
     },
     "/projects/insightaudio": {
-        "hash": "77c648ccaabb",
-        "date": "2026-12-24"
+        "hash": "67df46ec66ac",
+        "date": "2026-12-25"
     },
     "/projects/dev-portfolio": {
-        "hash": "756a9db173d9",
-        "date": "2026-12-24"
+        "hash": "8fd0013f3e46",
+        "date": "2026-12-25"
+    },
+    "/projects/taptrail": {
+        "hash": "b46cca626d6b",
+        "date": "2026-12-25"
     },
     "/frontend-development": {
-        "hash": "6b8f73884090",
-        "date": "2026-12-24"
+        "hash": "4b4825c5ba98",
+        "date": "2026-12-25"
     },
     "/backend-development": {
-        "hash": "4f146434db68",
-        "date": "2026-12-24"
+        "hash": "52156670d02e",
+        "date": "2026-12-25"
     },
     "/full-stack-development": {
-        "hash": "f86267a14f9d",
-        "date": "2026-12-24"
+        "hash": "52e563d71afd",
+        "date": "2026-12-25"
     },
     "/ai-data-science-guidance": {
-        "hash": "c7ffbf8d7b14",
-        "date": "2026-12-24"
+        "hash": "13095bc0c820",
+        "date": "2026-12-25"
     },
     "/blog/uber-system-design": {
         "hash": "cf08e1a152ae",

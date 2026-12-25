@@ -359,7 +359,7 @@ test('structured: a Hindi filter is described in code, never by a model', async 
     const { text } = await b.ask('कौन से प्रोजेक्ट्स PostgreSQL use करते हैं?')
     assert.equal(b.sent.length, 0, 'no model call for an exact answer, in any language')
     assert.doesNotMatch(text, /TaskNexus/)
-    assert.match(text, /प्रोजेक्ट रिकॉर्ड में से \*\*2\*\* मेल खाते हैं[\s\S]*InstaX/)
+    assert.match(text, /प्रोजेक्ट रिकॉर्ड में से \*\*3\*\* मेल खाते हैं[\s\S]*InstaX/)
     assert.deepEqual(namesOutsideResult('InstaX and TaskNexus', ['InstaX'], index.names), ['tasknexus'])
 })
 

@@ -39,7 +39,6 @@ export const system: Chapter = {
     title: 'The whole portfolio',
     diagram: {
         key: 'site',
-        dashed: [],
         nodes: {
             visitor: [0, 1, 'Visitor', 'browser'],
             site: [1, 1, 'React site', 'Vercel'],
@@ -78,6 +77,11 @@ export const chat: Chapter = {
     diagram: {
         key: 'data',
         dashed: ['model-backup', 'backup-check'],
+        flow: [
+            ['question', 'limits', 'data', 'answer'],
+            ['question', 'limits', 'search', 'model', 'check', 'answer'],
+            ['model', 'backup', 'check', 'answer'],
+        ],
         nodes: {
             question: [0, 0, 'Question', 'yours'],
             limits: [1, 0, 'Safety, limits', 'code'],
@@ -116,6 +120,7 @@ export const booking: Chapter = {
     diagram: {
         key: 'order',
         dashed: ['again-price'],
+        flow: [['signin', 'details', 'price', 'order', 'razorpay', 'verify', 'done'], ['again', 'price', 'order']],
         nodes: {
             signin: [0, 1, 'Sign in', 'Google'],
             details: [1, 1, 'Details', 'your form'],

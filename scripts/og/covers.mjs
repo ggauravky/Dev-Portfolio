@@ -65,6 +65,7 @@ const LINES = {
     '/projects/kanoon-mate': 'Explains legal notices, summons and FIR copies in plain Hindi and English.',
     '/projects/smart-lms': 'A course platform where educators publish courses and lectures.',
     '/projects/insightaudio': 'Turns YouTube links and recordings into summaries, task lists and a transcript.',
+    '/projects/taptrail': 'Short links with QR codes and click stats that leave out bots.',
     '/projects/dev-portfolio': 'How this website works, from its AI chat to its payments.',
 }
 

@@ -240,6 +240,7 @@ function routeContent(seo, textShown) {
             + prose('The hard part', study?.challenge)
             + prose('The result', study?.result)
             + prose('What I’d do differently', study?.differently)
+            + section('Main features', (project.features || []).map(esc))
             + prose('Architecture', project.architecture)
             + section('Key decisions', (project.keyDecisions || []).map(esc))
             + section('What I learned', (project.lessonsLearned || []).map(esc))
