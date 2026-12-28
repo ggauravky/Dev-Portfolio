@@ -41,6 +41,7 @@ import { getBlogBySlug, getPublishedBlogs } from '../src/data/blogsData.js'
 import { servicesData } from '../src/data/servicesData.js'
 import { journeyData } from '../src/data/journeyData.js'
 import { BUILDS, EDUCATION, METHOD, NOW } from '../src/data/aboutData.js'
+import { NOTE_PROJECTS } from '../src/lib/related.js'
 
 const MARKER = '<!-- seo-head -->'
 const START = '<!--seo:start-->'
@@ -263,6 +264,7 @@ function routeContent(seo, textShown) {
             + section('More Engineering Notes', getPublishedBlogs()
                 .filter((b) => b.slug !== blog.slug)
                 .map((b) => `${link(`/blog/${b.slug}`, b.title)}: ${esc(b.excerpt || '')}`))
+            + section('Projects on this subject', (NOTE_PROJECTS[blog.slug] ?? []).map((project) => link(`/projects/${project.slug}`, project.title)))
             + list([link('/blog', 'All Engineering Notes'), link('/projects', 'Projects')])
     }
     if (p === '/services') {
