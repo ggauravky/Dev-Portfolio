@@ -183,8 +183,9 @@ test('visitor cookie: signed with its issue time, tamper-proof, server-expired, 
     // A v1 cookie keeps its id (no reset of an active visitor's allowance).
     const old = verifyVisitor(signVisitorV1('c'.repeat(32), SALT), SALT)
     assert.deepEqual([old.id, old.legacy], ['c'.repeat(32), true])
+    // A fixed day inside the v1 window (VISITOR_V1_UNTIL), so this never depends on today.
     const res = fakeRes()
-    const migrated = visitorFor({ headers: { cookie: `${VISITOR_COOKIE}=${signVisitorV1('c'.repeat(32), SALT)}` } }, res, { salt: SALT, production: true, now: t })
+    const migrated = visitorFor({ headers: { cookie: `${VISITOR_COOKIE}=${signVisitorV1('c'.repeat(32), SALT)}` } }, res, { salt: SALT, production: true, now: Date.UTC(2026, 11, 1) })
     assert.deepEqual([migrated.id, migrated.isNew, migrated.young], ['c'.repeat(32), false, false])
     // The cookie is returned, not set: it is sent only once the request is admitted (D-136).
     assert.equal(res.headers['set-cookie'], undefined)
