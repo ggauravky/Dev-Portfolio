@@ -32,8 +32,9 @@ test('a project linked to a skill by hand exists, and a host is named in its own
         for (const slug of slugs) {
             const project = projectsData.find((item) => item.slug === slug)
             assert.ok(project, `${skill}: ${slug}`)
-            if (skill === 'Vercel') assert.match(`${project.demo} ${project.architecture}`, /vercel/i, slug)
-            if (skill === 'Render') assert.match(`${project.demo} ${project.architecture}`, /onrender\.com|Render\b/, slug)
+            const text = [project.demo, project.description, project.howItWorks, project.limitations].flat().join(' ')
+            if (skill === 'Vercel') assert.match(text, /vercel/i, slug)
+            if (skill === 'Render') assert.match(text, /onrender\.com|Render\b/, slug)
         }
     }
 })

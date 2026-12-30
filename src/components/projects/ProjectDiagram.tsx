@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Gaurav Kumar Yadav. All Rights Reserved.
 import { useEffect, useId, useRef, useState } from 'react'
 import type { FocusEvent, MouseEvent, PointerEvent } from 'react'
-import { edgePoints, layout, timeline } from '../../lib/diagram'
+import { drawing, timeline } from '../../lib/diagram'
 import type { Diagram } from '../../data/projectDiagrams'
 
 const REDUCED = '(prefers-reduced-motion: reduce)'
@@ -15,9 +15,9 @@ function Drawing({ title, diagram, narrow = false, moving }: { title: string; di
     const arrow = useId()
     const svg = useRef<SVGSVGElement>(null)
     const [active, setActive] = useState<string | null>(null)
-    const { nodes, key, dashed, labels = {} } = diagram
-    const { edges, width, height, nodeW, nodeH, at } = layout(diagram, narrow)
-    const touches = (id: string) => edges.some(([from, to]) => (from === active && to === id) || (to === active && from === id))
+    const { nodes, key } = diagram
+    const { edges, boxes, width, height, boxHeight } = drawing(diagram, narrow)
+    const touches = (id: string) => edges.some(({ from, to }) => (from === active && to === id) || (to === active && from === id))
     const running = moving && active === null
 
     const animations = useRef<Animation[]>([])
@@ -65,8 +65,8 @@ function Drawing({ title, diagram, narrow = false, moving }: { title: string; di
 
     const reach = (id: string) => {
         const names = (list: string[]) => list.map((other) => nodes[other][2]).join(', ')
-        const from = names(edges.filter(([, to]) => to === id).map(([other]) => other))
-        const to = names(edges.filter(([other]) => other === id).map(([, other]) => other))
+        const from = names(edges.filter(({ to }) => to === id).map((edge) => edge.from))
+        const to = names(edges.filter((edge) => edge.from === id).map((edge) => edge.to))
         return `${nodes[id][2]}, ${nodes[id][3]}.${from ? ` From ${from}.` : ''}${to ? ` To ${to}.` : ''}`
     }
     return (
@@ -83,27 +83,18 @@ function Drawing({ title, diagram, narrow = false, moving }: { title: string; di
                     <path d="M0 0.5 5 3 0 5.5" />
                 </marker>
             </defs>
-            {edges.map((edge) => {
-                const name = `${edge[0]}-${edge[1]}`
-                const points = edgePoints(diagram, edge, narrow)
-                const isOn = edge[0] === active || edge[1] === active
-                const [start, end] = points
-                return (
-                    <g key={name} className={isOn ? 'pd-edge pd-edge--on' : 'pd-edge'} aria-hidden="true">
-                        <path
-                            className={dashed?.includes(name) ? 'pd-edge__line pd-edge__line--dashed' : 'pd-edge__line'}
-                            d={`M${points.map(([x, y]) => `${x} ${y}`).join('L')}`}
-                            markerEnd={`url(#${arrow})`}
-                        />
-                        {labels[name] ? <text x={(start[0] + end[0]) / 2 + 7} y={(start[1] + end[1]) / 2 + 3}>{labels[name]}</text> : null}
-                    </g>
-                )
-            })}
+            {edges.map(({ from, to, points, label }) => (
+                <g key={`${from}-${to}`} className={from === active || to === active ? 'pd-edge pd-edge--on' : 'pd-edge'} aria-hidden="true">
+                    <path className="pd-edge__line" d={`M${points.map(([x, y]) => `${x} ${y}`).join('L')}`} markerEnd={`url(#${arrow})`} />
+                    {label ? <text x={label.x} y={label.y} textAnchor={label.anchor}>{label.text}</text> : null}
+                </g>
+            ))}
             <g className="pd-dot" aria-hidden="true"><circle r="6" /><circle r="3" /></g>
             {Object.entries(nodes).map(([id, [, , name, role]]) => {
-                const { x, y } = at(id)
+                const { x, y, width: boxWidth } = boxes[id]
                 const isOn = id === active || touches(id)
-                const box = { x, y, width: nodeW, height: nodeH, rx: 7.6 }
+                const box = { x, y, width: boxWidth, height: boxHeight, rx: 7.6 }
+                const textX = narrow ? x + 14 : x + boxWidth / 2
                 return (
                     <g
                         key={id}
@@ -123,8 +114,8 @@ function Drawing({ title, diagram, narrow = false, moving }: { title: string; di
                     >
                         <rect {...box} className="pd-node__box" />
                         <rect {...box} className="pd-node__lit" />
-                        <text x={x + nodeW / 2} y={y + 20}>{name}</text>
-                        <text x={x + nodeW / 2} y={y + 35} className="pd-node__role">{role}</text>
+                        <text x={textX} y={y + 20}>{name}</text>
+                        <text x={textX} y={y + 36} className="pd-node__role">{role}</text>
                     </g>
                 )
             })}
@@ -132,7 +123,7 @@ function Drawing({ title, diagram, narrow = false, moving }: { title: string; di
     )
 }
 
-/** The drawing in its frame: across on wide screens, downwards on phones. It rests while off screen. */
+/** The drawing in its frame: across on wide screens, one box under the other on phones. It rests while off screen. */
 export default function ProjectDiagram({ title, diagram, caption }: { title: string; diagram: Diagram; caption?: string }) {
     const frame = useRef<HTMLDivElement>(null)
     const [moving, setMoving] = useState(false)
@@ -146,7 +137,7 @@ export default function ProjectDiagram({ title, diagram, caption }: { title: str
     }, [])
 
     return (
-        <figure className="pd-figure pd-figure--diagram">
+        <figure className="pd-figure">
             <div ref={frame} className="pd-figure__frame">
                 <Drawing title={title} diagram={diagram} moving={moving} />
                 <Drawing title={title} diagram={diagram} moving={moving} narrow />

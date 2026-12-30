@@ -15,11 +15,7 @@ test('a drawing is small, whole, and the same on a phone', () => {
         assert.ok(names.length <= 8, `${id}: ${names.length} boxes`)
         assert.ok(diagram.nodes[diagram.key], id)
         assert.ok(diagram.text.length > 80, id)
-        for (const edges of [diagram.edges, diagram.narrow.edges]) for (const [from, to] of edges) assert.ok(diagram.nodes[from] && diagram.nodes[to], `${id}: ${from}-${to}`)
-        assert.deepEqual(diagram.narrow.edges.map(key).sort(), diagram.edges.map(key).sort(), id)
-        assert.deepEqual(Object.keys(diagram.narrow.places).sort(), names.sort(), id)
-        for (const dashed of diagram.dashed ?? []) assert.ok(diagram.edges.map(key).includes(dashed), `${id}: ${dashed}`)
-        // Every box is on some arrow.
+        assert.deepEqual(diagram.stack.flat().sort(), [...names].sort(), id)
         for (const name of names) assert.ok(diagram.edges.flatMap(([from, to]) => [from, to]).includes(name), `${id}: ${name}`)
     }
 })

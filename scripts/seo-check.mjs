@@ -260,6 +260,7 @@ for (const loc of locs) {
         for (const field of ['problem', 'solution']) {
             if (project[field] && !text.includes(textOf(project[field]))) fail(route, `no-JS copy is missing the case study's ${field}`)
         }
+        for (const item of [...project.howItWorks ?? [], ...project.limitations ?? []]) if (!text.includes(textOf(item))) fail(route, `no-JS copy is missing "${item}"`)
     }
 
     const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]

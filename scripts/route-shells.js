@@ -23,9 +23,10 @@ import {
     projectKicker,
     hasRealImage,
     hasUrl,
-    projectSummary,
+    projectLead,
 } from '../src/lib/projects.js'
 import { projectDiagrams } from '../src/data/projectDiagrams.ts'
+import { STUDY_SLUG } from '../src/data/portfolioStudySlug.ts'
 import { SIGN_IN_REQUIRED } from '../src/data/bookingHelp.js'
 import { BLOG_CONTROLS_FROM, SERVICES_SUBJECT, STATIC_HEADS, ABOUT_PHOTO, SUPPORT_ACCENT, SUPPORT_NOTE, journeyHead, serviceHead, servicesHead, updatesHead } from '../src/lib/pageHeads.js'
 import { emailHref, siteStatus } from '../src/data/siteStatus.js'
@@ -83,13 +84,15 @@ function caseHeader(project) {
         + '<header class="ds-page-head pd-head ds-inset">'
         + `<p class="ds-page-head__count">${esc(projectKicker(project))}</p>`
         + `<h1>${esc(project.title)}</h1>`
-        + `<p class="ds-page-head__lead">${esc(projectSummary(project))}</p>`
+        + `<p class="ds-page-head__lead">${esc(projectLead(project))}</p>`
         + `<ul class="pd-facts">${projectFacts(project).map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>`
         + '<div class="pd-actions">'
         + (demo ? button(demo, 'Live demo', 'solid') : '')
         + (source ? button(source, 'Source on GitHub', 'outline') : '')
         + `<button type="button" class="ds-button ds-button--outline">${icon('', MESSAGE)}Ask about this project</button>`
-        + `</div></header>${coverPicture(project)}</main>`
+        + '</div>'
+        + (project.slug === STUDY_SLUG ? '' : `<ul class="pd-stack" aria-label="Stack">${project.techStack.map((tool) => `<li>${esc(tool)}</li>`).join('')}</ul>`)
+        + `</header>${coverPicture(project)}</main>`
 }
 
 // src/components/page/PageHead.jsx inside the page's <main class="pg">.

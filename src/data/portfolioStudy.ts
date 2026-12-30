@@ -51,15 +51,9 @@ export const system: Chapter = {
         },
         edges: [
             ['visitor', 'site'], ['site', 'chat'], ['site', 'api'],
-            ['chat', 'models'], ['chat', 'db', 'v'], ['api', 'db', 'v'], ['api', 'razorpay'], ['api', 'google'],
+            ['chat', 'models'], ['chat', 'db', undefined, 'v'], ['api', 'db', undefined, 'v'], ['api', 'razorpay'], ['api', 'google'],
         ],
-        narrow: {
-            places: { visitor: [0, 0], site: [0, 1], chat: [0, 2], models: [1, 2], db: [0, 3], api: [0, 4], razorpay: [1, 4], google: [1, 5] },
-            edges: [
-                ['visitor', 'site', 'v'], ['site', 'chat', 'v'], ['site', 'api', 'left'],
-                ['chat', 'models'], ['chat', 'db', 'v'], ['api', 'db', 'v'], ['api', 'razorpay'], ['api', 'google'],
-            ],
-        },
+        stack: ['visitor', 'site', 'chat', ['models'], 'db', 'api', ['razorpay', 'google']],
         text: 'A visitor opens the React site on Vercel. The site calls two things: a chat function on Vercel, and an Express API on Render. The chat function uses the AI models and MongoDB. The API uses MongoDB, Razorpay for payments and Google for sign-in.',
     },
     caption: 'Arrows show who calls whom',
@@ -76,7 +70,6 @@ export const chat: Chapter = {
     title: 'How the AI chat works',
     diagram: {
         key: 'data',
-        dashed: ['model-backup', 'backup-check'],
         flow: [
             ['question', 'limits', 'data', 'answer'],
             ['question', 'limits', 'search', 'model', 'check', 'answer'],
@@ -93,19 +86,13 @@ export const chat: Chapter = {
             backup: [2, 2, 'Backup model', 'the other one'],
         },
         edges: [
-            ['question', 'limits'], ['limits', 'data'], ['data', 'answer'], ['limits', 'search', 'v'],
-            ['search', 'model'], ['model', 'check'], ['check', 'answer', 'v'], ['model', 'backup', 'v'], ['backup', 'check', 'hv'],
+            ['question', 'limits'], ['limits', 'data'], ['data', 'answer'], ['limits', 'search', undefined, 'v'],
+            ['search', 'model'], ['model', 'check'], ['check', 'answer', undefined, 'v'], ['model', 'backup', 'if it fails', 'v'], ['backup', 'check', undefined, 'hv'],
         ],
-        narrow: {
-            places: { question: [0, 0], limits: [0, 1], data: [1, 1], search: [0, 2], model: [0, 3], backup: [1, 3], check: [0, 4], answer: [0, 5] },
-            edges: [
-                ['question', 'limits', 'v'], ['limits', 'data'], ['limits', 'search', 'v'], ['search', 'model', 'v'], ['model', 'check', 'v'],
-                ['check', 'answer', 'v'], ['data', 'answer', 'right'], ['model', 'backup'], ['backup', 'check', 'vh'],
-            ],
-        },
+        stack: ['question', 'limits', ['data'], 'search', 'model', ['backup'], 'check', 'answer'],
         text: 'Your question first passes safety checks and fair-use limits. Then code picks one of two paths. If my data has the exact answer, it is sent straight away. If not, the assistant searches my content by keywords and by meaning, and an AI model writes an answer from the pieces it found. Groq and Gemini are the two models: if the first can’t answer, the other one does. Code compares the numbers and tool names with my content, and you get the answer with links.',
     },
-    caption: 'Dashed arrows: used only when the first model can’t answer. Most answers are checked right after they are written.',
+    caption: 'The backup model runs only when the first one can’t answer. Most answers are checked right after they are written.',
     shows: 'Code answers what it can from my data, and AI writes only the rest.',
     points: [
         'Counts, prices and dates come from code, so a model can’t invent them.',
@@ -119,7 +106,6 @@ export const booking: Chapter = {
     title: 'How booking stays safe',
     diagram: {
         key: 'order',
-        dashed: ['again-price'],
         flow: [['signin', 'details', 'price', 'order', 'razorpay', 'verify', 'done'], ['again', 'price', 'order']],
         nodes: {
             signin: [0, 1, 'Sign in', 'Google'],
@@ -132,19 +118,13 @@ export const booking: Chapter = {
             done: [1, 2, 'Confirmed', 'booking, receipt'],
         },
         edges: [
-            ['signin', 'details'], ['details', 'price'], ['again', 'price', 'v'], ['price', 'order'],
-            ['order', 'razorpay', 'v'], ['razorpay', 'verify'], ['verify', 'done'],
+            ['signin', 'details'], ['details', 'price'], ['again', 'price', 'same order', 'v'], ['price', 'order'],
+            ['order', 'razorpay', undefined, 'v'], ['razorpay', 'verify'], ['verify', 'done'],
         ],
-        narrow: {
-            places: { signin: [0, 0], details: [0, 1], price: [0, 2], again: [1, 2], order: [0, 3], razorpay: [0, 4], verify: [0, 5], done: [0, 6] },
-            edges: [
-                ['signin', 'details', 'v'], ['details', 'price', 'v'], ['again', 'price'], ['price', 'order', 'v'],
-                ['order', 'razorpay', 'v'], ['razorpay', 'verify', 'v'], ['verify', 'done', 'v'],
-            ],
-        },
+        stack: ['signin', 'details', 'again', 'price', 'order', 'razorpay', 'verify', 'done'],
         text: 'You sign in with Google and fill in your details. My server sets the price from its own list. It then reopens your unpaid order for that service, or creates one if there is none. You pay in Razorpay’s window. My server verifies the payment with Razorpay, and only then confirms the booking and makes the receipt. If you press Pay again or refresh first, you reach the same unpaid order. After you have paid, booking again starts a new order.',
     },
-    caption: 'Dashed arrow: a second click or a refresh. It ends at the same unpaid order.',
+    caption: 'A second click or a refresh ends at the same unpaid order.',
     shows: 'Clicking Pay twice or refreshing reopens the same unpaid order, so you aren’t charged twice for it.',
     points: [
         'The database allows one unpaid order per person and service.',

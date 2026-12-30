@@ -9,7 +9,6 @@ const TOOL_NAMES = {
     'React.js': ['React'],
     'HTML5 & CSS3': ['HTML5', 'CSS3'],
     'Express.js': ['Express', 'Express.js'],
-    'REST APIs': ['REST API'],
     'JWT & OAuth': ['JWT', 'Clerk'],
     'Socket.io': ['Socket.IO', 'Socket.io'],
     'LLM Integration': ['Google Gemini API', 'Google Gemini', 'Groq', 'Ollama', 'LangChain'],
@@ -21,7 +20,7 @@ const TOOL_NAMES = {
 }
 
 // Methods and hosts are not in the tool lists. Each is proven by the project's
-// architecture text, its live address or, for this site, its own code.
+// own text, its live address or, for this site, its own code.
 const RETRIEVAL = ['insightaudio', 'rag-ai-teaching-assistant', 'dev-portfolio']
 export const ALSO_IN = {
     RAG: RETRIEVAL,
@@ -29,8 +28,9 @@ export const ALSO_IN = {
     'Prompt Engineering': RETRIEVAL,
     'JWT & OAuth': ['dev-portfolio'],
     'CI/CD': ['dev-portfolio'],
-    Vercel: ['notes-app', 'truecert', 'buildmyteam', 'instax', 'kanoon-mate'],
-    Render: ['real-time-chat-app', 'mern-product-store', 'notes-app', 'buildmyteam', 'truecert', 'mern-linkedin-clone', 'spotify-clone'],
+    'REST APIs': ['notes-app'],
+    Vercel: ['truecert', 'buildmyteam', 'instax', 'kanoon-mate'],
+    Render: ['real-time-chat-app', 'mern-product-store', 'smartmess', 'dev-portfolio-admin-panel', 'buildmyteam', 'truecert', 'mern-linkedin-clone', 'spotify-clone'],
 }
 
 /** The projects that use a skill, best first (the order of /projects). */

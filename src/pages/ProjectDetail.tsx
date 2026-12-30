@@ -19,7 +19,7 @@ import { projectDiagrams } from '../data/projectDiagrams'
 import { STUDY_SLUG } from '../data/portfolioStudySlug'
 import { PortfolioStudy } from '../lib/routeChunks'
 import {
-    FIGURE_SIZES, RANKED_PROJECTS, RANK_BY_SLUG, hasRealImage, hasUrl, projectFacts, projectKicker, projectSummary, splitLead, splitPipeline,
+    FIGURE_SIZES, RANKED_PROJECTS, RANK_BY_SLUG, hasRealImage, hasUrl, projectFacts, projectKicker, projectLead, splitLead,
 } from '../lib/projects'
 import { CHAT_ENABLED, openChat } from '../components/chat/chatEvents'
 import LazyImage from '../components/LazyImage'
@@ -49,9 +49,12 @@ type Project = ListedProject & {
     features?: string[]
     /** The three projects told in full. `shot` is one of `screenshots`. */
     caseStudy?: { role: string; shot: string; caption: string; challenge: string; result: string; differently?: string }
-    architecture?: string
+    /** What really happens in the code, in order. Only when there is an order to tell. */
+    howItWorks?: string[]
     keyDecisions?: string[]
     lessonsLearned?: string[]
+    /** What it does not do, checked in the code. */
+    limitations?: string[]
 }
 
 const PROJECTS: Project[] = projectsData
@@ -68,12 +71,6 @@ function Chapter({ id, title, children }: { id: string; title: string; children:
             </Reveal>
         </section>
     )
-}
-
-function Steps({ text }: { text: string }) {
-    const steps: string[] = splitPipeline(text)
-    if (!steps.length) return <p>{text}</p>
-    return <ol className="pd-steps">{steps.map((step) => <li key={step}>{step}</li>)}</ol>
 }
 
 /** "Lead - detail" items as a title and its text, when every item has both. */
@@ -118,7 +115,7 @@ export default function ProjectDetail() {
     useSEO(seo)
     if (!project) return <NotFound />
 
-    const { title, accent, problem, solution, caseStudy, architecture, features = [], keyDecisions = [], lessonsLearned = [], techStack } = project
+    const { title, accent, problem, solution, caseStudy, features = [], howItWorks = [], keyDecisions = [], lessonsLearned = [], limitations = [], techStack } = project
     const index = (RANK_BY_SLUG.get(project.slug) ?? 1) - 1
     const previous = RANKED[(index - 1 + RANKED.length) % RANKED.length]
     const next = RANKED[(index + 1) % RANKED.length]
@@ -141,7 +138,7 @@ export default function ProjectDetail() {
                 <header className="ds-page-head pd-head ds-inset">
                     <p className="ds-page-head__count">{projectKicker(project)}</p>
                     <h1>{title}</h1>
-                    <p className="ds-page-head__lead">{projectSummary(project)}</p>
+                    <p className="ds-page-head__lead">{projectLead(project)}</p>
                     <ul className="pd-facts">{projectFacts(project).map((fact: string) => <li key={fact}>{fact}</li>)}</ul>
                     <div className="pd-actions">
                         {demo ? <Button kind="solid" href={demo} external>Live demo</Button> : null}
@@ -152,6 +149,7 @@ export default function ProjectDetail() {
                             </Button>
                         ) : null}
                     </div>
+                    {isStudy ? null : <ul className="pd-stack" aria-label="Stack">{techStack.map((tool) => <li key={tool}>{tool}</li>)}</ul>}
                 </header>
 
                 {diagram ? <ProjectDiagram title={title} diagram={diagram} /> : null}
@@ -179,7 +177,7 @@ export default function ProjectDetail() {
                     <>
                         {problem ? <Chapter id="problem" title="Problem"><p>{problem}</p></Chapter> : null}
                         {solution ? (
-                            <Chapter id="what-it-does" title={caseStudy ? 'What I built' : 'What it does'}>
+                            <Chapter id="what-i-built" title="What I built">
                                 <p>{solution}</p>
                                 {caseStudy ? <p>{caseStudy.role}</p> : null}
                             </Chapter>
@@ -196,15 +194,24 @@ export default function ProjectDetail() {
                             </>
                         ) : null}
                         {features.length ? <Chapter id="features" title="Main features"><Points items={features} /></Chapter> : null}
-                        {architecture ? <Chapter id="architecture" title="Architecture"><Steps text={architecture} /></Chapter> : null}
+                        {howItWorks.length ? (
+                            <Chapter id="how-it-works" title="How it works">
+                                <ol className="pd-steps">{howItWorks.map((step) => <li key={step}>{step}</li>)}</ol>
+                            </Chapter>
+                        ) : null}
                         {keyDecisions.length ? <Chapter id="decisions" title="Key decisions"><Points items={keyDecisions} /></Chapter> : null}
                         {lessonsLearned.length ? <Chapter id="learned" title="What I learned"><Points items={lessonsLearned} /></Chapter> : null}
+                        {limitations.length ? (
+                            <Chapter id="limitations" title="Limitations">
+                                <ul className="pd-dashes">{limitations.map((item) => <li key={item}>{item}</li>)}</ul>
+                            </Chapter>
+                        ) : null}
                     </>
                 )}
-                {techStack.length ? (
+                {isStudy ? (
                     <Chapter id="stack" title="Stack">
                         <ul className="pd-stack">{techStack.map((tool) => <li key={tool}>{tool}</li>)}</ul>
-                        {isStudy && source ? <p className="pd-source"><TextLink href={source} external>Source on GitHub</TextLink></p> : null}
+                        {source ? <p className="pd-source"><TextLink href={source} external>Source on GitHub</TextLink></p> : null}
                     </Chapter>
                 ) : null}
                 {screens.length ? (

@@ -4,58 +4,120 @@
 import type { Diagram, DiagramEdge } from '../data/projectDiagrams'
 
 type Point = readonly [x: number, y: number]
+type Box = { x: number; y: number; width: number }
+export type Label = { text: string; x: number; y: number; anchor: 'start' | 'middle' | 'end' }
+export type DrawnEdge = { from: string; to: string; points: Point[]; label?: Label }
+export type DrawnDiagram = { width: number; height: number; boxHeight: number; boxes: Record<string, Box>; edges: DrawnEdge[] }
 
-const NODE_H = 46
-const PAD = 14
-// `gutter` is the room for arrows that go around the outside.
-const WIDE = { width: 600, nodeW: 126, row: 74, gutter: 1 }
-const NARROW = { width: 264, nodeW: 110, row: 70, gutter: 14 }
+export const BOX_H = 46
+/** Across, for tablets and up. Three columns leave room for a label between boxes. */
+const WIDE = { width: 600, pad: 14, row: 84, box: 136, smallBox: 126, stub: 14, letter: 6 }
+/** Downwards, for phones: one box under the other, a branch set in under its own box. */
+const TALL = { width: 300, pad: 8, label: 18, row: 78, inset: 28, stem: 14, lane: 11 }
 
-export function layout(diagram: Diagram, narrow: boolean) {
-    const size = narrow ? NARROW : WIDE
-    const { places, edges }: { places: Readonly<Record<string, readonly [number, number, ...unknown[]]>>; edges: readonly DiagramEdge[] } = narrow
-        ? diagram.narrow : { places: diagram.nodes, edges: diagram.edges }
-    const all = Object.values(places)
+function wide({ nodes, edges }: Diagram): DrawnDiagram {
+    const all = Object.values(nodes)
     const lastColumn = Math.max(...all.map(([column]) => column))
-    const step = (size.width - 2 * size.gutter - size.nodeW) / lastColumn
-    return {
-        edges,
-        width: size.width,
-        height: PAD * 2 + Math.max(...all.map(([, row]) => row)) * size.row + NODE_H,
-        nodeW: size.nodeW,
-        nodeH: NODE_H,
-        at: (id: string) => ({ x: size.gutter + places[id][0] * step, y: PAD + places[id][1] * size.row }),
+    const width = lastColumn > 2 ? WIDE.smallBox : WIDE.box
+    const step = lastColumn ? (WIDE.width - 2 - width) / lastColumn : 0
+    const boxes = Object.fromEntries(Object.entries(nodes).map(([id, [column, row]]) => [id, { x: 1 + column * step, y: WIDE.pad + row * WIDE.row, width }]))
+
+    const draw = ([from, to, text, how]: DiagramEdge): DrawnEdge => {
+        const a = boxes[from]
+        const b = boxes[to]
+        const onward = b.x > a.x ? 1 : -1
+        const startX = onward > 0 ? a.x + width : a.x
+        const endX = onward > 0 ? b.x - 3 : b.x + width + 3
+        const down = b.y > a.y
+        const startY = down ? a.y + BOX_H : a.y
+        const endY = down ? b.y - 3 : b.y + BOX_H + 3
+        const [middleX, targetX] = [a.x + width / 2, b.x + width / 2]
+        const [middleY, targetY] = [a.y + BOX_H / 2, b.y + BOX_H / 2]
+        const over = (x1: number, x2: number, y: number): Label | undefined => (text ? { text, x: (x1 + x2) / 2, y: y - 6, anchor: 'middle' } : undefined)
+
+        if (how === 'v') {
+            // Beside the line, on the side that has room.
+            const fits = middleX + 7 + (text?.length ?? 0) * WIDE.letter < WIDE.width
+            return { from, to, points: [[middleX, startY], [middleX, endY]], label: text ? { text, x: middleX + (fits ? 7 : -7), y: (startY + endY) / 2 + 3, anchor: fits ? 'start' : 'end' } : undefined }
+        }
+        if (how === 'hv') return { from, to, points: [[startX, middleY], [targetX, middleY], [targetX, endY]], label: over(startX, targetX, middleY) }
+        if (how === 'vh') return { from, to, points: [[middleX, startY], [middleX, targetY], [endX, targetY]], label: over(middleX, endX, targetY) }
+        if (a.y === b.y) {
+            // The words keep clear of a neighbour that turns beside this arrow.
+            const turns = (list: readonly DiagramEdge[]) => list.some(([start, end, , route]) => !route && boxes[start].y !== boxes[end].y)
+            const x1 = startX + (turns(edges.filter((edge) => edge[0] === from)) ? onward * WIDE.stub : 0)
+            const x2 = endX - (turns(edges.filter((edge) => edge[1] === to)) ? onward * WIDE.stub : 0)
+            return { from, to, points: [[startX, middleY], [endX, middleY]], label: over(x1, x2, middleY) }
+        }
+        // Arrows that share a start turn near it, and arrows that share an end turn near that, so each keeps a stretch of its own.
+        const joins = edges.filter((edge) => edge[1] === to).length > edges.filter((edge) => edge[0] === from).length
+        const turn = joins ? endX - onward * WIDE.stub : startX + onward * WIDE.stub
+        return {
+            from, to,
+            points: [[startX, middleY], [turn, middleY], [turn, targetY], [endX, targetY]],
+            label: joins ? over(startX, turn, middleY) : over(turn, endX, targetY),
+        }
     }
+    return { width: WIDE.width, height: WIDE.pad * 2 + Math.max(...all.map(([, row]) => row)) * WIDE.row + BOX_H, boxHeight: BOX_H, boxes, edges: edges.map(draw) }
 }
 
-/** The corners of an arrow, from the edge of one box to just before the next. */
-export function edgePoints(diagram: Diagram, [from, to, how]: DiagramEdge, narrow: boolean): Point[] {
-    const { at, nodeW, width } = layout(diagram, narrow)
-    const a = at(from)
-    const b = at(to)
-    const onward = b.x > a.x
-    const down = b.y > a.y
-    const startX = onward ? a.x + nodeW : a.x
-    const endX = onward ? b.x - 3 : b.x + nodeW + 3
-    const middleY = a.y + NODE_H / 2
-    const targetY = b.y + NODE_H / 2
-    const startY = down ? a.y + NODE_H : a.y
-    const endY = down ? b.y - 3 : b.y + NODE_H + 3
-    const middleX = a.x + nodeW / 2
-    const targetX = b.x + nodeW / 2
-    if (how === 'v') return [[middleX, startY], [middleX, endY]]
-    if (how === 'hv') return [[startX, middleY], [targetX, middleY], [targetX, endY]]
-    if (how === 'vh') return [[middleX, startY], [middleX, targetY], [endX, targetY]]
-    if (how === 'vhv') {
-        const turn = (startY + endY) / 2
-        return [[middleX, startY], [middleX, turn], [targetX, turn], [targetX, endY]]
+function tall({ stack, edges }: Diagram): DrawnDiagram {
+    const order = stack.flatMap((item) => (typeof item === 'string' ? [{ id: item, level: 0 }] : item.map((id) => ({ id, level: 1 }))))
+    const place = new Map(order.map(({ id, level }, i) => [id, { i, level }]))
+    /** Straight down the left side, unless a box is in the way. */
+    const isStem = (from: string, to: string) => {
+        const a = place.get(from)!
+        const b = place.get(to)!
+        return b.i > a.i && b.level >= a.level && order.slice(a.i + 1, b.i).every(({ level }) => level > a.level)
+            || b.i === a.i + 1
     }
-    if (how === 'left') return [[a.x, middleY], [2, middleY], [2, targetY], [b.x - 3, targetY]]
-    if (how === 'right') return [[a.x + nodeW, middleY], [width - 2, middleY], [width - 2, targetY], [b.x + nodeW + 3, targetY]]
-    if (a.y === b.y) return [[startX, middleY], [endX, middleY]]
-    const turn = (startX + endX) / 2
-    return [[startX, middleY], [turn, middleY], [turn, targetY], [endX, targetY]]
+    // The others go round the right side. Two of them share a lane only when they end at the same box or never meet.
+    const lanes: { top: number; bottom: number; to: string }[][] = []
+    const laneOf = new Map<DiagramEdge, number>()
+    for (const edge of edges) {
+        const [from, to] = edge
+        if (isStem(from, to)) continue
+        const [top, bottom] = [place.get(from)!.i, place.get(to)!.i].sort((a, b) => a - b)
+        const free = lanes.findIndex((lane) => lane.every((other) => other.to === to || other.bottom < top || other.top > bottom))
+        const lane = free === -1 ? lanes.push([]) - 1 : free
+        lanes[lane].push({ top, bottom, to })
+        laneOf.set(edge, lane)
+    }
+    // Room for words over the first box, when an arrow comes back to it.
+    const top = TALL.pad + (edges.some((edge) => edge[1] === order[0].id && edge[2]) ? TALL.label : 0)
+    const right = TALL.width - 1 - (lanes.length ? lanes.length * TALL.lane + 3 : 0)
+    const boxes = Object.fromEntries(order.map(({ id, level }, i) => {
+        const x = 1 + level * TALL.inset
+        return [id, { x, y: top + i * TALL.row, width: right - x }]
+    }))
+    const draw = (edge: DiagramEdge): DrawnEdge => {
+        const [from, to, text] = edge
+        const [a, b] = [boxes[from], boxes[to]]
+        const lane = laneOf.get(edge)
+        if (lane !== undefined) {
+            const x = right + 3 + (lane + 1) * TALL.lane - 2
+            // A box can send and receive on this side: out below the middle, in above it.
+            const [out, back] = [a.y + BOX_H / 2 + 9, b.y + BOX_H / 2 - 9]
+            // Words stand over the box an arrow ends at, or under its start when several end there.
+            const several = [...laneOf.keys()].filter((other) => other[1] === to).length > 1
+            const label: Label | undefined = text ? { text, x: right, y: several ? a.y + BOX_H + 14 : b.y - 8, anchor: 'end' } : undefined
+            return { from, to, points: [[right, out], [x, out], [x, back], [right + 3, back]], label }
+        }
+        const x = a.x + TALL.stem
+        const top = a.y + BOX_H
+        const inset = b.x > a.x
+        const points: Point[] = inset
+            ? [[x, top], [x, b.y + BOX_H / 2], [b.x - 3, b.y + BOX_H / 2]]
+            : [[x, top], [x, b.y - 3]]
+        return { from, to, points, label: text ? { text, x: inset ? b.x : x + 8, y: b.y - (inset ? 8 : 12), anchor: 'start' } : undefined }
+    }
+    const drawn = edges.map(draw)
+    const bottom = top + (order.length - 1) * TALL.row + BOX_H
+    return { width: TALL.width, height: Math.max(bottom, ...drawn.map(({ label }) => label?.y ?? 0)) + TALL.pad, boxHeight: BOX_H, boxes, edges: drawn }
 }
+
+/** Where everything goes, in the units of the drawing's own view box. */
+export const drawing = (diagram: Diagram, narrow: boolean): DrawnDiagram => (narrow ? tall : wide)(diagram)
 
 /**
  * The paths the dot takes, each a list of boxes in order. Without a `flow` in the
@@ -108,7 +170,7 @@ function along(points: Point[], share: number): Point {
 
 /** One round as browser keyframes: the dot, and the border of each box. */
 export function timeline(diagram: Diagram, narrow: boolean) {
-    const { edges } = layout(diagram, narrow)
+    const { edges } = drawing(diagram, narrow)
     const moves: { time: number; at: Point; opacity: number }[] = []
     const visits: Record<string, number[]> = {}
     const visit = (id: string, time: number) => { (visits[id] ??= []).push(time) }
@@ -119,12 +181,11 @@ export function timeline(diagram: Diagram, narrow: boolean) {
         now += REST
         for (let i = 1; i < path.length; i += 1) {
             const [from, to] = [path[i - 1], path[i]]
-            const forward = edges.find((edge) => edge[0] === from && edge[1] === to)
-            const back = forward ? undefined : edges.find((edge) => edge[0] === to && edge[1] === from)
+            const forward = edges.find((edge) => edge.from === from && edge.to === to)
+            const back = forward ? undefined : edges.find((edge) => edge.from === to && edge.to === from)
             const edge = forward ?? back
             if (!edge) throw new Error(`diagram: no arrow between ${from} and ${to}`)
-            const points = edgePoints(diagram, edge, narrow)
-            if (back) points.reverse()
+            const points = back ? [...edge.points].reverse() : edge.points
             const length = points.slice(1).reduce((sum, point, n) => sum + distance(points[n], point), 0)
             const time = travel(length)
             // Even steps, plus every corner, so the dot never leaves its line.

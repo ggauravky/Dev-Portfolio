@@ -29,33 +29,33 @@ Every link below is the Markdown copy of a page; drop the `.md` for the page its
 ## Projects
 
 - [SmartMess](https://ggauravky.vercel.app/projects/smartmess.md): A hostel mess app for menus, one-click attendance, meal ratings and tracked complaints, with an admin dashboard.
-- [Dev Portfolio Admin Panel](https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel.md): Blazing-fast admin panel for managing portfolio backend data - contact messages, newsletter subscriptions - with JWT auth, smart filtering, full CRUD operations, and a professional analytics dashboard.
+- [Dev Portfolio Admin Panel](https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel.md): The private dashboard behind this website.
 - [Real-Time Chat App](https://ggauravky.vercel.app/projects/real-time-chat-app.md): Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads.
-- [BuildMyTeam](https://ggauravky.vercel.app/projects/buildmyteam.md): Production-oriented collaboration platform for colleges to manage hackathons, team formation, join requests, and team workspaces with secure role-based access.
-- [FocusGuard](https://ggauravky.vercel.app/projects/focusguard.md): AI-powered real-time attention monitor that detects sustained phone-looking behavior from webcam input and triggers alerts to reduce distraction and mindless scrolling.
-- [TrueCert](https://ggauravky.vercel.app/projects/truecert.md): Secure digital certificate issuance and verification platform with QR-based public validation, tamper detection, analytics, and issuer dashboard workflows.
-- [Fire Detection Alert System](https://ggauravky.vercel.app/projects/fire-detection-alert-system.md): Real-time computer-vision fire detection pipeline that analyzes webcam streams and triggers instant audio alerts using multi-stage confirmation logic.
-- [ZipLink](https://ggauravky.vercel.app/projects/ziplink.md): A full-stack URL shortener project built with Flask, SQLite, Tailwind CSS, and Jinja2. Automatically generates collision-resistant short codes, redirects users to target destinations, and tracks click counts via a unified dashboard.
-- [InstaX](https://ggauravky.vercel.app/projects/instax.md): High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM, Neon PostgreSQL, Clerk OAuth, and UploadThing edge storage. Features optimistic client updates, drag-and-drop media uploads, and real-time-like notifications.
+- [BuildMyTeam](https://ggauravky.vercel.app/projects/buildmyteam.md): A web app where college students find hackathons and form teams.
+- [FocusGuard](https://ggauravky.vercel.app/projects/focusguard.md): A Python program that uses the webcam to notice when you keep looking at your phone.
+- [TrueCert](https://ggauravky.vercel.app/projects/truecert.md): A web app for issuing certificates and checking that they are real.
+- [Fire Detection Alert System](https://ggauravky.vercel.app/projects/fire-detection-alert-system.md): A Python program that looks for flames in a webcam picture and sounds an alarm.
+- [ZipLink](https://ggauravky.vercel.app/projects/ziplink.md): A small link shortener built with Flask and SQLite.
+- [InstaX](https://ggauravky.vercel.app/projects/instax.md): A social app where people post text and one image, like, comment and follow each other.
 - [RAG-Based AI Teaching Assistant](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant.md): Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp.
-- [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone.md): Professional networking app built with the MERN stack. It has JWT sign-in, editable profiles, connection requests, a feed with image posts, likes and comments, in-app notifications and email alerts.
-- [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone.md): Music streaming app built with React, TypeScript, Node.js, Express, MongoDB, Socket.io and Cloudinary. It has its own playback controls and queue, live listening activity, real-time chat and an admin dashboard.
-- [Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate.md): Reads legal notices, summons and FIR copies through OCR and explains them in plain Hindi and English with Gemini, mapped to BNS sections.
+- [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone.md): A professional network like LinkedIn, built with the MERN stack.
+- [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone.md): A music app with its own player and queue.
+- [Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate.md): Reads legal notices, summons and FIR copies through OCR and explains them in simple words with Gemini, with the related law sections.
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms.md): A course platform where educators publish courses and lectures, with a filterable catalog and Google sign-in.
 - [InsightAudio](https://ggauravky.vercel.app/projects/insightaudio.md): Turns YouTube links and local recordings into summaries, task lists and a transcript you can question, built in Python.
 - [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio.md): How this website works, from its AI chat to its payments, in three diagrams.
 - [TapTrail](https://ggauravky.vercel.app/projects/taptrail.md): A link shortener with custom names, QR codes, passwords and expiry, and click stats that leave out bots.
-- [MERN Product Store](https://ggauravky.vercel.app/projects/mern-product-store.md): Modern e-commerce product management system with CRUD operations, dark/light mode toggle, smooth Framer Motion animations, and responsive design using Chakra UI.
-- [Notes App](https://ggauravky.vercel.app/projects/notes-app.md): Full-featured notes application with add, edit, delete functionality. Shows updated timestamps with complete backend integration and MongoDB database for secure storage.
-- [AIReel Studio](https://ggauravky.vercel.app/projects/aireel-studio.md): Turns uploaded images and a short text into a vertical video with a spoken voiceover. Built with Flask, ElevenLabs for the speech and ffmpeg for the video.
-- [Glass-Morphism Calculator](https://ggauravky.vercel.app/projects/glass-morphism-calculator.md): A beautiful, responsive calculator with glass-morphism design and full functionality. Features backdrop blur effects, smooth animations, keyboard support, and complete mathematical operations. Built with vanilla HTML, CSS, and JavaScript, showcasing advanced CSS techniques.
-- [Custom CAPTCHA Generator](https://ggauravky.vercel.app/projects/custom-captcha-generator.md): A secure and interactive CAPTCHA generator with random character generation and real-time verification. Creates secure 6-character verification codes with textured background overlay, reload functionality, and instant verification feedback.
-- [TaskMaster Pro - Advanced Todo App](https://ggauravky.vercel.app/projects/taskmaster-pro.md): A comprehensive, modern todo list application with dark mode, focus timer, and AI-inspired features. Features natural language input processing, drag-and-drop task management, focus timer (Pomodoro technique), advanced filtering, search, and comprehensive statistics tracking.
-- [Flappy Bird Game](https://ggauravky.vercel.app/projects/flappy-bird-game.md): A fun browser-based Flappy Bird clone built using HTML, CSS, and JavaScript. Features smooth gameplay, gravity mechanics, collision detection, score tracking, and a restart option.
-- [PDF to Audio Book](https://ggauravky.vercel.app/projects/pdf-to-audio-book.md): A Python tool that converts PDF documents into audiobooks using text-to-speech. Extracts text from PDF files and converts it into natural-sounding speech, making reading more accessible and convenient.
-- [ShopEase](https://ggauravky.vercel.app/projects/shopease.md): A responsive e-commerce shopping website with product browsing, cart management, and modern UI/UX design. Features a clean homepage with product categories, promotional banner, newsletter subscription popup, and intuitive cart management.
-- [DishDash](https://ggauravky.vercel.app/projects/dishdash.md): A responsive and animated food delivery website with seamless UI/UX and interactivity. Features an interactive meal catalog, add-to-cart functionality, animated navigation, and a secure login/registration system.
-- [Python Grocery Store Application](https://ggauravky.vercel.app/projects/python-grocery-store.md): A grocery store app for managing products and taking orders, built with Python, Flask and MySQL. Its pages, server and database are kept apart.
+- [MERN Product Store](https://ggauravky.vercel.app/projects/mern-product-store.md): A small product manager.
+- [Notes App](https://ggauravky.vercel.app/projects/notes-app.md): The backend of a notes app: an Express API that creates, reads, updates and deletes notes in MongoDB.
+- [AIReel Studio](https://ggauravky.vercel.app/projects/aireel-studio.md): Turns uploaded images and a short text into a vertical video with a spoken voiceover.
+- [Glass-Morphism Calculator](https://ggauravky.vercel.app/projects/glass-morphism-calculator.md): A calculator with a frosted-glass look, written in plain HTML, CSS and JavaScript.
+- [Custom CAPTCHA Generator](https://ggauravky.vercel.app/projects/custom-captcha-generator.md): A small demo of how a CAPTCHA looks and behaves.
+- [TaskMaster Pro - Advanced Todo App](https://ggauravky.vercel.app/projects/taskmaster-pro.md): A to-do list that runs fully in the browser.
+- [Flappy Bird Game](https://ggauravky.vercel.app/projects/flappy-bird-game.md): A Flappy Bird clone in plain JavaScript, played with a key, a click or a tap.
+- [PDF to Audio Book](https://ggauravky.vercel.app/projects/pdf-to-audio-book.md): A short Python script that reads a PDF aloud or saves it as an MP3.
+- [ShopEase](https://ggauravky.vercel.app/projects/shopease.md): The front page of an online shop, built with HTML and CSS.
+- [DishDash](https://ggauravky.vercel.app/projects/dishdash.md): The front end of a food delivery site.
+- [Python Grocery Store Application](https://ggauravky.vercel.app/projects/python-grocery-store.md): An app for a small grocery shop, built with Python, Flask and MySQL.
 
 ## Services
 

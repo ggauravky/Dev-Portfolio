@@ -10,7 +10,7 @@ Generated from the pages at https://ggauravky.vercel.app. The short index is htt
 
 - Page: https://ggauravky.vercel.app/
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 Full-stack developer working with AI and machine learning.
 
@@ -43,7 +43,7 @@ I learn by building. I study the basics, use them in a real project, test it, fi
 - [’26 TapTrail links, QR codes and click stats typescript A link shortener with custom names, QR codes, passwords and expiry, and click stats that leave out bots. Next.js React TypeScript Tailwind CSS](https://ggauravky.vercel.app/projects/taptrail)
 - [’26 RAG-Based AI Teaching Assistant answers with lecture timestamps python Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp. Python OpenAI Whisper Google Gemini API Ollama](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant)
 - [’25 Real-Time Chat App live chat with presence javascript Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads. React Node.js Socket.IO MongoDB](https://ggauravky.vercel.app/projects/real-time-chat-app)
-- [’26 InstaX social media app typescript High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM, Neon PostgreSQL, Clerk OAuth, and UploadThing edge storage. Features optimistic client updates, drag-and-drop media uploads, and real-time-like notifications. Next.js React TypeScript Tailwind CSS](https://ggauravky.vercel.app/projects/instax)
+- [’26 InstaX social media app typescript A social app where people post text and one image, like, comment and follow each other. Next.js React TypeScript Tailwind CSS](https://ggauravky.vercel.app/projects/instax)
 
 ### Services
 
@@ -126,7 +126,7 @@ Number = projects using it
 
 #### Frontend
 
-- Bootstrap
+- Responsive Design
 
 #### Backend
 
@@ -246,7 +246,7 @@ gaurav.ky.work@gmail.com
 
 - Page: https://ggauravky.vercel.app/projects
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 28 projects, 8 case studies
 
@@ -258,33 +258,33 @@ AI/ML and web development projects, built with Python, React, Node.js and the ME
 - [’26 InsightAudio meeting and video summaries python Turns YouTube links and local recordings into summaries, task lists and a transcript you can question, built in Python. Python Streamlit OpenAI Whisper Sarvam AI API LangChain Google Gemini API ChromaDB Sentence-Transformers yt-dlp FFmpeg PyTorch](https://ggauravky.vercel.app/projects/insightaudio)
 - [’26 Portfolio Website this website and its AI assistant typescript How this website works, from its AI chat to its payments, in three diagrams. React TypeScript Vite Tailwind CSS Node.js Express MongoDB Vercel Render Groq Google Gemini Razorpay Cloudinary](https://ggauravky.vercel.app/projects/dev-portfolio)
 - [’26 RAG-Based AI Teaching Assistant answers with lecture timestamps python Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp. Python OpenAI Whisper Google Gemini API Ollama Scikit-Learn Pandas Joblib FFmpeg](https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant)
-- [’26 Kanoon-Mate AI Legal Assistance Platform plain-language legal help javascript Reads legal notices, summons and FIR copies through OCR and explains them in plain Hindi and English with Gemini, mapped to BNS sections. React Vite Tailwind CSS Framer Motion Google Gemini API Express.js Node.js MongoDB Tesseract.js PDF-Parse Web Speech API](https://ggauravky.vercel.app/projects/kanoon-mate)
+- [’26 Kanoon-Mate AI Legal Assistance Platform plain-language legal help javascript Reads legal notices, summons and FIR copies through OCR and explains them in simple words with Gemini, with the related law sections. React Vite Tailwind CSS Framer Motion Google Gemini API Express.js Node.js MongoDB Tesseract.js PDF-Parse Web Speech API JWT Cloudinary PDFKit](https://ggauravky.vercel.app/projects/kanoon-mate)
 - [’26 Smart LMS (SaaS Platform) online course platform javascript A course platform where educators publish courses and lectures, with a filterable catalog and Google sign-in. React Tailwind CSS Redux Toolkit Node.js Express MongoDB Mongoose JWT Firebase Cloudinary Nodemailer](https://ggauravky.vercel.app/projects/smart-lms)
-- [’26 SmartMess hostel mess management javascript A hostel mess app for menus, one-click attendance, meal ratings and tracked complaints, with an admin dashboard. React Node.js Express MongoDB JWT Vercel](https://ggauravky.vercel.app/projects/smartmess)
-- [’25 Real-Time Chat App live chat with presence javascript Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads. React Node.js Socket.IO MongoDB JWT Cloudinary](https://ggauravky.vercel.app/projects/real-time-chat-app)
+- [’26 SmartMess hostel mess management javascript A hostel mess app for menus, one-click attendance, meal ratings and tracked complaints, with an admin dashboard. React Node.js Express Supabase PostgreSQL JWT Vercel](https://ggauravky.vercel.app/projects/smartmess)
+- [’25 Real-Time Chat App live chat with presence javascript Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads. React Node.js Socket.IO MongoDB JWT Cloudinary Express Zustand Tailwind CSS](https://ggauravky.vercel.app/projects/real-time-chat-app)
 
 ### More projects
 
-- [’26 Spotify Clone music streaming clone typescript Music streaming app built with React, TypeScript, Node.js, Express, MongoDB, Socket.io and Cloudinary. It has its own playback controls and queue, live listening activity, real-time chat and an admin dashboard. TypeScript React Zustand Node.js Express MongoDB Mongoose Socket.io Clerk Cloudinary Tailwind CSS](https://ggauravky.vercel.app/projects/spotify-clone)
-- [’26 LinkedIn Clone (MERN Stack) professional network clone javascript Professional networking app built with the MERN stack. It has JWT sign-in, editable profiles, connection requests, a feed with image posts, likes and comments, in-app notifications and email alerts. React React Query Node.js Express MongoDB Mongoose JWT Cloudinary Nodemailer Tailwind CSS](https://ggauravky.vercel.app/projects/mern-linkedin-clone)
-- [’26 InstaX social media app typescript High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM, Neon PostgreSQL, Clerk OAuth, and UploadThing edge storage. Features optimistic client updates, drag-and-drop media uploads, and real-time-like notifications. Next.js React TypeScript Tailwind CSS Prisma PostgreSQL Clerk](https://ggauravky.vercel.app/projects/instax)
-- [’26 ZipLink URL shortener with visit counts python A full-stack URL shortener project built with Flask, SQLite, Tailwind CSS, and Jinja2. Automatically generates collision-resistant short codes, redirects users to target destinations, and tracks click counts via a unified dashboard. Python Flask SQLite Tailwind CSS Jinja2](https://ggauravky.vercel.app/projects/ziplink)
-- [’26 Fire Detection Alert System webcam fire alarm python Real-time computer-vision fire detection pipeline that analyzes webcam streams and triggers instant audio alerts using multi-stage confirmation logic. Python OpenCV NumPy Pygame pyttsx3](https://ggauravky.vercel.app/projects/fire-detection-alert-system)
-- [’26 TrueCert certificate issue and verification javascript Secure digital certificate issuance and verification platform with QR-based public validation, tamper detection, analytics, and issuer dashboard workflows. React Node.js Express MongoDB JWT Cloudinary QR Code](https://ggauravky.vercel.app/projects/truecert)
-- [’26 FocusGuard phone distraction alert python AI-powered real-time attention monitor that detects sustained phone-looking behavior from webcam input and triggers alerts to reduce distraction and mindless scrolling. Python OpenCV YOLOv4-tiny NumPy Computer Vision](https://ggauravky.vercel.app/projects/focusguard)
-- [’26 BuildMyTeam hackathon team building javascript Production-oriented collaboration platform for colleges to manage hackathons, team formation, join requests, and team workspaces with secure role-based access. React Node.js Express MongoDB JWT Tailwind CSS TanStack Query Zod](https://ggauravky.vercel.app/projects/buildmyteam)
-- [’26 Dev Portfolio Admin Panel admin for this portfolio javascript Blazing-fast admin panel for managing portfolio backend data - contact messages, newsletter subscriptions - with JWT auth, smart filtering, full CRUD operations, and a professional analytics dashboard. React Node.js Express MongoDB JWT Tailwind CSS Vercel](https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel)
-- [’25 Python Grocery Store Application grocery store management python A grocery store app for managing products and taking orders, built with Python, Flask and MySQL. Its pages, server and database are kept apart. Python Flask MySQL HTML5 CSS3 JavaScript](https://ggauravky.vercel.app/projects/python-grocery-store)
-- [’25 DishDash food delivery front end javascript A responsive and animated food delivery website with seamless UI/UX and interactivity. Features an interactive meal catalog, add-to-cart functionality, animated navigation, and a secure login/registration system. HTML5 CSS3 JavaScript Responsive Design](https://ggauravky.vercel.app/projects/dishdash)
-- [’25 ShopEase shopping site front end javascript A responsive e-commerce shopping website with product browsing, cart management, and modern UI/UX design. Features a clean homepage with product categories, promotional banner, newsletter subscription popup, and intuitive cart management. HTML5 CSS3 JavaScript Responsive Design](https://ggauravky.vercel.app/projects/shopease)
-- [’25 PDF to Audio Book PDF to speech python A Python tool that converts PDF documents into audiobooks using text-to-speech. Extracts text from PDF files and converts it into natural-sounding speech, making reading more accessible and convenient. Python PyPDF2 pyttsx3 gTTS](https://ggauravky.vercel.app/projects/pdf-to-audio-book)
-- [’25 Flappy Bird Game browser game javascript A fun browser-based Flappy Bird clone built using HTML, CSS, and JavaScript. Features smooth gameplay, gravity mechanics, collision detection, score tracking, and a restart option. HTML5 CSS3 JavaScript Canvas API](https://ggauravky.vercel.app/projects/flappy-bird-game)
-- [’25 TaskMaster Pro - Advanced Todo App todo list with focus timer javascript A comprehensive, modern todo list application with dark mode, focus timer, and AI-inspired features. Features natural language input processing, drag-and-drop task management, focus timer (Pomodoro technique), advanced filtering, search, and comprehensive statistics tracking. HTML5 CSS3 JavaScript Local Storage Responsive Design](https://ggauravky.vercel.app/projects/taskmaster-pro)
-- [’25 Custom CAPTCHA Generator captcha demo javascript A secure and interactive CAPTCHA generator with random character generation and real-time verification. Creates secure 6-character verification codes with textured background overlay, reload functionality, and instant verification feedback. HTML5 CSS3 JavaScript FontAwesome](https://ggauravky.vercel.app/projects/custom-captcha-generator)
-- [’25 Glass-Morphism Calculator browser calculator javascript A beautiful, responsive calculator with glass-morphism design and full functionality. Features backdrop blur effects, smooth animations, keyboard support, and complete mathematical operations. Built with vanilla HTML, CSS, and JavaScript, showcasing advanced CSS techniques. HTML5 CSS3 JavaScript Responsive Design](https://ggauravky.vercel.app/projects/glass-morphism-calculator)
-- [’25 AIReel Studio images and text to narrated video python Turns uploaded images and a short text into a vertical video with a spoken voiceover. Built with Flask, ElevenLabs for the speech and ffmpeg for the video. Python Flask ffmpeg ElevenLabs API](https://ggauravky.vercel.app/projects/aireel-studio)
-- [’25 Notes App simple notes app javascript Full-featured notes application with add, edit, delete functionality. Shows updated timestamps with complete backend integration and MongoDB database for secure storage. React Node.js Express MongoDB REST API](https://ggauravky.vercel.app/projects/notes-app)
-- [’25 MERN Product Store product management app javascript Modern e-commerce product management system with CRUD operations, dark/light mode toggle, smooth Framer Motion animations, and responsive design using Chakra UI. React Node.js MongoDB Express Chakra UI Framer Motion](https://ggauravky.vercel.app/projects/mern-product-store)
+- [’26 Spotify Clone music streaming clone typescript A music app with its own player and queue. TypeScript React Zustand Node.js Express MongoDB Mongoose Socket.io Clerk Cloudinary Tailwind CSS](https://ggauravky.vercel.app/projects/spotify-clone)
+- [’26 LinkedIn Clone (MERN Stack) professional network clone javascript A professional network like LinkedIn, built with the MERN stack. React React Query Node.js Express MongoDB Mongoose JWT Cloudinary Nodemailer Tailwind CSS](https://ggauravky.vercel.app/projects/mern-linkedin-clone)
+- [’26 InstaX social media app typescript A social app where people post text and one image, like, comment and follow each other. Next.js React TypeScript Tailwind CSS Prisma PostgreSQL Clerk UploadThing Neon](https://ggauravky.vercel.app/projects/instax)
+- [’26 ZipLink URL shortener with visit counts python A small link shortener built with Flask and SQLite. Python Flask SQLite Tailwind CSS Jinja2](https://ggauravky.vercel.app/projects/ziplink)
+- [’26 Fire Detection Alert System webcam fire alarm python A Python program that looks for flames in a webcam picture and sounds an alarm. Python OpenCV NumPy Pygame pyttsx3](https://ggauravky.vercel.app/projects/fire-detection-alert-system)
+- [’26 TrueCert certificate issue and verification javascript A web app for issuing certificates and checking that they are real. React Node.js Express PostgreSQL JWT Cloudinary QR Code Fabric.js Recharts](https://ggauravky.vercel.app/projects/truecert)
+- [’26 FocusGuard phone distraction alert python A Python program that uses the webcam to notice when you keep looking at your phone. Python OpenCV YOLOv4-tiny NumPy](https://ggauravky.vercel.app/projects/focusguard)
+- [’26 BuildMyTeam hackathon team building javascript A web app where college students find hackathons and form teams. React Node.js Express MongoDB JWT Tailwind CSS TanStack Query Zod Mongoose](https://ggauravky.vercel.app/projects/buildmyteam)
+- [’26 Dev Portfolio Admin Panel admin for this portfolio javascript The private dashboard behind this website. React Node.js Express MongoDB Mongoose Argon2 Tailwind CSS Vercel](https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel)
+- [’25 Python Grocery Store Application grocery store management python An app for a small grocery shop, built with Python, Flask and MySQL. Python Flask MySQL HTML5 CSS3 JavaScript Bootstrap jQuery](https://ggauravky.vercel.app/projects/python-grocery-store)
+- [’25 DishDash food delivery front end javascript The front end of a food delivery site. HTML5 CSS3 JavaScript Swiper](https://ggauravky.vercel.app/projects/dishdash)
+- [’25 ShopEase shopping site front end javascript The front page of an online shop, built with HTML and CSS. HTML5 CSS3 JavaScript](https://ggauravky.vercel.app/projects/shopease)
+- [’25 PDF to Audio Book PDF to speech python A short Python script that reads a PDF aloud or saves it as an MP3. Python PyPDF2 pyttsx3 gTTS](https://ggauravky.vercel.app/projects/pdf-to-audio-book)
+- [’25 Flappy Bird Game browser game javascript A Flappy Bird clone in plain JavaScript, played with a key, a click or a tap. HTML5 CSS3 JavaScript](https://ggauravky.vercel.app/projects/flappy-bird-game)
+- [’25 TaskMaster Pro - Advanced Todo App todo list with focus timer javascript A to-do list that runs fully in the browser. HTML5 CSS3 JavaScript Local Storage](https://ggauravky.vercel.app/projects/taskmaster-pro)
+- [’25 Custom CAPTCHA Generator captcha demo javascript A small demo of how a CAPTCHA looks and behaves. HTML5 CSS3 JavaScript FontAwesome](https://ggauravky.vercel.app/projects/custom-captcha-generator)
+- [’25 Glass-Morphism Calculator browser calculator javascript A calculator with a frosted-glass look, written in plain HTML, CSS and JavaScript. HTML5 CSS3 JavaScript](https://ggauravky.vercel.app/projects/glass-morphism-calculator)
+- [’25 AIReel Studio images and text to narrated video python Turns uploaded images and a short text into a vertical video with a spoken voiceover. Python Flask ffmpeg ElevenLabs API](https://ggauravky.vercel.app/projects/aireel-studio)
+- [’25 Notes App simple notes app javascript The backend of a notes app: an Express API that creates, reads, updates and deletes notes in MongoDB. Node.js Express MongoDB Mongoose Upstash Redis React](https://ggauravky.vercel.app/projects/notes-app)
+- [’25 MERN Product Store product management app javascript A small product manager. React Node.js MongoDB Express Chakra UI Framer Motion Zustand Mongoose](https://ggauravky.vercel.app/projects/mern-product-store)
 
 [Book a service](https://ggauravky.vercel.app/services)
 
@@ -298,7 +298,7 @@ AI/ML and web development projects, built with Python, React, Node.js and the ME
 
 - Page: https://ggauravky.vercel.app/journey
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-24
+- Last updated: 2026-12-30
 
 25 entries, 2024 to 2026
 
@@ -464,7 +464,7 @@ Internships, hackathons, workshops, certifications and the degree that shaped ho
 9. July 26, 2026 Lucknow, Uttar Pradesh
    **Nerds Hack Days: Building Kanoon-Mate**
    Nerds Community Lucknow
-   Participated in the Nerds Hack Days offline hackathon in Lucknow, collaborating with developers, designers, and AI builders to engineer Kanoon-Mate-an intelligent AI legal assistance platform designed to simplify complex legal documents into easy-to-understand Hindi and English.
+   Participated in the Nerds Hack Days offline hackathon in Lucknow, collaborating with developers, designers, and AI builders to engineer Kanoon-Mate-an intelligent AI legal assistance platform designed to simplify complex legal documents into simple language.
    - [![Nerds Hack Days: Building Kanoon-Mate, photo 1 of 4](https://ggauravky.vercel.app/images/journey/nerdhack1-480.webp)](https://ggauravky.vercel.app/images/journey/nerdhack1.png)
    - [![Nerds Hack Days: Building Kanoon-Mate, photo 2 of 4](https://ggauravky.vercel.app/images/journey/nerdhack2-upright-480.webp)](https://ggauravky.vercel.app/images/journey/nerdhack2-upright.png)
    - [![Nerds Hack Days: Building Kanoon-Mate, photo 3 of 4](https://ggauravky.vercel.app/images/journey/nerdhack3-480.webp)](https://ggauravky.vercel.app/images/journey/nerdhack3.png)
@@ -1346,15 +1346,15 @@ Payments use Razorpay Standard Checkout. No card number, CVV, UPI PIN, or bank c
 
 ## SmartMess
 
-> Comprehensive hostel mess management platform with real-time menu visibility and digital attendance. By Gaurav Kumar Yadav. Built with React, Node.js, Express.
+> A web app for running a hostel mess, built by a team of three. A case study by Gaurav Kumar Yadav. Built with React, Node.js, Express, Supabase.
 
 - Page: https://ggauravky.vercel.app/projects/smartmess
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 7 of 28, case study
 
-A hostel mess app for menus, one-click attendance, meal ratings and tracked complaints, with an admin dashboard.
+A web app for running a hostel mess, built by a team of three. Students check the menu for four meals a day, mark attendance, rate a meal from 1 to 5 and report problems. Admins approve new students, edit the menus and answer complaints.
 
 - javascript
 - 2026
@@ -1364,6 +1364,14 @@ A hostel mess app for menus, one-click attendance, meal ratings and tracked comp
 
 [Live demo](https://smartmesslms.vercel.app/)[Source on GitHub](https://github.com/ggauravky/SmartMess)
 
+- React
+- Node.js
+- Express
+- Supabase
+- PostgreSQL
+- JWT
+- Vercel
+
 How SmartMess fits together
 
 ### Team
@@ -1372,43 +1380,18 @@ How SmartMess fits together
 - [Nikhil Aggrahari](https://nikhilxagr.vercel.app/) Backend Developer
 - [Devansh Yadav](https://ydevansh.vercel.app/) Frontend Developer
 
-### Problem
+### How it works
 
-Hostel mess management was entirely manual and disconnected. Students had no way to check the menu before walking to the mess, feedback disappeared into informal WhatsApp groups, attendance was tracked on paper prone to errors, and management had zero data on food preferences or quality trends - leading to food wastage, long queues, and low student satisfaction.
-
-### What it does
-
-SmartMess is a full-stack digital platform bridging students and mess administration. Students get real-time menu access for all four meals, a 1–5 star rating system with comments, single-click digital attendance, and a tracked complaint portal. Administrators get a menu management panel, student registration approval, an analytics dashboard for ratings and trends, complaint resolution workflows, and meal-wise attendance reports.
-
-### Architecture
-
-1. React SPA (student & admin views)
-2. Express REST API (auth, menus, ratings, attendance, complaints)
-3. MongoDB Atlas. JWT-based role authentication separates student and admin routes. Deployed on Vercel (frontend) with serverless API functions handling backend logic.
+1. A student signs up, and an admin approves the account before it can be used
+2. Signing in returns a JWT, and the React app sends it with later requests
+3. The Express API on Render reads and writes Supabase Postgres through supabase-js
+4. Attendance is saved once per student and meal, so marking it again updates the same record
+5. A complaint moves from pending to in progress, then to resolved or rejected
 
 ### Key decisions
 
-- Role-based JWT authentication - a single token payload encodes the role (student / admin) to keep route protection simple without a separate permissions service
-- MongoDB for all entities - flexible schema accommodated menu items, ratings, attendance records, and complaints without rigid relational constraints
-- Real-time menu stored in DB (not hardcoded) - admins can update breakfast/lunch/snacks/dinner any time without a new deployment
-- Complaint status state machine (Open → In Review → Resolved) gives students transparency and reduces repeated follow-up messages
-- Vercel serverless deployment - zero infrastructure management, automatic scaling for peak meal-time traffic spikes
-
-### What I learned
-
-- Role-based access control must be enforced on every API route - never trust the client-sent role header alone
-- Aggregation pipelines in MongoDB made rating trend analytics (average per meal, per week) dramatically simpler than post-processing in JavaScript
-- Digital attendance UX matters as much as the feature itself - a single large tap target beats a small checkbox for rushed students
-- Admin dashboards need pagination from day one; loading all attendance records at once becomes a performance problem quickly
-
-### Stack
-
-- React
-- Node.js
-- Express
-- MongoDB
-- JWT
-- Vercel
+- **Approval before access**: A new student account waits for an admin
+- **Related tables**: Ratings, attendance and complaints all point to a student, which suits Postgres
 
 ### Screens
 
@@ -1416,7 +1399,7 @@ SmartMess is a full-stack digital platform bridging students and mess administra
 
 ### Related
 
-- [Dev Portfolio Admin Panel](https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel) admin for this portfolio
+- [TrueCert](https://ggauravky.vercel.app/projects/truecert) certificate issue and verification
 - [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
@@ -1425,15 +1408,15 @@ SmartMess is a full-stack digital platform bridging students and mess administra
 
 ## Dev Portfolio Admin Panel
 
-> Blazing-fast admin panel for managing portfolio backend data - contact messages. A case study by Gaurav Kumar Yadav. Built with React, Node.js, Express.
+> The private dashboard behind this website. I use it to read contact messages, newsletter subscribers, bookings and payments. Built with React, Node.js, Express.
 
 - Page: https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 17 of 28
 
-Blazing-fast admin panel for managing portfolio backend data - contact messages, newsletter subscriptions - with JWT auth, smart filtering, full CRUD operations, and a professional analytics dashboard.
+The private dashboard behind this website. I use it to read contact messages, newsletter subscribers, bookings, payments, blog activity and AI chat conversations in one place. It only shows this data and can't change it.
 
 - javascript
 - 2026
@@ -1442,67 +1425,58 @@ Blazing-fast admin panel for managing portfolio backend data - contact messages,
 
 [Live demo](https://ggauravkyadmin.vercel.app/)[Source on GitHub](https://github.com/ggauravky/Dev-Portfolio-Admin-Panel)
 
-![Screenshot of Dev Portfolio Admin Panel](https://ggauravky.vercel.app/images/projects/admin.png)
-
-### Problem
-
-Managing portfolio backend data (contact form submissions, newsletter subscribers) through direct MongoDB queries or generic database tools was slow, offered no filtering or search, had a poor UX, and made routine data operations unnecessarily time-consuming.
-
-### What it does
-
-Built a purpose-built admin panel that provides instant access to all contact messages and newsletter subscriptions with powerful search, sort, and filter capabilities. Full CRUD operations are available through an intuitive UI, with a professional analytics dashboard for data visualization. JWT-based authentication with protected routes keeps the panel secure.
-
-### Architecture
-
-1. React SPA (protected routes via JWT stored in memory)
-2. Express REST API (same backend as the main portfolio)
-3. MongoDB Atlas (Contact and Newsletter collections). Axios interceptors attach the JWT header to every request and handle 401 token expiry redirects automatically. Deployed on Vercel.
-
-### Key decisions
-
-- **Separate standalone React app (not embedded in the portfolio)**: Keeps the admin surface isolated, reducing attack vectors and allowing independent deployment
-- **JWT stored in memory (not localStorage) during the session**: Prevents XSS token theft while keeping the UX seamless
-- **Axios request interceptors for auth headers**: Eliminates repetitive token attachment in every API call across the codebase
-- **Client-side search and filter on fetched data**: Avoids round-trips for every filter change, making the panel feel instant for typical data volumes
-- **Reused the existing portfolio backend API**: No duplicate server infrastructure needed for the admin layer
-
-### What I learned
-
-- Axios interceptors for 401 handling must avoid infinite retry loops - a flag to track if a refresh is already in-flight is essential
-- Admin panels need confirmation modals for destructive actions (delete); optimistic deletes without confirmation erode trust when misclicked
-- Pagination with a page-size selector (25 / 50 / 100) accommodates both quick scans and bulk review workflows equally well
-- Building on top of an existing backend API surfaces design inconsistencies (response shape differences) that were never noticed on the frontend before
-
-### Stack
-
 - React
 - Node.js
 - Express
 - MongoDB
-- JWT
+- Mongoose
+- Argon2
 - Tailwind CSS
 - Vercel
+
+How Dev Portfolio Admin Panel fits together
+
+### How it works
+
+1. The React app calls its own address, and a small Vercel function passes the request on
+2. The function lets through only the admin routes it knows
+3. The Express server on Render checks the session, then reads from two MongoDB databases
+4. One database holds the portfolio’s data, and the other holds the AI chat
+
+### Key decisions
+
+- **Its own app and server**: The admin code is not part of the public website
+- **Session in an HTTP-only cookie**: Scripts on the page cannot read it
+- **Read only**: Bookings, payments and chats cannot be edited from here
+
+### Limitations
+
+- The live link opens a sign-in page. Only I have an account
+
+### Screens
+
+![Dev Portfolio Admin Panel, screen 1 of 1](https://ggauravky.vercel.app/images/projects/admin.png)
 
 ### Related
 
 - [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
-- [SmartMess](https://ggauravky.vercel.app/projects/smartmess) hostel mess management
+- [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
 
 ## Real-Time Chat App
 
-> Full-stack chat application with JWT authentication, Socket.IO for real-time messaging, online/offline status, and Cloudinary image uploads.
+> Chatty is a one-to-one chat app with text and image messages. It shows who is online, when someone is typing, and when a message is delivered or read.
 
 - Page: https://ggauravky.vercel.app/projects/real-time-chat-app
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 8 of 28, case study
 
-Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudinary image uploads.
+Chatty is a one-to-one chat app with text and image messages. It shows who is online, when someone is typing, and when a message is delivered or read. The API and Socket.IO run in the same Node server.
 
 - javascript
 - 2025
@@ -1510,6 +1484,16 @@ Socket.IO chat with JWT sessions in HTTP-only cookies, online status and Cloudin
 - Solo
 
 [Live demo](https://chat-app-6ly8.onrender.com/)[Source on GitHub](https://github.com/ggauravky/chat-app)
+
+- React
+- Node.js
+- Socket.IO
+- MongoDB
+- JWT
+- Cloudinary
+- Express
+- Zustand
+- Tailwind CSS
 
 How Real-Time Chat App fits together
 
@@ -1535,13 +1519,13 @@ The hard part was keeping both people’s screens in step, because they are not 
 
 The app is live. It runs on a free plan, so the first visit after a quiet spell can take about a minute to load.
 
-### Architecture
+### How it works
 
-1. React app with Zustand stores
-2. Express API for sign-in, messages and profiles
-3. Socket.IO for live events
-4. MongoDB Atlas for users and messages
-5. Cloudinary for images
+1. The browser sends a message to the Express API with a normal POST request
+2. If there is an image, the API uploads it to Cloudinary and keeps only the link
+3. The message is saved in MongoDB
+4. If the other person is connected, Socket.IO sends them a newMessage event
+5. If not, the message is waiting when they open the chat
 
 ### Key decisions
 
@@ -1555,20 +1539,16 @@ The app is live. It runs on a free plan, so the first visit after a quiet spell 
 - Socket listeners must be removed when a chat closes, or old ones keep running
 - CORS has to be set for the API and for the socket connection separately
 
-### Stack
+### Limitations
 
-- React
-- Node.js
-- Socket.IO
-- MongoDB
-- JWT
-- Cloudinary
+- Online users are kept in the server’s memory, so it works with one server only
+- One live connection is kept per person, so a second tab takes over from the first
 
 ### Related
 
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
+- [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
 - [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
-- [TrueCert](https://ggauravky.vercel.app/projects/truecert) certificate issue and verification
 - [Uber System Design: How Ride-Sharing Apps Like Uber and Lyft Work at Scale](https://ggauravky.vercel.app/blog/uber-system-design) Engineering note
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
@@ -1576,15 +1556,15 @@ The app is live. It runs on a free plan, so the first visit after a quiet spell 
 
 ## MERN Product Store
 
-> Modern e-commerce product management system with CRUD operations and dark/light mode toggle. By Gaurav Kumar Yadav. Built with React, Node.js, MongoDB, Express.
+> A small product manager. You add a product with a name, price and image link, then edit or delete it from a grid of cards. Built with React, Node.js, MongoDB.
 
 - Page: https://ggauravky.vercel.app/projects/mern-product-store
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 28 of 28
 
-Modern e-commerce product management system with CRUD operations, dark/light mode toggle, smooth Framer Motion animations, and responsive design using Chakra UI.
+A small product manager. You add a product with a name, price and image link, then edit or delete it from a grid of cards. It has light and dark themes.
 
 - javascript
 - 2025
@@ -1593,64 +1573,50 @@ Modern e-commerce product management system with CRUD operations, dark/light mod
 
 [Live demo](https://g-mern-product-store.onrender.com/)[Source on GitHub](https://github.com/ggauravky/mern-product-store)
 
-![Screenshot of MERN Product Store](https://ggauravky.vercel.app/images/projects/prod.png)
-
-### Problem
-
-Needed a full CRUD product management dashboard that feels polished and modern, with theme persistence across sessions - without building a complex custom design system from scratch.
-
-### What it does
-
-Leveraged Chakra UI's built-in dark/light mode with localStorage persistence. Framer Motion handled all transition animations declaratively. Express + MongoDB provided a clean REST API for CRUD operations with Mongoose schema validation.
-
-### Architecture
-
-1. React Vite frontend (Zustand global store)
-2. Express REST API (/api/products CRUD)
-3. MongoDB Atlas. Chakra UI's ColorModeProvider wraps the app for theme management. Framer Motion AnimatePresence handles page and list transitions.
-
-### Key decisions
-
-- Zustand over Redux - far less boilerplate for this scale without sacrificing reactivity
-- Chakra UI's built-in dark mode saved days of custom CSS theming work
-- Framer Motion AnimatePresence for list add/remove animations to keep delete UX smooth
-- Mongoose schema validation on the backend as the final guard against bad data regardless of frontend state
-
-### What I learned
-
-- Zustand's persist middleware makes localStorage sync effortless, but needs careful key namespacing to avoid stale data
-- Chakra UI component defaults override Tailwind utilities - mixing both requires explicit specificity management
-- Framer Motion initial/animate/exit props must be kept simple; complex keyframe chains can cause layout jank on mobile
-
-### Stack
-
 - React
 - Node.js
 - MongoDB
 - Express
 - Chakra UI
 - Framer Motion
+- Zustand
+- Mongoose
+
+How MERN Product Store fits together
+
+### Key decisions
+
+- **One service**: Express serves both the API and the built React app, so there is one address and no CORS setup
+- **Zustand for the product list**: One small store holds the list and its four requests
+
+### Limitations
+
+- There are no accounts, so there is only one shared list of products
+
+### Screens
+
+![MERN Product Store, screen 1 of 1](https://ggauravky.vercel.app/images/projects/prod.png)
 
 ### Related
 
-- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
-- [Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate) plain-language legal help
+- [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
+- [Real-Time Chat App](https://ggauravky.vercel.app/projects/real-time-chat-app) live chat with presence
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
 
 ## Notes App
 
-> Full-featured notes application with add, edit, delete functionality. A case study by Gaurav Kumar Yadav. Built with React, Node.js, Express, MongoDB.
+> The backend of a notes app: an Express API that creates, reads, updates and deletes notes in MongoDB. By Gaurav Kumar Yadav. Built with Node.js, Express.
 
 - Page: https://ggauravky.vercel.app/projects/notes-app
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 27 of 28
 
-Full-featured notes application with add, edit, delete functionality. Shows updated timestamps with complete backend integration and MongoDB database for secure storage.
+The backend of a notes app: an Express API that creates, reads, updates and deletes notes in MongoDB. Every request first passes a rate limiter in Upstash Redis. The React pages are only a start.
 
 - javascript
 - 2025
@@ -1659,60 +1625,48 @@ Full-featured notes application with add, edit, delete functionality. Shows upda
 
 [Source on GitHub](https://github.com/ggauravky/notes-app-mern-stack)
 
-### Problem
-
-Most notes apps either lack backend persistence (localStorage-only) or are too complex for quick daily use. The goal was a minimal, production-backed notes manager with proper CRUD and timestamp tracking.
-
-### What it does
-
-Built a clean MERN stack app where each note is stored in MongoDB with createdAt and updatedAt timestamps auto-managed by Mongoose. The React frontend communicates through a REST API, with optimistic updates for instant UI feedback.
-
-### Architecture
-
-1. React SPA (useState + fetch)
-2. Express /api/notes REST endpoints
-3. MongoDB Atlas (Mongoose). No third-party auth - scoped as a personal tool. Deployed on Render (backend) and Vercel (frontend).
-
-### Key decisions
-
-- Mongoose timestamps: true to auto-track createdAt and updatedAt without manual code
-- Optimistic updates - UI updates immediately on user action, then syncs with server in background
-- Kept the stack minimal (no Redux, no auth layer) to focus on core CRUD mastery
-
-### What I learned
-
-- Optimistic updates require careful rollback logic when the server request fails
-- MongoDB ObjectId must be handled as a string in React state to avoid comparison bugs
-- Clean API design (consistent response shapes) makes frontend error handling significantly simpler
-
-### Stack
-
-- React
 - Node.js
 - Express
 - MongoDB
-- REST API
+- Mongoose
+- Upstash Redis
+- React
+
+How Notes App fits together
+
+### How it works
+
+1. Every request to the API reaches the rate limiter first
+2. Upstash Redis counts requests in a sliding window of 60 seconds
+3. Over 100 requests, the API answers with a 429 and stops there
+4. Otherwise the notes route runs and reads or writes MongoDB
+
+### Limitations
+
+- The React pages are placeholders and are not connected to the API yet
+- All visitors share one limit of 100 requests a minute
+- There are no accounts, so every note is open to everyone
 
 ### Related
 
-- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
-- [SmartMess](https://ggauravky.vercel.app/projects/smartmess) hostel mess management
+- [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
+- [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
 
 ## AIReel Studio
 
-> Turns uploaded images and a short text into a vertical video with a spoken voiceover. Built with Flask, ElevenLabs for the speech and ffmpeg for the video.
+> Turns uploaded images and a short text into a vertical video with a spoken voiceover. The website is built with Flask and ElevenLabs makes the speech.
 
 - Page: https://ggauravky.vercel.app/projects/aireel-studio
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 26 of 28
 
-Turns uploaded images and a short text into a vertical video with a spoken voiceover. Built with Flask, ElevenLabs for the speech and ffmpeg for the video.
+Turns uploaded images and a short text into a vertical video with a spoken voiceover. The website is built with Flask, ElevenLabs makes the speech and ffmpeg makes the video.
 
 - python
 - 2025
@@ -1721,42 +1675,35 @@ Turns uploaded images and a short text into a vertical video with a spoken voice
 
 [Source on GitHub](https://github.com/ggauravky/Python-Projects/tree/main/001%20AI%20Reel-Studio)
 
-![Screenshot of AIReel Studio](https://ggauravky.vercel.app/images/projects/aireelstp.png)
-
-### Problem
-
-A short narrated video needs a voiceover, pictures timed to it and a vertical format. Doing each part by hand is slow.
-
-### What it does
-
-You upload images and type the text on one page. ElevenLabs reads the text aloud, and ffmpeg shows each image for one second over that audio in a 1080 × 1920 video. A gallery page lists the finished videos.
-
-### Architecture
-
-1. Flask saves the images and text in a folder per video
-2. a worker script looks for new folders every 4 seconds
-3. ElevenLabs turns the text into audio
-4. ffmpeg joins the images and audio
-5. the gallery page lists the video
-
-### Key decisions
-
-- **Separate worker script**: The web page does not wait for the speech or the video to finish
-- **Finished folders are listed in a text file**: The worker does not make the same video twice
-- **Images are scaled and padded, not cropped**: Any shape fits the vertical frame
-
-### What I learned
-
-- Ffmpeg subprocess calls need careful timeout handling - processing can hang indefinitely
-- API rate limits on ElevenLabs require queuing logic when processing multiple audio segments
-- Video processing is CPU-intensive; a task queue (Celery) would be needed for production scale
-
-### Stack
-
 - Python
 - Flask
 - ffmpeg
 - ElevenLabs API
+
+The worker is a separate Python process. The website and the worker only share a folder.
+
+### How it works
+
+1. The upload page saves the images and the text in a new folder
+2. A separate Python script looks for new folders every 4 seconds
+3. It sends the text to ElevenLabs and gets an MP3 back
+4. ffmpeg shows each image for one second over that audio, in a 1080 × 1920 video
+5. The finished video appears on the gallery page
+
+### Key decisions
+
+- **Separate worker script**: The web page does not wait for the speech or the video
+- **Finished folders are listed in a text file**: The worker does not make the same video twice
+- **Images are scaled and padded, not cropped**: Any shape fits the vertical frame
+
+### Limitations
+
+- Videos are made one at a time
+- The ffmpeg step has no time limit, so a stuck video holds up the rest
+
+### Screens
+
+![AIReel Studio, screen 1 of 1](https://ggauravky.vercel.app/images/projects/aireelstp.png)
 
 ### Related
 
@@ -1768,15 +1715,15 @@ You upload images and type the text on one page. ElevenLabs reads the text aloud
 
 ## Glass-Morphism Calculator
 
-> A beautiful, responsive calculator with glass-morphism design and full functionality. Features backdrop blur effects, smooth animations and keyboard support.
+> A calculator with a frosted-glass look, written in plain HTML, CSS and JavaScript. It works with the mouse, touch and the keyboard. Built with HTML5, CSS3.
 
 - Page: https://ggauravky.vercel.app/projects/glass-morphism-calculator
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 25 of 28
 
-A beautiful, responsive calculator with glass-morphism design and full functionality. Features backdrop blur effects, smooth animations, keyboard support, and complete mathematical operations. Built with vanilla HTML, CSS, and JavaScript, showcasing advanced CSS techniques.
+A calculator with a frosted-glass look, written in plain HTML, CSS and JavaScript. It works with the mouse, touch and the keyboard.
 
 - javascript
 - 2025
@@ -1785,60 +1732,45 @@ A beautiful, responsive calculator with glass-morphism design and full functiona
 
 [Live demo](https://gkycalculator.netlify.app/)[Source on GitHub](https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/002%20calculator)
 
-![Screenshot of Glass-Morphism Calculator](https://ggauravky.vercel.app/images/projects/calculator.png)
-
-### Problem
-
-Standard calculator UIs feel outdated. The challenge was creating a visually stunning calculator using only vanilla HTML/CSS/JS (no frameworks), while ensuring keyboard accessibility and zero layout bugs.
-
-### What it does
-
-Applied CSS backdrop-filter for the glass effect, CSS Grid for button layout, and CSS custom properties for consistent theming. Keyboard event listeners mapped to calculator operations, and a robust eval-free expression parser handled edge cases like double operators and leading decimals.
-
-### Architecture
-
-Single HTML file with embedded CSS (CSS variables + Grid + backdrop-filter) and vanilla JS. Expression state managed in a simple string + operator object pattern. No build step - deployed directly on Netlify CDN.
-
-### Key decisions
-
-- CSS Grid over Flexbox for the button layout - precise column spanning for '0' button is trivial with grid-column
-- Avoided eval() for security - built a manual two-operand operator state machine instead
-- CSS custom properties for the color palette so the theme can be swapped in one variable block
-- Keyboard event listeners for full accessibility without any extra libraries
-
-### What I learned
-
-- Backdrop-filter has significant GPU cost on mobile - must test on real devices, not just desktop browsers
-- Floating-point arithmetic quirks (0.1 + 0.2 = 0.30000000000000004) require toFixed() rounding for display
-- Edge cases in calculator logic (e.g. pressing operator after result, chained operations) need exhaustive state testing
-
-### Stack
-
 - HTML5
 - CSS3
 - JavaScript
-- Responsive Design
+
+How Glass-Morphism Calculator fits together
+
+### Key decisions
+
+- No eval(): One class keeps two numbers and an operator, and does the sum itself
+- Rounded to 12 decimals: 0.1 + 0.2 shows 0.3
+
+### Limitations
+
+- It works from left to right, so 2 + 3 × 4 gives 20, not 14
+
+### Screens
+
+![Glass-Morphism Calculator, screen 1 of 1](https://ggauravky.vercel.app/images/projects/calculator.png)
 
 ### Related
 
+- [Python Grocery Store Application](https://ggauravky.vercel.app/projects/python-grocery-store) grocery store management
 - [DishDash](https://ggauravky.vercel.app/projects/dishdash) food delivery front end
 - [ShopEase](https://ggauravky.vercel.app/projects/shopease) shopping site front end
-- [TaskMaster Pro - Advanced Todo App](https://ggauravky.vercel.app/projects/taskmaster-pro) todo list with focus timer
 - [Frontend Development](https://ggauravky.vercel.app/frontend-development) Service
 
 ---
 
 ## Custom CAPTCHA Generator
 
-> A secure and interactive CAPTCHA generator with random character generation and real-time verification. Built with HTML5, CSS3, JavaScript, FontAwesome.
+> A small demo of how a CAPTCHA looks and behaves. It shows six random letters and digits over a picture and checks what you type. Built with HTML5, CSS3.
 
 - Page: https://ggauravky.vercel.app/projects/custom-captcha-generator
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 24 of 28
 
-A secure and interactive CAPTCHA generator with random character generation and real-time verification. Creates secure 6-character verification codes with textured background overlay, reload functionality, and instant verification feedback.
+A small demo of how a CAPTCHA looks and behaves. It shows six random letters and digits over a picture and checks what you type. It is for learning, not for protecting a real form.
 
 - javascript
 - 2025
@@ -1847,42 +1779,21 @@ A secure and interactive CAPTCHA generator with random character generation and 
 
 [Live demo](https://gcapcha.netlify.app/)[Source on GitHub](https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/003%20captcha-generator)
 
-![Screenshot of Custom CAPTCHA Generator](https://ggauravky.vercel.app/images/projects/captcha.png)
-
-### Problem
-
-Third-party CAPTCHA services (reCAPTCHA, hCaptcha) are heavyweight - adding 100KB+ of external scripts, privacy concerns, and UI friction. A lightweight custom CAPTCHA demonstrates core security concepts without external dependencies.
-
-### What it does
-
-Generated a random alphanumeric string and rendered it on an HTML5 Canvas with noise (random lines, dots, varied font sizes and rotations) to prevent simple OCR bypass. Client-side verification with case-insensitive comparison and instant visual feedback.
-
-### Architecture
-
-1. Vanilla JS CAPTCHA engine: generateToken() creates a 6-char random string
-2. Canvas API renders distorted text with noise overlay
-3. User input compared via normalized string match
-4. Visual success/error feedback via CSS class toggle. Zero external requests after page load.
-
-### Key decisions
-
-- HTML5 Canvas for rendering to allow noise injection (random lines + rotated characters) that plain text can't provide
-- Case-insensitive comparison to reduce user frustration without reducing security meaningfully
-- Custom noise generator (random bezier lines + dot scatter) instead of image-based CAPTCHAs for zero server dependency
-- Auto-refresh on wrong answer with a new token to prevent brute-force enumeration
-
-### What I learned
-
-- Canvas pixel manipulation has cross-origin restrictions - must be careful with external image sources
-- Too much noise makes CAPTCHAs inaccessible; balance is key for real-world usability
-- Client-side CAPTCHA is a UI deterrent, not a security guarantee - server-side verification is always necessary in production
-
-### Stack
-
 - HTML5
 - CSS3
 - JavaScript
 - FontAwesome
+
+How Custom CAPTCHA Generator fits together
+
+### Limitations
+
+- The code is plain text in the page, so a script can read it
+- The check runs in the browser, so it can be skipped. A real one has to be checked on a server
+
+### Screens
+
+![Custom CAPTCHA Generator, screen 1 of 1](https://ggauravky.vercel.app/images/projects/captcha.png)
 
 ### Related
 
@@ -1895,15 +1806,15 @@ Generated a random alphanumeric string and rendered it on an HTML5 Canvas with n
 
 ## TaskMaster Pro - Advanced Todo App
 
-> A comprehensive, modern todo list application with dark mode, focus timer, and AI-inspired features. A case study by Gaurav Kumar Yadav. Built with HTML5, CSS3.
+> A to-do list that runs fully in the browser. It has priorities, categories, due dates, drag and drop, search, a 25-minute focus timer and simple statistics.
 
 - Page: https://ggauravky.vercel.app/projects/taskmaster-pro
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 23 of 28
 
-A comprehensive, modern todo list application with dark mode, focus timer, and AI-inspired features. Features natural language input processing, drag-and-drop task management, focus timer (Pomodoro technique), advanced filtering, search, and comprehensive statistics tracking.
+A to-do list that runs fully in the browser. It has priorities, categories, due dates, drag and drop, search, a 25-minute focus timer and simple statistics. Tasks stay in your browser, and you can save them to a JSON file.
 
 - javascript
 - 2025
@@ -1912,63 +1823,48 @@ A comprehensive, modern todo list application with dark mode, focus timer, and A
 
 [Live demo](https://gtodolista.netlify.app/)[Source on GitHub](https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/009%20Todo%20List%20-%20Advanced)
 
-![Screenshot of TaskMaster Pro - Advanced Todo App](https://ggauravky.vercel.app/images/projects/todo-advanced.png)
-
-### Problem
-
-Basic todo apps miss the key productivity mechanisms professionals need: focus timers, prioritization, progress visualization, and smart filtering. The goal was to build a feature-rich task manager with zero backend cost using only browser APIs.
-
-### What it does
-
-Stored all task data in localStorage with a versioned JSON schema to support future migrations. Built a Pomodoro-style focus timer with Web Audio API alert tones. Natural language date parsing (e.g., 'tomorrow', 'next Monday') makes due-date entry frictionless. Drag-and-drop reordering used the HTML5 Drag API.
-
-### Architecture
-
-1. Single-page vanilla JS app. Task model (objects array) serialized to localStorage. MVC-style: dataStore (model)
-2. renderTasks() (view)
-3. event listeners (controller). Timer mounted as a singleton to prevent duplicate intervals. CSS variables drive the dark/light theme.
-
-### Key decisions
-
-- LocalStorage with JSON serialization - zero backend cost for a personal productivity tool
-- HTML5 Drag API over a library (Sortable.js) to avoid 60KB dependency for one feature
-- Web Audio API oscillator for Pomodoro alerts - no audio file needed, works offline
-- CSS custom properties for theming - switching dark/light mode is a single data attribute change on <body>
-
-### What I learned
-
-- LocalStorage has a 5MB limit; large task lists with attachments would need IndexedDB
-- SetInterval drifts over time - use Date.now() snapshots for accurate countdown timers
-- Drag-and-drop on touch screens requires separate touch event listeners; the HTML5 Drag API is desktop-only
-
-### Stack
-
 - HTML5
 - CSS3
 - JavaScript
 - Local Storage
-- Responsive Design
+
+How TaskMaster Pro - Advanced Todo App fits together
+
+### How it works
+
+1. You type a task, and the app looks for words such as “urgent” or “tomorrow”
+2. Those words set the priority, the category and the due date
+3. The task is saved in localStorage as JSON
+4. The list is drawn again with your filter, search and sort order
+
+### Limitations
+
+- Tasks stay in one browser. To move them, export the file and import it somewhere else
+
+### Screens
+
+![TaskMaster Pro - Advanced Todo App, screen 1 of 1](https://ggauravky.vercel.app/images/projects/todo-advanced.png)
 
 ### Related
 
+- [Python Grocery Store Application](https://ggauravky.vercel.app/projects/python-grocery-store) grocery store management
 - [DishDash](https://ggauravky.vercel.app/projects/dishdash) food delivery front end
 - [ShopEase](https://ggauravky.vercel.app/projects/shopease) shopping site front end
-- [Glass-Morphism Calculator](https://ggauravky.vercel.app/projects/glass-morphism-calculator) browser calculator
 - [Frontend Development](https://ggauravky.vercel.app/frontend-development) Service
 
 ---
 
 ## Flappy Bird Game
 
-> A fun browser-based Flappy Bird clone built using HTML, CSS, and JavaScript. Features smooth gameplay and gravity mechanics. A case study by Gaurav Kumar Yadav.
+> A Flappy Bird clone in plain JavaScript, played with a key, a click or a tap. The bird and the pipes are normal page elements, moved a little on every frame.
 
 - Page: https://ggauravky.vercel.app/projects/flappy-bird-game
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 22 of 28
 
-A fun browser-based Flappy Bird clone built using HTML, CSS, and JavaScript. Features smooth gameplay, gravity mechanics, collision detection, score tracking, and a restart option.
+A Flappy Bird clone in plain JavaScript, played with a key, a click or a tap. The bird and the pipes are normal page elements, moved a little on every frame.
 
 - javascript
 - 2025
@@ -1977,41 +1873,26 @@ A fun browser-based Flappy Bird clone built using HTML, CSS, and JavaScript. Fea
 
 [Live demo](https://flappy-bird-game-gaurav.netlify.app/)[Source on GitHub](https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/005%20flappy-bird)
 
-![Screenshot of Flappy Bird Game](https://ggauravky.vercel.app/images/projects/flappy-bird.png)
-
-### Problem
-
-Implementing game physics (gravity, velocity, collision) from scratch in a browser without a game engine - understanding the raw game loop pattern and how frame-rate-independent physics work.
-
-### What it does
-
-Used requestAnimationFrame for a smooth 60fps game loop. Gravity is applied as a constant velocity increment each frame. AABB (axis-aligned bounding box) collision detection checks the bird's bounds against each pipe pair. Score increments when the bird successfully passes a pipe column.
-
-### Architecture
-
-1. Single HTML5 Canvas element. Game state object (birdY, velocity, pipes[], score, isRunning). requestAnimationFrame loop
-2. update(dt) physics step
-3. draw() render step. Pipe objects are generated at fixed intervals and recycled from an object pool to avoid GC pressure.
-
-### Key decisions
-
-- **requestAnimationFrame over setInterval**: Syncs with display refresh rate and auto-pauses when tab is hidden
-- **AABB collision detection**: Sufficient for rectangular hitboxes without the complexity of pixel-perfect or SAT collision
-- **Object pooling for pipes**: Prevents garbage collection pauses that would cause frame drops mid-game
-- **Gravity as velocity += acceleration per frame**: Mirrors real physics and makes tuning intuitive
-
-### What I learned
-
-- RequestAnimationFrame passes a timestamp - always compute delta time (dt) to keep physics frame-rate independent
-- Canvas state (fillStyle, font) must be saved/restored with save()/restore() to prevent draw calls bleeding into each other
-- Game feel depends heavily on constant tuning - gravity, jump force, pipe gap, and speed all interact in non-obvious ways
-
-### Stack
-
 - HTML5
 - CSS3
 - JavaScript
-- Canvas API
+
+How Flappy Bird Game fits together
+
+### How it works
+
+1. On every frame, gravity adds a little to the bird’s falling speed
+2. A flap sets that speed upwards again
+3. The pipes move left, and a new pair with a random height comes in about every 110 frames
+4. If the bird’s rectangle touches a pipe’s rectangle, the game is over
+
+### Limitations
+
+- Speed is set per frame, not per second, so the game runs faster on a 120 Hz screen
+
+### Screens
+
+![Flappy Bird Game, screen 1 of 1](https://ggauravky.vercel.app/images/projects/flappy-bird.png)
 
 ### Related
 
@@ -2024,15 +1905,15 @@ Used requestAnimationFrame for a smooth 60fps game loop. Gravity is applied as a
 
 ## PDF to Audio Book
 
-> A Python tool that converts PDF documents into audiobooks using text-to-speech. A case study by Gaurav Kumar Yadav. Built with Python, PyPDF2, pyttsx3, gTTS.
+> A short Python script that reads a PDF aloud or saves it as an MP3. You choose the file in a normal file window. Built with Python, PyPDF2, pyttsx3, gTTS.
 
 - Page: https://ggauravky.vercel.app/projects/pdf-to-audio-book
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 21 of 28
 
-A Python tool that converts PDF documents into audiobooks using text-to-speech. Extracts text from PDF files and converts it into natural-sounding speech, making reading more accessible and convenient.
+A short Python script that reads a PDF aloud or saves it as an MP3. You choose the file in a normal file window.
 
 - python
 - 2025
@@ -2041,43 +1922,27 @@ A Python tool that converts PDF documents into audiobooks using text-to-speech. 
 
 [Source on GitHub](https://github.com/ggauravky/Python-Projects/tree/main/002%20PDF_to_Audio_Book_using_Python)
 
-![Screenshot of PDF to Audio Book](https://ggauravky.vercel.app/images/projects/pdf-audio.png)
-
-### Problem
-
-Long PDFs (textbooks, research papers, e-books) are hard to consume passively. Converting them to audio enables learning during commutes or workouts - but existing solutions are expensive or require cloud APIs for every request.
-
-### What it does
-
-Used PyPDF2 for text extraction and gTTS (offline-capable mode) for TTS conversion. Handled multi-page PDFs by extracting text page-by-page and concatenating into a single synthesis job. Added a simple CLI with progress indicators. pyttsx3 used as an offline fallback when internet is unavailable.
-
-### Architecture
-
-1. CLI Python script: pdf_reader.py
-2. PyPDF2 extracts raw text per page
-3. text_cleaner.py strips headers/footers/page numbers
-4. tts_engine.py (gTTS or pyttsx3) synthesizes audio
-5. output.mp3 saved locally. Config file controls language, speed, and engine choice.
-
-### Key decisions
-
-- **Dual TTS engine (gTTS + pyttsx3)**: GTTS for better quality online, pyttsx3 for offline use without any API call
-- **Page-by-page extraction to handle malformed PDFs gracefully**: One bad page doesn't crash the whole conversion
-- **CLI over GUI at this stage for composability**: Can pipe into other shell scripts or automation workflows
-- **Text cleaning step before TTS**: Raw PDF extraction includes a lot of noise (headers, footers, page numbers) that ruins audio quality
-
-### What I learned
-
-- PDF text extraction is lossy - scanned PDFs (images) require OCR (pytesseract); PyPDF2 only handles text-layer PDFs
-- GTTS splits large text into chunks automatically, but stitch quality depends on network latency between chunks
-- Column-based PDF layouts (academic papers, magazines) extract text in wrong reading order - preprocessing is non-trivial
-
-### Stack
-
 - Python
 - PyPDF2
 - pyttsx3
 - gTTS
+
+How PDF to Audio Book fits together
+
+### How it works
+
+1. Tkinter opens a window to choose a PDF
+2. PyPDF2 takes the text out of every page
+3. pyttsx3 reads it aloud without internet, or gTTS saves it as audiobook.mp3
+
+### Limitations
+
+- It needs a PDF with real text. Scanned pages are pictures, and it has no OCR to read them
+- Saving an MP3 uses gTTS, which needs internet
+
+### Screens
+
+![PDF to Audio Book, screen 1 of 1](https://ggauravky.vercel.app/images/projects/pdf-audio.png)
 
 ### Related
 
@@ -2087,15 +1952,15 @@ Used PyPDF2 for text extraction and gTTS (offline-capable mode) for TTS conversi
 
 ## ShopEase
 
-> A responsive e-commerce shopping website with product browsing, cart management, and modern UI/UX design. Built with HTML5, CSS3, JavaScript, Responsive Design.
+> The front page of an online shop, built with HTML and CSS. It has banners, categories, a grid of products and a layout for phones. By Gaurav Kumar Yadav.
 
 - Page: https://ggauravky.vercel.app/projects/shopease
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 20 of 28
 
-A responsive e-commerce shopping website with product browsing, cart management, and modern UI/UX design. Features a clean homepage with product categories, promotional banner, newsletter subscription popup, and intuitive cart management.
+The front page of an online shop, built with HTML and CSS. It has banners, categories, a grid of products and a layout for phones. A small script runs the menus, the category list and the popups.
 
 - javascript
 - 2025
@@ -2104,64 +1969,41 @@ A responsive e-commerce shopping website with product browsing, cart management,
 
 [Live demo](https://gshoppingweb.netlify.app/)[Source on GitHub](https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/004%20ecommerce-website-master)
 
-![Screenshot of ShopEase](https://ggauravky.vercel.app/images/projects/shopease.png)
-
-### Problem
-
-Designing a realistic e-commerce frontend that handles cart state, promotional flows, animations, and responsiveness - without any framework - to understand the complexity frameworks solve.
-
-### What it does
-
-Cart state managed in a JavaScript object synced to sessionStorage. Product catalog rendered dynamically from a JS array. Intersection Observer used for scroll-triggered product reveal animations. Newsletter popup uses a timed localStorage flag to avoid repeatedly annoying returning visitors.
-
-### Architecture
-
-1. Multi-section HTML page: hero
-2. categories
-3. products (dynamically rendered)
-4. banner
-5. newsletter popup. JS modules: productStore.js, cartManager.js, uiAnimations.js. localStorage/sessionStorage persist cart and popup-seen flags. Zero backend - all state is client-side.
-
-### Key decisions
-
-- SessionStorage for cart (cleared on tab close) to simulate real e-commerce session behavior
-- Intersection Observer for product reveal animations - performant alternative to scroll event listeners
-- LocalStorage flag for newsletter popup to respect user dismissal across page reloads
-- CSS Grid for the product catalog layout - auto-fill with minmax() handles any screen width without media queries
-
-### What I learned
-
-- Client-side cart without backend is always vulnerable to state loss - real e-commerce must persist server-side
-- Intersection Observer thresholds need tuning per element size; small elements need lower thresholds to trigger reliably
-- Promotional popups must be carefully timed - appearing too fast or too frequently kills conversion rates
-
-### Stack
-
 - HTML5
 - CSS3
 - JavaScript
-- Responsive Design
+
+How ShopEase fits together
+
+### Limitations
+
+- It is a design only. The cart, search and checkout don’t work
+- The products are written in the HTML, not loaded from a server
+
+### Screens
+
+![ShopEase, screen 1 of 1](https://ggauravky.vercel.app/images/projects/shopease.png)
 
 ### Related
 
+- [Python Grocery Store Application](https://ggauravky.vercel.app/projects/python-grocery-store) grocery store management
 - [DishDash](https://ggauravky.vercel.app/projects/dishdash) food delivery front end
-- [TaskMaster Pro - Advanced Todo App](https://ggauravky.vercel.app/projects/taskmaster-pro) todo list with focus timer
-- [Glass-Morphism Calculator](https://ggauravky.vercel.app/projects/glass-morphism-calculator) browser calculator
+- [Flappy Bird Game](https://ggauravky.vercel.app/projects/flappy-bird-game) browser game
 - [Frontend Development](https://ggauravky.vercel.app/frontend-development) Service
 
 ---
 
 ## DishDash
 
-> A responsive and animated food delivery website with seamless UI/UX and interactivity. A case study by Gaurav Kumar Yadav. Built with HTML5, CSS3, JavaScript.
+> The front end of a food delivery site. Meals load from a JSON file, and you can add them to a cart that keeps its items after a refresh. Built with HTML5, CSS3.
 
 - Page: https://ggauravky.vercel.app/projects/dishdash
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 19 of 28
 
-A responsive and animated food delivery website with seamless UI/UX and interactivity. Features an interactive meal catalog, add-to-cart functionality, animated navigation, and a secure login/registration system.
+The front end of a food delivery site. Meals load from a JSON file, and you can add them to a cart that keeps its items after a refresh.
 
 - javascript
 - 2025
@@ -2170,63 +2012,47 @@ A responsive and animated food delivery website with seamless UI/UX and interact
 
 [Live demo](https://gfooddelievery.netlify.app/)[Source on GitHub](https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/006%20food%20delivery%20website)
 
-![Screenshot of DishDash](https://ggauravky.vercel.app/images/projects/dishdash.png)
-
-### Problem
-
-Building a food delivery UI that feels polished and fast (smooth animations, instant feedback) while maintaining accessibility and mobile performance - all without a frontend framework.
-
-### What it does
-
-Implemented CSS scroll snap for the meal category carousel. Cart total recalculates in real time as items are added/removed. Mobile menu uses a CSS-only hamburger toggle (checkbox hack) with a smooth slide-in. All animations use GPU-composited properties (transform, opacity) to avoid layout reflows.
-
-### Architecture
-
-1. HTML sections (hero, menu, cart sidebar, auth modal). CSS: custom properties + Grid + Flexbox + CSS scroll snap. JS: menuData array
-2. dynamic menu rendering
-3. cartManager (add/remove/update quantity)
-4. auth form validation. No backend - prototype-level static site.
-
-### Key decisions
-
-- **CSS scroll snap for the category carousel**: Native smooth scrolling with snap points, zero JS required
-- **GPU-composited animations only (transform + opacity)**: Avoids costly layout and paint phases for smooth 60fps
-- **CSS-only hamburger menu toggle (checkbox + label)**: Works without JS, reduces interactive overhead
-- **Cart as a persistent JS object with a custom event system**: Any part of the UI can subscribe to cart changes
-
-### What I learned
-
-- CSS scroll snap overscrolls on some Android browsers - always test on real devices, not just Chrome DevTools
-- Auth modals need focus trapping (Tab key cycling within modal) for keyboard accessibility compliance
-- Menu data as a JS array (not hardcoded HTML) was the right call - adding/removing items required zero HTML changes
-
-### Stack
-
 - HTML5
 - CSS3
 - JavaScript
-- Responsive Design
+- Swiper
+
+How DishDash fits together
+
+### How it works
+
+1. The page fetches products.json and makes a card for each of the 8 meals
+2. Adding a meal updates the cart, its total and the badge
+3. The cart is saved in localStorage, so it is still there after a refresh
+
+### Limitations
+
+- There is no server, so you can’t sign in or place an order
+
+### Screens
+
+![DishDash, screen 1 of 1](https://ggauravky.vercel.app/images/projects/dishdash.png)
 
 ### Related
 
+- [Python Grocery Store Application](https://ggauravky.vercel.app/projects/python-grocery-store) grocery store management
 - [ShopEase](https://ggauravky.vercel.app/projects/shopease) shopping site front end
-- [TaskMaster Pro - Advanced Todo App](https://ggauravky.vercel.app/projects/taskmaster-pro) todo list with focus timer
-- [Glass-Morphism Calculator](https://ggauravky.vercel.app/projects/glass-morphism-calculator) browser calculator
+- [Flappy Bird Game](https://ggauravky.vercel.app/projects/flappy-bird-game) browser game
 - [Frontend Development](https://ggauravky.vercel.app/frontend-development) Service
 
 ---
 
 ## Python Grocery Store Application
 
-> A grocery store app for managing products and taking orders, built with Python, Flask and MySQL. Its pages, server and database are kept apart.
+> An app for a small grocery shop, built with Python, Flask and MySQL. A case study by Gaurav Kumar Yadav.
 
 - Page: https://ggauravky.vercel.app/projects/python-grocery-store
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 18 of 28
 
-A grocery store app for managing products and taking orders, built with Python, Flask and MySQL. Its pages, server and database are kept apart.
+An app for a small grocery shop, built with Python, Flask and MySQL. You add products with a unit and a price, take an order under a customer name, and see all orders and their total on a dashboard.
 
 - python
 - 2025
@@ -2235,41 +2061,37 @@ A grocery store app for managing products and taking orders, built with Python, 
 
 [Source on GitHub](https://github.com/ggauravky/Python-Projects/tree/main/004%20Grocery%20Store%20Application)
 
-![Screenshot of Python Grocery Store Application](https://ggauravky.vercel.app/images/projects/grocery-store.png)
-
-### Problem
-
-A small shop that keeps products and orders in a notebook or spreadsheet can lose records and has no simple order history.
-
-### What it does
-
-Three pages: a dashboard with total products, orders and revenue; a page to add, edit and delete products with a unit and a price; and a page to place an order under a customer name. Flask answers the pages with JSON, and MySQL stores the data.
-
-### Architecture
-
-1. HTML, CSS and JavaScript pages
-2. Flask server with routes such as /getProducts and /insertOrder
-3. MySQL tables for products, units, orders and order details
-
-### Key decisions
-
-- **MySQL over MongoDB**: Products, units, orders and order details refer to each other, which fits related tables
-- **Raw SQL over an ORM**: The queries are written by hand with mysql-connector
-- **SQL in its own files**: Products, orders and units each have one, separate from the Flask routes
-
-### What I learned
-
-- **Connection pooling matters**: Opening a new database connection for every request is slow
-- **SQL injection is easy without parameterized queries**: Use %s placeholders, never string formatting
-
-### Stack
-
 - Python
 - Flask
 - MySQL
 - HTML5
 - CSS3
 - JavaScript
+- Bootstrap
+- jQuery
+
+How Python Grocery Store Application fits together
+
+### How it works
+
+1. A page asks Flask for data with an AJAX call
+2. Flask calls the Python file for that subject: products, units or orders
+3. That file runs its SQL on one of five shared MySQL connections
+4. An order and its items are saved together. If one part fails, nothing is saved
+
+### Key decisions
+
+- **MySQL over MongoDB**: Products, units and orders refer to each other, which fits related tables
+- **SQL by hand, without an ORM**: Each subject keeps its queries in its own file
+- **Values are never put into the SQL text**: They are sent separately, which stops SQL injection
+
+### Limitations
+
+- There is no sign-in and no stock count
+
+### Screens
+
+![Python Grocery Store Application, screen 1 of 1](https://ggauravky.vercel.app/images/projects/grocery-store.png)
 
 ### Related
 
@@ -2282,15 +2104,15 @@ Three pages: a dashboard with total products, orders and revenue; a page to add,
 
 ## BuildMyTeam
 
-> Production-oriented collaboration platform for colleges to manage hackathons, team formation, join requests, and team workspaces with secure role-based access.
+> A web app where college students find hackathons and form teams. A case study by Gaurav Kumar Yadav. Built with React, Node.js, Express, MongoDB.
 
 - Page: https://ggauravky.vercel.app/projects/buildmyteam
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 16 of 28
 
-Production-oriented collaboration platform for colleges to manage hackathons, team formation, join requests, and team workspaces with secure role-based access.
+A web app where college students find hackathons and form teams. A student joins with a team code or a QR code, and the team leader accepts or rejects the request. Admins approve new accounts and manage the hackathons.
 
 - javascript
 - 2026
@@ -2298,39 +2120,6 @@ Production-oriented collaboration platform for colleges to manage hackathons, te
 - Solo
 
 [Live demo](https://buildmyteam.vercel.app/)[Source on GitHub](https://github.com/ggauravky/BuildMyTeam)
-
-![Screenshot of BuildMyTeam](https://ggauravky.vercel.app/images/projects/buildteam.png)
-
-### Problem
-
-Student hackathon collaboration is usually fragmented across WhatsApp, spreadsheets, and random forms. Team discovery is chaotic, join requests are untracked, and admins have no centralized visibility into users, teams, and event participation.
-
-### What it does
-
-Built a full-stack platform where students can discover hackathons, create teams, request to join via unique team codes, and collaborate through a shared workspace. Admins can approve/reject new users, monitor teams, and manage hackathon records from one dashboard.
-
-### Architecture
-
-1. React (Vite) frontend with protected routes and query-driven state management
-2. Express REST API (auth, teams, hackathons, join requests, notifications, admin ops)
-3. MongoDB (users, teams, requests, events). Deployed with frontend on Vercel and backend on Render.
-
-### Key decisions
-
-- Introduced a pending-user approval lifecycle so only vetted users can participate in team workflows
-- Used join-code based team onboarding to simplify invites while still enforcing leader approval
-- Added notification priorities and read/unread states so important team actions are not missed
-- Applied Zod-based request validation and backend RBAC checks to secure all privileged operations
-- Split frontend and backend deployments to keep scaling and release cycles independent
-
-### What I learned
-
-- Join-request state transitions need strict server-side guards to prevent duplicate approvals
-- Team collaboration tools become sticky only when discovery and onboarding are frictionless
-- Role and status checks must happen in middleware, not only in UI route guards
-- Operational dashboards should expose both user and team context to reduce admin decision time
-
-### Stack
 
 - React
 - Node.js
@@ -2340,27 +2129,52 @@ Built a full-stack platform where students can discover hackathons, create teams
 - Tailwind CSS
 - TanStack Query
 - Zod
+- Mongoose
+
+How BuildMyTeam fits together
+
+### How it works
+
+1. A student signs up and waits for an admin to approve the account
+2. They type a team code or scan its QR code, which creates a pending request
+3. The API on Render checks the sign-in, the role and the form data with Zod
+4. The leader accepts or rejects, and the change is saved in MongoDB
+5. The student sees it live through Server-Sent Events. If that drops, the app asks every 25 seconds
+
+### Key decisions
+
+- **Server-Sent Events, not WebSockets**: Only the server has news to send, so one direction is enough
+- **Checks on the server**: Roles and account status are checked in the API, not only hidden in the interface
+- **Admin actions are logged**: The log shows who did what
+
+### Limitations
+
+- Open live connections are kept in memory, so live updates work with one server only
+
+### Screens
+
+![BuildMyTeam, screen 1 of 1](https://ggauravky.vercel.app/images/projects/buildteam.png)
 
 ### Related
 
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
 - [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
-- [Dev Portfolio Admin Panel](https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel) admin for this portfolio
+- [Real-Time Chat App](https://ggauravky.vercel.app/projects/real-time-chat-app) live chat with presence
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
 
 ## FocusGuard
 
-> AI-powered real-time attention monitor that detects sustained phone-looking behavior from webcam input. By Gaurav Kumar Yadav. Built with Python, OpenCV.
+> A Python program that uses the webcam to notice when you keep looking at your phone. A case study by Gaurav Kumar Yadav. Built with Python, OpenCV, YOLOv4-tiny.
 
 - Page: https://ggauravky.vercel.app/projects/focusguard
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 15 of 28
 
-AI-powered real-time attention monitor that detects sustained phone-looking behavior from webcam input and triggers alerts to reduce distraction and mindless scrolling.
+A Python program that uses the webcam to notice when you keep looking at your phone. It finds your face and a phone in the picture. If the phone stays below your face for 4 seconds, it beeps and shows a warning.
 
 - python
 - 2026
@@ -2369,46 +2183,34 @@ AI-powered real-time attention monitor that detects sustained phone-looking beha
 
 [Source on GitHub](https://github.com/ggauravky/FocusGuard)
 
-![Screenshot of FocusGuard](https://ggauravky.vercel.app/images/projects/focus.png)
-
-### Problem
-
-People often lose focus while studying or working because attention drifts to phone usage. Most productivity tools are passive checklists that do not detect distraction behavior in real time.
-
-### What it does
-
-Built a webcam-based monitoring pipeline that combines face detection and phone detection. When the system infers sustained phone-looking behavior for a configurable time window, it triggers an immediate audio alert and on-screen warning to interrupt distraction loops.
-
-### Architecture
-
-1. Python app captures webcam frames
-2. OpenCV + Haar features detect face/eyes/lips
-3. YOLOv4-tiny detects phone class
-4. geometric heuristics estimate phone-looking condition
-5. timer-based confirmation logic fires audio alert via platform-specific beep fallback.
-
-### Key decisions
-
-- Adopted a phone-first detection strategy so alerts depend on detected phone context rather than generic gaze drift
-- Used YOLOv4-tiny through OpenCV DNN for lightweight real-time object detection on regular laptops
-- Implemented threshold-based continuous-timer logic to reduce false alerts from brief glances
-- Kept tuning parameters (confidence and threshold duration) configurable at runtime for different environments
-- Added Windows beep fallback handling to keep alerts reliable across machine setups
-
-### What I learned
-
-- Webcam lighting variance heavily affects confidence thresholds and must be tuned per user environment
-- Geometry-based attention heuristics work well for practical use but are not equivalent to full eye-tracking
-- Real-time UX needs clear state labels (no phone, phone too far, looking at phone) for trust and debugging
-- Model download and startup experience should be optimized to reduce first-run friction
-
-### Stack
-
 - Python
 - OpenCV
 - YOLOv4-tiny
 - NumPy
-- Computer Vision
+
+How FocusGuard fits together
+
+### How it works
+
+1. OpenCV reads frames from the webcam
+2. Haar cascades find the face, and YOLOv4-tiny finds a phone
+3. A rule checks whether the phone is near the face and below it
+4. A timer starts, and it forgives gaps of up to 0.35 seconds
+5. After 4 seconds you get one alert, and no other until you look away
+
+### Key decisions
+
+- **YOLOv4-tiny**: The small model runs in OpenCV on a normal laptop
+- **Settings on the command line**: The time limit and the confidence can be changed without editing code
+
+### Limitations
+
+- It compares where the face and the phone are. It does not track your eyes
+- Poor light makes both harder to find
+
+### Screens
+
+![FocusGuard, screen 1 of 1](https://ggauravky.vercel.app/images/projects/focus.png)
 
 ### Related
 
@@ -2419,15 +2221,15 @@ Built a webcam-based monitoring pipeline that combines face detection and phone 
 
 ## TrueCert
 
-> Secure digital certificate issuance and verification platform with QR-based public validation, tamper detection, analytics, and issuer dashboard workflows.
+> A web app for issuing certificates and checking that they are real. An issuer designs a certificate and gives it a QR code. Built with React, Node.js, Express.
 
 - Page: https://ggauravky.vercel.app/projects/truecert
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 14 of 28
 
-Secure digital certificate issuance and verification platform with QR-based public validation, tamper detection, analytics, and issuer dashboard workflows.
+A web app for issuing certificates and checking that they are real. An issuer designs a certificate and gives it a QR code. Anyone who scans it sees whether it is active, expired, revoked or changed.
 
 - javascript
 - 2026
@@ -2436,67 +2238,60 @@ Secure digital certificate issuance and verification platform with QR-based publ
 
 [Source on GitHub](https://github.com/ggauravky/TrueCert)
 
-![Screenshot of TrueCert](https://ggauravky.vercel.app/images/projects/truecert.png)
-
-### Problem
-
-Traditional certificate workflows are easy to forge and hard to verify. Institutions need a reliable way to issue certificates, validate authenticity publicly, and track verification activity without manual intervention.
-
-### What it does
-
-Developed a SaaS-style issuance system where authenticated issuers generate certificates with unique IDs, QR links, and SHA-256 signatures. Public users can verify authenticity instantly, while issuers can revoke compromised records and review scan analytics.
-
-### Architecture
-
-1. React frontend (issuer dashboard + public verification pages)
-2. Express API (auth, certificate lifecycle, verification, analytics)
-3. MongoDB (issuer/certificate/scan data) + Cloudinary for generated PDF and media storage. Deployed on Vercel + Render.
-
-### Key decisions
-
-- Created unique certificate identifiers with signed verification metadata to prevent easy forgery
-- Used short-lived signed PDF access tokens with optional session binding for controlled document access
-- Integrated QR-driven verification URLs to reduce friction for recruiters and institutions
-- Added revocation and expiry handling directly in verification responses for transparent trust status
-- Captured scan analytics (device and location context) to provide measurable certificate usage insights
-
-### What I learned
-
-- Verification systems need both cryptographic integrity checks and clear human-readable status messaging
-- Certificate generation pipelines should validate uploaded assets strictly to avoid malformed output
-- Public verification endpoints require careful rate limiting because they are high-traffic by design
-- Issuer dashboards are significantly more useful when analytics are tied to recent verification events
-
-### Stack
-
 - React
 - Node.js
 - Express
-- MongoDB
+- PostgreSQL
 - JWT
 - Cloudinary
 - QR Code
+- Fabric.js
+- Recharts
+
+How TrueCert fits together
+
+### How it works
+
+1. An issuer designs the certificate in the browser with Fabric.js
+2. The API makes an ID, a QR code and a PDF, and signs the details with HMAC-SHA256
+3. The record goes to PostgreSQL, and the PDF goes to private storage on Cloudinary
+4. Scanning the QR code opens the verify page, and the API works out the signature again
+5. If the two signatures differ, the details were changed
+
+### Key decisions
+
+- **Signed with a secret key**: Nobody can make a valid signature without the server’s key
+- **Private PDFs**: A file opens through a link that lasts 10 minutes
+- **Scans are saved**: The issuer sees the device, the browser and the rough location
+
+### Limitations
+
+- There is no public demo yet. The code has settings for Vercel and Render
+
+### Screens
+
+![TrueCert, screen 1 of 1](https://ggauravky.vercel.app/images/projects/truecert.png)
 
 ### Related
 
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
-- [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
-- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
+- [SmartMess](https://ggauravky.vercel.app/projects/smartmess) hostel mess management
+- [Real-Time Chat App](https://ggauravky.vercel.app/projects/real-time-chat-app) live chat with presence
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
 
 ## Fire Detection Alert System
 
-> Real-time computer-vision fire detection pipeline that analyzes webcam streams and triggers instant audio alerts using multi-stage confirmation logic.
+> A Python program that looks for flames in a webcam picture and sounds an alarm. A case study by Gaurav Kumar Yadav. Built with Python, OpenCV, NumPy, Pygame.
 
 - Page: https://ggauravky.vercel.app/projects/fire-detection-alert-system
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 13 of 28
 
-Real-time computer-vision fire detection pipeline that analyzes webcam streams and triggers instant audio alerts using multi-stage confirmation logic.
+A Python program that looks for flames in a webcam picture and sounds an alarm. It uses colour, brightness and movement rules, not a trained model.
 
 - python
 - 2026
@@ -2505,47 +2300,34 @@ Real-time computer-vision fire detection pipeline that analyzes webcam streams a
 
 [Source on GitHub](https://github.com/ggauravky/fire-detection-alert-system)
 
-![Screenshot of Fire Detection Alert System](https://ggauravky.vercel.app/images/projects/fire.png)
-
-### Problem
-
-Educational fire-detection demos often either over-trigger on bright objects or miss actual flame patterns. A practical prototype needs real-time detection with fewer false positives and immediate user feedback.
-
-### What it does
-
-Implemented a layered vision approach combining HSV color filtering, brightness checks, motion analysis, and contour evaluation. Only when fire-like characteristics persist across multiple frames does the system trigger an audible alert and visual warning.
-
-### Architecture
-
-1. Webcam stream
-2. frame preprocessing
-3. HSV fire-color masking + brightness thresholding + frame differencing (motion)
-4. contour-based candidate extraction
-5. multi-frame confirmation gate
-6. audio alert playback and on-screen bounding boxes.
-
-### Key decisions
-
-- Used multi-stage detection instead of single-threshold logic to improve reliability in noisy scenes
-- Added frame-confirmation gating to reduce transient false positives from lighting flickers
-- Kept sensitivity parameters configurable for area thresholds and color ranges across environments
-- Separated alert-audio generation from detection runtime for cleaner operational flow
-- Focused on real-time visual feedback to make model behavior explainable while testing
-
-### What I learned
-
-- Lighting conditions dramatically influence HSV-based detection and require calibration guidance
-- Small contour noise can trigger false alarms unless area thresholds are tuned conservatively
-- Audio alert design must balance urgency with usability in repeated test scenarios
-- Computer-vision prototypes are valuable for learning but should not replace certified fire safety systems
-
-### Stack
-
 - Python
 - OpenCV
 - NumPy
 - Pygame
 - pyttsx3
+
+How Fire Detection Alert System fits together
+
+### How it works
+
+1. OpenCV reads a frame and keeps only the bright, fire-coloured pixels
+2. It groups them into shapes and checks each one’s size and movement
+3. Two frames in a row must look like fire
+4. Then a sound plays in the background, and the screen shows red boxes and a warning
+
+### Key decisions
+
+- **Two frames, not one**: A single flash does not start the alarm
+- **The sound plays in its own thread**: The video keeps running during the alarm
+
+### Limitations
+
+- Warm lamps and bright orange objects can set it off
+- It is a learning project, not a safety device
+
+### Screens
+
+![Fire Detection Alert System, screen 1 of 1](https://ggauravky.vercel.app/images/projects/fire.png)
 
 ### Related
 
@@ -2557,15 +2339,15 @@ Implemented a layered vision approach combining HSV color filtering, brightness 
 
 ## ZipLink
 
-> A full-stack URL shortener project built with Flask, SQLite, Tailwind CSS, and Jinja2. A case study by Gaurav Kumar Yadav.
+> A small link shortener built with Flask and SQLite. You paste a long link and get a random 6-character code. A case study by Gaurav Kumar Yadav.
 
 - Page: https://ggauravky.vercel.app/projects/ziplink
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 12 of 28
 
-A full-stack URL shortener project built with Flask, SQLite, Tailwind CSS, and Jinja2. Automatically generates collision-resistant short codes, redirects users to target destinations, and tracks click counts via a unified dashboard.
+A small link shortener built with Flask and SQLite. You paste a long link and get a random 6-character code. A list shows how often each link was opened and lets you delete it.
 
 - python
 - 2026
@@ -2574,40 +2356,27 @@ A full-stack URL shortener project built with Flask, SQLite, Tailwind CSS, and J
 
 [Source on GitHub](https://github.com/ggauravky/ZipLink)
 
-![Screenshot of ZipLink](https://ggauravky.vercel.app/images/projects/ziplink.png)
-
-### Problem
-
-Long URLs are difficult to share, read, and manage in messaging or social channels. Standard public URL shorteners raise privacy concerns, track visitor data externally, and do not offer customized dashboards or self-hosted redirection logic.
-
-### What it does
-
-ZipLink provides a self-hosted full-stack URL shortener. Users enter a long URL to generate a custom or random 6-character short code. The application handles routing redirects natively, updates access metrics in a local SQLite database, and lists active links inside a dashboard where users can monitor visitor counts and delete expired redirects.
-
-### Architecture
-
-Flask framework handling server-side request routing and redirection. SQLite3 serving as a lightweight database engine for URL mapping and transaction metrics. Jinja2 templates render dynamic HTML views styled natively with Tailwind CSS.
-
-### Key decisions
-
-- Utilized Python's random and string modules to construct collision-resistant 6-character short codes
-- Chose SQLite3 database for serverless persistence, ensuring zero configuration and fast performance for personal use
-- Configured server-side HTTP 302 Found redirects to map short codes to original destinations with minimal latency
-- Styled templates using utility-first Tailwind CSS classes for a responsive and clean layout structure
-
-### What I learned
-
-- Code generation requires preemptive database verification to handle and resolve hash collisions
-- Relational data model (original URL, short code, created timestamp, visit count) is highly structured and fits SQLite perfectly
-- Server-side redirects outperform client-side script redirects in terms of speed and compatibility
-
-### Stack
-
 - Python
 - Flask
 - SQLite
 - Tailwind CSS
 - Jinja2
+
+How ZipLink fits together
+
+### Key decisions
+
+- **SQLite**: One file holds everything, so there is no database server to run
+- **302 redirects**: The browser comes back every time, so every visit is counted
+
+### Limitations
+
+- There are no accounts, so anyone who opens the app sees every link
+- You can’t choose your own code. I built that later in TapTrail
+
+### Screens
+
+![ZipLink, screen 1 of 1](https://ggauravky.vercel.app/images/projects/ziplink.png)
 
 ### Related
 
@@ -2619,15 +2388,15 @@ Flask framework handling server-side request routing and redirection. SQLite3 se
 
 ## InstaX
 
-> High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM and Neon PostgreSQL. By Gaurav Kumar Yadav.
+> A social app where people post text and one image, like, comment and follow each other. A case study by Gaurav Kumar Yadav.
 
 - Page: https://ggauravky.vercel.app/projects/instax
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 11 of 28
 
-High-performance social media platform built using Next.js 16 App Router, React 19, TypeScript, Prisma ORM, Neon PostgreSQL, Clerk OAuth, and UploadThing edge storage. Features optimistic client updates, drag-and-drop media uploads, and real-time-like notifications.
+A social app where people post text and one image, like, comment and follow each other. It is built with Next.js Server Actions, so it has no separate API for these features.
 
 - typescript
 - 2026
@@ -2636,37 +2405,6 @@ High-performance social media platform built using Next.js 16 App Router, React 
 
 [Live demo](https://instax-g.vercel.app/)[Source on GitHub](https://github.com/ggauravky/InstaX)
 
-![Screenshot of InstaX](https://ggauravky.vercel.app/images/projects/instax.png)
-
-### Problem
-
-Modern social media interfaces suffer from laggy feedback, database bottlenecks, unoptimized assets causing visual layouts shifts, and complex client-server synchronization challenges that degrade user experiences.
-
-### What it does
-
-InstaX delivers a production-grade full-stack platform leveraging Next.js 16 Server Actions for type-safe API calls. It combines Clerk authentication, Neon serverless PostgreSQL, UploadThing CDN, and React 19 concurrent features to ensure instant feeds, optimistic likes/comments, and immediate social actions.
-
-### Architecture
-
-Next.js 16 App Router with React Server Components (RSC) fetching data directly from Prisma ORM. Neon PostgreSQL stores relational users, posts, comments, likes, notifications, and follower relationships. File uploads are offloaded directly to UploadThing's edge CDN. Clerk auth manages secure session lifecycle.
-
-### Key decisions
-
-- Employed Next.js Server Actions to execute type-safe remote procedure calls, bypassing intermediate REST API configurations
-- Integrated Clerk Core API for secure Google OAuth sync and session management
-- Implemented React 19 optimistic states for liking and commenting to yield immediate UI transitions prior to database confirmation
-- Configured Prisma ORM connection pooling to operate efficiently with Neon Serverless PostgreSQL
-- Offloaded media storage to UploadThing's CDN to bypass Next.js file size upload thresholds and improve content delivery
-
-### What I learned
-
-- Optimistic state synchronization requires clean client-side rollback mechanisms on server failure
-- Securing session webhooks is critical and must be done by verifying signature headers
-- Database indexing on key relational columns is essential for preventing sluggish feed query times
-- RSC data fetching simplifies state management, but client components are still needed for interactive micro-animations
-
-### Stack
-
 - Next.js
 - React
 - TypeScript
@@ -2674,6 +2412,31 @@ Next.js 16 App Router with React Server Components (RSC) fetching data directly 
 - Prisma
 - PostgreSQL
 - Clerk
+- UploadThing
+- Neon
+
+How InstaX fits together
+
+### How it works
+
+1. You sign in with Clerk, and your profile is copied to the database on your first visit
+2. An image goes straight from the browser to UploadThing, up to 4 MB
+3. A like changes on screen at once and goes back if the server fails
+4. A Server Action asks Clerk who you are, then writes to Neon Postgres through Prisma
+5. The like and its notification are saved together
+
+### Key decisions
+
+- **Server Actions**: The interface calls a typed function instead of an API route
+- **One transaction for a like and its notification**: Either both are saved or neither is
+
+### Limitations
+
+- Notifications are not live. They appear when you open the page
+
+### Screens
+
+![InstaX, screen 1 of 1](https://ggauravky.vercel.app/images/projects/instax.png)
 
 ### Related
 
@@ -2686,15 +2449,15 @@ Next.js 16 App Router with React Server Components (RSC) fetching data directly 
 
 ## RAG-Based AI Teaching Assistant
 
-> A high-performance Retrieval-Augmented Generation (RAG) system built specifically for video course lecture processing. A case study by Gaurav Kumar Yadav.
+> Answers questions about a video course from its own lectures, and names the video and the minute. Built with Python, OpenAI Whisper, Google Gemini API, Ollama.
 
 - Page: https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 4 of 28, case study
 
-Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp.
+Answers questions about a video course from its own lectures, and names the video and the minute. Speech to text and search run on my computer. Only the final answer uses the Gemini API.
 
 - python
 - 2026
@@ -2703,7 +2466,16 @@ Answers questions about a video course from its own lectures, citing the video a
 
 [Source on GitHub](https://github.com/ggauravky/RAG-based-Al-Teaching)
 
-How RAG-Based AI Teaching Assistant fits together
+- Python
+- OpenAI Whisper
+- Google Gemini API
+- Ollama
+- Scikit-Learn
+- Pandas
+- Joblib
+- FFmpeg
+
+Everything up to the vector file runs once, before the first question.
 
 ### Problem
 
@@ -2727,15 +2499,13 @@ Whisper returns very short pieces of text, about ten words each. That is too lit
 
 It searches 18 lectures, about four hours of video, stored as 1,474 chunks. In the run above, all four answers came with a video and a time. It runs in a terminal for now, and it has no accuracy test yet.
 
-### Architecture
+### How it works
 
-1. FFmpeg takes the audio from each video
-2. Whisper large-v2 turns the Hindi speech into English text with timestamps
-3. A script merges every five short pieces into one chunk
-4. BGE-M3, running in Ollama, turns each chunk into a vector
-5. Joblib saves the vectors in one file
-6. Cosine similarity finds the five closest chunks
-7. Gemini 2.5 Flash writes the answer from them
+1. FFmpeg takes the audio out of each lecture
+2. Whisper large-v2 turns the Hindi speech into English text with times
+3. Every five short pieces are merged into one, and BGE-M3 turns each into a vector
+4. Your question becomes a vector too, and the five closest pieces are chosen
+5. Gemini answers from those five and gives the video and the time
 
 ### Key decisions
 
@@ -2748,16 +2518,10 @@ It searches 18 lectures, about four hours of video, stored as 1,474 chunks. In t
 - The size of a chunk decides how well the search works
 - Timestamps have to survive every step, or the answer cannot point back to the video
 
-### Stack
+### Limitations
 
-- Python
-- OpenAI Whisper
-- Google Gemini API
-- Ollama
-- Scikit-Learn
-- Pandas
-- Joblib
-- FFmpeg
+- It runs in a terminal and has no web page
+- I have not measured its accuracy yet
 
 ### Screens
 
@@ -2773,15 +2537,15 @@ It searches 18 lectures, about four hours of video, stored as 1,474 chunks. In t
 
 ## LinkedIn Clone (MERN Stack)
 
-> Professional networking app built with the MERN stack. It has JWT sign-in, editable profiles, connection requests, a feed with image posts, likes and comments.
+> A professional network like LinkedIn, built with the MERN stack. People make a profile, send connection requests, and post text and images.
 
 - Page: https://ggauravky.vercel.app/projects/mern-linkedin-clone
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 10 of 28
 
-Professional networking app built with the MERN stack. It has JWT sign-in, editable profiles, connection requests, a feed with image posts, likes and comments, in-app notifications and email alerts.
+A professional network like LinkedIn, built with the MERN stack. People make a profile, send connection requests, and post text and images. Likes, comments and accepted requests appear as notifications.
 
 - javascript
 - 2026
@@ -2790,42 +2554,6 @@ Professional networking app built with the MERN stack. It has JWT sign-in, edita
 - Full Stack Developer
 
 [Live demo](https://mern-linkedin-clone-cnbw.onrender.com/)[Source on GitHub](https://github.com/ggauravky/MERN-LinkedIn-Clone)
-
-How LinkedIn Clone (MERN Stack) fits together
-
-### Team
-
-- [Gaurav Kumar Yadav](https://ggauravky.vercel.app/) Full Stack Developer
-- [Khushi Sharma](https://devkhushii.netlify.app/) Backend Developer & UI/UX
-
-### Problem
-
-A professional network has to keep profiles, connection requests, posts, images and notifications consistent across many users.
-
-### What it does
-
-Users build a profile with a banner, photo, experience, education, skills and certifications. They send, accept or reject connection requests, publish posts with images, like and comment, and search for people. Likes, comments and accepted requests appear as notifications, and emails go out for a new account, connection requests and comments.
-
-### Architecture
-
-1. React app with React Query
-2. Express REST API with JWT auth
-3. MongoDB through Mongoose. Images are stored on Cloudinary, and Nodemailer sends the emails over SMTP.
-
-### Key decisions
-
-- **JWT in an HttpOnly cookie**: Sessions last three days and page scripts cannot read the token
-- **Profile sections**: Experience, education, skills and certifications are edited separately on one page
-- **Connection request states**: A request is pending, accepted or rejected, and only an accepted one joins two people
-- **Server data in React Query**: The feed, profile and notifications are fetched and cached without a separate global store
-- **Notifications in the database**: Each like, comment and accepted request is saved, so it can be read later or deleted
-
-### What I learned
-
-- Connection requests need their own record with a clear state, separate from the finished connection
-- Saving notifications in the database means nothing is lost when a user is offline
-
-### Stack
 
 - React
 - React Query
@@ -2838,6 +2566,31 @@ Users build a profile with a banner, photo, experience, education, skills and ce
 - Nodemailer
 - Tailwind CSS
 
+How LinkedIn Clone (MERN Stack) fits together
+
+### Team
+
+- [Gaurav Kumar Yadav](https://ggauravky.vercel.app/) Full Stack Developer
+- [Khushi Sharma](https://devkhushii.netlify.app/) Backend Developer & UI/UX
+
+### How it works
+
+1. You sign up, and the API sets a JWT cookie that lasts three days
+2. Someone sends you a connection request, which stays pending until you answer
+3. Posts are saved in MongoDB, and their images go to Cloudinary
+4. A comment or a request also sends an email through Nodemailer
+
+### Key decisions
+
+- **JWT in an HttpOnly cookie**: Scripts on the page cannot read the token
+- **Connection requests have a state**: Pending, accepted or rejected. Only an accepted one joins two people
+- **Server data in React Query**: The feed, profile and notifications need no separate global store
+
+### Limitations
+
+- Notifications are not live. They load from the API
+- The jobs and messaging pages are placeholders
+
 ### Screens
 
 ![LinkedIn Clone (MERN Stack), screen 1 of 3](https://ggauravky.vercel.app/images/projects/linkedin1.png)
@@ -2849,23 +2602,23 @@ Users build a profile with a banner, photo, experience, education, skills and ce
 ### Related
 
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
+- [Real-Time Chat App](https://ggauravky.vercel.app/projects/real-time-chat-app) live chat with presence
 - [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
-- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
 
 ## Spotify Clone
 
-> Music streaming app built with React, TypeScript, Node.js, Express, MongoDB, Socket.io and Cloudinary. A case study by Gaurav Kumar Yadav.
+> A music app with its own player and queue. You can see who is online and what they are playing, and chat with them live. Built with TypeScript, React, Zustand.
 
 - Page: https://ggauravky.vercel.app/projects/spotify-clone
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 9 of 28
 
-Music streaming app built with React, TypeScript, Node.js, Express, MongoDB, Socket.io and Cloudinary. It has its own playback controls and queue, live listening activity, real-time chat and an admin dashboard.
+A music app with its own player and queue. You can see who is online and what they are playing, and chat with them live. An admin adds and removes songs and albums.
 
 - typescript
 - 2026
@@ -2873,37 +2626,6 @@ Music streaming app built with React, TypeScript, Node.js, Express, MongoDB, Soc
 - Solo
 
 [Live demo](https://spotify-clone-2wyv.onrender.com/)[Source on GitHub](https://github.com/ggauravky/Spotify-clone)
-
-How Spotify Clone fits together
-
-### Problem
-
-A music app has to keep the player, the queue, other people's listening activity and chat in step without interrupting playback.
-
-### What it does
-
-Users browse albums and songs, play, pause, seek, change the volume and move through a queue that advances by itself. Signed-in users see who is online and what they are playing, and can message each other in real time. An admin adds and removes songs and albums and sees the catalog totals.
-
-### Architecture
-
-1. React client with Zustand stores
-2. Express API with Clerk sign-in, plus Socket.io
-3. MongoDB. Audio files and cover art are stored on Cloudinary.
-
-### Key decisions
-
-- **Own playback controls**: Play, pause, seek, volume, next and previous work on the browser's audio element, without a player library
-- **Song queue**: When a song ends, the next one starts, until the queue is finished
-- **Live activity and chat**: Socket.io shares who is online and what they are playing, and delivers messages
-- **Admin dashboard**: Shows total songs, albums, artists and users, and manages the catalog
-- **Clerk for sign-in**: Accounts and sessions are handled by Clerk, and the API checks each protected request
-
-### What I learned
-
-- The audio element and the player store have to agree on what is playing, so one component keeps them in step
-- Sending an activity update only when the song or play state changes keeps socket traffic small
-
-### Stack
 
 - TypeScript
 - React
@@ -2917,6 +2639,27 @@ Users browse albums and songs, play, pause, seek, change the volume and move thr
 - Cloudinary
 - Tailwind CSS
 
+How Spotify Clone fits together
+
+### How it works
+
+1. Clerk signs you in, and the API checks the session on protected requests
+2. The song list comes from the API, and the audio plays straight from Cloudinary
+3. When a song starts or stops, the browser sends an event through Socket.io
+4. Everyone online sees what you are playing
+5. Chat messages are saved in MongoDB, then sent on live
+
+### Key decisions
+
+- **Own player**: Play, seek, volume and the queue work on the browser’s audio element, without a player library
+- **Activity is sent only on a change**: This keeps the live traffic small
+- **Clerk for accounts**: The app stores no passwords
+
+### Limitations
+
+- Online status is kept in the server’s memory, so it works with one server only
+- There is one admin account, set by its email address
+
 ### Screens
 
 ![Spotify Clone, screen 1 of 3](https://ggauravky.vercel.app/images/projects/spotify1.png)
@@ -2929,22 +2672,22 @@ Users browse albums and songs, play, pause, seek, change the volume and move thr
 
 - [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
-- [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
+- [Real-Time Chat App](https://ggauravky.vercel.app/projects/real-time-chat-app) live chat with presence
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
 
 ## Kanoon-Mate AI Legal Assistance Platform
 
-> An end-to-end, production-ready legal AI platform designed to break down legal barriers for Indian citizens. By Gaurav Kumar Yadav. Built with React, Vite.
+> Explains Indian legal documents in simple words. A case study by Gaurav Kumar Yadav. Built with React, Vite, Tailwind CSS, Framer Motion.
 
 - Page: https://ggauravky.vercel.app/projects/kanoon-mate
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 5 of 28, case study
 
-Reads legal notices, summons and FIR copies through OCR and explains them in plain Hindi and English with Gemini, mapped to BNS sections.
+Explains Indian legal documents in simple words. You upload a notice, a summons or an FIR copy, and it reads the text and shows a summary, a risk level, related law sections and deadlines. It was built by a team for a hackathon.
 
 - javascript
 - 2026
@@ -2953,46 +2696,6 @@ Reads legal notices, summons and FIR copies through OCR and explains them in pla
 - Full Stack Developer
 
 [Live demo](https://realkanoonmate.vercel.app/)[Source on GitHub](https://github.com/ggauravky/Kanoon-Mate-HackethonProject)
-
-How Kanoon-Mate AI Legal Assistance Platform fits together
-
-### Team
-
-- [Gaurav Kumar Yadav](https://ggauravky.vercel.app/) Full Stack Developer
-- [Nikhil Aggrahari](https://nikhilxagr.vercel.app/) Backend Developer
-- [Devansh Yadav](https://ydevansh.vercel.app/) Frontend Developer
-
-### Problem
-
-Many Indian citizens struggle to read legal notices, court summons, rent agreements, or FIR copies due to archaic legal terminology, language barriers, and dense formatting-leading to missed response deadlines, fear, and lack of legal awareness.
-
-### What it does
-
-Engineered Kanoon-Mate, an intelligent legal AI platform that ingests digital PDFs or scanned document images via Multi-Format OCR, uses Google Gemini 2.5 Flash with strict JSON Schema output to generate plain-language summaries in Hindi & English, maps statutory Indian laws (BNS, BNSS, BSA, Sec 138 NI Act, Model Tenancy Act), provides color-coded risk assessment (Low, Medium, High), tracks court response deadlines automatically, and offers natural voice dictation and text-to-speech audio controls.
-
-### Architecture
-
-1. React SPA with Framer Motion & Tailwind CSS
-2. Express REST API Gateway
-3. Google Gemini 2.5 Flash AI & Tesseract.js / PDF-Parse OCR Pipeline
-4. MongoDB Atlas (Users, Documents & Cached AI Analysis). Web Speech API handles browser-native voice dictation and audio synthesis.
-
-### Key decisions
-
-- **Multi-Format OCR Engine**: Dual-pipeline supporting PDF-Parse for digital PDFs and Tesseract.js for scanned document images (up to 20MB)
-- **Gemini 2.5 Flash JSON Schema Output**: Enforces strict structured output modes for plain-language summaries, statutory law mapping, and risk ratings
-- **Statutory Indian Law Mapping**: Automated section citation across Bharatiya Nyaya Sanhita (BNS), BNSS, BSA, Sec 138 NI Act, and Model Tenancy Act
-- **Risk & Urgency Assessment**: Color-coded risk badges (Low, Medium, High) paired with deadline timeline alerts (Red alert when <=5 days remaining)
-- **Voice Accessibility**: Browser-native Speech-to-Text dictation in English (en-IN) & Hindi (hi-IN) plus natural Text-to-Speech audio controls (Play, Pause, Stop, Speed 0.75x-1.5x)
-- **Emergency Legal Help Hub**: Quick-dial helpline integration for NALSA (15100), Cyber Crime (1930), Women Helpline (1091), and Consumer Forum (1915)
-
-### What I learned
-
-- MongoDB Atlas response caching for identical document hashes reduced repeat LLM inference costs during hackathon testing
-- Combining client-side PDF parsing with server-side fallback OCR ensures high accuracy across degraded scanned documents
-- Multilingual Web Speech API integration significantly improves accessibility for low-literacy users reading legal documents
-
-### Stack
 
 - React
 - Vite
@@ -3005,6 +2708,36 @@ Engineered Kanoon-Mate, an intelligent legal AI platform that ingests digital PD
 - Tesseract.js
 - PDF-Parse
 - Web Speech API
+- JWT
+- Cloudinary
+- PDFKit
+
+How Kanoon-Mate AI Legal Assistance Platform fits together
+
+### Team
+
+- [Gaurav Kumar Yadav](https://ggauravky.vercel.app/) Full Stack Developer
+- [Nikhil Aggrahari](https://nikhilxagr.vercel.app/) Backend Developer
+- [Devansh Yadav](https://ydevansh.vercel.app/) Frontend Developer
+
+### How it works
+
+1. You upload a PDF or a photo, up to 20 MB, and the original is stored on Cloudinary
+2. pdf-parse takes the text out of a PDF, and Tesseract.js reads a photo
+3. Gemini 2.5 Flash returns a summary, a risk level, law sections and deadlines as JSON
+4. The result is saved with the document, so opening it again does not ask Gemini twice
+5. The browser can read the page aloud and take dictation in English or Hindi
+
+### Key decisions
+
+- **Two ways to read a file**: A digital PDF already holds its text, so only photos need OCR
+- **JSON from the model**: Every document gives the same fields, so one page can show them all
+- **A simple backup**: If Gemini is not available, a template based on keywords is used
+
+### Limitations
+
+- Text in photos is read in English only
+- The model can be wrong about a law. It is not legal advice
 
 ### Screens
 
@@ -3018,22 +2751,22 @@ Engineered Kanoon-Mate, an intelligent legal AI platform that ingests digital PD
 
 - [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
-- [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
+- [Real-Time Chat App](https://ggauravky.vercel.app/projects/real-time-chat-app) live chat with presence
 - [AI / Data Science Guidance](https://ggauravky.vercel.app/ai-data-science-guidance) Service
 
 ---
 
 ## Smart LMS (SaaS Platform)
 
-> Course platform built by a team of four with React, Redux Toolkit, Tailwind CSS, Node.js, Express and MongoDB. Built with React, Tailwind CSS, Redux Toolkit.
+> A course website built by a team of four. Educators write a course, upload its video lectures and publish it when it is ready. Built with React, Tailwind CSS.
 
 - Page: https://ggauravky.vercel.app/projects/smart-lms
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 6 of 28, case study
 
-A course platform where educators publish courses and lectures, with a filterable catalog and Google sign-in.
+A course website built by a team of four. Educators write a course, upload its video lectures and publish it when it is ready. Students browse the catalog and filter it by category.
 
 - javascript
 - 2026
@@ -3042,44 +2775,6 @@ A course platform where educators publish courses and lectures, with a filterabl
 - Full Stack Developer
 
 [Source on GitHub](https://github.com/ggauravky/smart-lms-mern)
-
-How Smart LMS (SaaS Platform) fits together
-
-### Team
-
-- [Gaurav Kumar Yadav](https://ggauravky.vercel.app/) Full Stack Developer
-- [Khushi Sharma](https://devkhushii.netlify.app/) Backend Developer & UI/UX
-- [Nikhil Aggrahari](https://nikhilxagr.vercel.app/) Backend Developer
-- [Devansh Yadav](https://ydevansh.vercel.app/) Frontend Developer
-
-### Problem
-
-Educators need one place to write a course, add its lectures and decide when it goes public, while students need a simple catalog to browse.
-
-### What it does
-
-Smart LMS has two roles. Educators create, edit, publish and remove courses, and add video lectures that can be marked as free previews. Students browse the published courses, filter them by category and open a course page. Both can sign up with email or Google, reset a password with an emailed code, and edit their profile.
-
-### Architecture
-
-1. React client with Redux Toolkit
-2. Express REST API
-3. MongoDB through Mongoose. Firebase handles the Google sign-in window, the API issues a JWT in an HttpOnly cookie, Cloudinary stores uploads, and Nodemailer sends password reset codes.
-
-### Key decisions
-
-- **Two roles**: Every account is a student or an educator, and course tools sit in the educator pages
-- **Drafts before publishing**: A course stays out of the public catalog until its educator publishes it
-- **Google sign-in through Firebase**: The browser signs in with Firebase, then the API creates its own session
-- **Session in an HttpOnly cookie**: Page scripts cannot read the JWT
-- **Redux Toolkit slices**: Separate slices hold the user, courses and lectures
-
-### What I learned
-
-- Google sign-in and email sign-up have to end in the same kind of session, so the rest of the app needs only one check
-- Keeping courses, lectures and the user in separate slices keeps each page's data easy to follow
-
-### Stack
 
 - React
 - Tailwind CSS
@@ -3093,6 +2788,33 @@ Smart LMS has two roles. Educators create, edit, publish and remove courses, and
 - Cloudinary
 - Nodemailer
 
+How Smart LMS (SaaS Platform) fits together
+
+### Team
+
+- [Gaurav Kumar Yadav](https://ggauravky.vercel.app/) Full Stack Developer
+- [Khushi Sharma](https://devkhushii.netlify.app/) Backend Developer & UI/UX
+- [Nikhil Aggrahari](https://nikhilxagr.vercel.app/) Backend Developer
+- [Devansh Yadav](https://ydevansh.vercel.app/) Frontend Developer
+
+### How it works
+
+1. You sign up with email or with a Google window from Firebase
+2. In both cases the API sets its own JWT cookie, which lasts 7 days
+3. An educator adds lectures, and the videos go to Cloudinary
+4. The course stays hidden until its educator publishes it
+5. A forgotten password is reset with a code sent by email
+
+### Key decisions
+
+- **One kind of session**: Email and Google sign-in end in the same cookie, so the rest of the app needs one check
+- **Drafts first**: A course is public only after its educator publishes it
+
+### Limitations
+
+- Students can’t enrol, pay or watch a lecture yet. The app covers the catalog and the educator’s side
+- There is no public demo
+
 ### Screens
 
 ![Smart LMS (SaaS Platform), screen 1 of 1](https://ggauravky.vercel.app/images/projects/smart-lms.png)
@@ -3100,23 +2822,23 @@ Smart LMS has two roles. Educators create, edit, publish and remove courses, and
 ### Related
 
 - [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
+- [Real-Time Chat App](https://ggauravky.vercel.app/projects/real-time-chat-app) live chat with presence
 - [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
-- [Portfolio Website](https://ggauravky.vercel.app/projects/dev-portfolio) this website and its AI assistant
 - [Full Stack Development](https://ggauravky.vercel.app/full-stack-development) Service
 
 ---
 
 ## InsightAudio
 
-> AI meeting assistant in Python. It turns a YouTube link or a local recording into a transcript, a summary and action items. A case study by Gaurav Kumar Yadav.
+> Turns a YouTube link or a recording into a transcript, a summary, action items and decisions, then answers questions about it. Built with Python, Streamlit.
 
 - Page: https://ggauravky.vercel.app/projects/insightaudio
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 2 of 28, case study
 
-Turns YouTube links and local recordings into summaries, task lists and a transcript you can question, built in Python.
+Turns a YouTube link or a recording into a transcript, a summary, action items and decisions, then answers questions about it. It is written in Python and also handles speech that mixes Hindi and English.
 
 - python
 - 2026
@@ -3124,6 +2846,18 @@ Turns YouTube links and local recordings into summaries, task lists and a transc
 - Solo
 
 [Source on GitHub](https://github.com/ggauravky/InsightAudio)
+
+- Python
+- Streamlit
+- OpenAI Whisper
+- Sarvam AI API
+- LangChain
+- Google Gemini API
+- ChromaDB
+- Sentence-Transformers
+- yt-dlp
+- FFmpeg
+- PyTorch
 
 How InsightAudio fits together
 
@@ -3153,21 +2887,18 @@ It works from link to answers. The run in the screenshot turned a YouTube video 
 
 I would separate the speakers in each transcript, support more languages, and test how accurate the summaries and answers are.
 
-### Architecture
+### How it works
 
-1. Streamlit app
-2. audio preparation (yt-dlp, FFmpeg, pydub)
-3. speech to text (Whisper or Sarvam AI)
-4. LangChain with Google Gemini
-5. ChromaDB with all-MiniLM-L6-v2 embeddings
-6. Markdown and text downloads.
+1. yt-dlp downloads the audio of a YouTube video, or pydub converts your own file
+2. The audio is cut into 10-minute parts
+3. Whisper writes down English on the same machine. Hindi and Hinglish go to Sarvam AI in 25-second pieces
+4. Gemini summarises long transcripts in parts, then lists tasks, decisions and open questions
+5. For chat, ChromaDB finds the four closest pieces of the transcript, and Gemini answers from them
 
 ### Key decisions
 
 - **Two speech engines**: Whisper runs locally for English, and the Sarvam AI API handles Hindi and Hinglish
-- **Audio prepared first**: Every recording becomes 16kHz mono and is split into 10-minute parts to limit memory use
 - **Local vector search**: ChromaDB and all-MiniLM-L6-v2 embeddings run on the same machine as the app
-- **LangChain chains**: Separate prompts write the summary, action items, decisions and questions
 - **Answers from the transcript only**: The chat is told to say so when the transcript does not contain the answer
 
 ### What I learned
@@ -3175,19 +2906,10 @@ I would separate the speakers in each transcript, support more languages, and te
 - Long transcripts have to be split and summarised in parts before a final summary is written
 - Speech to text and search can run locally, but the summary and chat still need the Gemini API
 
-### Stack
+### Limitations
 
-- Python
-- Streamlit
-- OpenAI Whisper
-- Sarvam AI API
-- LangChain
-- Google Gemini API
-- ChromaDB
-- Sentence-Transformers
-- yt-dlp
-- FFmpeg
-- PyTorch
+- It does not tell speakers apart
+- The summary and the chat need the Gemini API
 
 ### Screens
 
@@ -3211,7 +2933,7 @@ I would separate the speakers in each transcript, support more languages, and te
 
 - Page: https://ggauravky.vercel.app/projects/dev-portfolio
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 3 of 28, case study
 
@@ -3245,7 +2967,7 @@ The website, the chat and the API are separate parts that share one database.
 
 ### How the AI chat works
 
-Dashed arrows: used only when the first model can’t answer. Most answers are checked right after they are written.
+The backup model runs only when the first one can’t answer. Most answers are checked right after they are written.
 
 Code answers what it can from my data, and AI writes only the rest.
 
@@ -3255,7 +2977,7 @@ Code answers what it can from my data, and AI writes only the rest.
 
 ### How booking stays safe
 
-Dashed arrow: a second click or a refresh. It ends at the same unpaid order.
+A second click or a refresh ends at the same unpaid order.
 
 Clicking Pay twice or refreshing reopens the same unpaid order, so you aren’t charged twice for it.
 
@@ -3292,8 +3014,8 @@ All passing on 25 December 2026.
 ### Related
 
 - [Spotify Clone](https://ggauravky.vercel.app/projects/spotify-clone) music streaming clone
+- [Kanoon-Mate AI Legal Assistance Platform](https://ggauravky.vercel.app/projects/kanoon-mate) plain-language legal help
 - [Smart LMS (SaaS Platform)](https://ggauravky.vercel.app/projects/smart-lms) online course platform
-- [LinkedIn Clone (MERN Stack)](https://ggauravky.vercel.app/projects/mern-linkedin-clone) professional network clone
 - [AI / Data Science Guidance](https://ggauravky.vercel.app/ai-data-science-guidance) Service
 
 More technical details
@@ -3320,15 +3042,15 @@ I write content once, as data. The build turns it into pages, a sitemap and file
 
 ## TapTrail
 
-> A link shortener with honest click counts. Shorten an address, share it or print its QR code, and see where the clicks come from. Built with Next.js, React.
+> A link shortener with honest click counts. You shorten an address, share it or print its QR code, and can change where it leads later. By Gaurav Kumar Yadav.
 
 - Page: https://ggauravky.vercel.app/projects/taptrail
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-25
+- Last updated: 2026-12-30
 
 1 of 28, case study
 
-A link shortener with custom names, QR codes, passwords and expiry, and click stats that leave out bots.
+A link shortener with honest click counts. You shorten an address, share it or print its QR code, and can change where it leads later. Bots, chat previews and browser preloads are left out of the numbers.
 
 - typescript
 - 2026
@@ -3336,45 +3058,6 @@ A link shortener with custom names, QR codes, passwords and expiry, and click st
 - Solo
 
 [Live demo](https://usetaptrail.vercel.app/)[Source on GitHub](https://github.com/ggauravky/TapTrail)
-
-Links with a password or a click limit are never answered from Redis. Postgres checks them each time.
-
-### Problem
-
-A long address is hard to share, and once it is printed or posted it can't be changed. Click counts can also mislead, because bots, chat previews and browser preloads look like visits.
-
-### What it does
-
-TapTrail turns a long address into a short link. You share the link or print its QR code, change where it goes later, and see where the clicks come from.
-
-### Main features
-
-- **Custom aliases**: Pick your own short name, or take a random 7-character code
-- **Links you can edit**: Send a link somewhere new, or turn it off, and the short address stays the same
-- **QR codes**: Download one as a PNG or SVG. Scans are counted apart from other clicks
-- **Expiry and click limits**: A link can stop on a date or after a number of clicks, even when many people arrive at once
-- **Passwords**: Only a salted hash of the password is stored, and wrong tries are limited
-- **Private click stats**: See clicks and unique visitors by day, country, device, browser and referrer. IP addresses are never stored
-- **Bots left out**: Known bots, chat previews and browser preloads are not counted as clicks
-
-### Architecture
-
-1. A short link or its QR code opens the Next.js redirect route
-2. The route looks for the link in Upstash Redis
-3. If it is not there, Neon Postgres has it, and Redis keeps a copy
-4. The visitor is sent on with a 302
-5. The click is saved in Postgres after the reply
-6. The dashboard shows the stats
-
-### Key decisions
-
-- **Redis before Postgres**: A link is looked up in a fast cache first. The database is read only when the cache does not have it
-- **Strict links skip the cache**: Postgres checks a password or click limit each time, and counts the click in the same update, so a limit can't be passed
-- **The visitor goes first**: The redirect is sent, and the click is saved after it
-- **Preloads get no address**: A browser that asks early has to ask again, so the real visit is still counted
-- **Unique visitors without IP addresses**: Each visitor becomes a keyed hash that changes every day, and opening a link sets no cookies
-
-### Stack
 
 - Next.js
 - React
@@ -3389,6 +3072,30 @@ TapTrail turns a long address into a short link. You share the link or print its
 - Cloudflare Turnstile
 - Sentry
 - Vercel
+
+Links with a password or a click limit are never answered from Redis. Postgres checks them each time.
+
+### Problem
+
+A long address is hard to share, and once it is printed or posted it can't be changed. Click counts can also mislead, because bots, chat previews and browser preloads look like visits.
+
+### Main features
+
+- **Custom aliases**: Pick your own short name, or take a random 7-character code
+- **Links you can edit**: Send a link somewhere new, or turn it off, and the short address stays the same
+- **QR codes**: Download one as a PNG or SVG. Scans are counted apart from other clicks
+- **Expiry and click limits**: A link can stop on a date or after a number of clicks, even when many people arrive at once
+- **Passwords**: Only a salted hash of the password is stored, and wrong tries are limited
+- **Private click stats**: See clicks and unique visitors by day, country, device, browser and referrer. IP addresses are never stored
+- **Bots left out**: Known bots, chat previews and browser preloads are not counted as clicks
+
+### Key decisions
+
+- **Redis before Postgres**: A link is looked up in a fast cache first. The database is read only when the cache does not have it
+- **Strict links skip the cache**: Postgres checks a password or click limit each time, and counts the click in the same update, so a limit can't be passed
+- **The visitor goes first**: The redirect is sent, and the click is saved after it
+- **Preloads get no address**: A browser that asks early has to ask again, so the real visit is still counted
+- **Unique visitors without IP addresses**: Each visitor becomes a keyed hash that changes every day, and opening a link sets no cookies
 
 ### Screens
 

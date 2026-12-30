@@ -56,7 +56,7 @@ export const PROJECTS_LEDE =
  */
 export const PROJECT_SUMMARIES = {
     taptrail: 'A link shortener with custom names, QR codes, passwords and expiry, and click stats that leave out bots.',
-    'kanoon-mate': 'Reads legal notices, summons and FIR copies through OCR and explains them in plain Hindi and English with Gemini, mapped to BNS sections.',
+    'kanoon-mate': 'Reads legal notices, summons and FIR copies through OCR and explains them in simple words with Gemini, with the related law sections.',
     insightaudio: 'Turns YouTube links and local recordings into summaries, task lists and a transcript you can question, built in Python.',
     'rag-ai-teaching-assistant': 'Answers questions about a video course from its own lectures, citing the video and the MM:SS timestamp.',
     'smart-lms': 'A course platform where educators publish courses and lectures, with a filterable catalog and Google sign-in.',
@@ -65,7 +65,11 @@ export const PROJECT_SUMMARIES = {
     'dev-portfolio': 'How this website works, from its AI chat to its payments, in three diagrams.',
 }
 
-export const projectSummary = (project) => PROJECT_SUMMARIES[project.slug] || project.description
+/** One line, for lists, Home and share images. */
+export const projectSummary = (project) => PROJECT_SUMMARIES[project.slug] || project.description.split(/(?<=\.)\s(?=[A-Z])/)[0]
+
+/** The opening text of a project's own page; also painted by scripts/route-shells.js. */
+export const projectLead = (project) => (project.slug === 'dev-portfolio' ? projectSummary(project) : project.description)
 
 /** How wide a project page shows its screenshots; also used by the preload and the shell. */
 export const FIGURE_SIZES = '(min-width: 768px) 734px, calc(100vw - 34px)'
@@ -114,13 +118,6 @@ export function projectPreview(project) {
         hasUrl(project.demo) ? 'Live' : null,
     ].filter(Boolean).join(' · ')
     return { key: project.slug, src: previewSrc(project.image), caption: { title: project.title, meta } }
-}
-
-/** "A ↔ B ↔ C" / "A ➔ B" architecture strings → steps, when there are 3 or more. */
-export function splitPipeline(text) {
-    if (!text) return []
-    const parts = text.split(/\s+(?:↔|➔|→)\s+/).map((part) => part.trim()).filter(Boolean)
-    return parts.length >= 3 ? parts : []
 }
 
 /**

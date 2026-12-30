@@ -1810,7 +1810,7 @@
         "Follower/following views and editable usernames",
         "Search, Explore and trending surfaces",
         "Share profile and share post actions",
-        "Optimistic UI state for social actions and upload feedback",
+        "Likes change on screen at once and go back if the server fails",
         "Notifications and responsive layouts"
       ],
       "user_workflow": [
@@ -1845,7 +1845,8 @@
       "live_demo_url": "https://instax-g.vercel.app/",
       "status_and_accuracy_notes": [
         "Earlier project descriptions refer to Cloudinary; newer portfolio data/README use Clerk and UploadThing. Treat newer repo architecture as preferred.",
-        "There is no verified claim of production-scale traffic."
+        "There is no verified claim of production-scale traffic.",
+        "Notifications are not live; they appear when the page is opened."
       ],
       "collaborators": []
     },
@@ -2013,10 +2014,11 @@
         "React",
         "Node.js",
         "Express",
-        "MongoDB",
         "JWT",
         "Vercel",
-        "Render"
+        "Render",
+        "Supabase",
+        "PostgreSQL"
       ],
       "implemented_or_documented_features": [
         "Four-meal menu visibility",
@@ -2035,7 +2037,7 @@
       "architecture": {
         "frontend": "React responsive student/admin views",
         "backend": "Express REST API, JWT authorization",
-        "data": "MongoDB student/menu/rating/attendance/complaint records"
+        "data": "Supabase Postgres tables for students, menus, ratings, attendance, complaints and notifications"
       },
       "engineering_lessons_and_tradeoffs": [
         "Separate users' feedback from administrative actions.",
@@ -2093,11 +2095,15 @@
         "Node.js",
         "Express",
         "MongoDB",
-        "Server-managed administrator sessions"
+        "Server-managed administrator sessions",
+        "Mongoose",
+        "Argon2",
+        "Vercel",
+        "Render"
       ],
       "implemented_or_documented_features": [
-        "Dashboard analytics: real-time statistics, contact and subscription counts, quick metrics",
-        "Contact inbox: search, filters, sorting, read/unread status and bulk actions",
+        "Dashboard analytics: contact and subscription counts, quick metrics",
+        "Contact inbox: search, filters and sorting (read-only)",
         "Newsletter subscribers: details, verification status, subscription dates and export",
         "Financial control centre: read-only Razorpay transactions, bookings, receipts, webhook events and reconciliation, with a seven-day snapshot",
         "Business operations: registered users, blog engagement, recorded user activity, administrator audit and sessions, and system health",
@@ -2108,7 +2114,7 @@
       "user_workflow": [
         "An administrator signs in.",
         "Reviews messages, subscribers, users, payments and chatbot activity.",
-        "Searches, filters and updates permitted records; financial and chatbot data are read-only."
+        "Searches and filters the records. The panel only reads data."
       ],
       "architecture": {
         "frontend": "React + Vite single-page app with React Router and Tailwind CSS, hosted on Vercel.",
@@ -2150,7 +2156,9 @@
         "MongoDB",
         "Socket.IO",
         "JWT",
-        "Cloudinary"
+        "Cloudinary",
+        "Zustand",
+        "Tailwind CSS"
       ],
       "implemented_or_documented_features": [
         "Registration/login",
@@ -2166,7 +2174,13 @@
         "Recipient sees messages through sockets and reloads history from storage."
       ],
       "architecture": {
-        "source_level": "Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime."
+        "how_it_works": [
+          "The browser sends a message to the Express API with a normal POST request.",
+          "If there is an image, the API uploads it to Cloudinary and keeps only the link.",
+          "The message is saved in MongoDB.",
+          "If the other person is connected, Socket.IO sends them a newMessage event.",
+          "If not, the message is waiting when they open the chat."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Socket events must be validated on the server.",
@@ -2209,7 +2223,8 @@
         "Tailwind CSS",
         "TanStack Query",
         "Zod",
-        "SSE"
+        "SSE",
+        "Render"
       ],
       "implemented_or_documented_features": [
         "User registration with pending approval",
@@ -2231,7 +2246,13 @@
         "Members use workspace links and admin controls during hackathon."
       ],
       "architecture": {
-        "source_level": "Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime."
+        "how_it_works": [
+          "A student signs up and waits for an admin to approve the account.",
+          "They type a team code or scan its QR code, which creates a pending request.",
+          "The API on Render checks the sign-in, the role and the form data with Zod.",
+          "The leader accepts or rejects, and the change is saved in MongoDB.",
+          "The student sees it live through Server-Sent Events. If that drops, the app asks every 25 seconds."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Distinguish team leadership from normal membership.",
@@ -2269,12 +2290,14 @@
         "Tailwind CSS",
         "Node.js",
         "Express",
-        "MongoDB Atlas",
         "JWT",
         "Cloudinary",
         "QR Codes",
         "PDF generation",
-        "SHA-256"
+        "SHA-256",
+        "PostgreSQL",
+        "Fabric.js",
+        "Recharts"
       ],
       "implemented_or_documented_features": [
         "Issuer login",
@@ -2294,7 +2317,13 @@
         "Verifier checks public status; issuer can revoke if needed."
       ],
       "architecture": {
-        "source_level": "Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime."
+        "how_it_works": [
+          "An issuer designs the certificate in the browser with Fabric.js.",
+          "The API makes an ID, a QR code and a PDF, and signs the details with HMAC-SHA256.",
+          "The record goes to PostgreSQL, and the PDF goes to private storage on Cloudinary.",
+          "Scanning the QR code opens the verify page, and the API works out the signature again.",
+          "If the two signatures differ, the details were changed."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Revocation is as important as issuance.",
@@ -2343,7 +2372,13 @@
         "The configured persistence threshold triggers a gentle alert."
       ],
       "architecture": {
-        "source_level": "Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime."
+        "how_it_works": [
+          "OpenCV reads frames from the webcam.",
+          "Haar cascades find the face, and YOLOv4-tiny finds a phone.",
+          "A rule checks whether the phone is near the face and below it.",
+          "A timer starts, and it forgives gaps of up to 0.35 seconds.",
+          "After 4 seconds you get one alert, and no other until you look away."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Object detection is probabilistic; false positives are possible.",
@@ -2392,7 +2427,12 @@
         "If candidate patterns persist, play warning."
       ],
       "architecture": {
-        "source_level": "Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime."
+        "how_it_works": [
+          "OpenCV reads a frame and keeps only the bright, fire-coloured pixels.",
+          "It groups them into shapes and checks each one’s size and movement.",
+          "Two frames in a row must look like fire.",
+          "Then a sound plays in the background, and the screen shows red boxes and a warning."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "This is an educational prototype, not a certified fire alarm.",
@@ -2430,25 +2470,22 @@
         "Jinja2"
       ],
       "implemented_or_documented_features": [
-        "Short-code generation",
-        "Custom or random codes",
-        "Collision checks",
-        "Redirect endpoint",
-        "Click counter",
-        "Dashboard with active links",
-        "Delete link"
+        "Random 6-character codes",
+        "Redirect with a 302",
+        "Visit counter",
+        "List of links",
+        "Delete a link"
       ],
       "user_workflow": [
-        "Enter long URL.",
-        "Generate short code and save mapping.",
-        "Visitor opens short URL; server redirects and records metric."
+        "Enter a long URL.",
+        "The app makes a random short code and saves it.",
+        "A visitor opens the short URL; the server counts the visit and redirects."
       ],
       "architecture": {
-        "source_level": "Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime."
+        "note": "Checked against the code on GitHub, December 2026."
       },
       "engineering_lessons_and_tradeoffs": [
-        "Prevent open redirects to unsafe protocols.",
-        "Verify code uniqueness and handle concurrent requests."
+        "It has no accounts and no custom codes. TapTrail, the later project, has both."
       ],
       "current_status": "public_repository_documented",
       "planned_or_future_features": [],
@@ -2501,7 +2538,13 @@
         "Retrieve chunks and answer with traceable video reference."
       ],
       "architecture": {
-        "source_level": "Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime."
+        "how_it_works": [
+          "FFmpeg takes the audio out of each lecture.",
+          "Whisper large-v2 turns the Hindi speech into English text with times.",
+          "Every five short pieces are merged into one, and BGE-M3 turns each into a vector.",
+          "Your question becomes a vector too, and the five closest pieces are chosen.",
+          "Gemini answers from those five and gives the video and the time."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Chunking changes retrieval accuracy.",
@@ -2524,7 +2567,7 @@
       "name": "Kanoon-Mate AI Legal Assistance Platform",
       "aliases": [],
       "category": "AI / legal accessibility",
-      "summary": "A bilingual citizen-friendly legal document explainer with OCR, AI summaries, Indian law references and reminders.",
+      "summary": "Explains Indian legal documents in simple words: it reads a PDF or photo, then shows a summary, a risk level, related law sections and deadlines.",
       "problem": "Legal notices and agreements are difficult to read due to formal language, regional language barriers and important deadlines.",
       "product_idea_and_motivation": "Extract text from PDFs/images and use LLMs to explain it plainly, identify deadlines and guide users toward appropriate help.",
       "target_users": [
@@ -2543,14 +2586,18 @@
         "Google Gemini API",
         "Tesseract.js",
         "PDF-Parse",
-        "Web Speech API"
+        "Web Speech API",
+        "Express.js",
+        "JWT",
+        "Cloudinary",
+        "PDFKit"
       ],
       "implemented_or_documented_features": [
         "Image/PDF OCR",
         "Plain-language summaries",
-        "Hindi/English explanations",
+        "Risk level and deadlines for each document",
         "BNS/BNSS/BSA and other relevant statute mapping",
-        "Voice dictation/read-aloud",
+        "Voice dictation and read-aloud in English and Hindi",
         "Deadline reminders",
         "Emergency/help directory"
       ],
@@ -2561,7 +2608,13 @@
         "User reviews deadlines and seeks professional legal assistance as needed."
       ],
       "architecture": {
-        "source_level": "Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime."
+        "how_it_works": [
+          "You upload a PDF or a photo, up to 20 MB, and the original is stored on Cloudinary.",
+          "pdf-parse takes the text out of a PDF, and Tesseract.js reads a photo.",
+          "Gemini 2.5 Flash returns a summary, a risk level, law sections and deadlines as JSON.",
+          "The result is saved with the document, so opening it again does not ask Gemini twice.",
+          "The browser can read the page aloud and take dictation in English or Hindi."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "LLM legal references may be wrong; use qualification and human verification.",
@@ -2576,7 +2629,9 @@
       ],
       "github_url": "https://github.com/ggauravky/Kanoon-Mate-HackethonProject",
       "live_demo_url": "https://realkanoonmate.vercel.app/",
-      "status_and_accuracy_notes": [],
+      "status_and_accuracy_notes": [
+        "Explanations are written in English. Text in photos is read in English only."
+      ],
       "collaborators": []
     },
     {
@@ -2608,7 +2663,7 @@
       "implemented_or_documented_features": [
         "Student and educator roles",
         "Course creation, editing, publishing and removal",
-        "Video lectures with free previews",
+        "Video lectures, which an educator can mark as free previews",
         "Course catalog with category filters",
         "Email sign-up and Google sign-in",
         "Password reset by emailed code",
@@ -2621,7 +2676,13 @@
         "Student opens a course page."
       ],
       "architecture": {
-        "source_level": "Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime."
+        "how_it_works": [
+          "You sign up with email or with a Google window from Firebase.",
+          "In both cases the API sets its own JWT cookie, which lasts 7 days.",
+          "An educator adds lectures, and the videos go to Cloudinary.",
+          "The course stays hidden until its educator publishes it.",
+          "A forgotten password is reset with a code sent by email."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Google sign-in and email sign-up should end in the same kind of session.",
@@ -2636,7 +2697,8 @@
       "github_url": "https://github.com/ggauravky/smart-lms-mern",
       "live_demo_url": null,
       "status_and_accuracy_notes": [
-        "It has no payment, checkout, enrollment or AI search in the code. Text checked against the code on GitHub, December 2026."
+        "It has no payment, checkout, enrollment or AI search in the code. Text checked against the code on GitHub, December 2026.",
+        "Students cannot watch lectures in the app yet."
       ],
       "collaborators": []
     },
@@ -2681,7 +2743,13 @@
         "Admin uploads or manages authorized catalog content."
       ],
       "architecture": {
-        "source_level": "Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime."
+        "how_it_works": [
+          "Clerk signs you in, and the API checks the session on protected requests.",
+          "The song list comes from the API, and the audio plays straight from Cloudinary.",
+          "When a song starts or stops, the browser sends an event through Socket.io.",
+          "Everyone online sees what you are playing.",
+          "Chat messages are saved in MongoDB, then sent on live."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Audio playback and playback UI are different responsibilities.",
@@ -2742,7 +2810,12 @@
         "Likes, comments and accepted requests appear as notifications."
       ],
       "architecture": {
-        "source_level": "Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime."
+        "how_it_works": [
+          "You sign up, and the API sets a JWT cookie that lasts three days.",
+          "Someone sends you a connection request, which stays pending until you answer.",
+          "Posts are saved in MongoDB, and their images go to Cloudinary.",
+          "A comment or a request also sends an email through Nodemailer."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Social graph relations need explicit state transitions.",
@@ -2829,7 +2902,9 @@
         "Express",
         "MongoDB",
         "Chakra UI",
-        "Framer Motion"
+        "Framer Motion",
+        "Zustand",
+        "Mongoose"
       ],
       "implemented_or_documented_features": [
         "Create/list/edit/delete products",
@@ -2843,7 +2918,7 @@
         "Dashboard updates from REST persistence."
       ],
       "architecture": {
-        "architecture_note": "Historical public portfolio case study; exact current package/deployment should be checked against the repository."
+        "note": "Checked against the code on GitHub, December 2026."
       },
       "engineering_lessons_and_tradeoffs": [
         "Separate API validation from UI controls.",
@@ -2857,7 +2932,7 @@
       "github_url": "https://github.com/ggauravky/mern-product-store",
       "live_demo_url": "https://g-mern-product-store.onrender.com/",
       "status_and_accuracy_notes": [
-        "The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects."
+        "Text checked against the code on GitHub, December 2026."
       ],
       "collaborators": []
     },
@@ -2866,7 +2941,7 @@
       "name": "Notes App",
       "aliases": [],
       "category": "MERN productivity",
-      "summary": "A minimal full-stack personal notes application.",
+      "summary": "The backend of a notes app: an Express API with a rate limiter in Upstash Redis and notes in MongoDB. The React pages are only a start.",
       "problem": "Local-only notes do not survive device changes; complex tools may be overkill.",
       "product_idea_and_motivation": "Use persistent MongoDB records for simple CRUD note-taking.",
       "target_users": [
@@ -2877,22 +2952,26 @@
         "React",
         "Node.js",
         "Express",
-        "MongoDB"
+        "MongoDB",
+        "Mongoose",
+        "Upstash Redis"
       ],
       "implemented_or_documented_features": [
-        "Create notes",
-        "Edit notes",
-        "Delete notes",
-        "Created/updated timestamps",
-        "REST integration"
+        "Create, read, update and delete notes through a REST API",
+        "Created and updated times on every note",
+        "Rate limit of 100 requests a minute, shared by all visitors"
       ],
       "user_workflow": [
-        "Write a note.",
-        "Save through backend.",
-        "Edit/delete while preserving metadata."
+        "A request reaches the rate limiter.",
+        "If it is allowed, the notes route reads or writes MongoDB."
       ],
       "architecture": {
-        "architecture_note": "Historical public portfolio case study; exact current package/deployment should be checked against the repository."
+        "how_it_works": [
+          "Every request to the API reaches the rate limiter first.",
+          "Upstash Redis counts requests in a sliding window of 60 seconds.",
+          "Over 100 requests, the API answers with a 429 and stops there.",
+          "Otherwise the notes route runs and reads or writes MongoDB."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Small CRUD systems teach API/database consistency."
@@ -2905,7 +2984,7 @@
       "github_url": "https://github.com/ggauravky/notes-app-mern-stack",
       "live_demo_url": null,
       "status_and_accuracy_notes": [
-        "The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects."
+        "The React pages are placeholders and are not connected to the API. There are no accounts."
       ],
       "collaborators": []
     },
@@ -2925,7 +3004,8 @@
         "Python",
         "Flask",
         "FFmpeg",
-        "ElevenLabs"
+        "ElevenLabs",
+        "ElevenLabs API"
       ],
       "implemented_or_documented_features": [
         "Image and text upload",
@@ -2939,7 +3019,13 @@
         "Watch the finished video in the gallery."
       ],
       "architecture": {
-        "architecture_note": "Historical public portfolio case study; exact current package/deployment should be checked against the repository."
+        "how_it_works": [
+          "The upload page saves the images and the text in a new folder.",
+          "A separate Python script looks for new folders every 4 seconds.",
+          "It sends the text to ElevenLabs and gets an MP3 back.",
+          "ffmpeg shows each image for one second over that audio, in a 1080 × 1920 video.",
+          "The finished video appears on the gallery page."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Media encoding and provider reliability require robust error handling."
@@ -2970,7 +3056,9 @@
       "technology_stack": [
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3"
       ],
       "implemented_or_documented_features": [
         "Responsive glass UI",
@@ -2983,7 +3071,7 @@
         "Evaluate and show result."
       ],
       "architecture": {
-        "architecture_note": "Historical public portfolio case study; exact current package/deployment should be checked against the repository."
+        "note": "Checked against the code on GitHub, December 2026."
       },
       "engineering_lessons_and_tradeoffs": [
         "Avoid unsafe expression evaluation if processing untrusted strings."
@@ -2996,7 +3084,7 @@
       "github_url": "https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/002%20calculator",
       "live_demo_url": "https://gkycalculator.netlify.app/",
       "status_and_accuracy_notes": [
-        "The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects."
+        "Text checked against the code on GitHub, December 2026."
       ],
       "collaborators": []
     },
@@ -3016,13 +3104,15 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Canvas"
+        "HTML5",
+        "CSS3",
+        "FontAwesome"
       ],
       "implemented_or_documented_features": [
         "Six-character codes",
-        "Canvas visual noise",
-        "Reload/new challenge",
-        "Input verification"
+        "The code is shown as text over a background picture",
+        "Reload for a new code",
+        "Case-sensitive check in the browser"
       ],
       "user_workflow": [
         "Generate challenge.",
@@ -3030,10 +3120,10 @@
         "Compare submitted text."
       ],
       "architecture": {
-        "architecture_note": "Historical public portfolio case study; exact current package/deployment should be checked against the repository."
+        "note": "Checked against the code on GitHub, December 2026."
       },
       "engineering_lessons_and_tradeoffs": [
-        "Client-only CAPTCHA is not secure against deliberate attackers; it is a learning demo."
+        "A CAPTCHA checked only in the browser can be skipped; it is a learning demo."
       ],
       "current_status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "planned_or_future_features": [],
@@ -3043,7 +3133,7 @@
       "github_url": "https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/003%20captcha-generator",
       "live_demo_url": "https://gcapcha.netlify.app/",
       "status_and_accuracy_notes": [
-        "The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects."
+        "Text checked against the code on GitHub, December 2026."
       ],
       "collaborators": []
     },
@@ -3063,7 +3153,10 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "localStorage"
+        "localStorage",
+        "HTML5",
+        "CSS3",
+        "Local Storage"
       ],
       "implemented_or_documented_features": [
         "Task CRUD",
@@ -3081,7 +3174,12 @@
         "Mark done and review progress."
       ],
       "architecture": {
-        "architecture_note": "Historical public portfolio case study; exact current package/deployment should be checked against the repository."
+        "how_it_works": [
+          "You type a task, and the app looks for words such as “urgent” or “tomorrow”.",
+          "Those words set the priority, the category and the due date.",
+          "The task is saved in localStorage as JSON.",
+          "The list is drawn again with your filter, search and sort order."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Browser storage is convenient but not cross-device sync."
@@ -3094,7 +3192,7 @@
       "github_url": "https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/009%20Todo%20List%20-%20Advanced",
       "live_demo_url": "https://gtodolista.netlify.app/",
       "status_and_accuracy_notes": [
-        "The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects."
+        "Text checked against the code on GitHub, December 2026."
       ],
       "collaborators": []
     },
@@ -3113,7 +3211,8 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Canvas"
+        "HTML5",
+        "CSS3"
       ],
       "implemented_or_documented_features": [
         "Gravity/jump",
@@ -3128,7 +3227,12 @@
         "Score or restart after collision."
       ],
       "architecture": {
-        "architecture_note": "Historical public portfolio case study; exact current package/deployment should be checked against the repository."
+        "how_it_works": [
+          "On every frame, gravity adds a little to the bird’s falling speed.",
+          "A flap sets that speed upwards again.",
+          "The pipes move left, and a new pair with a random height comes in about every 110 frames.",
+          "If the bird’s rectangle touches a pipe’s rectangle, the game is over."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Frame timing and collision bounds are fundamental to browser games."
@@ -3141,7 +3245,7 @@
       "github_url": "https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/005%20flappy-bird",
       "live_demo_url": "https://flappy-bird-game-gaurav.netlify.app/",
       "status_and_accuracy_notes": [
-        "The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects."
+        "Text checked against the code on GitHub, December 2026."
       ],
       "collaborators": []
     },
@@ -3176,7 +3280,11 @@
         "Convert text into audio."
       ],
       "architecture": {
-        "architecture_note": "Historical public portfolio case study; exact current package/deployment should be checked against the repository."
+        "how_it_works": [
+          "Tkinter opens a window to choose a PDF.",
+          "PyPDF2 takes the text out of every page.",
+          "pyttsx3 reads it aloud without internet, or gTTS saves it as audiobook.mp3."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Scanned PDFs need OCR; plain PDF parsing cannot read raster scans.",
@@ -3190,7 +3298,7 @@
       "github_url": "https://github.com/ggauravky/Python-Projects/tree/main/002%20PDF_to_Audio_Book_using_Python",
       "live_demo_url": null,
       "status_and_accuracy_notes": [
-        "The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects."
+        "Text checked against the code on GitHub, December 2026."
       ],
       "collaborators": []
     },
@@ -3199,7 +3307,7 @@
       "name": "ShopEase",
       "aliases": [],
       "category": "Frontend shopping demo",
-      "summary": "A browser-based e-commerce storefront for browsing and cart interactions.",
+      "summary": "The front page of an online shop: banners, categories, a product grid and a phone layout in HTML and CSS.",
       "problem": "Learn common shopping UI states without a large backend.",
       "product_idea_and_motivation": "Implement product displays, cart and responsive shopping patterns with vanilla web technologies.",
       "target_users": [
@@ -3209,25 +3317,24 @@
       "technology_stack": [
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3"
       ],
       "implemented_or_documented_features": [
         "Categories and banners",
-        "Product listing",
-        "Cart interactions",
+        "Product grid",
         "Newsletter popup",
-        "Responsive UI"
+        "Responsive layout with phone menus"
       ],
       "user_workflow": [
-        "Browse product.",
-        "Add to cart.",
-        "Inspect shopping cart."
+        "Look through the page and its categories."
       ],
       "architecture": {
-        "architecture_note": "Historical public portfolio case study; exact current package/deployment should be checked against the repository."
+        "note": "Checked against the code on GitHub, December 2026."
       },
       "engineering_lessons_and_tradeoffs": [
-        "A cart UI does not itself prove a secure real payment gateway."
+        "It is a design only: the cart, search and checkout do not work."
       ],
       "current_status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "planned_or_future_features": [],
@@ -3237,7 +3344,7 @@
       "github_url": "https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/004%20ecommerce-website-master",
       "live_demo_url": "https://gshoppingweb.netlify.app/",
       "status_and_accuracy_notes": [
-        "The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects."
+        "Text checked against the code on GitHub, December 2026."
       ],
       "collaborators": []
     },
@@ -3256,14 +3363,16 @@
       "technology_stack": [
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Swiper"
       ],
       "implemented_or_documented_features": [
-        "Meal listings",
-        "Product/category carousel",
-        "Cart",
-        "Responsive menu",
-        "Login/register UI"
+        "Meals loaded from a JSON file",
+        "Food carousel",
+        "Cart with quantities and a total, saved in localStorage",
+        "Responsive menu"
       ],
       "user_workflow": [
         "Explore meals.",
@@ -3271,10 +3380,14 @@
         "View updated basket."
       ],
       "architecture": {
-        "architecture_note": "Historical public portfolio case study; exact current package/deployment should be checked against the repository."
+        "how_it_works": [
+          "The page fetches products.json and makes a card for each of the 8 meals.",
+          "Adding a meal updates the cart, its total and the badge.",
+          "The cart is saved in localStorage, so it is still there after a refresh."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
-        "Do not claim actual restaurant order fulfillment unless backend is verified."
+        "There is no server, so nobody can sign in or place a real order."
       ],
       "current_status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "planned_or_future_features": [],
@@ -3284,7 +3397,7 @@
       "github_url": "https://github.com/ggauravky/Html-Css-Js-Projects/tree/main/006%20food%20delivery%20website",
       "live_demo_url": "https://gfooddelievery.netlify.app/",
       "status_and_accuracy_notes": [
-        "The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects."
+        "Text checked against the code on GitHub, December 2026."
       ],
       "collaborators": []
     },
@@ -3306,7 +3419,11 @@
         "MySQL",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Bootstrap",
+        "jQuery"
       ],
       "implemented_or_documented_features": [
         "Add, edit and delete products with a unit and a price",
@@ -3320,7 +3437,12 @@
         "See orders and totals on the dashboard."
       ],
       "architecture": {
-        "architecture_note": "HTML pages call a Flask server, which stores products, units, orders and order details in MySQL."
+        "how_it_works": [
+          "A page asks Flask for data with an AJAX call.",
+          "Flask calls the Python file for that subject: products, units or orders.",
+          "That file runs its SQL on one of five shared MySQL connections.",
+          "An order and its items are saved together. If one part fails, nothing is saved."
+        ]
       },
       "engineering_lessons_and_tradeoffs": [
         "Connection pooling matters.",
@@ -4907,7 +5029,7 @@
       "id": "q047",
       "question": "What is InstaX built with?",
       "alternate_phrasings": [],
-      "answer": "InstaX is a Next.js 16 / React 19 / TypeScript social-media application backed by Prisma and Neon PostgreSQL, with Clerk identity and UploadThing media handling documented in the newer project description. It includes posts, likes, comments, follows, explore/search and optimistic interactions.",
+      "answer": "InstaX is a Next.js 16 / React 19 / TypeScript social-media application backed by Prisma and Neon PostgreSQL, with Clerk identity and UploadThing media handling documented in the newer project description. It includes posts, likes, comments, follows, search and likes that show at once.",
       "category": "instax",
       "priority": "high",
       "confidence": "grounded",
@@ -4973,7 +5095,7 @@
       "id": "q052",
       "question": "What is TrueCert?",
       "alternate_phrasings": [],
-      "answer": "TrueCert is a certificate issuance and verification system. Authorized issuers create uniquely identified PDF certificates and QR-based verification URLs; others verify status publicly, including revocation/expiry. It also includes issuance and verification analytics.",
+      "answer": "TrueCert is a certificate issuance and verification system. Issuers create uniquely identified PDF certificates and QR-based verification URLs; others verify status publicly, including revocation/expiry. It also includes issuance and verification analytics.",
       "category": "projects",
       "priority": "medium",
       "confidence": "grounded",
@@ -5025,7 +5147,7 @@
       "id": "q056",
       "question": "What is Kanoon-Mate?",
       "alternate_phrasings": [],
-      "answer": "Kanoon-Mate is a legal-document accessibility project that uses OCR and an AI language model to simplify Indian legal notices in Hindi and English, highlight possible deadlines and explain referenced law. It is an information tool; users should verify legal interpretations with qualified counsel.",
+      "answer": "Kanoon-Mate is a legal-document accessibility project that uses OCR and an AI language model to explain Indian legal notices in simple words, highlight possible deadlines and explain referenced law. It is an information tool; users should verify legal interpretations with qualified counsel.",
       "category": "ai",
       "priority": "medium",
       "confidence": "grounded",
@@ -5737,7 +5859,7 @@
         "https://github.com/ggauravky/InstaX/blob/main/README.md",
         "https://ggauravky.vercel.app/projects/instax"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:instax:implementation:1",
@@ -5756,13 +5878,13 @@
         "UploadThing",
         "Tailwind CSS"
       ],
-      "text": "name: InstaX technology_stack: Next.js 16 React 19 TypeScript Prisma ORM Neon PostgreSQL Clerk UploadThing Tailwind CSS features: Account authentication and profile management Feed of user posts with media Like, comment, follow and unfollow flows Follower/following views and editable usernames Search, Explore and trending surfaces Share profile and share post actions Optimistic UI state for social actions and upload feedback Notifications and responsive layouts workflow: User visits the public feed; account is required for authoring/interactions. User creates posts and uploads media. Followers react and interact with likes/comments. Explore discovers users and content; profile shows identity, content and social graph. architecture: frontend: Next.js App Router, React Server Components/Actions and client interaction islands. database: Prisma models on Neon PostgreSQL for users, posts, relationships and interactions. authentication: Clerk for login/session/OAuth. media: UploadThing-hosted asset workflow.",
+      "text": "name: InstaX technology_stack: Next.js 16 React 19 TypeScript Prisma ORM Neon PostgreSQL Clerk UploadThing Tailwind CSS features: Account authentication and profile management Feed of user posts with media Like, comment, follow and unfollow flows Follower/following views and editable usernames Search, Explore and trending surfaces Share profile and share post actions Likes change on screen at once and go back if the server fails Notifications and responsive layouts workflow: User visits the public feed; account is required for authoring/interactions. User creates posts and uploads media. Followers react and interact with likes/comments. Explore discovers users and content; profile shows identity, content and social graph. architecture: frontend: Next.js App Router, React Server Components/Actions and client interaction islands. database: Prisma models on Neon PostgreSQL for users, posts, relationships and interactions. authentication: Clerk for login/session/OAuth. media: UploadThing-hosted asset workflow.",
       "status": "public_repo_and_live_demo_link_documented",
       "source_urls": [
         "https://github.com/ggauravky/InstaX/blob/main/README.md",
         "https://ggauravky.vercel.app/projects/instax"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:instax:history_roadmap:1",
@@ -5781,13 +5903,13 @@
         "UploadThing",
         "Tailwind CSS"
       ],
-      "text": "name: InstaX lessons: Prefer server-first reads to avoid client waterfalls. Optimistic UI must reconcile correctly after failed network operations. Media optimization and responsive layouts prevent CLS and slow feeds. Social graph integrity matters for follows and notifications. status: public_repo_and_live_demo_link_documented roadmap: Pagination/performance refinements Better user search and feed ranking Improved real-time notification behavior caveats: Earlier project descriptions refer to Cloudinary; newer portfolio data/README use Clerk and UploadThing. Treat newer repo architecture as preferred. There is no verified claim of production-scale traffic.",
+      "text": "name: InstaX lessons: Prefer server-first reads to avoid client waterfalls. Optimistic UI must reconcile correctly after failed network operations. Media optimization and responsive layouts prevent CLS and slow feeds. Social graph integrity matters for follows and notifications. status: public_repo_and_live_demo_link_documented roadmap: Pagination/performance refinements Better user search and feed ranking Improved real-time notification behavior caveats: Earlier project descriptions refer to Cloudinary; newer portfolio data/README use Clerk and UploadThing. Treat newer repo architecture as preferred. There is no verified claim of production-scale traffic. Notifications are not live; they appear when the page is opened.",
       "status": "public_repo_and_live_demo_link_documented",
       "source_urls": [
         "https://github.com/ggauravky/InstaX/blob/main/README.md",
         "https://ggauravky.vercel.app/projects/instax"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:insightaudio:overview:1",
@@ -5804,14 +5926,17 @@
         "LangChain",
         "Google Gemini API",
         "ChromaDB",
-        "Sentence-Transformers"
+        "Sentence-Transformers",
+        "yt-dlp",
+        "FFmpeg",
+        "PyTorch"
       ],
       "text": "name: InsightAudio other_names: summary: A Python/Streamlit meeting and video assistant turning uploaded recordings or YouTube content into transcripts, summaries, action items and question answering. problem: Manual note-taking from meetings and long video content is time-consuming; users need searchable records and action lists. idea: Combine media ingestion and transcription with chunking, embeddings, vector retrieval and an LLM to answer questions with source context; offer English and Hindi/Hinglish transcription paths. users: Students Meeting participants Remote teams Researchers Content learners",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/InsightAudio/blob/main/README.md"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:insightaudio:implementation:1",
@@ -5828,14 +5953,17 @@
         "LangChain",
         "Google Gemini API",
         "ChromaDB",
-        "Sentence-Transformers"
+        "Sentence-Transformers",
+        "yt-dlp",
+        "FFmpeg",
+        "PyTorch"
       ],
       "text": "name: InsightAudio technology_stack: Python Streamlit OpenAI Whisper Sarvam AI API LangChain Google Gemini API ChromaDB Sentence-Transformers yt-dlp FFmpeg PyTorch features: YouTube URL or uploaded audio/video ingestion Speech-to-text with Whisper for English and Sarvam AI for Hindi/Hinglish Summaries of long recordings Action items, decisions and open questions Questions answered from the transcript with RAG Markdown report and plain transcript downloads Fallback clients for YouTube extraction workflow: Ingest video or recording. Extract audio, split it into 10-minute parts and transcribe. Summarize and list decisions, action items and questions. Embed and index transcript chunks in a vector store. Ask a question; retrieve relevant context and answer from it. architecture: pipeline: Media input FFmpeg/yt-dlp preprocessing Whisper or configured speech provider Transcript chunking Sentence-transformer embeddings ChromaDB retrieval LLM generation Streamlit response deployment: Public Streamlit demo URL exists; local/hybrid processing is documented. privacy: Self-hosting is an intended benefit; actual third-party API use depends on configured services.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/InsightAudio/blob/main/README.md"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:insightaudio:history_roadmap:1",
@@ -5852,14 +5980,17 @@
         "LangChain",
         "Google Gemini API",
         "ChromaDB",
-        "Sentence-Transformers"
+        "Sentence-Transformers",
+        "yt-dlp",
+        "FFmpeg",
+        "PyTorch"
       ],
       "text": "name: InsightAudio lessons: Bilingual audio transcription is challenging. Retrieval grounding reduces hallucination compared with open-ended summaries. External YouTube changes can break extraction, requiring robust fallbacks. Do not say it uses no third-party APIs: summaries and chat need Google Gemini. status: public_repository_documented roadmap: More languages Better speaker separation Stronger task and meeting-memory workflows Evaluations for retrieval precision caveats: It has no PDF export and does not show timestamps. Text checked against the code on GitHub, December 2026.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/InsightAudio/blob/main/README.md"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:flipkart-capstone:overview:1",
@@ -5944,10 +6075,11 @@
         "React",
         "Node.js",
         "Express",
-        "MongoDB",
         "JWT",
         "Vercel",
-        "Render"
+        "Render",
+        "Supabase",
+        "PostgreSQL"
       ],
       "text": "name: SmartMess other_names: summary: A hostel mess operations application with menus, meal attendance, rating/feedback, complaints and administrative analytics. problem: Hostel dining often relies on manual menu notices, informal complaints, paper attendance and little structured data on satisfaction. idea: Let students see meal plans and submit structured ratings/complaints while mess administrators manage menus, approvals and analytics. users: Students Hostel mess managers Administrators",
       "status": "public_repository_documented",
@@ -5955,7 +6087,7 @@
         "https://github.com/ggauravky/SmartMess/blob/main/README.md",
         "https://ggauravky.vercel.app/projects/smartmess"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:smartmess:implementation:1",
@@ -5968,18 +6100,19 @@
         "React",
         "Node.js",
         "Express",
-        "MongoDB",
         "JWT",
         "Vercel",
-        "Render"
+        "Render",
+        "Supabase",
+        "PostgreSQL"
       ],
-      "text": "name: SmartMess technology_stack: React Node.js Express MongoDB JWT Vercel Render features: Four-meal menu visibility Student signup/admin approval Digital meal attendance 1–5 star meal reviews Complaint portal and tracking Admin menu management Student/feedback analytics workflow: Student logs in and checks the menu. Student records attendance, reviews a meal or raises a complaint. Admin manages menu/approval and analyzes service quality. architecture: frontend: React responsive student/admin views backend: Express REST API, JWT authorization data: MongoDB student/menu/rating/attendance/complaint records",
+      "text": "name: SmartMess technology_stack: React Node.js Express JWT Vercel Render Supabase PostgreSQL features: Four-meal menu visibility Student signup/admin approval Digital meal attendance 1–5 star meal reviews Complaint portal and tracking Admin menu management Student/feedback analytics workflow: Student logs in and checks the menu. Student records attendance, reviews a meal or raises a complaint. Admin manages menu/approval and analyzes service quality. architecture: frontend: React responsive student/admin views backend: Express REST API, JWT authorization data: Supabase Postgres tables for students, menus, ratings, attendance, complaints and notifications",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/SmartMess/blob/main/README.md",
         "https://ggauravky.vercel.app/projects/smartmess"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:smartmess:history_roadmap:1",
@@ -5992,10 +6125,11 @@
         "React",
         "Node.js",
         "Express",
-        "MongoDB",
         "JWT",
         "Vercel",
-        "Render"
+        "Render",
+        "Supabase",
+        "PostgreSQL"
       ],
       "text": "name: SmartMess lessons: Separate users' feedback from administrative actions. Digitize small repeated hostel operations rather than building a generic food delivery app. Collaborative development requires clear frontend/backend contracts. status: public_repository_documented roadmap: caveats:",
       "status": "public_repository_documented",
@@ -6003,7 +6137,7 @@
         "https://github.com/ggauravky/SmartMess/blob/main/README.md",
         "https://ggauravky.vercel.app/projects/smartmess"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:dev-portfolio-admin-panel:overview:1",
@@ -6016,22 +6150,28 @@
         "Admin Panel",
         "Portfolio Admin",
         "Portfolio dashboard",
+        "Razorpay",
+        "chatbot analytics",
         "React",
         "Vite",
+        "React Router",
+        "Tailwind CSS",
         "Node.js",
         "Express",
         "MongoDB",
-        "Tailwind CSS",
-        "Razorpay",
-        "chatbot analytics"
+        "Server-managed administrator sessions",
+        "Mongoose",
+        "Argon2",
+        "Vercel",
+        "Render"
       ],
-      "text": "name: Dev Portfolio Admin Panel other_names: Admin Portal, Admin Panel, Portfolio Admin, Portfolio Admin Panel, Dev Portfolio Admin, Portfolio dashboard summary: The private operations dashboard for the portfolio: contact messages, newsletter subscribers, registered users, payments and bookings (read-only), blog engagement, system health and the portfolio chatbot’s conversations and analytics, behind protected administrator sessions. problem: Managing portfolio data directly in the database is slow and error-prone, and the portfolio’s payments, bookings and chatbot needed a safe place to be reviewed. idea: One secure, searchable administration surface for the real operations of the portfolio, built in phases and reading the portfolio’s own data instead of copying it. status: completed according to the owner (2026-11-26); public repository and a live, sign-in-only deployment (https://ggauravkyadmin.vercel.app) are documented.",
+      "text": "name: Dev Portfolio Admin Panel other_names: Admin Portal Admin Panel Portfolio Admin Portfolio Admin Panel Dev Portfolio Admin Portfolio dashboard summary: The private operations dashboard for the portfolio: contact messages, newsletter subscribers, registered users, payments and bookings (read-only), blog engagement, system health and the portfolio chatbot’s conversations and analytics, behind protected administrator sessions. problem: Managing portfolio data directly in the database is slow and error-prone, and the portfolio’s payments, bookings and chatbot needed a safe place to be reviewed. idea: One secure, searchable administration surface for the real operations of the portfolio, built in phases and reading the portfolio’s own data instead of copying it. users: Portfolio owner Authorized administrators",
       "status": "public_repository_and_live_deployment_documented_owner_reports_complete",
       "source_urls": [
         "https://github.com/ggauravky/Dev-Portfolio-Admin-Panel",
         "https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:dev-portfolio-admin-panel:implementation:1",
@@ -6044,22 +6184,28 @@
         "Admin Panel",
         "Portfolio Admin",
         "Portfolio dashboard",
+        "Razorpay",
+        "chatbot analytics",
         "React",
         "Vite",
+        "React Router",
+        "Tailwind CSS",
         "Node.js",
         "Express",
         "MongoDB",
-        "Tailwind CSS",
-        "Razorpay",
-        "chatbot analytics"
+        "Server-managed administrator sessions",
+        "Mongoose",
+        "Argon2",
+        "Vercel",
+        "Render"
       ],
-      "text": "name: Dev Portfolio Admin Panel technology_stack: React, Vite, React Router, Tailwind CSS, Node.js, Express, MongoDB, Server-managed administrator sessions features: Dashboard analytics: real-time statistics, contact and subscription counts, quick metrics; Contact inbox: search, filters, sorting, read/unread status and bulk actions; Newsletter subscribers: details, verification status, subscription dates and export; Financial control centre: read-only Razorpay transactions, bookings, receipts, webhook events and reconciliation, with a seven-day snapshot; Business operations: registered users, blog engagement, recorded user activity, administrator audit and sessions, and system health; AI intelligence: read-only views of the portfolio chatbot’s conversations, analytics, knowledge sources and operational quotas (it never calls an AI provider itself); Protected admin routes with revocable, server-managed administrator sessions and role-based access; Monograph design system shared with the portfolio, and documented release verification gates. architecture: React + Vite single-page app with React Router and Tailwind CSS, hosted on Vercel. Node.js + Express API (hosted on Render) that reads the portfolio’s MongoDB data; chatbot data is read from its own database through a separate read-only connection. workflow: An administrator signs in. Reviews messages, subscribers, users, payments and chatbot activity. Searches, filters and updates permitted records; financial and chatbot data are read-only.",
+      "text": "name: Dev Portfolio Admin Panel technology_stack: React Vite React Router Tailwind CSS Node.js Express MongoDB Server-managed administrator sessions Mongoose Argon2 Vercel Render features: Dashboard analytics: contact and subscription counts, quick metrics Contact inbox: search, filters and sorting (read-only) Newsletter subscribers: details, verification status, subscription dates and export Financial control centre: read-only Razorpay transactions, bookings, receipts, webhook events and reconciliation, with a seven-day snapshot Business operations: registered users, blog engagement, recorded user activity, administrator audit and sessions, and system health AI intelligence: read-only views of the portfolio chatbot’s conversations, analytics, knowledge sources and operational quotas (it never calls an AI provider itself) Protected admin routes with revocable, server-managed administrator sessions and role-based access Monograph design system shared with the portfolio, and documented release verification gates workflow: An administrator signs in. Reviews messages, subscribers, users, payments and chatbot activity. Searches and filters the records. The panel only reads data. architecture: frontend: React + Vite single-page app with React Router and Tailwind CSS, hosted on Vercel. backend: Node.js + Express API (hosted on Render) that reads the portfolio’s MongoDB data; chatbot data is read from its own database through a separate read-only connection. documentation: The repository documents its work as phases (backend, authentication, AI intelligence, financial control, business operations, design system, workspace and release runbook).",
       "status": "public_repository_and_live_deployment_documented_owner_reports_complete",
       "source_urls": [
         "https://github.com/ggauravky/Dev-Portfolio-Admin-Panel",
         "https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:dev-portfolio-admin-panel:history_roadmap:1",
@@ -6072,22 +6218,28 @@
         "Admin Panel",
         "Portfolio Admin",
         "Portfolio dashboard",
+        "Razorpay",
+        "chatbot analytics",
         "React",
         "Vite",
+        "React Router",
+        "Tailwind CSS",
         "Node.js",
         "Express",
         "MongoDB",
-        "Tailwind CSS",
-        "Razorpay",
-        "chatbot analytics"
+        "Server-managed administrator sessions",
+        "Mongoose",
+        "Argon2",
+        "Vercel",
+        "Render"
       ],
-      "text": "name: Dev Portfolio Admin Panel lessons: Keep administrative routes protected and separate from the visitor-facing site. Read operational data where it lives (read-only for payments and chatbot data) instead of duplicating it. Make analytics from source data rather than invented estimates. history: The repository documents its work as phases (backend, authentication, AI intelligence, financial control, business operations, design system, workspace and release runbook). status: Checked against the public repository on 2026-11-26 (latest commit 2026-11-25). The owner reports the Admin Panel as completed after an extensive overhaul (2026-11-26). The live site requires an administrator sign-in, so it is not publicly usable. No usage numbers are published. roadmap: none published.",
+      "text": "name: Dev Portfolio Admin Panel lessons: Keep administrative routes protected and separate from the visitor-facing site. Read operational data where it lives (read-only for payments and chatbot data) instead of duplicating it. Make analytics from source data rather than invented estimates. status: public_repository_and_live_deployment_documented_owner_reports_complete roadmap: caveats: Checked against the public repository on 2026-11-26 (latest commit 2026-11-25). The owner reports the Admin Panel as completed after an extensive overhaul (2026-11-26). The live site requires an administrator sign-in, so it is not publicly usable. No usage numbers are published.",
       "status": "public_repository_and_live_deployment_documented_owner_reports_complete",
       "source_urls": [
         "https://github.com/ggauravky/Dev-Portfolio-Admin-Panel",
         "https://ggauravky.vercel.app/projects/dev-portfolio-admin-panel"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:real-time-chat-app:overview:1",
@@ -6103,7 +6255,9 @@
         "MongoDB",
         "Socket.IO",
         "JWT",
-        "Cloudinary"
+        "Cloudinary",
+        "Zustand",
+        "Tailwind CSS"
       ],
       "text": "name: Real-Time Chat App other_names: summary: A live messaging application with socket events, presence, sessions and image sharing. problem: Traditional REST polling is slow for interactive chat; messages and presence need timely synchronization. idea: Use event-driven Socket.IO communication with database persistence and secure identity. users: People who need instant messaging Full-stack engineering reviewers",
       "status": "public_repository_documented",
@@ -6111,7 +6265,7 @@
         "https://github.com/ggauravky/chat-app",
         "https://ggauravky.vercel.app/projects/real-time-chat-app"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:real-time-chat-app:implementation:1",
@@ -6127,15 +6281,17 @@
         "MongoDB",
         "Socket.IO",
         "JWT",
-        "Cloudinary"
+        "Cloudinary",
+        "Zustand",
+        "Tailwind CSS"
       ],
-      "text": "name: Real-Time Chat App technology_stack: React Node.js Express MongoDB Socket.IO JWT Cloudinary features: Registration/login Real-time one-to-one message events Online/offline user state Image attachments Persistent message history Theme personalization workflow: User authenticates and opens conversations. Client emits message event; server validates and persists it. Recipient sees messages through sockets and reloads history from storage. architecture: source_level: Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime.",
+      "text": "name: Real-Time Chat App technology_stack: React Node.js Express MongoDB Socket.IO JWT Cloudinary Zustand Tailwind CSS features: Registration/login Real-time one-to-one message events Online/offline user state Image attachments Persistent message history Theme personalization workflow: User authenticates and opens conversations. Client posts the message to the API, which saves it and then sends a live event to the recipient. Recipient sees messages through sockets and reloads history from storage. architecture: how_it_works: The browser sends a message to the Express API with a normal POST request. If there is an image, the API uploads it to Cloudinary and keeps only the link. The message is saved in MongoDB. If the other person is connected, Socket.IO sends them a newMessage event. If not, the message is waiting when they open the chat.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/chat-app",
         "https://ggauravky.vercel.app/projects/real-time-chat-app"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:real-time-chat-app:history_roadmap:1",
@@ -6151,7 +6307,9 @@
         "MongoDB",
         "Socket.IO",
         "JWT",
-        "Cloudinary"
+        "Cloudinary",
+        "Zustand",
+        "Tailwind CSS"
       ],
       "text": "name: Real-Time Chat App lessons: Socket events must be validated on the server. Reconnect, ordering and async state must be considered. Media belongs in a managed storage service. status: public_repository_documented roadmap: caveats:",
       "status": "public_repository_documented",
@@ -6159,7 +6317,7 @@
         "https://github.com/ggauravky/chat-app",
         "https://ggauravky.vercel.app/projects/real-time-chat-app"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:buildmyteam:overview:1",
@@ -6176,7 +6334,11 @@
         "MongoDB",
         "Mongoose",
         "JWT",
-        "Tailwind CSS"
+        "Tailwind CSS",
+        "TanStack Query",
+        "Zod",
+        "SSE",
+        "Render"
       ],
       "text": "name: BuildMyTeam other_names: summary: A role-based platform to create and find hackathon teams, manage applications and collaborate in a shared team workspace. problem: Hackathon team formation across informal chats has no structured access control, invitation or approval history. idea: Give college teams and admins one controlled workspace for discovery, enrollment and project links. users: Students Team leaders College administrators Hackathon participants",
       "status": "public_repository_documented",
@@ -6184,7 +6346,7 @@
         "https://github.com/ggauravky/BuildMyTeam",
         "https://ggauravky.vercel.app/projects/buildmyteam"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:buildmyteam:implementation:1",
@@ -6201,15 +6363,19 @@
         "MongoDB",
         "Mongoose",
         "JWT",
-        "Tailwind CSS"
+        "Tailwind CSS",
+        "TanStack Query",
+        "Zod",
+        "SSE",
+        "Render"
       ],
-      "text": "name: BuildMyTeam technology_stack: React Vite Node.js Express MongoDB Mongoose JWT Tailwind CSS TanStack Query Zod SSE features: User registration with pending approval Hackathon catalog Create/manage teams Join by code or QR Join-request approval/rejection Member roster and max-size rules Transfer team leadership Workspace links for GitHub/Excalidraw/WhatsApp Notifications Admin management Realtime SSE and workspace features in later commits workflow: Student signs up and awaits admin approval. Student creates a team or applies with a team code. Team leader approves membership. Members use workspace links and admin controls during hackathon. architecture: source_level: Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime.",
+      "text": "name: BuildMyTeam technology_stack: React Vite Node.js Express MongoDB Mongoose JWT Tailwind CSS TanStack Query Zod SSE Render features: User registration with pending approval Hackathon catalog Create/manage teams Join by code or QR Join-request approval/rejection Member roster and max-size rules Transfer team leadership Workspace links for GitHub/Excalidraw/WhatsApp Notifications Admin management Realtime SSE and workspace features in later commits workflow: Student signs up and awaits admin approval. Student creates a team or applies with a team code. Team leader approves membership. Members use workspace links and admin controls during hackathon. architecture: how_it_works: A student signs up and waits for an admin to approve the account. They type a team code or scan its QR code, which creates a pending request. The API on Render checks the sign-in, the role and the form data with Zod. The leader accepts or rejects, and the change is saved in MongoDB. The student sees it live through Server-Sent Events. If that drops, the app asks every 25 seconds.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/BuildMyTeam",
         "https://ggauravky.vercel.app/projects/buildmyteam"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:buildmyteam:history_roadmap:1",
@@ -6226,7 +6392,11 @@
         "MongoDB",
         "Mongoose",
         "JWT",
-        "Tailwind CSS"
+        "Tailwind CSS",
+        "TanStack Query",
+        "Zod",
+        "SSE",
+        "Render"
       ],
       "text": "name: BuildMyTeam lessons: Distinguish team leadership from normal membership. Enforce team-size limits on the backend. Build integration tests around approval transitions. status: public_repository_documented roadmap: caveats:",
       "status": "public_repository_documented",
@@ -6234,7 +6404,7 @@
         "https://github.com/ggauravky/BuildMyTeam",
         "https://ggauravky.vercel.app/projects/buildmyteam"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:truecert:overview:1",
@@ -6249,9 +6419,14 @@
         "Tailwind CSS",
         "Node.js",
         "Express",
-        "MongoDB Atlas",
         "JWT",
-        "Cloudinary"
+        "Cloudinary",
+        "QR Codes",
+        "PDF generation",
+        "SHA-256",
+        "PostgreSQL",
+        "Fabric.js",
+        "Recharts"
       ],
       "text": "name: TrueCert other_names: summary: Digital certificate issuance and public QR-based authenticity verification. problem: Certificates can be forged and manual verification does not scale across institutions. idea: Issue uniquely identifiable certificates, render/download PDFs, publish verification links and record revocations. users: Certificate issuers Training institutions Certificate recipients Verifiers",
       "status": "public_repository_documented",
@@ -6259,7 +6434,7 @@
         "https://github.com/ggauravky/TrueCert",
         "https://ggauravky.vercel.app/projects/truecert"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:truecert:implementation:1",
@@ -6274,17 +6449,22 @@
         "Tailwind CSS",
         "Node.js",
         "Express",
-        "MongoDB Atlas",
         "JWT",
-        "Cloudinary"
+        "Cloudinary",
+        "QR Codes",
+        "PDF generation",
+        "SHA-256",
+        "PostgreSQL",
+        "Fabric.js",
+        "Recharts"
       ],
-      "text": "name: TrueCert technology_stack: React Vite Tailwind CSS Node.js Express MongoDB Atlas JWT Cloudinary QR Codes PDF generation SHA-256 features: Issuer login Unique certificate IDs Templates/canvas rendering QR verification links Signature/hash-based tamper checks Public verification Expiry/revocation management Scan analytics Protected certificate viewing workflow: Authorized issuer creates certificate details and template. System generates ID, signature, QR and PDF. Recipient shares QR. Verifier checks public status; issuer can revoke if needed. architecture: source_level: Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime.",
+      "text": "name: TrueCert technology_stack: React Vite Tailwind CSS Node.js Express JWT Cloudinary QR Codes PDF generation SHA-256 PostgreSQL Fabric.js Recharts features: Issuer login Unique certificate IDs Templates/canvas rendering QR verification links Signature/hash-based tamper checks Public verification Expiry/revocation management Scan analytics Protected certificate viewing workflow: Authorized issuer creates certificate details and template. System generates ID, signature, QR and PDF. Recipient shares QR. Verifier checks public status; issuer can revoke if needed. architecture: how_it_works: An issuer designs the certificate in the browser with Fabric.js. The API makes an ID, a QR code and a PDF, and signs the details with HMAC-SHA256. The record goes to PostgreSQL, and the PDF goes to private storage on Cloudinary. Scanning the QR code opens the verify page, and the API works out the signature again. If the two signatures differ, the details were changed.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/TrueCert",
         "https://ggauravky.vercel.app/projects/truecert"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:truecert:history_roadmap:1",
@@ -6299,9 +6479,14 @@
         "Tailwind CSS",
         "Node.js",
         "Express",
-        "MongoDB Atlas",
         "JWT",
-        "Cloudinary"
+        "Cloudinary",
+        "QR Codes",
+        "PDF generation",
+        "SHA-256",
+        "PostgreSQL",
+        "Fabric.js",
+        "Recharts"
       ],
       "text": "name: TrueCert lessons: Revocation is as important as issuance. A QR code is only a pointer; server-side verification determines authenticity. Visual screenshot deterrents cannot guarantee screenshot prevention. status: public_repository_documented roadmap: caveats:",
       "status": "public_repository_documented",
@@ -6309,7 +6494,7 @@
         "https://github.com/ggauravky/TrueCert",
         "https://ggauravky.vercel.app/projects/truecert"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:focusguard:overview:1",
@@ -6330,7 +6515,7 @@
         "https://github.com/ggauravky/FocusGuard",
         "https://ggauravky.vercel.app/projects/focusguard"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:focusguard:implementation:1",
@@ -6345,13 +6530,13 @@
         "YOLOv4-tiny",
         "NumPy"
       ],
-      "text": "name: FocusGuard technology_stack: Python OpenCV YOLOv4-tiny NumPy features: Webcam capture Face/phone detection pipeline Sustained-distraction time threshold On-screen and audio warnings workflow: Camera observes a user. Model evaluates face/phone-related visual cues. The configured persistence threshold triggers a gentle alert. architecture: source_level: Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime.",
+      "text": "name: FocusGuard technology_stack: Python OpenCV YOLOv4-tiny NumPy features: Webcam capture Face/phone detection pipeline Sustained-distraction time threshold On-screen and audio warnings workflow: Camera observes a user. Model evaluates face/phone-related visual cues. The configured persistence threshold triggers a gentle alert. architecture: how_it_works: OpenCV reads frames from the webcam. Haar cascades find the face, and YOLOv4-tiny finds a phone. A rule checks whether the phone is near the face and below it. A timer starts, and it forgives gaps of up to 0.35 seconds. After 4 seconds you get one alert, and no other until you look away.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/FocusGuard",
         "https://ggauravky.vercel.app/projects/focusguard"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:focusguard:history_roadmap:1",
@@ -6372,7 +6557,7 @@
         "https://github.com/ggauravky/FocusGuard",
         "https://ggauravky.vercel.app/projects/focusguard"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:fire-detection-alert-system:overview:1",
@@ -6394,7 +6579,7 @@
         "https://github.com/ggauravky/fire-detection-alert-system",
         "https://ggauravky.vercel.app/projects/fire-detection-alert-system"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:fire-detection-alert-system:implementation:1",
@@ -6410,13 +6595,13 @@
         "Pygame",
         "pyttsx3"
       ],
-      "text": "name: Fire Detection Alert System technology_stack: Python OpenCV NumPy Pygame pyttsx3 features: Camera stream analysis HSV/brightness filters Contour and motion checks Multi-frame confirmation Audible/visual alerts workflow: Read frames from webcam. Apply layered visual heuristics. If candidate patterns persist, play warning. architecture: source_level: Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime.",
+      "text": "name: Fire Detection Alert System technology_stack: Python OpenCV NumPy Pygame pyttsx3 features: Camera stream analysis HSV/brightness filters Contour and motion checks Multi-frame confirmation Audible/visual alerts workflow: Read frames from webcam. Apply layered visual heuristics. If candidate patterns persist, play warning. architecture: how_it_works: OpenCV reads a frame and keeps only the bright, fire-coloured pixels. It groups them into shapes and checks each one’s size and movement. Two frames in a row must look like fire. Then a sound plays in the background, and the screen shows red boxes and a warning.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/fire-detection-alert-system",
         "https://ggauravky.vercel.app/projects/fire-detection-alert-system"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:fire-detection-alert-system:history_roadmap:1",
@@ -6438,7 +6623,7 @@
         "https://github.com/ggauravky/fire-detection-alert-system",
         "https://ggauravky.vercel.app/projects/fire-detection-alert-system"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:ziplink:overview:1",
@@ -6460,7 +6645,7 @@
         "https://github.com/ggauravky/ZipLink",
         "https://ggauravky.vercel.app/projects/ziplink"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:ziplink:implementation:1",
@@ -6476,13 +6661,13 @@
         "Tailwind CSS",
         "Jinja2"
       ],
-      "text": "name: ZipLink technology_stack: Python Flask SQLite Tailwind CSS Jinja2 features: Short-code generation Custom or random codes Collision checks Redirect endpoint Click counter Dashboard with active links Delete link workflow: Enter long URL. Generate short code and save mapping. Visitor opens short URL; server redirects and records metric. architecture: source_level: Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime.",
+      "text": "name: ZipLink technology_stack: Python Flask SQLite Tailwind CSS Jinja2 features: Random 6-character codes Redirect with a 302 Visit counter List of links Delete a link workflow: Enter a long URL. The app makes a random short code and saves it. A visitor opens the short URL; the server counts the visit and redirects. architecture: note: Checked against the code on GitHub, December 2026.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/ZipLink",
         "https://ggauravky.vercel.app/projects/ziplink"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:ziplink:history_roadmap:1",
@@ -6498,13 +6683,13 @@
         "Tailwind CSS",
         "Jinja2"
       ],
-      "text": "name: ZipLink lessons: Prevent open redirects to unsafe protocols. Verify code uniqueness and handle concurrent requests. status: public_repository_documented roadmap: caveats:",
+      "text": "name: ZipLink lessons: It has no accounts and no custom codes. TapTrail, the later project, has both. status: public_repository_documented roadmap: caveats:",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/ZipLink",
         "https://ggauravky.vercel.app/projects/ziplink"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:rag-ai-teaching-assistant:overview:1",
@@ -6521,7 +6706,8 @@
         "bge-m3",
         "Scikit-learn",
         "Google Gemini API",
-        "Pandas"
+        "Pandas",
+        "Joblib"
       ],
       "text": "name: RAG-Based AI Teaching Assistant other_names: summary: A question-answering assistant over long course videos, returning explanations tied to video titles and timestamps. problem: Students waste time seeking a precise concept across hours of video, and ordinary chat models may hallucinate source details. idea: Turn speech from course videos into searchable transcript chunks and generate cited, timestamp-aware explanations. users: Students Online course learners Instructors",
       "status": "public_repository_documented",
@@ -6529,7 +6715,7 @@
         "https://github.com/ggauravky/RAG-based-Al-Teaching",
         "https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:rag-ai-teaching-assistant:implementation:1",
@@ -6546,15 +6732,16 @@
         "bge-m3",
         "Scikit-learn",
         "Google Gemini API",
-        "Pandas"
+        "Pandas",
+        "Joblib"
       ],
-      "text": "name: RAG-Based AI Teaching Assistant technology_stack: Python FFmpeg OpenAI Whisper Ollama bge-m3 Scikit-learn Google Gemini API Pandas Joblib features: Extract course audio Transcribe to timestamped text Merge short transcript fragments into semantic chunks Generate dense embeddings Semantic similarity retrieval Grounded answer generation Exact video/title and MM:SS references workflow: Ingest video library and extract audio. Transcribe, timestamp, chunk and embed. Student asks about a concept. Retrieve chunks and answer with traceable video reference. architecture: source_level: Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime.",
+      "text": "name: RAG-Based AI Teaching Assistant technology_stack: Python FFmpeg OpenAI Whisper Ollama bge-m3 Scikit-learn Google Gemini API Pandas Joblib features: Extract course audio Transcribe to timestamped text Merge short transcript fragments into semantic chunks Generate dense embeddings Semantic similarity retrieval Grounded answer generation Exact video/title and MM:SS references workflow: Ingest video library and extract audio. Transcribe, timestamp, chunk and embed. Student asks about a concept. Retrieve chunks and answer with traceable video reference. architecture: how_it_works: FFmpeg takes the audio out of each lecture. Whisper large-v2 turns the Hindi speech into English text with times. Every five short pieces are merged into one, and BGE-M3 turns each into a vector. Your question becomes a vector too, and the five closest pieces are chosen. Gemini answers from those five and gives the video and the time.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/RAG-based-Al-Teaching",
         "https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:rag-ai-teaching-assistant:history_roadmap:1",
@@ -6571,7 +6758,8 @@
         "bge-m3",
         "Scikit-learn",
         "Google Gemini API",
-        "Pandas"
+        "Pandas",
+        "Joblib"
       ],
       "text": "name: RAG-Based AI Teaching Assistant lessons: Chunking changes retrieval accuracy. Timestamps must survive preprocessing. Distinguish cited answers from generic model knowledge. status: public_repository_documented roadmap: caveats:",
       "status": "public_repository_documented",
@@ -6579,7 +6767,7 @@
         "https://github.com/ggauravky/RAG-based-Al-Teaching",
         "https://ggauravky.vercel.app/projects/rag-ai-teaching-assistant"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:kanoon-mate:overview:1",
@@ -6596,15 +6784,22 @@
         "Node.js",
         "Express",
         "MongoDB",
-        "Google Gemini API"
+        "Google Gemini API",
+        "Tesseract.js",
+        "PDF-Parse",
+        "Web Speech API",
+        "Express.js",
+        "JWT",
+        "Cloudinary",
+        "PDFKit"
       ],
-      "text": "name: Kanoon-Mate AI Legal Assistance Platform other_names: summary: A bilingual citizen-friendly legal document explainer with OCR, AI summaries, Indian law references and reminders. problem: Legal notices and agreements are difficult to read due to formal language, regional language barriers and important deadlines. idea: Extract text from PDFs/images and use LLMs to explain it plainly, identify deadlines and guide users toward appropriate help. users: Indian citizens People reading legal notices Non-lawyers seeking basic understanding",
+      "text": "name: Kanoon-Mate AI Legal Assistance Platform other_names: summary: Explains Indian legal documents in simple words: it reads a PDF or photo, then shows a summary, a risk level, related law sections and deadlines. problem: Legal notices and agreements are difficult to read due to formal language, regional language barriers and important deadlines. idea: Extract text from PDFs/images and use LLMs to explain it plainly, identify deadlines and guide users toward appropriate help. users: Indian citizens People reading legal notices Non-lawyers seeking basic understanding",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/Kanoon-Mate-HackethonProject",
         "https://ggauravky.vercel.app/projects/kanoon-mate"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:kanoon-mate:implementation:1",
@@ -6621,15 +6816,22 @@
         "Node.js",
         "Express",
         "MongoDB",
-        "Google Gemini API"
+        "Google Gemini API",
+        "Tesseract.js",
+        "PDF-Parse",
+        "Web Speech API",
+        "Express.js",
+        "JWT",
+        "Cloudinary",
+        "PDFKit"
       ],
-      "text": "name: Kanoon-Mate AI Legal Assistance Platform technology_stack: React Vite Tailwind CSS Framer Motion Node.js Express MongoDB Google Gemini API Tesseract.js PDF-Parse Web Speech API features: Image/PDF OCR Plain-language summaries Hindi/English explanations BNS/BNSS/BSA and other relevant statute mapping Voice dictation/read-aloud Deadline reminders Emergency/help directory workflow: User uploads notice or scans document. OCR extracts readable text. AI creates structured explanation and related-law pointers. User reviews deadlines and seeks professional legal assistance as needed. architecture: source_level: Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime.",
+      "text": "name: Kanoon-Mate AI Legal Assistance Platform technology_stack: React Vite Tailwind CSS Framer Motion Node.js Express MongoDB Google Gemini API Tesseract.js PDF-Parse Web Speech API Express.js JWT Cloudinary PDFKit features: Image/PDF OCR Plain-language summaries Risk level and deadlines for each document BNS/BNSS/BSA and other relevant statute mapping Voice dictation and read-aloud in English and Hindi Deadline reminders Emergency/help directory workflow: User uploads notice or scans document. OCR extracts readable text. AI creates structured explanation and related-law pointers. User reviews deadlines and seeks professional legal assistance as needed. architecture: how_it_works: You upload a PDF or a photo, up to 20 MB, and the original is stored on Cloudinary. pdf-parse takes the text out of a PDF, and Tesseract.js reads a photo. Gemini 2.5 Flash returns a summary, a risk level, law sections and deadlines as JSON. The result is saved with the document, so opening it again does not ask Gemini twice. The browser can read the page aloud and take dictation in English or Hindi.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/Kanoon-Mate-HackethonProject",
         "https://ggauravky.vercel.app/projects/kanoon-mate"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:kanoon-mate:history_roadmap:1",
@@ -6646,15 +6848,22 @@
         "Node.js",
         "Express",
         "MongoDB",
-        "Google Gemini API"
+        "Google Gemini API",
+        "Tesseract.js",
+        "PDF-Parse",
+        "Web Speech API",
+        "Express.js",
+        "JWT",
+        "Cloudinary",
+        "PDFKit"
       ],
-      "text": "name: Kanoon-Mate AI Legal Assistance Platform lessons: LLM legal references may be wrong; use qualification and human verification. Protect sensitive document data. The product is an informational assistant, not a licensed law firm. status: public_repository_documented roadmap: caveats:",
+      "text": "name: Kanoon-Mate AI Legal Assistance Platform lessons: LLM legal references may be wrong; use qualification and human verification. Protect sensitive document data. The product is an informational assistant, not a licensed law firm. status: public_repository_documented roadmap: caveats: Explanations are written in English. Text in photos is read in English only.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/Kanoon-Mate-HackethonProject",
         "https://ggauravky.vercel.app/projects/kanoon-mate"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:smart-lms:overview:1",
@@ -6671,7 +6880,10 @@
         "Express",
         "MongoDB",
         "Mongoose",
-        "JWT"
+        "JWT",
+        "Firebase",
+        "Cloudinary",
+        "Nodemailer"
       ],
       "text": "name: Smart LMS (SaaS Platform) other_names: summary: Course platform where educators publish courses and lectures and students browse the catalog. problem: Educators need one place to write, publish and manage courses, and students need a simple catalog. idea: Combine course authoring, lecture uploads, student and educator accounts and a public course catalog. users: Learners Instructors Platform operators",
       "status": "public_repository_documented",
@@ -6679,7 +6891,7 @@
         "https://github.com/ggauravky/smart-lms-mern",
         "https://ggauravky.vercel.app/projects/smart-lms"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:smart-lms:implementation:1",
@@ -6696,15 +6908,18 @@
         "Express",
         "MongoDB",
         "Mongoose",
-        "JWT"
+        "JWT",
+        "Firebase",
+        "Cloudinary",
+        "Nodemailer"
       ],
-      "text": "name: Smart LMS (SaaS Platform) technology_stack: React Tailwind CSS Redux Toolkit Node.js Express MongoDB Mongoose JWT Firebase Cloudinary Nodemailer features: Student and educator roles Course creation, editing, publishing and removal Video lectures with free previews Course catalog with category filters Email sign-up and Google sign-in Password reset by emailed code Editable profile workflow: Educator creates a course and adds lectures. Educator publishes the course. Student browses the catalog and filters it by category. Student opens a course page. architecture: source_level: Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime.",
+      "text": "name: Smart LMS (SaaS Platform) technology_stack: React Tailwind CSS Redux Toolkit Node.js Express MongoDB Mongoose JWT Firebase Cloudinary Nodemailer features: Student and educator roles Course creation, editing, publishing and removal Video lectures, which an educator can mark as free previews Course catalog with category filters Email sign-up and Google sign-in Password reset by emailed code Editable profile workflow: Educator creates a course and adds lectures. Educator publishes the course. Student browses the catalog and filters it by category. Student opens a course page. architecture: how_it_works: You sign up with email or with a Google window from Firebase. In both cases the API sets its own JWT cookie, which lasts 7 days. An educator adds lectures, and the videos go to Cloudinary. The course stays hidden until its educator publishes it. A forgotten password is reset with a code sent by email.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/smart-lms-mern",
         "https://ggauravky.vercel.app/projects/smart-lms"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:smart-lms:history_roadmap:1",
@@ -6721,15 +6936,18 @@
         "Express",
         "MongoDB",
         "Mongoose",
-        "JWT"
+        "JWT",
+        "Firebase",
+        "Cloudinary",
+        "Nodemailer"
       ],
-      "text": "name: Smart LMS (SaaS Platform) lessons: Google sign-in and email sign-up should end in the same kind of session. Unpublished courses must stay out of the public catalog. status: public_repository_documented roadmap: caveats: It has no payment, checkout, enrollment or AI search in the code. Text checked against the code on GitHub, December 2026.",
+      "text": "name: Smart LMS (SaaS Platform) lessons: Google sign-in and email sign-up should end in the same kind of session. Unpublished courses must stay out of the public catalog. status: public_repository_documented roadmap: caveats: It has no payment, checkout, enrollment or AI search in the code. Text checked against the code on GitHub, December 2026. Students cannot watch lectures in the app yet.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/smart-lms-mern",
         "https://ggauravky.vercel.app/projects/smart-lms"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:spotify-clone:overview:1",
@@ -6746,7 +6964,10 @@
         "Express",
         "MongoDB",
         "Mongoose",
-        "Socket.io"
+        "Socket.io",
+        "Clerk",
+        "Cloudinary",
+        "Tailwind CSS"
       ],
       "text": "name: Spotify Clone other_names: summary: A music player, catalog and social listening app with real-time activity and chat. problem: Music players become complex when playback state, queues, chat, presence and uploaded audio must be synchronized. idea: Implement a music-listening experience with audio controls and a real-time social layer. users: Music listeners Application architecture learners",
       "status": "public_repository_documented",
@@ -6754,7 +6975,7 @@
         "https://github.com/ggauravky/Spotify-clone",
         "https://ggauravky.vercel.app/projects/spotify-clone"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:spotify-clone:implementation:1",
@@ -6771,15 +6992,18 @@
         "Express",
         "MongoDB",
         "Mongoose",
-        "Socket.io"
+        "Socket.io",
+        "Clerk",
+        "Cloudinary",
+        "Tailwind CSS"
       ],
-      "text": "name: Spotify Clone technology_stack: TypeScript React Zustand Node.js Express MongoDB Mongoose Socket.io Clerk Cloudinary Tailwind CSS features: Song and album catalog Play, pause, seek, volume, next and previous Playback queue that advances by itself Online status and live listening activity Real-time chat Admin song and album management with catalog totals Audio and images on Cloudinary workflow: Browse catalog and select a song. Player manages queue and playback. Signed-in users can view social presence and chat. Admin uploads or manages authorized catalog content. architecture: source_level: Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime.",
+      "text": "name: Spotify Clone technology_stack: TypeScript React Zustand Node.js Express MongoDB Mongoose Socket.io Clerk Cloudinary Tailwind CSS features: Song and album catalog Play, pause, seek, volume, next and previous Playback queue that advances by itself Online status and live listening activity Real-time chat Admin song and album management with catalog totals Audio and images on Cloudinary workflow: Browse catalog and select a song. Player manages queue and playback. Signed-in users can view social presence and chat. Admin uploads or manages authorized catalog content. architecture: how_it_works: Clerk signs you in, and the API checks the session on protected requests. The song list comes from the API, and the audio plays straight from Cloudinary. When a song starts or stops, the browser sends an event through Socket.io. Everyone online sees what you are playing. Chat messages are saved in MongoDB, then sent on live.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/Spotify-clone",
         "https://ggauravky.vercel.app/projects/spotify-clone"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:spotify-clone:history_roadmap:1",
@@ -6796,7 +7020,10 @@
         "Express",
         "MongoDB",
         "Mongoose",
-        "Socket.io"
+        "Socket.io",
+        "Clerk",
+        "Cloudinary",
+        "Tailwind CSS"
       ],
       "text": "name: Spotify Clone lessons: Audio playback and playback UI are different responsibilities. State synchronization requires clear event ownership. User-uploaded audio should have rights to be hosted. status: public_repository_documented roadmap: caveats: Sign-in uses Clerk and app state uses Zustand. It has no shuffle or loop control. Text checked against the code on GitHub, December 2026.",
       "status": "public_repository_documented",
@@ -6804,7 +7031,7 @@
         "https://github.com/ggauravky/Spotify-clone",
         "https://ggauravky.vercel.app/projects/spotify-clone"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:linkedin-clone:overview:1",
@@ -6821,7 +7048,9 @@
         "MongoDB",
         "Mongoose",
         "JWT",
-        "Cloudinary"
+        "Cloudinary",
+        "Nodemailer",
+        "Tailwind CSS"
       ],
       "text": "name: LinkedIn Clone (MERN Stack) other_names: summary: MERN professional network with profiles, posts, connection requests and notifications. problem: Professional networks must coordinate profile visibility, social edges, feed actions, media and alerts. idea: Demonstrate real-world network flows in one full-stack application. users: Professionals Recruiters evaluating full-stack work",
       "status": "public_repository_documented",
@@ -6829,7 +7058,7 @@
         "https://github.com/ggauravky/MERN-LinkedIn-Clone",
         "https://ggauravky.vercel.app/projects/linkedin-clone"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:linkedin-clone:implementation:1",
@@ -6846,15 +7075,17 @@
         "MongoDB",
         "Mongoose",
         "JWT",
-        "Cloudinary"
+        "Cloudinary",
+        "Nodemailer",
+        "Tailwind CSS"
       ],
-      "text": "name: LinkedIn Clone (MERN Stack) technology_stack: React React Query Node.js Express MongoDB Mongoose JWT Cloudinary Nodemailer Tailwind CSS features: JWT sign-in Profiles with photo, banner, experience, education, skills and certifications Connection requests Feed with image posts Likes and comments In-app notifications saved in the database Email alerts through Nodemailer People search workflow: User creates profile and sends connection. Receiver accepts or declines. Users post to feed and react. Likes, comments and accepted requests appear as notifications. architecture: source_level: Described in project public portfolio case study and/or repository README; inspect source for exact endpoints, data model and current runtime.",
+      "text": "name: LinkedIn Clone (MERN Stack) technology_stack: React React Query Node.js Express MongoDB Mongoose JWT Cloudinary Nodemailer Tailwind CSS features: JWT sign-in Profiles with photo, banner, experience, education, skills and certifications Connection requests Feed with image posts Likes and comments In-app notifications saved in the database Email alerts through Nodemailer People search workflow: User creates profile and sends connection. Receiver accepts or declines. Users post to feed and react. Likes, comments and accepted requests appear as notifications. architecture: how_it_works: You sign up, and the API sets a JWT cookie that lasts three days. Someone sends you a connection request, which stays pending until you answer. Posts are saved in MongoDB, and their images go to Cloudinary. A comment or a request also sends an email through Nodemailer.",
       "status": "public_repository_documented",
       "source_urls": [
         "https://github.com/ggauravky/MERN-LinkedIn-Clone",
         "https://ggauravky.vercel.app/projects/linkedin-clone"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:linkedin-clone:history_roadmap:1",
@@ -6871,7 +7102,9 @@
         "MongoDB",
         "Mongoose",
         "JWT",
-        "Cloudinary"
+        "Cloudinary",
+        "Nodemailer",
+        "Tailwind CSS"
       ],
       "text": "name: LinkedIn Clone (MERN Stack) lessons: Social graph relations need explicit state transitions. Notification delivery must not determine core business correctness. status: public_repository_documented roadmap: caveats: Notifications load from the API and are not pushed live. Jobs and messaging pages are placeholders. Text checked against the code on GitHub, December 2026.",
       "status": "public_repository_documented",
@@ -6879,7 +7112,7 @@
         "https://github.com/ggauravky/MERN-LinkedIn-Clone",
         "https://ggauravky.vercel.app/projects/linkedin-clone"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:freshcart:overview:1",
@@ -6948,14 +7181,16 @@
         "Express",
         "MongoDB",
         "Chakra UI",
-        "Framer Motion"
+        "Framer Motion",
+        "Zustand",
+        "Mongoose"
       ],
       "text": "name: MERN Product Store other_names: summary: A MongoDB-backed product CRUD dashboard with polished Chakra UI and theme toggle. problem: Managing product data while keeping UI responsive and maintainable. idea: Create an API-backed inventory CRUD interface with a ready-made component library. users: Store administrators MERN learners",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/mern-product-store"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:mern-product-store:implementation:1",
@@ -6970,14 +7205,16 @@
         "Express",
         "MongoDB",
         "Chakra UI",
-        "Framer Motion"
+        "Framer Motion",
+        "Zustand",
+        "Mongoose"
       ],
-      "text": "name: MERN Product Store technology_stack: React Node.js Express MongoDB Chakra UI Framer Motion features: Create/list/edit/delete products Responsive cards Dark/light theme persistence Animated transitions workflow: Open product catalog. Create or edit product. Dashboard updates from REST persistence. architecture: architecture_note: Historical public portfolio case study; exact current package/deployment should be checked against the repository.",
+      "text": "name: MERN Product Store technology_stack: React Node.js Express MongoDB Chakra UI Framer Motion Zustand Mongoose features: Create/list/edit/delete products Responsive cards Dark/light theme persistence Animated transitions workflow: Open product catalog. Create or edit product. Dashboard updates from REST persistence. architecture: note: Checked against the code on GitHub, December 2026.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/mern-product-store"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:mern-product-store:history_roadmap:1",
@@ -6992,14 +7229,16 @@
         "Express",
         "MongoDB",
         "Chakra UI",
-        "Framer Motion"
+        "Framer Motion",
+        "Zustand",
+        "Mongoose"
       ],
-      "text": "name: MERN Product Store lessons: Separate API validation from UI controls. Consistent themes reduce visual friction. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects.",
+      "text": "name: MERN Product Store lessons: Separate API validation from UI controls. Consistent themes reduce visual friction. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: Text checked against the code on GitHub, December 2026.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/mern-product-store"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:notes-app:overview:1",
@@ -7012,14 +7251,16 @@
         "React",
         "Node.js",
         "Express",
-        "MongoDB"
+        "MongoDB",
+        "Mongoose",
+        "Upstash Redis"
       ],
-      "text": "name: Notes App other_names: summary: A minimal full-stack personal notes application. problem: Local-only notes do not survive device changes; complex tools may be overkill. idea: Use persistent MongoDB records for simple CRUD note-taking. users: Students Daily note-takers",
+      "text": "name: Notes App other_names: summary: The backend of a notes app: an Express API with a rate limiter in Upstash Redis and notes in MongoDB. The React pages are only a start. problem: Local-only notes do not survive device changes; complex tools may be overkill. idea: Use persistent MongoDB records for simple CRUD note-taking. users: Students Daily note-takers",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/notes-app"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:notes-app:implementation:1",
@@ -7032,14 +7273,16 @@
         "React",
         "Node.js",
         "Express",
-        "MongoDB"
+        "MongoDB",
+        "Mongoose",
+        "Upstash Redis"
       ],
-      "text": "name: Notes App technology_stack: React Node.js Express MongoDB features: Create notes Edit notes Delete notes Created/updated timestamps REST integration workflow: Write a note. Save through backend. Edit/delete while preserving metadata. architecture: architecture_note: Historical public portfolio case study; exact current package/deployment should be checked against the repository.",
+      "text": "name: Notes App technology_stack: React Node.js Express MongoDB Mongoose Upstash Redis features: Create, read, update and delete notes through a REST API Created and updated times on every note Rate limit of 100 requests a minute, shared by all visitors workflow: A request reaches the rate limiter. If it is allowed, the notes route reads or writes MongoDB. architecture: how_it_works: Every request to the API reaches the rate limiter first. Upstash Redis counts requests in a sliding window of 60 seconds. Over 100 requests, the API answers with a 429 and stops there. Otherwise the notes route runs and reads or writes MongoDB.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/notes-app"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:notes-app:history_roadmap:1",
@@ -7052,14 +7295,16 @@
         "React",
         "Node.js",
         "Express",
-        "MongoDB"
+        "MongoDB",
+        "Mongoose",
+        "Upstash Redis"
       ],
-      "text": "name: Notes App lessons: Small CRUD systems teach API/database consistency. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects.",
+      "text": "name: Notes App lessons: Small CRUD systems teach API/database consistency. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: The React pages are placeholders and are not connected to the API. There are no accounts.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/notes-app"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:aireel-studio:overview:1",
@@ -7072,14 +7317,15 @@
         "Python",
         "Flask",
         "FFmpeg",
-        "ElevenLabs"
+        "ElevenLabs",
+        "ElevenLabs API"
       ],
-      "text": "name: AIReel Studio other_names: summary: A Flask app that turns uploaded images and a short text into a vertical video with a spoken voiceover. problem: Making a short narrated video by hand means recording a voiceover, timing the pictures and exporting a vertical video. idea: Upload images and text on one page and get a narrated vertical video. users: Content creators Social media users ",
+      "text": "name: AIReel Studio other_names: summary: A Flask app that turns uploaded images and a short text into a vertical video with a spoken voiceover. problem: Making a short narrated video by hand means recording a voiceover, timing the pictures and exporting a vertical video. idea: Upload images and text on one page and get a narrated vertical video. users: Content creators Social media users",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/aireel-studio"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:aireel-studio:implementation:1",
@@ -7092,14 +7338,15 @@
         "Python",
         "Flask",
         "FFmpeg",
-        "ElevenLabs"
+        "ElevenLabs",
+        "ElevenLabs API"
       ],
-      "text": "name: AIReel Studio technology_stack: Python Flask FFmpeg ElevenLabs features: Image and text upload Voiceover from the text with ElevenLabs Images joined with the audio into a 1080x1920 video with ffmpeg Gallery of finished videos workflow: Upload images and type the text. A worker script creates the voiceover and the video. Watch the finished video in the gallery. architecture: Flask saves the uploads, a worker script calls ElevenLabs and ffmpeg, and a gallery page lists the videos. ",
+      "text": "name: AIReel Studio technology_stack: Python Flask FFmpeg ElevenLabs ElevenLabs API features: Image and text upload Voiceover from the text with ElevenLabs Images joined with the audio into a 1080x1920 video with ffmpeg Gallery of finished videos workflow: Upload images and type the text. A worker script creates the voiceover and the video. Watch the finished video in the gallery. architecture: how_it_works: The upload page saves the images and the text in a new folder. A separate Python script looks for new folders every 4 seconds. It sends the text to ElevenLabs and gets an MP3 back. ffmpeg shows each image for one second over that audio, in a 1080 × 1920 video. The finished video appears on the gallery page.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/aireel-studio"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:aireel-studio:history_roadmap:1",
@@ -7112,14 +7359,15 @@
         "Python",
         "Flask",
         "FFmpeg",
-        "ElevenLabs"
+        "ElevenLabs",
+        "ElevenLabs API"
       ],
-      "text": "name: AIReel Studio lessons: Media encoding and provider reliability require robust error handling. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: It does not create captions and does not trim or edit video (checked in the code, December 2026). ",
+      "text": "name: AIReel Studio lessons: Media encoding and provider reliability require robust error handling. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: It does not create captions and does not trim or edit video (checked in the code, December 2026).",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/aireel-studio"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:glass-morphism-calculator:overview:1",
@@ -7131,14 +7379,16 @@
         "Frontend UI",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3"
       ],
       "text": "name: Glass-Morphism Calculator other_names: summary: A responsive glass-style calculator in vanilla JavaScript. problem: Create a good-looking keyboard-accessible calculator without a framework. idea: Use CSS backdrop filters, a grid keypad and simple expression handling. users: Frontend learners",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/glass-morphism-calculator"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:glass-morphism-calculator:implementation:1",
@@ -7150,14 +7400,16 @@
         "Frontend UI",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3"
       ],
-      "text": "name: Glass-Morphism Calculator technology_stack: HTML CSS JavaScript features: Responsive glass UI Keyboard input Arithmetic operations Animation workflow: Enter expression by keys or keyboard. Evaluate and show result. architecture: architecture_note: Historical public portfolio case study; exact current package/deployment should be checked against the repository.",
+      "text": "name: Glass-Morphism Calculator technology_stack: HTML CSS JavaScript HTML5 CSS3 features: Responsive glass UI Keyboard input Arithmetic operations Animation workflow: Enter expression by keys or keyboard. Evaluate and show result. architecture: note: Checked against the code on GitHub, December 2026.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/glass-morphism-calculator"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:glass-morphism-calculator:history_roadmap:1",
@@ -7169,14 +7421,16 @@
         "Frontend UI",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3"
       ],
-      "text": "name: Glass-Morphism Calculator lessons: Avoid unsafe expression evaluation if processing untrusted strings. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects.",
+      "text": "name: Glass-Morphism Calculator lessons: Avoid unsafe expression evaluation if processing untrusted strings. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: Text checked against the code on GitHub, December 2026.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/glass-morphism-calculator"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:custom-captcha-generator:overview:1",
@@ -7189,14 +7443,16 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Canvas"
+        "HTML5",
+        "CSS3",
+        "FontAwesome"
       ],
       "text": "name: Custom CAPTCHA Generator other_names: summary: Client-side alphanumeric visual challenge generator. problem: Develop a light, educational human-verification UI without external services. idea: Render randomized text/noise on canvas and check entered response. users: Students Frontend learners",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/custom-captcha-generator"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:custom-captcha-generator:implementation:1",
@@ -7209,14 +7465,16 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Canvas"
+        "HTML5",
+        "CSS3",
+        "FontAwesome"
       ],
-      "text": "name: Custom CAPTCHA Generator technology_stack: HTML CSS JavaScript Canvas features: Six-character codes Canvas visual noise Reload/new challenge Input verification workflow: Generate challenge. Visitor reads and types code. Compare submitted text. architecture: architecture_note: Historical public portfolio case study; exact current package/deployment should be checked against the repository.",
+      "text": "name: Custom CAPTCHA Generator technology_stack: HTML CSS JavaScript HTML5 CSS3 FontAwesome features: Six-character codes The code is shown as text over a background picture Reload for a new code Case-sensitive check in the browser workflow: Generate challenge. Visitor reads and types code. Compare submitted text. architecture: note: Checked against the code on GitHub, December 2026.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/custom-captcha-generator"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:custom-captcha-generator:history_roadmap:1",
@@ -7229,14 +7487,16 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Canvas"
+        "HTML5",
+        "CSS3",
+        "FontAwesome"
       ],
-      "text": "name: Custom CAPTCHA Generator lessons: Client-only CAPTCHA is not secure against deliberate attackers; it is a learning demo. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects.",
+      "text": "name: Custom CAPTCHA Generator lessons: A CAPTCHA checked only in the browser can be skipped; it is a learning demo. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: Text checked against the code on GitHub, December 2026.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/custom-captcha-generator"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:taskmaster-pro:overview:1",
@@ -7249,14 +7509,17 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "localStorage"
+        "localStorage",
+        "HTML5",
+        "CSS3",
+        "Local Storage"
       ],
       "text": "name: TaskMaster Pro other_names: summary: A feature-rich browser-only todo manager with Pomodoro and task organization. problem: A basic checklist misses focus management, dates and prioritization. idea: Build drag-and-drop tasks, filters and a focus timer without a backend. users: Students Independent workers",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/taskmaster-pro"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:taskmaster-pro:implementation:1",
@@ -7269,14 +7532,17 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "localStorage"
+        "localStorage",
+        "HTML5",
+        "CSS3",
+        "Local Storage"
       ],
-      "text": "name: TaskMaster Pro technology_stack: HTML CSS JavaScript localStorage features: Task CRUD Drag and drop Natural-language-inspired dates Dark mode Focus timer Task statistics Search/filter workflow: Create task. Plan/prioritize. Use timer to focus. Mark done and review progress. architecture: architecture_note: Historical public portfolio case study; exact current package/deployment should be checked against the repository.",
+      "text": "name: TaskMaster Pro technology_stack: HTML CSS JavaScript localStorage HTML5 CSS3 Local Storage features: Task CRUD Drag and drop Natural-language-inspired dates Dark mode Focus timer Task statistics Search/filter workflow: Create task. Plan/prioritize. Use timer to focus. Mark done and review progress. architecture: how_it_works: You type a task, and the app looks for words such as “urgent” or “tomorrow”. Those words set the priority, the category and the due date. The task is saved in localStorage as JSON. The list is drawn again with your filter, search and sort order.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/taskmaster-pro"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:taskmaster-pro:history_roadmap:1",
@@ -7289,14 +7555,17 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "localStorage"
+        "localStorage",
+        "HTML5",
+        "CSS3",
+        "Local Storage"
       ],
-      "text": "name: TaskMaster Pro lessons: Browser storage is convenient but not cross-device sync. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects.",
+      "text": "name: TaskMaster Pro lessons: Browser storage is convenient but not cross-device sync. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: Text checked against the code on GitHub, December 2026.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/taskmaster-pro"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:flappy-bird-game:overview:1",
@@ -7309,14 +7578,15 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Canvas"
+        "HTML5",
+        "CSS3"
       ],
       "text": "name: Flappy Bird Game other_names: summary: A browser game demonstrating physics, collision and rendering loops. problem: Understand game mechanics without a game engine. idea: Use a JavaScript animation loop for gravity, pipe movement and collision checks. users: Game learners",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/flappy-bird-game"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:flappy-bird-game:implementation:1",
@@ -7329,14 +7599,15 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Canvas"
+        "HTML5",
+        "CSS3"
       ],
-      "text": "name: Flappy Bird Game technology_stack: HTML CSS JavaScript Canvas features: Gravity/jump Collision detection Score tracking Restart Game loop workflow: Press/tap to jump. Avoid pipes. Score or restart after collision. architecture: architecture_note: Historical public portfolio case study; exact current package/deployment should be checked against the repository.",
+      "text": "name: Flappy Bird Game technology_stack: HTML CSS JavaScript HTML5 CSS3 features: Gravity/jump Collision detection Score tracking Restart Game loop workflow: Press/tap to jump. Avoid pipes. Score or restart after collision. architecture: how_it_works: On every frame, gravity adds a little to the bird’s falling speed. A flap sets that speed upwards again. The pipes move left, and a new pair with a random height comes in about every 110 frames. If the bird’s rectangle touches a pipe’s rectangle, the game is over.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/flappy-bird-game"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:flappy-bird-game:history_roadmap:1",
@@ -7349,14 +7620,15 @@
         "HTML",
         "CSS",
         "JavaScript",
-        "Canvas"
+        "HTML5",
+        "CSS3"
       ],
-      "text": "name: Flappy Bird Game lessons: Frame timing and collision bounds are fundamental to browser games. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects.",
+      "text": "name: Flappy Bird Game lessons: Frame timing and collision bounds are fundamental to browser games. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: Text checked against the code on GitHub, December 2026.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/flappy-bird-game"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:pdf-to-audio-book:overview:1",
@@ -7376,7 +7648,7 @@
       "source_urls": [
         "https://ggauravky.vercel.app/projects/pdf-to-audio-book"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:pdf-to-audio-book:implementation:1",
@@ -7391,12 +7663,12 @@
         "gTTS",
         "pyttsx3"
       ],
-      "text": "name: PDF to Audio Book technology_stack: Python PyPDF2 gTTS pyttsx3 features: PDF text extraction Multi-page processing Text-to-speech Offline speech fallback where configured workflow: Choose PDF. Extract pages. Convert text into audio. architecture: architecture_note: Historical public portfolio case study; exact current package/deployment should be checked against the repository.",
+      "text": "name: PDF to Audio Book technology_stack: Python PyPDF2 gTTS pyttsx3 features: PDF text extraction Multi-page processing Text-to-speech Offline speech fallback where configured workflow: Choose PDF. Extract pages. Convert text into audio. architecture: how_it_works: Tkinter opens a window to choose a PDF. PyPDF2 takes the text out of every page. pyttsx3 reads it aloud without internet, or gTTS saves it as audiobook.mp3.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/pdf-to-audio-book"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:pdf-to-audio-book:history_roadmap:1",
@@ -7411,12 +7683,12 @@
         "gTTS",
         "pyttsx3"
       ],
-      "text": "name: PDF to Audio Book lessons: Scanned PDFs need OCR; plain PDF parsing cannot read raster scans. gTTS generally relies on network access; pyttsx3 is the local option. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects.",
+      "text": "name: PDF to Audio Book lessons: Scanned PDFs need OCR; plain PDF parsing cannot read raster scans. gTTS generally relies on network access; pyttsx3 is the local option. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: Text checked against the code on GitHub, December 2026.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/pdf-to-audio-book"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:shopease:overview:1",
@@ -7428,14 +7700,16 @@
         "Frontend shopping demo",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3"
       ],
-      "text": "name: ShopEase other_names: summary: A browser-based e-commerce storefront for browsing and cart interactions. problem: Learn common shopping UI states without a large backend. idea: Implement product displays, cart and responsive shopping patterns with vanilla web technologies. users: Shoppers Frontend learners",
+      "text": "name: ShopEase other_names: summary: The front page of an online shop: banners, categories, a product grid and a phone layout in HTML and CSS. problem: Learn common shopping UI states without a large backend. idea: Implement product displays, cart and responsive shopping patterns with vanilla web technologies. users: Shoppers Frontend learners",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/shopease"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:shopease:implementation:1",
@@ -7447,14 +7721,16 @@
         "Frontend shopping demo",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3"
       ],
-      "text": "name: ShopEase technology_stack: HTML CSS JavaScript features: Categories and banners Product listing Cart interactions Newsletter popup Responsive UI workflow: Browse product. Add to cart. Inspect shopping cart. architecture: architecture_note: Historical public portfolio case study; exact current package/deployment should be checked against the repository.",
+      "text": "name: ShopEase technology_stack: HTML CSS JavaScript HTML5 CSS3 features: Categories and banners Product grid Newsletter popup Responsive layout with phone menus workflow: Look through the page and its categories. architecture: note: Checked against the code on GitHub, December 2026.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/shopease"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:shopease:history_roadmap:1",
@@ -7466,14 +7742,16 @@
         "Frontend shopping demo",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3"
       ],
-      "text": "name: ShopEase lessons: A cart UI does not itself prove a secure real payment gateway. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects.",
+      "text": "name: ShopEase lessons: It is a design only: the cart, search and checkout do not work. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: Text checked against the code on GitHub, December 2026.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/shopease"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:dishdash:overview:1",
@@ -7485,14 +7763,17 @@
         "Food delivery frontend demo",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Swiper"
       ],
       "text": "name: DishDash other_names: summary: Responsive food-delivery interface with meal categories, animated navigation and cart. problem: Design a mobile-friendly food ordering experience. idea: Build an interactive meal catalog and cart using simple frontend code. users: Restaurant customers Frontend learners",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/dishdash"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:dishdash:implementation:1",
@@ -7504,14 +7785,17 @@
         "Food delivery frontend demo",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Swiper"
       ],
-      "text": "name: DishDash technology_stack: HTML CSS JavaScript features: Meal listings Product/category carousel Cart Responsive menu Login/register UI workflow: Explore meals. Add/remove items. View updated basket. architecture: architecture_note: Historical public portfolio case study; exact current package/deployment should be checked against the repository.",
+      "text": "name: DishDash technology_stack: HTML CSS JavaScript HTML5 CSS3 Swiper features: Meals loaded from a JSON file Food carousel Cart with quantities and a total, saved in localStorage Responsive menu workflow: Explore meals. Add/remove items. View updated basket. architecture: how_it_works: The page fetches products.json and makes a card for each of the 8 meals. Adding a meal updates the cart, its total and the badge. The cart is saved in localStorage, so it is still there after a refresh.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/dishdash"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:dishdash:history_roadmap:1",
@@ -7523,14 +7807,17 @@
         "Food delivery frontend demo",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Swiper"
       ],
-      "text": "name: DishDash lessons: Do not claim actual restaurant order fulfillment unless backend is verified. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: The older portfolio links for some mini-projects point to renamed/removed aggregate repositories; the public repository index contains newer aggregate projects.",
+      "text": "name: DishDash lessons: There is no server, so nobody can sign in or place a real order. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: Text checked against the code on GitHub, December 2026.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/dishdash"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:python-grocery-store:overview:1",
@@ -7545,14 +7832,18 @@
         "MySQL",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Bootstrap",
+        "jQuery"
       ],
-      "text": "name: Python Grocery Store Application other_names: summary: A grocery store app for managing products and taking orders, built with Flask and MySQL. problem: A small shop that keeps products and orders by hand can lose records and has no simple order history. idea: Keep the pages, the Flask server and the MySQL database apart. users: Small grocery shops Students ",
+      "text": "name: Python Grocery Store Application other_names: summary: A grocery store app for managing products and taking orders, built with Flask and MySQL. problem: A small shop that keeps products and orders by hand can lose records and has no simple order history. idea: Keep the pages, the Flask server and the MySQL database apart. users: Small grocery shops Students",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/python-grocery-store"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:python-grocery-store:implementation:1",
@@ -7567,14 +7858,18 @@
         "MySQL",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Bootstrap",
+        "jQuery"
       ],
-      "text": "name: Python Grocery Store Application technology_stack: Python Flask MySQL HTML CSS JavaScript features: Add, edit and delete products with a unit and a price Place orders under a customer name List, view and delete orders Dashboard with total products, orders and revenue workflow: Add products with a unit and a price. Place an order with a customer name and items. See orders and totals on the dashboard. architecture: HTML pages call a Flask server, which stores products, units, orders and order details in MySQL. ",
+      "text": "name: Python Grocery Store Application technology_stack: Python Flask MySQL HTML CSS JavaScript HTML5 CSS3 Bootstrap jQuery features: Add, edit and delete products with a unit and a price Place orders under a customer name List, view and delete orders Dashboard with total products, orders and revenue workflow: Add products with a unit and a price. Place an order with a customer name and items. See orders and totals on the dashboard. architecture: how_it_works: A page asks Flask for data with an AJAX call. Flask calls the Python file for that subject: products, units or orders. That file runs its SQL on one of five shared MySQL connections. An order and its items are saved together. If one part fails, nothing is saved.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/python-grocery-store"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:python-grocery-store:history_roadmap:1",
@@ -7589,14 +7884,18 @@
         "MySQL",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Bootstrap",
+        "jQuery"
       ],
-      "text": "name: Python Grocery Store Application lessons: Connection pooling matters. Parameterized queries prevent SQL injection. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: It has no customers table and no stock counts (checked in the code, December 2026). The older online demo no longer works. ",
+      "text": "name: Python Grocery Store Application lessons: Connection pooling matters. Parameterized queries prevent SQL injection. status: historical_portfolio_case_study_some_legacy_repo_paths_moved roadmap: caveats: It has no customers table and no stock counts (checked in the code, December 2026). The older online demo no longer works.",
       "status": "historical_portfolio_case_study_some_legacy_repo_paths_moved",
       "source_urls": [
         "https://ggauravky.vercel.app/projects/python-grocery-store"
       ],
-      "updated_as_of": "2026-11-20"
+      "updated_as_of": "2026-12-31"
     },
     {
       "id": "proj:supportpilot-ai:overview:1",
@@ -8901,7 +9200,7 @@
         "instax",
         "What is InstaX built with?"
       ],
-      "text": "Question: What is InstaX built with? Alternate questions:  Answer: InstaX is a Next.js 16 / React 19 / TypeScript social-media application backed by Prisma and Neon PostgreSQL, with Clerk identity and UploadThing media handling documented in the newer project description. It includes posts, likes, comments, follows, explore/search and optimistic interactions.",
+      "text": "Question: What is InstaX built with? Alternate questions:  Answer: InstaX is a Next.js 16 / React 19 / TypeScript social-media application backed by Prisma and Neon PostgreSQL, with Clerk identity and UploadThing media handling documented in the newer project description. It includes posts, likes, comments, follows, search and likes that show at once.",
       "status": "grounded",
       "source_urls": [
         "https://github.com/ggauravky/InstaX/blob/main/README.md"
@@ -8982,7 +9281,7 @@
         "projects",
         "What is TrueCert?"
       ],
-      "text": "Question: What is TrueCert? Alternate questions:  Answer: TrueCert is a certificate issuance and verification system. Authorized issuers create uniquely identified PDF certificates and QR-based verification URLs; others verify status publicly, including revocation/expiry. It also includes issuance and verification analytics.",
+      "text": "Question: What is TrueCert? Alternate questions:  Answer: TrueCert is a certificate issuance and verification system. Issuers create uniquely identified PDF certificates and QR-based verification URLs; others verify status publicly, including revocation/expiry. It also includes issuance and verification analytics.",
       "status": "grounded",
       "source_urls": [
         "https://github.com/ggauravky/TrueCert/blob/main/README.md"
@@ -9046,7 +9345,7 @@
         "ai",
         "What is Kanoon-Mate?"
       ],
-      "text": "Question: What is Kanoon-Mate? Alternate questions:  Answer: Kanoon-Mate is a legal-document accessibility project that uses OCR and an AI language model to simplify Indian legal notices in Hindi and English, highlight possible deadlines and explain referenced law. It is an information tool; users should verify legal interpretations with qualified counsel.",
+      "text": "Question: What is Kanoon-Mate? Alternate questions:  Answer: Kanoon-Mate is a legal-document accessibility project that uses OCR and an AI language model to explain Indian legal notices in simple words, highlight possible deadlines and explain referenced law. It is an information tool; users should verify legal interpretations with qualified counsel.",
       "status": "grounded",
       "source_urls": [
         "https://github.com/ggauravky/Kanoon-Mate-HackethonProject"

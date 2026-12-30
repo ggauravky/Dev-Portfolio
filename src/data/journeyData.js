@@ -612,7 +612,7 @@ export const journeyData = [
     category: 'Hackathons',
     mode: 'Offline',
     status: 'Completed',
-    description: 'Participated in the Nerds Hack Days offline hackathon in Lucknow, collaborating with developers, designers, and AI builders to engineer Kanoon-Mate-an intelligent AI legal assistance platform designed to simplify complex legal documents into easy-to-understand Hindi and English.',
+    description: 'Participated in the Nerds Hack Days offline hackathon in Lucknow, collaborating with developers, designers, and AI builders to engineer Kanoon-Mate-an intelligent AI legal assistance platform designed to simplify complex legal documents into simple language.',
     whatILearned: [
       'Engineered Kanoon-Mate AI legal help platform with Google Gemini, OCR text extraction, and automated law mapping',
       'Integrated text-to-speech voice dictation and read-aloud accessibility tools for an inclusive user experience',
