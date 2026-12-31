@@ -7,12 +7,13 @@
 
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowUp, MessageCircle } from 'lucide-react'
+import { ArrowUp } from 'lucide-react'
 import useSEO from '../hooks/useSEO'
 import { AUTHOR_BIO, NAME, NOT_FOUND_SEO, blogSeo } from '../lib/seo'
 import { getBlogBySlug, getPublishedBlogArchive, getRelatedBlogs } from '../data/blogsData'
 import { siteStatus } from '../data/siteStatus'
-import { CHAT_ENABLED, openChat } from '../components/chat/chatEvents'
+import AskButton from '../components/chat/AskButton'
+import { CHAT_ENABLED } from '../components/chat/chatEvents'
 import BackRow from '../components/layout/BackRow'
 import Page from '../components/layout/Page'
 import Button from '../components/controls/Button'
@@ -110,9 +111,7 @@ function PostPage({ post }: { post: Post }) {
                                 {post.publishedDate ? <span className="po-byline__facts">{[post.date, post.readTime].filter(Boolean).join(', ')}</span> : null}
                             </p>
                             {askable ? (
-                                <Button icon={MessageCircle} onClick={() => openChat(undefined, { context: { path: `/blog/${post.slug}`, label: post.title, kind: 'article' } })}>
-                                    Ask about this note
-                                </Button>
+                                <AskButton path={`/blog/${post.slug}`} label={post.title} kind="article">Ask about this note</AskButton>
                             ) : null}
                         </div>
                     </header>

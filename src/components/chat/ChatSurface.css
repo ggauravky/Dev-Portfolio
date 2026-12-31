@@ -75,10 +75,11 @@
   gap: var(--s-2);
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--underline);
+  border: 1px solid var(--button-line);
   border-radius: calc(var(--ask-h) / 2);
-  background: var(--bg);
+  background: var(--button);
   color: var(--ink);
+  box-shadow: var(--shadow-float);
   font: 500 var(--fs-label) / 20px var(--font-text);
   pointer-events: none;
 }

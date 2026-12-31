@@ -16,7 +16,7 @@
 }
 
 /* === BUTTON === one border, one divider, two controls */
-.ds-email--button { display: inline-flex; border: 1px solid var(--control); border-radius: var(--r-control); }
+.ds-email--button { display: inline-flex; border: 1px solid var(--button-line); border-radius: var(--r-control); background: var(--button); box-shadow: var(--shadow-button); }
 .ds-email__link {
   position: relative;
   display: inline-flex;
@@ -24,9 +24,9 @@
   min-height: 44px;
   align-items: center;
   padding: 0 12px;
-  border-right: 1px solid var(--control);
+  border-right: 1px solid var(--button-line);
   border-radius: calc(var(--r-control) - 1px) 0 0 calc(var(--r-control) - 1px);
-  color: var(--muted);
+  color: var(--ink);
   font: 500 var(--fs-meta) / 16px var(--font-mono);
   white-space: nowrap;
 }
@@ -54,5 +54,5 @@
   .rd-actions:has(.ds-email-block) { align-items: flex-start; }
   .ds-email--button .ds-copy__tip:not(.ds-copy__tip--copied) { display: none; }
 }
-@media (min-width: 640px) and (hover: hover) and (not (any-pointer: coarse)) { .ds-email.ds-email--button :is(.ds-email__link, .ds-copy__button) { min-height: 28px; } }
+@media (min-width: 640px) and (hover: hover) and (not (any-pointer: coarse)) { .ds-email.ds-email--button :is(.ds-email__link, .ds-copy__button) { min-height: 34px; } }
 @media (prefers-reduced-motion: reduce) { .ds-email__link::before { transition: none; } }

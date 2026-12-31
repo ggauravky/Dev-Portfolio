@@ -88,7 +88,7 @@ function caseHeader(project) {
         + `<ul class="pd-facts">${projectFacts(project).map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>`
         + '<div class="pd-actions">'
         + (demo ? button(demo, 'Live demo', 'solid') : '')
-        + (source ? button(source, 'Source on GitHub', 'outline') : '')
+        + (source ? button(source, 'Source on GitHub', demo ? 'outline' : 'solid') : '')
         + `<button type="button" class="ds-button ds-button--outline">${icon('', MESSAGE)}Ask about this project</button>`
         + '</div>'
         + (project.slug === STUDY_SLUG ? '' : `<ul class="pd-stack" aria-label="Stack">${project.techStack.map((tool) => `<li>${esc(tool)}</li>`).join('')}</ul>`)

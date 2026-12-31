@@ -39,7 +39,7 @@
 .ds-copy__icon { width: 12px; height: 12px; flex: none; overflow: visible; }
 .ds-copy--md .ds-copy__button { --copy-pad: 12px; min-height: 44px; }
 .ds-copy--md .ds-copy__icon { width: 14px; height: 14px; }
-.ds-copy--outline .ds-copy__button { box-shadow: inset 0 0 0 1px var(--line); }
+.ds-copy--outline .ds-copy__button { border: 1px solid var(--button-line); background: var(--button); color: var(--ink); font-weight: 500; box-shadow: var(--shadow-button); }
 .ds-copy--quiet { --plate-inset: -7px -9px; }
 .ds-copy--inline { --plate-inset: 0; vertical-align: baseline; }
 .ds-copy--inline .ds-copy__button { width: 24px; height: 24px; }
@@ -50,7 +50,7 @@
 .ds-copy--part .ds-copy__icon { width: 14px; height: 14px; }
 .ds-copy--part .ds-copy__button::before { border-color: transparent; background: var(--selected); border-radius: 0 calc(var(--r-control) - 1px) calc(var(--r-control) - 1px) 0; }
 @media (min-width: 640px) and (hover: hover) and (not (any-pointer: coarse)) {
-  .ds-copy--md .ds-copy__button, .ds-copy--part .ds-copy__button { min-height: 30px; }
+  .ds-copy--md .ds-copy__button, .ds-copy--part .ds-copy__button { min-height: 36px; }
   .ds-copy--part .ds-copy__button { width: 36px; }
 }
 

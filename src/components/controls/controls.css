@@ -10,24 +10,25 @@
   min-height: 44px;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 0 12px;
+  gap: var(--s-2);
+  padding: 0 14px;
   border: 1px solid transparent;
   border-radius: var(--r-control);
-  font: 400 var(--fs-meta) / 16px var(--font-mono);
+  font: 500 var(--fs-meta) / 16px var(--font-mono);
   white-space: nowrap;
   cursor: pointer;
-  transition: color var(--t-base) var(--ease-ui), background-color var(--t-base) var(--ease-ui), border-color var(--t-base) var(--ease-ui);
+  transition: color var(--t-fast) var(--ease-ui), background-color var(--t-fast) var(--ease-ui), border-color var(--t-fast) var(--ease-ui), box-shadow var(--t-fast) var(--ease-ui), scale var(--t-fast) var(--ease-ui);
 }
-.ds-button svg { width: 12px; height: 12px; flex: none; }
-.ds-button--solid { background: var(--ink); color: var(--on-ink); }
-.ds-button--outline { border-color: var(--line); color: var(--muted); }
+.ds-button svg { width: 14px; height: 14px; flex: none; }
+.ds-button--solid { background: var(--ink); color: var(--on-ink); box-shadow: var(--shadow-button); }
+.ds-button--outline { border-color: var(--button-line); background: var(--button); color: var(--ink); box-shadow: var(--shadow-button); }
+.ds-button:not([aria-disabled='true']):active { scale: 0.98; box-shadow: none; }
 .ds-button[aria-disabled='true'] { cursor: default; }
 .ds-button[aria-disabled='true']:not([aria-busy='true']) { opacity: 0.5; }
 
-/* A mouse can hit 30px. Phones, and any screen that also takes touch, get 44px. */
+/* A mouse can hit 36px. Phones, and any screen that also takes touch, get 44px. */
 @media (min-width: 640px) and (hover: hover) and (not (any-pointer: coarse)) {
-  .ds-button { min-height: 30px; }
+  .ds-button { min-height: 36px; }
 }
 
 .ds-spinner { animation: ds-spin 800ms linear infinite; }
@@ -69,8 +70,9 @@
 
 /* === HOVER AND FOCUS === */
 @media (hover: hover) {
-  .ds-button--solid:not([aria-disabled='true']):hover { background: color-mix(in srgb, var(--ink) 90%, transparent); }
-  .ds-button--outline:not([aria-disabled='true']):hover { border-color: var(--control); background: var(--hover); color: var(--ink); }
+  .ds-button:not([aria-disabled='true'], :active):hover { box-shadow: var(--shadow-button-hover); }
+  .ds-button--solid:not([aria-disabled='true']):hover { background: color-mix(in srgb, var(--ink) 88%, var(--bg)); }
+  .ds-button--outline:not([aria-disabled='true']):hover { border-color: var(--button-line-hover); background: var(--button-hover); }
   .ds-quiet-link:hover { color: var(--ink); }
   .ds-button:not([aria-disabled='true']):hover .ds-arrow-out, .ds-quiet-link:hover .ds-arrow-out { transform: translate(2px, -2px); }
   .ds-quiet-link:hover .ds-arrow-on { transform: translateX(2px); }

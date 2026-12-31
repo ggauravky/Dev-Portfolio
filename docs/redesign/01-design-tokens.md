@@ -20,7 +20,8 @@ Components are written once with dark-theme neutrals. In light mode the site **r
 | Meta, section label | `#737373` | `#6b6b6b` |
 | Row index, faint text | `#525252` | `#8a8a8a` |
 | Hairline | white 5% | black 5% |
-| Button and `kbd` border | white 5% / 10% | black 5% / 10% |
+| `kbd` border | white 5% / 10% | black 5% / 10% |
+| Button (D-255) | `#1A1A1A`, border white 14%, lit top edge | `#FFFFFF`, border black 14%, soft shadow |
 | Primary button | `#f5f5f5`, black text | `#171717`, white text |
 
 Contrast weaknesses to avoid copying: on dark, meta text is 4.13:1 and the row index is 2.50:1. On light, the row index is 3.31:1. AA for small text is 4.5:1.

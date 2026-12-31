@@ -12,7 +12,7 @@
 /* In the footer: a round button at the right end of the last row. */
 .ask-pill[data-small] { right: 16px; width: var(--ask-h); }
 @keyframes ask-pill-in { from { opacity: 0; transform: translateY(var(--rise)); } }
-/* On Home it also leaves while the services' button is where it stands (ServicesFold.tsx). */
+/* It also leaves while the page's own button is on screen (AskButton.tsx), and on Home while the services' button is where it stands (ServicesFold.tsx). */
 .ask-pill[data-aside]:not(:focus-within), html.pill-away .ask-pill:not([data-small], :focus-within) {
   visibility: hidden;
   translate: 0 calc(100% + 24px + env(safe-area-inset-bottom, 0px));
@@ -27,15 +27,16 @@
   gap: var(--s-2);
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--underline);
+  border: 1px solid var(--button-line);
   border-radius: calc(var(--ask-h) / 2);
-  background: var(--bg);
+  background: var(--button);
   color: var(--ink);
+  box-shadow: var(--shadow-float);
   font: 500 var(--fs-label) / 20px var(--font-text);
   overflow: hidden;
   white-space: nowrap;
   cursor: pointer;
-  transition: gap 500ms var(--ease-enter), border-color var(--t-fast) var(--ease-ui), scale var(--t-fast) var(--ease-ui);
+  transition: gap 500ms var(--ease-enter), border-color var(--t-fast) var(--ease-ui), background-color var(--t-fast) var(--ease-ui), scale var(--t-fast) var(--ease-ui);
 }
 .ask-pill svg { width: 16px; height: 16px; flex: none; }
 .ask-pill button:active { scale: 0.98; }
@@ -46,7 +47,7 @@
 .ask-pill[data-small] svg { width: 19px; height: 19px; }
 .ask-pill button:focus-visible span { background-size: 100% 1px; }
 @media (hover: hover) {
-  .ask-pill button:hover { border-color: var(--meta); }
+  .ask-pill button:hover { border-color: var(--button-line-hover); background: var(--button-hover); }
   .ask-pill button:hover span { background-size: 100% 1px; }
 }
 /* The footer's last row keeps its right end free for the round button. */

@@ -8,7 +8,7 @@
 import { Suspense, useEffect, useMemo } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import useSEO from '../hooks/useSEO'
 import { NOT_FOUND_SEO, projectSeo } from '../lib/seo'
 import POSTS from 'virtual:post-index'
@@ -21,7 +21,8 @@ import { PortfolioStudy } from '../lib/routeChunks'
 import {
     FIGURE_SIZES, RANKED_PROJECTS, RANK_BY_SLUG, hasRealImage, hasUrl, projectFacts, projectKicker, projectLead, splitLead,
 } from '../lib/projects'
-import { CHAT_ENABLED, openChat } from '../components/chat/chatEvents'
+import AskButton from '../components/chat/AskButton'
+import { CHAT_ENABLED } from '../components/chat/chatEvents'
 import LazyImage from '../components/LazyImage'
 import Optional from '../components/Optional'
 import Anchor from '../components/controls/Anchor'
@@ -142,11 +143,9 @@ export default function ProjectDetail() {
                     <ul className="pd-facts">{projectFacts(project).map((fact: string) => <li key={fact}>{fact}</li>)}</ul>
                     <div className="pd-actions">
                         {demo ? <Button kind="solid" href={demo} external>Live demo</Button> : null}
-                        {source ? <Button href={source} external>Source on GitHub</Button> : null}
+                        {source ? <Button kind={demo ? 'outline' : 'solid'} href={source} external>Source on GitHub</Button> : null}
                         {CHAT_ENABLED ? (
-                            <Button icon={MessageCircle} onClick={() => openChat(undefined, { context: { path: `/projects/${project.slug}`, label: title, kind: 'project' } })}>
-                                Ask about this project
-                            </Button>
+                            <AskButton path={`/projects/${project.slug}`} label={title} kind="project">Ask about this project</AskButton>
                         ) : null}
                     </div>
                     {isStudy ? null : <ul className="pd-stack" aria-label="Stack">{techStack.map((tool) => <li key={tool}>{tool}</li>)}</ul>}

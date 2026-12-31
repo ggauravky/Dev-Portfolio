@@ -254,7 +254,8 @@ button.hm-chip--link { cursor: pointer; }
 }
 @media (max-width: 639px) {
   .hm-hero__actions { gap: 4px; } /* four links on one line from 360px */
-  .hm-hero__actions .ds-button { padding-inline: 8px; }
+  .hm-hero__actions .ds-button { gap: 6px; padding-inline: 8px; }
+  .hm-hero__actions .ds-button svg { width: 12px; height: 12px; }
   .hm-line { grid-template-columns: minmax(0, 1fr); padding-block: var(--s-3); }
   .hm-line__date { order: 1; }
   .hm-line__note { order: 2; }
