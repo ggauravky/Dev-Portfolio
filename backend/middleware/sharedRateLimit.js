@@ -22,6 +22,7 @@ module.exports = {
   sharedRateLimit,
   sharedNewsletterLimit: sharedRateLimit({ name: "newsletter", windowMs: 60 * MINUTE, limit: 20 }),
   sharedSignInLimit: sharedRateLimit({ name: "sign-in", windowMs: 10 * MINUTE, limit: 100 }),
+  sharedPasskeySaveLimit: sharedRateLimit({ name: "passkey-save", windowMs: 60 * MINUTE, limit: 30, subject: byUser }),
   sharedPaymentOrderLimit: sharedRateLimit({ name: "payment-order", windowMs: 60 * MINUTE, limit: 30, subject: byUser }),
   sharedSupportLimit: sharedRateLimit({ name: "blog-support", windowMs: 60 * MINUTE, limit: 60, subject: byUser }),
   sharedAvatarLimit: sharedRateLimit({ name: "avatar", windowMs: 60 * MINUTE, limit: 10, subject: byUser }),

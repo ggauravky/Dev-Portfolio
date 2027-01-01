@@ -1139,6 +1139,8 @@ This website uses minimal tracking technologies:
 
 Signing in is optional. On the home page, Google's sign-in prompt may load if you are signed out; Google then sees that your browser visited this site, and I receive nothing unless you choose an account. While you sign in, a cookie that lasts 10 minutes ties the request to your browser. A session cookie then keeps you signed in for up to 7 days, or until you sign out. Neither is readable by page scripts. If you close the prompt or sign out, your browser remembers to hold it back for a while.
 
+If you add a passkey in My Activity, I store its ID, its public key, a use counter, how your device connects, whether it can sync, the name you give it and the dates it was added and last used. Your fingerprint, face or screen lock never leaves your device. While you use or add a passkey, a cookie that lasts 5 minutes ties the request to your browser, and page scripts can't read it. Your browser also remembers whether passkeys are on. Removing a passkey deletes its record here and signs out the sessions it opened; you may also need to delete it from your device's password manager.
+
 After you sign in, you get a short confirmation email. Offer emails are sent only if you tick the box on the sign-in page or turn them on in My Activity. I store that choice and when you made it, and you can turn it off there at any time.
 
 You can disable cookies through your browser settings, but some features may not work properly.
@@ -2933,7 +2935,7 @@ I would separate the speakers in each transcript, support more languages, and te
 
 - Page: https://ggauravky.vercel.app/projects/dev-portfolio
 - Author: Gaurav Kumar Yadav
-- Last updated: 2026-12-30
+- Last updated: 2027-01-01
 
 3 of 28, case study
 
@@ -2991,7 +2993,7 @@ Clicking Pay twice or refreshing reopens the same unpaid order, so you aren’t 
 - **payment tests**: 74
 - **pages checked in every build**: 57
 
-All passing on 25 December 2026.
+All passing on 1 January 2027.
 
 ### Stack
 

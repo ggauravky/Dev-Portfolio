@@ -472,7 +472,7 @@ test("30. trusted-origin middleware accepts only configured origins in productio
 test("31. public auth config exposes only safe client configuration", async () => {
   const res = buildResponse();
   await authController.getPublicAuthConfig({}, res);
-  assert.deepEqual(Object.keys(res.state.body.data).sort(), ["googleAuthEnabled", "googleClientId", "googleOneTapEnabled"]);
+  assert.deepEqual(Object.keys(res.state.body.data).sort(), ["googleAuthEnabled", "googleClientId", "googleOneTapEnabled", "passkeysEnabled"]);
   assert.equal(res.state.body.data.googleAuthEnabled, true);
   assert.equal(res.state.body.data.googleOneTapEnabled, false);
 });

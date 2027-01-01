@@ -159,6 +159,8 @@ export default defineConfig({
           // Search: its entries and its list library load when it opens (D-237).
           if (id.includes("virtual:search-index")) return "vendor-search-index";
           if (/[\\/]node_modules[\\/]cmdk[\\/]/.test(id)) return "vendor-search-list";
+          // Loaded by /login and My Activity only, and not obfuscated (D-256).
+          if (/[\\/]node_modules[\\/]@simplewebauthn[\\/]/.test(id)) return "vendor-passkeys";
           // Loaded with the first protected request only, and not obfuscated (D-200).
           if (/[\\/]node_modules[\\/]botid[\\/]/.test(id)) return "vendor-botid";
         },

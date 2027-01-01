@@ -13,7 +13,7 @@ if (!/^mongodb:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/?$/.test(TEST_URI)) {
   throw new Error("Tests only run against a loopback MongoDB");
 }
 
-const ORIGIN = "http://localhost:5173";
+const ORIGIN = process.env.TEST_SITE_ORIGIN || "http://localhost:5173";
 const KEY_SECRET = "fixture-key-secret";
 const WEBHOOK_SECRET = "fixture-webhook-secret";
 
@@ -186,6 +186,7 @@ const startApp = async () => {
   });
 
   return {
+    base,
     request,
     createUser,
     webhook,

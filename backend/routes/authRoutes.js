@@ -15,7 +15,18 @@ const {
   getProfile,
   updateProfile,
   logout,
+  confirmWithGoogle,
 } = require("../controllers/authController");
+const {
+  beginPasskeySignIn,
+  beginSavingPasskey,
+  finishPasskeySignIn,
+  finishSavingPasskey,
+  getPasskeys,
+  removePasskey,
+  renamePasskey,
+  requirePasskeysEnabled,
+} = require("../controllers/passkeyController");
 const {
   deleteProfileAvatar,
   uploadProfileAvatar,
@@ -25,15 +36,24 @@ const {
   authNonceRateLimiter,
   authRateLimiter,
   avatarUploadRateLimiter,
+  passkeyLoginRateLimiter,
+  passkeyManageRateLimiter,
+  passkeyOptionsRateLimiter,
 } = require("../middleware/rateLimiter");
-const { sharedAvatarLimit, sharedSignInLimit } = require("../middleware/sharedRateLimit");
+const { sharedAvatarLimit, sharedPasskeySaveLimit, sharedSignInLimit } = require("../middleware/sharedRateLimit");
 const { handleAvatarUpload } = require("../middleware/avatarUpload");
 const { requireJson } = require("../middleware/requireJson");
 const { attachOptionalUser, requireAuth } = require("../middleware/auth");
+const { browserMutation } = require("../middleware/browserMutation");
+const { requireRecentGoogle } = require("../middleware/recentGoogle");
 const { requireTrustedOrigin } = require("../config/trustedOrigins");
 const {
   authProfileUpdateValidationRules,
   googleSignInValidationRules,
+  passkeyRemoveRules,
+  passkeyRenameRules,
+  passkeySaveRules,
+  passkeySignInRules,
   validate,
 } = require("../middleware/validator");
 const { asyncHandler } = require("../utils/asyncHandler");
@@ -92,5 +112,43 @@ router.delete(
   asyncHandler(deleteProfileAvatar)
 );
 router.post("/logout", authRateLimiter, requireTrustedOrigin, requireJson(), attachOptionalUser, logout);
+
+// Passkeys (D-256). Signing in needs no account; everything else needs a session, and
+// every change needs a Google confirmation from the last ten minutes.
+router.use("/passkeys", requirePasskeysEnabled);
+router.post("/passkeys/login/options", passkeyOptionsRateLimiter, browserMutation(), asyncHandler(beginPasskeySignIn));
+router.post(
+  "/passkeys/login/verify",
+  passkeyLoginRateLimiter,
+  browserMutation(),
+  sharedSignInLimit,
+  passkeySignInRules,
+  validate,
+  asyncHandler(finishPasskeySignIn)
+);
+router.get("/passkeys", passkeyManageRateLimiter, requireAuth, asyncHandler(getPasskeys));
+
+const passkeyChange = [passkeyManageRateLimiter, browserMutation(), requireAuth, requireRecentGoogle];
+router.post("/passkeys/register/options", passkeyChange, asyncHandler(beginSavingPasskey));
+router.post(
+  "/passkeys/register/verify",
+  passkeyChange,
+  sharedPasskeySaveLimit,
+  passkeySaveRules,
+  validate,
+  asyncHandler(finishSavingPasskey)
+);
+router.patch("/passkeys/:id", passkeyChange, passkeyRenameRules, validate, asyncHandler(renamePasskey));
+router.delete("/passkeys/:id", passkeyChange, passkeyRemoveRules, validate, asyncHandler(removePasskey));
+router.post(
+  "/google/confirm",
+  passkeyManageRateLimiter,
+  browserMutation(),
+  requirePasskeysEnabled,
+  requireAuth,
+  googleSignInValidationRules,
+  validate,
+  asyncHandler(confirmWithGoogle)
+);
 
 module.exports = router;

@@ -13,6 +13,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    # Only the passkey test uses it.
+    services:
+      mongo:
+        image: mongo:8
+        ports: ['39173:27017']
 
     strategy:
       matrix:
@@ -64,6 +69,17 @@ jobs:
           if [ -z "$CHROME_PATH" ]; then echo "::error::No Chrome on the runner"; exit 1; fi
           "$CHROME_PATH" --version
           CHROME_PATH="$CHROME_PATH" npm run test:seo:rendered
+
+      # The production build, the real proxy and the real API, with a virtual
+      # authenticator. Google is a stand-in, so nothing external is called.
+      - name: Passkey tests (headless Chrome)
+        timeout-minutes: 10
+        env:
+          REQUIRE_TEST_MONGO: '1'
+        run: |
+          npm ci --prefix backend
+          CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          CHROME_PATH="$CHROME_PATH" npm run test:passkeys
 
   # Payments, sign-in, ownership and limits, against a real throwaway MongoDB
   # and a fake Razorpay. No test here reaches an external service.

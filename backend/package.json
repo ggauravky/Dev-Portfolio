@@ -12,7 +12,7 @@
         "test:email": "node scripts/testEmail.js",
         "test:email:templates": "node scripts/testEmailTemplates.js",
         "payments:reconcile": "node scripts/reconcilePayments.js",
-    "email:reconcile": "node scripts/reconcilePaymentEmails.js"
+        "email:reconcile": "node scripts/reconcilePaymentEmails.js"
     },
     "keywords": [
         "portfolio",
@@ -23,6 +23,7 @@
     "license": "MIT",
     "dependencies": {
         "@sentry/node": "^11.0.0",
+        "@simplewebauthn/server": "^14.2.1",
         "cloudinary": "^2.9.0",
         "cookie-parser": "^1.4.7",
         "cors": "^2.8.5",
@@ -49,6 +50,6 @@
         "qs": "^6.16.0"
     },
     "engines": {
-        "node": ">=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0"
+        "node": ">=22.12.0 <23.0.0 || >=23.2.0"
     }
 }

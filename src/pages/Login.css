@@ -22,6 +22,11 @@
 .login-google[aria-disabled] { cursor: progress; }
 @media (hover: hover) { .login-google:not([aria-disabled]):hover { background: #F2F2F2; } }
 
+.login-passkey { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: center; gap: 10px; margin-top: var(--s-2); padding-inline: var(--s-4); border: 1px solid var(--button-line); border-radius: var(--r-control); background: var(--button); color: var(--ink); font: 500 14px / 20px var(--font-sans); cursor: pointer; transition: border-color var(--t-fast) var(--ease-ui); }
+.login-passkey svg { width: 18px; height: 18px; flex: none; }
+.login-passkey[aria-disabled] { cursor: progress; }
+@media (hover: hover) { .login-passkey:not([aria-disabled]):hover { border-color: var(--button-line-hover); } }
+
 .login-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); margin-block: 20px var(--s-2); color: var(--meta); font: 400 var(--fs-fact) / 16px var(--font-mono); list-style: none; }
 .login-steps li { padding-top: var(--s-2); background: linear-gradient(var(--control), var(--control)) 0 0 / 100% 1px no-repeat; /* design-allow: a solid line */ }
 .login-steps [data-state] { color: var(--strong); }

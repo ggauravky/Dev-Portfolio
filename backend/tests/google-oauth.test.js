@@ -184,7 +184,7 @@ test("a failing email or consent write never undoes the sign-in", async () => {
   const visitor = browser();
   const { state } = await visitor.start({ offers: true });
   assert.equal((await visitor.callback({ code: "good-code", state })).location, `${SITE}/login?status=success`);
-  assert.ok(visitor.jar.has(SESSION));
+  assert.ok(Math.abs(jwt.decode(visitor.jar.get(SESSION)).gat - Date.now() / 1000) < 60);
 });
 
 test("the offers choice is saved only when ticked, and can't be changed in the cookie", async () => {

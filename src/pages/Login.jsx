@@ -4,7 +4,7 @@
 // /login (D-194): one Google button. The button asks the API for Google's URL
 // and opens it; Google returns through the API to /login?status=…, and this page
 // plays the result. The session itself is checked with the server, so a made-up
-// status can't show anyone as signed in.
+// status can't show anyone as signed in. A saved passkey signs in here too (D-256).
 
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -16,8 +16,10 @@ import LoginCard from '../components/auth/LoginCard'
 import { staticSeo } from '../lib/seo'
 import { isGoogleAuthorizationUrl, viewFromSearch } from '../lib/loginFlow'
 import { resetOneTapDismissals } from '../lib/oneTapPolicy'
+import { createRequestHolder, runPasskeyTap } from '../lib/passkeyFlow'
 import { SLOW_AFTER_MS } from '../lib/request'
 import { startGoogleLogin } from '../services/auth'
+import { askForPasskey, canUsePasskeys, fetchPasskeyRequest, passkeysAreOn, passkeysWereOn, verifyPasskeySignIn } from '../services/passkeys'
 import { trackEvent } from '../utils/analytics'
 import './Login.css'
 
@@ -33,10 +35,13 @@ const PERKS = [
 
 function Login() {
     const navigate = useNavigate()
-    const { user, ensureSession, refreshSession } = useAuth()
+    const { user, ensureSession, refreshSession, updateProfile } = useAuth()
     const [returned] = useState(() => viewFromSearch(window.location.search))
     const [view, setView] = useState(returned)
     const [offers, setOffers] = useState(false)
+    const [showPasskey, setShowPasskey] = useState(false)
+    const [holder] = useState(() => createRequestHolder(fetchPasskeyRequest))
+    const usedPasskeyRef = useRef(false)
 
     useSEO({ ...SEO })
 
@@ -63,32 +68,57 @@ function Login() {
 
     useEffect(() => {
         if (!user) return undefined
-        if (returned !== 'verifying') {
+        if (returned !== 'verifying' && !usedPasskeyRef.current) {
             navigate('/', { replace: true })
             return undefined
         }
         setView('success')
         const timer = window.setTimeout(() => {
             resetOneTapDismissals()
-            void trackEvent('google_login_success', { provider: 'google' })
+            if (!usedPasskeyRef.current) void trackEvent('google_login_success', { provider: 'google' })
             toast.success(`Signed in as ${user.name}`)
             navigate('/', { replace: true })
         }, SUCCESS_HOLD_MS)
         return () => window.clearTimeout(timer)
     }, [navigate, returned, user])
 
+    // Leaving the page ends the attempt and closes the browser's passkey dialog.
+    const attemptRef = useRef(null)
+    useEffect(() => () => attemptRef.current?.abort(), [])
+
+    // The passkey button needs a browser that can and a server that offers it. Its
+    // request is fetched now, so the dialog opens on the tap itself.
+    useEffect(() => {
+        let gone = false
+        const offer = async () => {
+            if (!(await canUsePasskeys()) || gone) return
+            if (passkeysWereOn()) {
+                setShowPasskey(true)
+                holder.prepare()
+            }
+            const on = await passkeysAreOn()
+            if (gone) return
+            setShowPasskey(on)
+            if (on) holder.prepare()
+        }
+        void offer()
+        return () => { gone = true }
+    }, [holder])
+
     // Back from Google's page can restore this one frozen in its busy state.
     useEffect(() => {
-        const onShow = (event) => { if (event.persisted) setView('idle') }
+        const onShow = (event) => {
+            if (!event.persisted) return
+            attemptRef.current?.abort()
+            attemptRef.current = null
+            setView('idle')
+        }
         window.addEventListener('pageshow', onShow)
         return () => window.removeEventListener('pageshow', onShow)
     }, [])
 
     // Back online: the visitor presses the button again, nothing signs in by itself.
     useReloadWhenOnline(view === 'offline', () => setView('restored'))
-
-    const attemptRef = useRef(null)
-    useEffect(() => () => attemptRef.current?.abort(), [])
 
     const signIn = async () => {
         const attempt = new AbortController()
@@ -103,11 +133,47 @@ function Login() {
             if (!attempt.signal.aborted) setView(error?.kind === 'offline' ? 'offline' : 'unavailable')
         } finally {
             window.clearTimeout(waking)
+            if (attemptRef.current === attempt) attemptRef.current = null
+        }
+    }
+
+    // The server sets the session; then, as after Google, the page asks who this is.
+    const verifyPasskey = async (credential) => {
+        await verifyPasskeySignIn(credential)
+        void trackEvent('passkey_login_success', { provider: 'passkey' })
+        const signedIn = await refreshSession()
+        // Google's sign-in carries the offers box along; a passkey can't.
+        if (signedIn && offers) {
+            updateProfile({ offersOptIn: true }).catch(() => {
+                toast.error('Offer emails could not be turned on. You can do it in My Activity.')
+            })
+        }
+        return signedIn
+    }
+
+    const signInByPasskey = async () => {
+        if (attemptRef.current) return // a second click before the button locks
+        const attempt = new AbortController()
+        const { signal } = attempt
+        attemptRef.current = attempt
+        usedPasskeyRef.current = true
+        try {
+            await runPasskeyTap({
+                holder,
+                signal,
+                show: (next) => setView(next),
+                prompt: (options) => askForPasskey(options, signal),
+                send: verifyPasskey,
+                didItWork: () => refreshSession(),
+            })
+        } finally {
+            if (attemptRef.current === attempt) attemptRef.current = null
         }
     }
 
     const cancelSignIn = () => {
         attemptRef.current?.abort()
+        attemptRef.current = null
         setView('idle')
     }
 
@@ -127,7 +193,15 @@ function Login() {
                     ))}
                 </ul>
             </section>
-            <LoginCard view={view} offers={offers} onOffersChange={setOffers} onSignIn={signIn} onCancel={cancelSignIn} />
+            <LoginCard
+                view={view}
+                offers={offers}
+                showPasskey={showPasskey}
+                onOffersChange={setOffers}
+                onSignIn={signIn}
+                onPasskey={signInByPasskey}
+                onCancel={cancelSignIn}
+            />
         </main>
     )
 }

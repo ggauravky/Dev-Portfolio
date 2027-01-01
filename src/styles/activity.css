@@ -9,6 +9,13 @@
 .ac-stats dt { color: var(--meta); font: 400 var(--fs-fact) / 16px var(--font-mono); }
 .ac-stats dd { margin-top: 6px; color: var(--ink); font: 400 1.5rem / 1.2 var(--font-serif); font-variant-numeric: tabular-nums; }
 
+/* Passkeys (D-256) */
+.ac-passkeys { display: grid; gap: var(--s-4); padding-block: var(--s-4); }
+.ac-passkey-panel { display: grid; max-width: 400px; gap: var(--s-3); margin-top: var(--s-4); }
+.ac-passkey-form { display: grid; gap: var(--s-3); }
+.ac-passkey-buttons { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.ac-passkey-panel h3:focus { outline: none; }
+
 .ac-history { display: grid; gap: 20px; padding-top: var(--s-4); }
 .ac-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-4); }
 .ac-bar [aria-selected='true'] { background: var(--selected); color: var(--ink); }

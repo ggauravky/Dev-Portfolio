@@ -358,6 +358,8 @@ test("session fixation: sign-in always issues a new session and revokes the old 
   visitor.jar.set(SESSION, "attacker-chosen");
   await visitor.signIn(idToken({ nonce: await visitor.nonce() }));
   const first = visitor.jar.get(SESSION);
+  // The time Google vouched for this person, which managing passkeys needs (D-256).
+  assert.ok(Math.abs(jwt.decode(first).gat - Date.now() / 1000) < 60);
   assert.notEqual(first, "attacker-chosen");
 
   await visitor.signIn(idToken({ nonce: await visitor.nonce() }));
