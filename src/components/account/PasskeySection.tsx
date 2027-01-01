@@ -17,7 +17,7 @@ import { suggestPasskeyName } from '../../lib/passkeySupport'
 import { isUnanswered } from '../../lib/request'
 import {
     canUsePasskeys, confirmWithGoogle, createPasskey, fetchCreationRequest, fetchPasskeys,
-    forgetPasskey, passkeysAreOn, removePasskey, renamePasskey, savePasskey,
+    forgetPasskey, passkeysAreOn, passkeysWereOn, removePasskey, renamePasskey, savePasskey,
 } from '../../services/passkeys'
 import GoogleSignInButton from '../auth/GoogleSignInButton'
 import Button from '../controls/Button'
@@ -79,7 +79,7 @@ function Status({ message }: { message: Message | null }) {
 
 export default function PasskeySection({ onChange }: { onChange: () => void }) {
     const { refreshSession } = useAuth()
-    const [on, setOn] = useState(false)
+    const [on, setOn] = useState(passkeysWereOn)
     const [canAdd, setCanAdd] = useState(true)
     const [listing, setListing] = useState<Listing | null>(null)
     const [loadError, setLoadError] = useState('')
@@ -108,8 +108,9 @@ export default function PasskeySection({ onChange }: { onChange: () => void }) {
         let gone = false
         const start = async () => {
             const available = await passkeysAreOn()
-            if (gone || !available) return
-            setOn(true)
+            if (gone) return
+            setOn(available)
+            if (!available) return
             void canUsePasskeys().then((can) => { if (!gone) setCanAdd(can) })
             void load()
         }

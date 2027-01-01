@@ -1,4 +1,4 @@
-// Passkeys end to end (D-256): the production build in real Chrome with a virtual
+// Passkeys (D-256) and My Activity (D-257) end to end: the production build in real Chrome with a virtual
 // authenticator, through the real proxy (api/backend.js), to the real routes and a
 // loopback MongoDB. Run `npm run build` first. Needs Chrome and the test MongoDB
 // (backend/tests/helpers/mongoApp.js); skips without one, unless REQUIRE_TEST_MONGO=1.
@@ -325,7 +325,7 @@ describe('passkeys in Chrome', { skip: ready ? false : 'no loopback MongoDB' }, 
     const openActivity = async (owner, minutesAgo) => {
         hooks.google = google(owner)
         await setSession(owner, minutesAgo)
-        await open('/my-activity')
+        await open('/my-activity?tab=security')
         await until(`Boolean(document.querySelector('${SECTION} [data-open="add"]'))`, 'the passkey section')
     }
     const type = async (words) => {
@@ -368,7 +368,7 @@ describe('passkeys in Chrome', { skip: ready ? false : 'no loopback MongoDB' }, 
         assert.equal(await signedInAs(), alice.id)
 
         // A passkey session is not a fresh Google sign-in.
-        await open('/my-activity')
+        await open('/my-activity?tab=security')
         await sees('used for this sign-in')
         await until(`document.querySelector('.ac-history').innerText.includes('Passkey sign-in')`, 'the sign-in entry')
         await press('Remove Work laptop')
@@ -478,15 +478,15 @@ describe('passkeys in Chrome', { skip: ready ? false : 'no loopback MongoDB' }, 
         await givePasskey(alice)
         process.env.PASSKEYS_ENABLED = 'false'
         await setSession(alice, 1)
-        await open('/my-activity')
-        await until(`Boolean(document.querySelector('#history'))`, 'the page')
+        await open('/my-activity?tab=security')
+        await until(`Boolean(document.querySelector('#sign-ins'))`, 'the page')
         await sleep(500)
         assert.equal(await page.evaluate(`Boolean(document.querySelector('${SECTION}'))`), false)
         process.env.PASSKEYS_ENABLED = 'true'
         const { userAgent } = await page.send('Browser.getVersion')
         await page.send('Network.setUserAgentOverride', { userAgent: `${userAgent} Instagram 300.0` })
         try {
-            await open('/my-activity')
+            await open('/my-activity?tab=security')
             await sees('can’t create a passkey')
             await sees('Remove') // still manageable
         } finally {
@@ -519,6 +519,95 @@ describe('passkeys in Chrome', { skip: ready ? false : 'no loopback MongoDB' }, 
             await shot(`add-${width}-${theme}`)
             await press(`Remove ${'A'.repeat(50)}`)
             await shot(`remove-${width}-${theme}`)
+        }
+        await page.send('Emulation.clearDeviceMetricsOverride')
+    })
+
+    // --- The rest of My Activity ---
+
+    const ActivityEvent = require('./models/ActivityEvent.js')
+    const tab = () => page.evaluate(`document.querySelector('[role=tab][aria-selected=true]')?.innerText`)
+    const key = async (name) => {
+        await page.send('Input.dispatchKeyEvent', { type: 'keyDown', key: name, code: name, windowsVirtualKeyCode: { Escape: 27, End: 35, ArrowLeft: 37, ArrowRight: 39 }[name] })
+        await page.send('Input.dispatchKeyEvent', { type: 'keyUp', key: name, code: name })
+    }
+    const fillHistory = (owner) => ActivityEvent.insertMany([
+        ...Array.from({ length: 12 }, (_, hours) => ({ hours, domain: 'auth', actionType: 'login_success', title: 'Google sign-in completed', metadata: { provider: 'google' } })),
+        { hours: 1, domain: 'auth', actionType: 'passkey_added', title: 'Passkey added' },
+        { hours: 2, domain: 'payment', actionType: 'payment_success', title: 'Landing page', amount: 4999, orderId: 'order_a', metadata: { flow: 'service', receiptNumber: 'R-1' } },
+        { hours: 3, domain: 'payment', actionType: 'payment_failed', title: 'Landing page', amount: 4999, orderId: 'order_b', metadata: { flow: 'service' } },
+    ].map(({ hours, ...event }, n) => {
+        const at = new Date(Date.now() - hours * 36e5 - n * 1000)
+        return {
+            ...event, eventKey: `t:${owner.id}:${n}`, userId: owner.id, userEmail: owner.email,
+            status: event.actionType === 'payment_failed' ? 'failed' : 'success', timestamp: at, createdAt: at,
+        }
+    }))
+    const openAccount = async (owner, search = '') => {
+        await setSession(owner, 60)
+        await open(`/my-activity${search}`)
+        await until(`Boolean(document.querySelector('.ac-head h1'))`, 'the account page')
+    }
+    const pressIn = (area, label) => page.evaluate(`[...document.querySelectorAll('${area} button')].find((b) => b.innerText.trim() === '${label}').click()`)
+
+    test('My Activity: tabs by keyboard, old links, and a list that grows', async () => {
+        const alice = await app.createUser('alice')
+        await fillHistory(alice)
+        await openAccount(alice)
+        assert.equal(await tab(), 'Overview')
+        assert.equal(await page.evaluate(`document.querySelectorAll('.ac-feed li').length`), 4)
+        await page.evaluate(`document.querySelector('[role=tab][aria-selected=true]').focus()`)
+        const seen = []
+        for (const name of ['ArrowRight', 'ArrowRight', 'End', 'ArrowRight', 'ArrowLeft']) {
+            await key(name)
+            await sleep(100)
+            seen.push(await tab())
+            assert.equal(await page.evaluate('document.activeElement.innerText'), seen.at(-1))
+        }
+        assert.deepEqual(seen, ['Payments', 'Activity', 'Security', 'Overview', 'Security'])
+
+        for (const [search, label] of [['?tab=sign-ins', 'Security'], ['?tab=payments', 'Payments'], ['?tab=blog', 'Activity']]) {
+            await openAccount(alice, search)
+            assert.equal(await tab(), label)
+        }
+        assert.equal(await page.evaluate(`document.querySelectorAll('.ac-feed li').length`), 8)
+        await pressIn('.ac-more', 'Show 7 more')
+        await until(`document.querySelectorAll('.ac-feed li').length === 15`, 'the whole list')
+        assert.equal(await page.evaluate(`[...document.querySelectorAll('.ac-feed li')].indexOf(document.activeElement)`), 8)
+        assert.equal(await page.evaluate(`Boolean(document.querySelector('.ac-more'))`), false)
+    })
+
+    test('My Activity: edit opens from the header, and sign out ends the session', async () => {
+        const alice = await app.createUser('alice')
+        await openAccount(alice)
+        await pressIn('.ac-head', 'Edit profile')
+        await until(`Boolean(document.querySelector('.ac-photo'))`, 'the editor')
+        await key('Escape')
+        await until(`document.activeElement.innerText.trim() === 'Edit profile'`, 'focus back on Edit profile')
+        hooks.calls.length = 0
+        await pressIn('.ac-head', 'Sign out')
+        await atHome()
+        assert.equal(called('POST /logout'), 1)
+        assert.equal(await signedInAs(), '')
+    })
+
+    test('My Activity fits phones in both themes', async () => {
+        const alice = await app.createUser('alice')
+        await fillHistory(alice)
+        await givePasskey(alice)
+        for (const [width, theme] of [[320, 'light'], [390, 'dark'], [1280, 'light']]) {
+            await page.send('Emulation.setDeviceMetricsOverride', { width, height: width < 768 ? 1100 : 900, deviceScaleFactor: 1, mobile: width < 768 })
+            await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] })
+            for (const name of ['overview', 'payments', 'activity', 'security']) {
+                await openAccount(alice, `?tab=${name}`)
+                if (name === 'security') await sees('on one device')
+                const over = await page.evaluate('document.documentElement.scrollWidth - innerWidth')
+                assert.ok(over <= 0, `${name} at ${width} is ${over}px too wide`)
+                if (!process.env.SHOTS) continue
+                await sleep(500)
+                const { data } = await page.send('Page.captureScreenshot', { format: 'png' })
+                fs.writeFileSync(path.join(process.env.SHOTS, `act-${width}-${theme}-${name}.png`), Buffer.from(data, 'base64'))
+            }
         }
         await page.send('Emulation.clearDeviceMetricsOverride')
     })

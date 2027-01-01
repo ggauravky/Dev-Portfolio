@@ -2,12 +2,47 @@
 /* /my-activity and its two dialogs. */
 
 .ac-avatar { display: grid; width: 56px; height: 56px; flex: none; place-items: center; border: 1px solid var(--control); border-radius: 50%; /* design-allow: a profile picture */ background: var(--panel); color: var(--strong); font: 500 18px / 1 var(--font-sans); object-fit: cover; }
-.ac-value { color: var(--strong); overflow-wrap: anywhere; }
+.ac-value { min-width: 0; color: var(--strong); overflow-wrap: anywhere; }
 .ac-failed { color: var(--error); }
 
-.ac-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px var(--s-4); padding-block: var(--s-5); }
+/* === HEADER === */
+.ac-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s-4); }
+.ac-head h1 { margin-top: 0; overflow-wrap: anywhere; font-size: 1.75rem; }
+.ac-head__email { margin-top: var(--s-1); color: var(--muted); font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+.ac-head__actions { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: var(--s-2); }
+
+/* === TABS === */
+.ac-tabs { margin-top: var(--s-6); }
+.ac-tabs > div { display: flex; gap: var(--s-4); border-bottom: 1px solid var(--control); }
+.ac-tabs button { min-height: 44px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--muted); font: 500 13px / 20px var(--font-sans); cursor: pointer; transition: color var(--t-fast) var(--ease-ui), border-color var(--t-fast) var(--ease-ui); }
+.ac-tabs [aria-selected='true'] { border-color: var(--ink); color: var(--ink); }
+.ac-panel { min-height: 60vh; } /* the footer stays put between tabs */
+.ac-panel .rd-section { margin-top: var(--s-4); }
+.ac-panel .rd-section:first-child { margin-top: 0; }
+.ac-notice { margin-top: var(--s-4); }
+
+.ac-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px var(--s-4); padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
 .ac-stats dt { color: var(--meta); font: 400 var(--fs-fact) / 16px var(--font-mono); }
 .ac-stats dd { margin-top: 6px; color: var(--ink); font: 400 1.5rem / 1.2 var(--font-serif); font-variant-numeric: tabular-nums; }
+
+.ac-details > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-3); border-bottom: 1px solid var(--line); font-size: var(--fs-body); line-height: 24px; }
+
+/* === LISTS === */
+.ac-feed { list-style: none; }
+.ac-feed li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0 var(--s-3); padding-block: 14px; border-bottom: 1px solid var(--line); }
+.ac-feed li > svg { width: 16px; height: 16px; margin-top: 4px; color: var(--meta); }
+.ac-feed__title { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); }
+.ac-feed__title > .rd-title { min-width: 0; overflow-wrap: anywhere; }
+.ac-feed__time { grid-column: 2; color: var(--meta); font: 400 var(--fs-fact) / 24px var(--font-mono); }
+.ac-amount { flex: none; color: var(--strong); font: 400 13px / 24px var(--font-mono); }
+.ac-more { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding-top: var(--s-4); }
+.ac-filter { padding-block: var(--s-4) var(--s-2); }
+.ac-actions { display: flex; flex-wrap: wrap; gap: var(--s-5); margin-top: var(--s-2); }
+.ac-act { position: relative; color: var(--muted); font: 400 14px / 22px var(--font-sans); cursor: pointer; }
+.ac-act::after { content: ''; position: absolute; inset: -11px -4px; } /* a finger gets 44px */
+.ac-act:disabled { opacity: 0.5; cursor: default; }
+.ac-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); padding-top: 20px; color: var(--muted); font-size: 14px; list-style: none; }
+.ac-empty { display: grid; gap: var(--s-1); padding-block: 20px; }
 
 /* Passkeys (D-256) */
 .ac-passkeys { display: grid; gap: var(--s-4); padding-block: var(--s-4); }
@@ -15,21 +50,6 @@
 .ac-passkey-form { display: grid; gap: var(--s-3); }
 .ac-passkey-buttons { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .ac-passkey-panel h3:focus { outline: none; }
-
-.ac-history { display: grid; gap: 20px; padding-top: var(--s-4); }
-.ac-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-4); }
-.ac-bar [aria-selected='true'] { background: var(--selected); color: var(--ink); }
-.ac-act { position: relative; color: var(--muted); font-size: 14px; line-height: 22px; cursor: pointer; }
-.ac-act::after { content: ''; position: absolute; inset: -11px -4px; } /* a finger gets 44px */
-.ac-act:disabled { opacity: 0.5; cursor: default; }
-.ac-panel { display: grid; gap: var(--s-7); }
-.ac-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
-.ac-links { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-5); padding-top: 20px; color: var(--muted); font-size: 14px; list-style: none; }
-.ac-empty { display: grid; gap: var(--s-1); padding-block: 20px; }
-.ac-payments { margin-top: var(--s-3); }
-.ac-payment { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); }
-.ac-amount { flex: none; color: var(--strong); font: 400 13px / 24px var(--font-mono); }
-.ac-actions { display: flex; flex-wrap: wrap; gap: var(--s-5); margin-top: var(--s-2); }
 
 /* === LOADING === shown after 150ms, so a quick answer never flashes it */
 .ac-loading { display: grid; gap: var(--s-5); padding-top: var(--s-6); animation: ac-appear var(--t-fast) var(--ease-ui) 150ms both; }
@@ -48,5 +68,17 @@
 .ac-file:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 @media (min-width: 640px) {
+  .ac-head { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ac-head h1 { font-size: 2.25rem; }
+  .ac-head__actions { grid-column: auto; }
+  .ac-avatar { width: 72px; height: 72px; }
+  .ac-tabs > div { gap: var(--s-5); }
+  .ac-tabs button { font-size: 14px; }
   .ac-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ac-details > div { grid-template-columns: 136px minmax(0, 1fr); }
+  .ac-feed li { grid-template-columns: 18px minmax(0, 1fr) auto; }
+  .ac-feed__time { grid-column: auto; }
+}
+@media (hover: hover) {
+  .ac-tabs button:hover { color: var(--ink); }
 }

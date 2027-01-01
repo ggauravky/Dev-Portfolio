@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { CreditCard, Heart, KeyRound, LogIn, LogOut, Pencil } from 'lucide-react'
 import toast from 'react-hot-toast'
 import PropTypes from 'prop-types'
 import useSEO from '../hooks/useSEO'
@@ -10,15 +11,17 @@ import { fetchMySupports } from '../services/blogSupport'
 import { fetchPaymentReceipt } from '../services/payment'
 import { trackEvent } from '../utils/analytics'
 import { useReloadWhenOnline, useSlow } from '../hooks/useConnection'
+import AccountTabs from '../components/account/AccountTabs'
+import ActivityFeed from '../components/account/ActivityFeed'
 import ProfileEditorDialog from '../components/account/ProfileEditorDialog'
 import PasskeySection from '../components/account/PasskeySection'
 import PaymentDetailsDialog from '../components/account/PaymentDetailsDialog'
 import ReadingPage from '../components/layout/ReadingPage'
 import BackRow from '../components/layout/BackRow'
 import Page from '../components/layout/Page'
-import Section from '../components/layout/Section'
+import Section from '../components/account/AccountSection'
 import Button from '../components/controls/Button'
-import ChoiceGroup from '../components/controls/ChoiceGroup'
+import FilterBar from '../components/controls/FilterBar'
 import TextLink from '../components/controls/TextLink'
 import EmailAction from '../components/controls/EmailAction'
 import '../styles/activity.css'
@@ -37,7 +40,8 @@ const INTERNAL_PAYMENT_ACTIONS = new Set([
 const normalizeTab = (value) => {
     const tab = String(value || '').trim().toLowerCase()
     if (['payments', 'bookings'].includes(tab)) return 'payments'
-    if (['sign-ins', 'logins', 'login', 'login-activity'].includes(tab)) return 'sign-ins'
+    // Sign-ins had their own tab before; old links land where they are now.
+    if (['security', 'passkeys', 'sign-ins', 'logins', 'login', 'login-activity'].includes(tab)) return 'security'
     if (['activity', 'blog-likes', 'supports', 'blog'].includes(tab)) return 'activity'
     return 'overview'
 }
@@ -177,26 +181,24 @@ const ActionButton = ({ children, ...rest }) => (
 
 ActionButton.propTypes = { children: PropTypes.node.isRequired }
 
-const EmptyState = ({ title, body, action }) => (
+const EmptyState = ({ title, body }) => (
     <div className="ac-empty">
         <p className="rd-title">{title}</p>
         <p className="rd-note">{body}</p>
-        {action ? <p className="rd-note">{action}</p> : null}
     </div>
 )
 
 EmptyState.propTypes = {
     title: PropTypes.string.isRequired,
     body: PropTypes.string.isRequired,
-    action: PropTypes.node,
 }
 
-const LoadingState = ({ slow }) => (
+const LoadingState = ({ slow, leaving }) => (
     <Page>
         <BackRow href="/" label="Home" />
         <div className="ds-inset" aria-busy="true">
-            <p className={slow ? 'rd-note' : 'sr-only'} role="status">
-                {slow ? 'Still loading your account. The server may be waking up, which can take up to a minute.' : 'Loading your account'}
+            <p className={slow || leaving ? 'rd-note' : 'sr-only'} role="status">
+                {leaving ? 'Signing you out…' : slow ? 'Still loading your account. The server may be waking up, which can take up to a minute.' : 'Loading your account'}
             </p>
             <div className="ac-loading" aria-hidden="true">
                 <span /><span /><span /><span /><span />
@@ -205,10 +207,15 @@ const LoadingState = ({ slow }) => (
     </Page>
 )
 
-LoadingState.propTypes = { slow: PropTypes.bool }
+LoadingState.propTypes = { slow: PropTypes.bool, leaving: PropTypes.bool }
+
+const ICONS = { payment: CreditCard, login: LogIn, passkey: KeyRound, blog: Heart }
+
+const OPTIONAL = <span className="rd-note">Not added</span>
 
 function ActivityTimeline() {
-    const { user, isLoading, isAuthenticated, openAuthDialog, refreshSession, sessionUnknown } = useAuth({ requireSession: true })
+    const { user, isLoading, isAuthenticated, openAuthDialog, refreshSession, sessionUnknown, signOut } = useAuth({ requireSession: true })
+    const navigate = useNavigate()
     const [searchParams, setSearchParams] = useSearchParams()
     const [timeline, setTimeline] = useState([])
     const [blogSupports, setBlogSupports] = useState([])
@@ -218,10 +225,14 @@ function ActivityTimeline() {
     const [hasLoaded, setHasLoaded] = useState(false)
     const [isRefreshing, setIsRefreshing] = useState(false)
     const [paymentFilter, setPaymentFilter] = useState('all')
+    const [kindFilter, setKindFilter] = useState(() => (/^(blog|blog-likes|supports)$/i.test(searchParams.get('tab') || '') ? 'blog' : 'all'))
+    const [isLeaving, setIsLeaving] = useState(false)
     const [selectedPayment, setSelectedPayment] = useState(null)
     const [downloadingId, setDownloadingId] = useState('')
     const [isEditingProfile, setIsEditingProfile] = useState(false)
     const editButtonRef = useRef(null)
+    const detailsEditRef = useRef(null)
+    const openerRef = useRef(null)
     const trackedViewRef = useRef('')
     const panelId = useId()
 
@@ -275,8 +286,9 @@ function ActivityTimeline() {
         const payments = buildPaymentCards(timeline)
         const signIns = buildSignIns(timeline)
         const blogs = buildBlogActivity(blogSupports)
-        const all = [...payments, ...signIns, ...buildPasskeyChanges(timeline), ...blogs].sort((left, right) => timestamp(right) - timestamp(left))
-        return { payments, signIns, blogs, all }
+        const newestFirst = (items) => items.sort((left, right) => timestamp(right) - timestamp(left))
+        const security = newestFirst([...signIns, ...buildPasskeyChanges(timeline)])
+        return { payments, signIns, blogs, security, all: newestFirst([...payments, ...security, ...blogs]) }
     }, [blogSupports, timeline])
 
     const visiblePayments = useMemo(() => paymentFilter === 'all'
@@ -324,7 +336,18 @@ function ActivityTimeline() {
         }
     }
 
-    if (waiting) return <LoadingState slow={slow} />
+    const leave = async () => {
+        setIsLeaving(true)
+        // signOut explains its own failures.
+        if (await signOut()) {
+            toast.success('Signed out')
+            navigate('/')
+        } else {
+            setIsLeaving(false)
+        }
+    }
+
+    if (waiting || isLeaving) return <LoadingState slow={slow} leaving={isLeaving} />
 
     // Nothing arrived: an empty account would read as "no payments".
     if (isAuthenticated ? !hasLoaded : sessionUnknown) {
@@ -359,214 +382,174 @@ function ActivityTimeline() {
     }
 
     const tabs = [
-        { key: 'overview', label: 'Overview', count: null },
-        { key: 'payments', label: 'Payments', count: activity.payments.length },
-        { key: 'sign-ins', label: 'Sign-ins', count: activity.signIns.length },
-        { key: 'activity', label: 'Activity', count: activity.all.length },
+        { key: 'overview', label: 'Overview' },
+        { key: 'payments', label: 'Payments' },
+        { key: 'activity', label: 'Activity' },
+        { key: 'security', label: 'Security' },
     ]
 
-    const paymentFilters = [
-        { key: 'all', label: 'All', count: activity.payments.length },
-        { key: 'success', label: 'Success', count: activity.payments.filter((payment) => payment.status === 'success').length },
-        { key: 'failed', label: 'Failed', count: activity.payments.filter((payment) => payment.status === 'failed').length },
-    ]
+    const paymentFilters = ['all', 'success', 'failed'].map((id) => ({
+        id,
+        label: humanize(id),
+        count: id === 'all' ? undefined : activity.payments.filter((payment) => payment.status === id).length,
+    }))
 
-    const kindFor = (item) => {
-        if (item.cardType === 'payment') return flowLabel(item.flow)
-        if (item.cardType === 'login') return item.metadata?.provider === 'passkey' ? 'Passkey sign-in' : 'Google sign-in'
-        if (item.cardType === 'passkey') return 'Account security'
-        return 'Blog support'
+    const kinds = [
+        { id: 'all', label: 'All' },
+        { id: 'payments', label: 'Payments', count: activity.payments.length },
+        { id: 'blog', label: 'Blog', count: activity.blogs.length },
+        { id: 'security', label: 'Security', count: activity.security.length },
+    ]
+    // A filter with nothing left to show is not offered, so it can't stay chosen.
+    const kind = kinds.find(({ id }) => id === kindFilter)?.count ? kindFilter : 'all'
+
+    const toRow = (item) => {
+        const common = { id: item.id, icon: ICONS[item.cardType], title: item.title, time: formatDateTime(item.timestamp) }
+        if (item.cardType === 'payment') {
+            return { ...common, note: <>{flowLabel(item.flow)}, <Status value={item.status} /></>, value: formatAmount(item.amount) }
+        }
+        if (item.cardType === 'blog') {
+            return { ...common, note: 'You supported this post', title: item.metadata?.slug ? <TextLink href={`/blog/${item.metadata.slug}`}>{item.title}</TextLink> : item.title }
+        }
+        return common
     }
 
-    const row = (key, time, body) => (
-        <li key={key} className="rd-row">
-            <p className="rd-label">{time}</p>
-            <div>{body}</div>
-        </li>
+    const toPaymentRow = (payment) => ({
+        ...toRow(payment),
+        actions: (
+            <>
+                <ActionButton onClick={() => setSelectedPayment(payment)} aria-label={`View details for ${payment.title}`}>Details</ActionButton>
+                {payment.status === 'success' && payment.metadata?.receiptNumber ? (
+                    <ActionButton onClick={() => void downloadReceipt(payment)} disabled={Boolean(downloadingId)} aria-label={`Download receipt for ${payment.title}`}>
+                        {downloadingId === payment.transactionId ? 'Preparing receipt…' : 'Download receipt'}
+                    </ActionButton>
+                ) : null}
+            </>
+        ),
+    })
+
+    const editProfile = (button) => {
+        openerRef.current = button.current
+        setIsEditingProfile(true)
+    }
+
+    const refresh = (
+        <ActionButton onClick={() => { if (!isRefreshing) void loadData({ refresh: true }) }} aria-disabled={isRefreshing || undefined}>
+            {isRefreshing ? 'Refreshing…' : 'Refresh'}
+        </ActionButton>
     )
 
-    const renderActivityRow = (item) => row(item.id, formatDateTime(item.timestamp), (
-        <>
-            <p className="rd-title">{item.title}</p>
-            <p className="rd-note">{kindFor(item)}, <Status value={item.status || 'success'} /></p>
-        </>
-    ))
+    const details = [
+        ['Bio', user.bio || OPTIONAL],
+        ['Location', user.location || OPTIONAL],
+        ['Website', user.website ? <TextLink key="website" href={user.website} external>{user.website.replace(/^https?:\/\/(www\.)?|\/$/g, '')}</TextLink> : OPTIONAL],
+        ['Offer emails', user.offersOptIn ? 'On' : 'Off'],
+        ['Member since', formatDate(user.createdAt)],
+        ['Last sign-in', formatDateTime(user.lastLoginAt)],
+    ]
 
-    return (
-        <ReadingPage
-            head={{ rail: ['Account', 'Google account'], title: user.name, lede: user.bio || 'Add a short bio so your account feels like yours.' }}
-            actions={(
-                <>
-                    <ProfileImage user={user} />
-                    <Button ref={editButtonRef} onClick={() => setIsEditingProfile(true)}>Edit profile</Button>
-                </>
-            )}
-        >
-            <Section id="profile" label="Profile">
-                <dl className="rd-rows ds-inset">
-                    <div className="rd-row"><dt className="rd-label">Email</dt><dd className="ac-value">{user.email}</dd></div>
-                    {user.location ? <div className="rd-row"><dt className="rd-label">Location</dt><dd className="ac-value">{user.location}</dd></div> : null}
-                    {user.website ? <div className="rd-row"><dt className="rd-label">Website</dt><dd className="ac-value"><TextLink href={user.website} external>Website</TextLink></dd></div> : null}
-                    <div className="rd-row"><dt className="rd-label">Member since</dt><dd className="ac-value">{formatDate(user.createdAt)}</dd></div>
-                    <div className="rd-row"><dt className="rd-label">Last sign-in</dt><dd className="ac-value">{formatDateTime(user.lastLoginAt)}</dd></div>
-                </dl>
-            </Section>
-
-            <PasskeySection onChange={() => void loadData({ refresh: true })} />
-
-            <Section id="summary" label="Summary">
-                <dl className="ac-stats ds-inset">
-                    {[
-                        ['Payments', stats.payments],
-                        ['Receipts', stats.receipts],
-                        ['Support total', formatAmount(stats.support)],
-                        ['Sign-ins', stats.signIns],
-                    ].map(([label, value]) => (
-                        <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-                    ))}
-                </dl>
-            </Section>
-
-            <Section id="history" label="History">
-                <div className="ds-inset ac-history">
-                    <div className="ac-bar">
-                        <div className="ds-filter" role="tablist" aria-label="Account sections">
-                            {tabs.map(({ key, label, count }) => (
-                                <button
-                                    key={key}
-                                    id={`${panelId}-tab-${key}`}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={activeTab === key}
-                                    aria-controls={panelId}
-                                    onClick={() => setTab(key)}
-                                >
-                                    {label}
-                                    {count === null ? null : <span>{count}</span>}
-                                </button>
-                            ))}
-                        </div>
-                        <ActionButton onClick={() => { if (!isRefreshing) void loadData({ refresh: true }) }} aria-disabled={isRefreshing || undefined}>{isRefreshing ? 'Refreshing…' : 'Refresh'}</ActionButton>
+    const panels = {
+        overview: () => (
+            <>
+                <Section id="summary" label="Summary">
+                    <dl className="ac-stats ds-inset">
+                        {[
+                            ['Payments', stats.payments],
+                            ['Receipts', stats.receipts],
+                            ['Support total', formatAmount(stats.support)],
+                            ['Sign-ins', stats.signIns],
+                        ].map(([label, value]) => (
+                            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                        ))}
+                    </dl>
+                </Section>
+                <Section id="profile" label="Profile" action={<button type="button" ref={detailsEditRef} className="ds-text-link ac-act" aria-label="Edit profile details" onClick={() => editProfile(detailsEditRef)}>Edit</button>}>
+                    <dl className="ac-details ds-inset">
+                        {details.map(([label, value]) => <div key={label}><dt className="rd-label">{label}</dt><dd className="ac-value">{value}</dd></div>)}
+                    </dl>
+                </Section>
+                <Section id="latest" label="Latest activity" action={activity.all.length > 4 ? <ActionButton aria-label="View all activity" onClick={() => setTab('activity')}>View all</ActionButton> : undefined}>
+                    <div className="ds-inset">
+                        {activity.all.length
+                            ? <ActivityFeed items={activity.all.slice(0, 4).map(toRow)} />
+                            : <EmptyState title="No activity yet" body="Your latest payments, sign-ins, and blog activity will appear here." />}
                     </div>
-
-                    {pageError ? <p role="alert" className="ds-form__message ds-form__error">{pageError} What you see below is from the last successful load.</p> : null}
-
-                    <div role="tabpanel" id={panelId} aria-labelledby={`${panelId}-tab-${activeTab}`} className="ac-panel">
-                        {activeTab === 'overview' ? (
-                            <>
-                                <div>
-                                    <div className="ac-block-head">
-                                        <h3 className="rd-title">Latest activity</h3>
-                                        {activity.all.length ? <ActionButton onClick={() => setTab('activity')}>View all</ActionButton> : null}
-                                    </div>
-                                    {activity.all.length
-                                        ? <ul className="rd-rows">{activity.all.slice(0, 5).map(renderActivityRow)}</ul>
-                                        : <EmptyState title="No activity yet" body="Your latest payments, sign-ins, and blog activity will appear here." />}
-                                </div>
-
-                                <div>
-                                    <div className="ac-block-head"><h3 className="rd-title">Supported posts</h3></div>
-                                    {supportsError && !activity.blogs.length ? (
-                                        <EmptyState
-                                            title="Supported posts couldn’t be loaded"
-                                            body={supportsError}
-                                            action={<ActionButton onClick={() => void loadData({ refresh: true })}>Try again</ActionButton>}
-                                        />
-                                    ) : activity.blogs.length ? (
-                                        <ul className="rd-rows">
-                                            {activity.blogs.map((item) => row(item.id, formatDate(item.timestamp), (
-                                                <p className="rd-title">
-                                                    {item.metadata?.slug
-                                                        ? <TextLink href={`/blog/${item.metadata.slug}`}>{item.title}</TextLink>
-                                                        : item.title}
-                                                </p>
-                                            )))}
-                                        </ul>
-                                    ) : (
-                                        <EmptyState
-                                            title="No supported posts yet"
-                                            body="Blog posts you support will appear here."
-                                            action={<TextLink href="/blog">Read the blog</TextLink>}
-                                        />
-                                    )}
-                                </div>
-
-                                <div>
-                                    <div className="ac-block-head"><h3 className="rd-title">Quick actions</h3></div>
-                                    <ul className="ac-links">
-                                        <li><TextLink href="/services">Explore services</TextLink></li>
-                                        <li><ActionButton onClick={() => setTab('payments')}>View receipts</ActionButton></li>
-                                        <li><EmailAction label="Email about a payment" subject="Payment help" /></li>
-                                    </ul>
-                                </div>
-                            </>
-                        ) : null}
-
-                        {activeTab === 'payments' ? (
-                            <div>
-                                <ChoiceGroup
-                                    label="Status"
-                                    options={paymentFilters.map(({ key, label, count }) => ({ value: key, label, count }))}
-                                    value={paymentFilter}
-                                    onChange={setPaymentFilter}
-                                />
-                                {visiblePayments.length ? (
-                                    <ul className="rd-rows ac-payments">
-                                        {visiblePayments.map((payment) => row(payment.id, formatDateTime(payment.timestamp), (
-                                            <>
-                                                <p className="ac-payment">
-                                                    <span className="rd-title">{payment.title}</span>
-                                                    <span className="ac-amount">{formatAmount(payment.amount)}</span>
-                                                </p>
-                                                <p className="rd-note">{flowLabel(payment.flow)}, <Status value={payment.status} /></p>
-                                                <p className="ac-actions">
-                                                    <ActionButton onClick={() => setSelectedPayment(payment)} aria-label={`View details for ${payment.title}`}>Details</ActionButton>
-                                                    {payment.status === 'success' && payment.metadata?.receiptNumber ? (
-                                                        <ActionButton onClick={() => void downloadReceipt(payment)} disabled={Boolean(downloadingId)} aria-label={`Download receipt for ${payment.title}`}>
-                                                            {downloadingId === payment.transactionId ? 'Preparing receipt...' : 'Download receipt'}
-                                                        </ActionButton>
-                                                    ) : null}
-                                                </p>
-                                            </>
-                                        )))}
-                                    </ul>
-                                ) : paymentFilter === 'all' ? (
-                                    <EmptyState
-                                        title="No payments yet"
-                                        body="You'll find your booking and support receipts here after your first payment."
-                                        action={<TextLink href="/services">Explore services</TextLink>}
-                                    />
-                                ) : (
-                                    <EmptyState title={`No ${paymentFilter} payments`} body="Choose All to see every payment on your account." />
-                                )}
-                            </div>
-                        ) : null}
-
-                        {activeTab === 'sign-ins' ? (
-                            activity.signIns.length ? (
-                                <ul className="rd-rows">
-                                    {activity.signIns.map((item) => row(item.id, formatDateTime(item.timestamp), (
-                                        <>
-                                            <p className="rd-title">{item.title}</p>
-                                            <p className="rd-note">Google, <Status value="success" /></p>
-                                        </>
-                                    )))}
-                                </ul>
-                            ) : <EmptyState title="No sign-ins found" body="Successful Google sign-ins will appear here as your account history grows." />
-                        ) : null}
-
-                        {activeTab === 'activity' ? (
-                            activity.all.length
-                                ? <ul className="rd-rows">{activity.all.map(renderActivityRow)}</ul>
-                                : <EmptyState title="No account activity yet" body="Payments, sign-ins, and supported blog posts will appear here." />
-                        ) : null}
-                    </div>
+                </Section>
+            </>
+        ),
+        payments: () => (
+            <Section id="payments" label="Payments and receipts" action={refresh}>
+                <div className="ds-inset">
+                    {activity.payments.length ? (
+                        <>
+                            <div className="ac-filter"><FilterBar label="Payment status" options={paymentFilters} value={paymentFilter} onChange={setPaymentFilter} /></div>
+                            {visiblePayments.length
+                                ? <ActivityFeed key={paymentFilter} items={visiblePayments.map(toPaymentRow)} />
+                                : <EmptyState title={`No ${paymentFilter} payments`} body="Choose All to see every payment on your account." />}
+                        </>
+                    ) : <EmptyState title="No payments yet" body="You’ll find your booking and support receipts here after your first payment." />}
+                    <ul className="ac-links">
+                        <li><TextLink href="/services">Explore services</TextLink></li>
+                        <li><EmailAction label="Email about a payment" subject="Payment help" /></li>
+                    </ul>
                 </div>
             </Section>
+        ),
+        activity: () => (
+            <Section id="history" label="All activity" action={refresh}>
+                <div className="ds-inset">
+                    {supportsError ? (
+                        <p role="alert" className="ds-form__message ds-form__error ac-notice">Supported posts couldn’t be loaded. {supportsError}</p>
+                    ) : null}
+                    {activity.all.length ? (
+                        <>
+                            <div className="ac-filter"><FilterBar label="Kind of activity" options={kinds} value={kind} onChange={setKindFilter} /></div>
+                            <ActivityFeed key={kind} items={(kind === 'all' ? activity.all : activity[kind === 'blog' ? 'blogs' : kind]).map(toRow)} />
+                        </>
+                    ) : <EmptyState title="No account activity yet" body="Payments, sign-ins, and supported blog posts will appear here." />}
+                    {activity.blogs.length || supportsError ? null : (
+                        <p className="rd-note ac-links">Blog posts you support appear here too. <TextLink href="/blog">Read the blog</TextLink></p>
+                    )}
+                </div>
+            </Section>
+        ),
+        security: () => (
+            <>
+                <PasskeySection onChange={() => void loadData({ refresh: true })} />
+                <Section id="sign-ins" label="Recent sign-ins and changes" action={refresh}>
+                    <div className="ds-inset ac-history">
+                        {activity.security.length
+                            ? <ActivityFeed items={activity.security.map(toRow)} step={5} />
+                            : <EmptyState title="No sign-ins found" body="Your sign-ins will appear here as your account history grows." />}
+                    </div>
+                </Section>
+            </>
+        ),
+    }
 
-            <ProfileEditorDialog isOpen={isEditingProfile} onClose={() => setIsEditingProfile(false)} openerRef={editButtonRef} />
+    return (
+        <Page>
+            <BackRow href="/" label="Home" />
+            <header className="ds-page-head ds-inset ac-head">
+                <ProfileImage user={user} />
+                <div>
+                    <h1>{user.name}</h1>
+                    <p className="ac-head__email">{user.email}</p>
+                </div>
+                <div className="ac-head__actions">
+                    <Button ref={editButtonRef} icon={Pencil} onClick={() => editProfile(editButtonRef)}>Edit profile</Button>
+                    <Button icon={LogOut} onClick={() => void leave()}>Sign out</Button>
+                </div>
+            </header>
+
+            <AccountTabs id={panelId} tabs={tabs} value={activeTab} onChange={setTab}>
+                {pageError ? <p role="alert" className="ds-form__message ds-form__error ds-inset ac-notice">{pageError} What you see below is from the last successful load.</p> : null}
+                {panels[activeTab]()}
+            </AccountTabs>
+
+            <ProfileEditorDialog isOpen={isEditingProfile} onClose={() => setIsEditingProfile(false)} openerRef={openerRef} />
             <PaymentDetailsDialog payment={selectedPayment} onClose={() => setSelectedPayment(null)} onDownload={downloadReceipt} isDownloading={Boolean(downloadingId)} />
-        </ReadingPage>
+        </Page>
     )
 }
 

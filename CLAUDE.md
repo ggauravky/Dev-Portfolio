@@ -9,7 +9,7 @@ Frontend (repo root, ESM):
 - `npm run build` - generates image variants and `public/sitemap.xml`, runs `vite build`, then the CSP-hash check and `scripts/seo-check.mjs` (per-URL head/JSON-LD/share-image check; `npm run check:seo` alone). This is the only CI gate (`.github/workflows/ci.yml`, Node 22).
 - `npm run test:auth` - Google sign-in client: nonce handling, One Tap moments and prompt pauses; `/login` states and the `/backend` proxy
 - `npm run test:blog` - `node --test scripts/blog-data.test.mjs`
-- `npm run test:passkeys` - passkeys in real Chrome on the production build, through the proxy (D-256). Run `npm run build` first; needs the test MongoDB below
+- `npm run test:passkeys` - passkeys and My Activity (D-257) in real Chrome on the production build, through the proxy (D-256). Run `npm run build` first; needs the test MongoDB below
 - `npm run test:botid` - bot check: verdict policy, protected routes, browser side (D-200)
 - `npm run test:resilience` - missing app files after a deploy (`chunkRecovery.js`, wrap optional lazy parts in `Optional`, D-237), request deadlines and error kinds, sign-in status text, chat stream failures (D-198). Call the API through `src/lib/request.js`, never a bare `fetch`
 - `npm run test:search` - search entries, ranking and typos. In `src/data/commandRegistry.js` the `social-*` entries also feed the assistant's index
