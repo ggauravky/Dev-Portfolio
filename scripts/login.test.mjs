@@ -54,6 +54,18 @@ test('the proxy also reads the path from the rewrite, and passes bodies through'
     assert.equal(new TextDecoder().decode(post.sent.body), '{}')
 })
 
+test('passkey routes and their cookie pass the proxy (D-256)', async () => {
+    const id = 'a'.repeat(24)
+    for (const [method, path] of [['POST', 'login/options'], ['POST', 'register/verify'], ['PATCH', id], ['DELETE', id]]) {
+        const { response, sent } = await send(`/backend/api/auth/passkeys/${path}`, {
+            method, body: '{}', headers: { 'content-type': 'application/json', cookie: 'other=1; __Host-portfolio_passkey=abc; portfolio_session=s' },
+        }, () => new Response('{}', { headers: { 'set-cookie': '__Host-portfolio_passkey=new; Path=/; Secure; HttpOnly' } }))
+        assert.equal(sent.url, `https://api.example.test/api/auth/passkeys/${path}`)
+        assert.equal(new Headers(sent.headers).get('cookie'), '__Host-portfolio_passkey=abc; portfolio_session=s')
+        assert.match(response.headers.getSetCookie()[0], /^__Host-portfolio_passkey=new; Path=\/; Secure; HttpOnly$/)
+    }
+})
+
 test('the proxy refuses paths and methods outside the API', async () => {
     for (const path of ['/backend/health', '/backend/api/contact/stats', '/backend/api/payment/webhook/razorpay', '/backend/api/auth/..%2f..%2fadmin', '/backend/api/auth//evil.test', '/api/backend?path=https://evil.test', '/api/backend']) {
         const { response, sent } = await send(path)

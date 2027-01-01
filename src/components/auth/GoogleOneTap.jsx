@@ -22,7 +22,7 @@ const SETTLE_MS = 2500
 let promptedThisPage = false
 
 const isBusy = () =>
-    document.hidden || Boolean(document.querySelector('[role="dialog"], dialog[open]')) ||
+    document.hidden || Boolean(document.querySelector('[role="dialog"], dialog[open], [data-passkey-open]')) ||
     /^(input|textarea|select)$/i.test(document.activeElement?.tagName || '')
 
 function GoogleOneTap() {

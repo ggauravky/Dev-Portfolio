@@ -7,7 +7,7 @@ This playbook covers local environment setup, frontend deployment on **Vercel**,
 ## 1. Local Development Setup
 
 ### Prerequisites
-- **Node.js**: $\ge 20.19$ (or $\ge 22.12$), required by Vite 7
+- **Node.js**: $\ge 22.12$. The backend needs it for passkeys (D-256), Vite 7 also runs on $\ge 20.19$
 - **npm**: $\ge 10.0.0$
 
 ### Environment Configuration
@@ -31,6 +31,7 @@ AUTH_SESSION_TTL_SECONDS=604800
 GOOGLE_CLIENT_SECRET=your_google_oauth_client_secret
 SITE_PROXY_SECRET=
 GOOGLE_ONE_TAP_ENABLED=false
+PASSKEYS_ENABLED=false
 ADMIN_KEY=replace_with_at_least_32_random_characters
 RAZORPAY_ENABLED=false
 RAZORPAY_KEY_ID=rzp_test_your_key_id
@@ -166,6 +167,17 @@ Without `SITE_PROXY_SECRET` sign-in still works, but every visitor shares one pe
 One Tap uses the same client ID and the same Authorized JavaScript origins. For local testing Google asks for both `http://localhost` and `http://localhost:5173`. MongoDB creates the `spentauthtokens` collection and its TTL index by itself on first use. No CSP change is needed: `vercel.json` already allows Google's `/gsi/` script, style, frame and connect URLs.
 
 To see the prompt again after closing it, delete `pf_one_tap` from local storage and reset the site's permission from the lock icon in Chrome.
+
+### Passkeys (D-256)
+
+1. Check that Render runs Node 22.12 or newer (the deploy log says which; set `NODE_VERSION` if it doesn't). `FRONTEND_URL` must be exactly the site address: it decides who the passkeys belong to.
+2. Deploy the backend first, with `PASSKEYS_ENABLED` unset or `false`. Check that Google sign-in still works.
+3. Deploy the frontend. The passkey button and section stay hidden.
+4. Set `PASSKEYS_ENABLED=true` on Render and try it on real devices. MongoDB creates the `passkeys` collection and its indexes on first use.
+
+**Turn it off:** set `PASSKEYS_ENABLED=false`. Nothing needs a redeploy of the frontend. Sessions that a passkey opened end, saved passkeys stay, and Google sign-in is unaffected. Do this instead of going back to older backend code: that code does not know which sessions a passkey opened and would keep them after a removal.
+
+Passkeys work on the production address and on `http://localhost:5173`, not on Vercel preview addresses. Changing the site address ends every saved passkey; people then sign in with Google and add a new one.
 
 ## 5. Razorpay Setup
 

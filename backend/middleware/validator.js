@@ -136,6 +136,25 @@ const transactionIdRule = (location = "body") => {
   return builder.trim().isMongoId().withMessage("Transaction ID is invalid");
 };
 
+const passkeyName = body("name")
+  .isString()
+  .withMessage("Give this passkey a name")
+  .bail()
+  .trim()
+  .isLength({ min: 1, max: 50 })
+  .withMessage("A passkey name must be 1 to 50 characters")
+  // Control and text-direction characters could make a name read as another one.
+  .not()
+  .matches(/[\p{Cc}\u202A-\u202E\u2066-\u2069]/u)
+  .withMessage("This name has characters that can't be used");
+const passkeyCredential = body("credential").isObject().withMessage("The passkey is missing");
+const passkeyId = param("id").isMongoId().withMessage("This passkey address is not valid");
+
+exports.passkeySignInRules = [passkeyCredential];
+exports.passkeySaveRules = [passkeyCredential, passkeyName];
+exports.passkeyRenameRules = [passkeyId, passkeyName];
+exports.passkeyRemoveRules = [passkeyId];
+
 exports.paymentOrderValidationRules = [
   body("serviceSlug")
     .trim()

@@ -68,7 +68,8 @@ async function openPage(debug) {
     await send('Page.enable')
     await send('Runtime.enable')
     const evaluate = async (expression) => (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value
-    return { send, once, evaluate, close: () => ws.close() }
+    const on = (method, listener) => listeners.add((msg) => { if (msg.method === method) listener(msg.params) })
+    return { send, once, on, evaluate, close: () => ws.close() }
 }
 
 /**

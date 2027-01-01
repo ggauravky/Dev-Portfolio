@@ -592,8 +592,11 @@ const buildLoginSuccessPayload = (user) => {
   const accountEmail = normalizeEnvString(user?.email).toLowerCase();
   const formattedLoginTime = formatIndiaDateTime(user?.loginAt || Date.now());
   const loginTime = formattedLoginTime === "Not available" ? formattedLoginTime : `${formattedLoginTime} IST`;
-  const signedIn = "You signed in to my portfolio with your Google account.";
-  const notYou = "If this wasn't you, check your Google account's recent activity and reply to this email.";
+  const withPasskey = user?.provider === "passkey";
+  const signedIn = `You signed in to my portfolio with ${withPasskey ? "a passkey" : "your Google account"}.`;
+  const notYou = withPasskey
+    ? "If this wasn't you, sign in with Google, remove that passkey in My Activity and reply to this email."
+    : "If this wasn't you, check your Google account's recent activity and reply to this email.";
 
   const text = [
     `Hi ${displayName},`,

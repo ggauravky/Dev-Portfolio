@@ -14,6 +14,8 @@ const {
   sendWelcomeBackEmail,
 } = require("../utils/email");
 const { toBoolean } = require("../config/env");
+const { RECENT_GOOGLE_SECONDS } = require("../middleware/recentGoogle");
+const { arePasskeysEnabled } = require("../config/passkeys");
 const { scheduleBackgroundTask, waitForBackgroundTasks } = require("../utils/backgroundTasks");
 const { recordActivityEvent } = require("../services/activityService");
 const {
@@ -246,8 +248,10 @@ const processLifecycleEmail = async ({ userSnapshot, isNewUser, reqLogger }) => 
   }
 };
 
-const schedulePostLoginTasks = ({ user, isNewUser, loginEventId, selectBy, reqLogger }) => {
+const schedulePostLoginTasks = ({ user, isNewUser, loginEventId, selectBy, provider = "google", reqLogger }) => {
+  const signInTitle = provider === "passkey" ? "Passkey sign-in completed" : "Google sign-in completed";
   const userSnapshot = {
+    provider,
     _id: String(user._id),
     id: String(user._id),
     email: user.email,
@@ -281,11 +285,11 @@ const schedulePostLoginTasks = ({ user, isNewUser, loginEventId, selectBy, reqLo
           domain: "auth",
           actionType: "login_success",
           title: isNewUser
-            ? "Google sign-in completed (new account)"
-            : "Google sign-in completed",
+            ? `${signInTitle} (new account)`
+            : signInTitle,
           status: "success",
           metadata: {
-            provider: "google",
+            provider,
             isNewUser: Boolean(isNewUser),
             selectBy,
           },
@@ -302,7 +306,7 @@ const schedulePostLoginTasks = ({ user, isNewUser, loginEventId, selectBy, reqLo
   });
 };
 
-const scheduleLogoutActivity = ({ user, reqLogger }) => {
+const scheduleLogoutActivity = ({ user, provider, reqLogger }) => {
   if (!user?.id) return;
 
   setImmediate(() => {
@@ -315,7 +319,7 @@ const scheduleLogoutActivity = ({ user, reqLogger }) => {
         actionType: "logout_success",
         title: "Signed out",
         status: "success",
-        metadata: { provider: "google" },
+        metadata: { provider },
       })
     ).catch((error) => {
       reqLogger.warn(
@@ -352,6 +356,7 @@ exports.getPublicAuthConfig = async (req, res) => {
       googleAuthEnabled: Boolean(googleClientId),
       googleOneTapEnabled:
         Boolean(googleClientId) && toBoolean(process.env.GOOGLE_ONE_TAP_ENABLED, false),
+      passkeysEnabled: arePasskeysEnabled(),
     },
   });
 };
@@ -371,10 +376,9 @@ exports.createGoogleNonce = (req, res) => {
   }
 };
 
-/** Everything after Google has vouched for the visitor, shared by both sign-in flows. */
-const openSession = async ({ req, res, googlePayload }) => {
-  const { user, isNewUser } = await authDependencies.reconcileGoogleAccount(googlePayload);
-  const sessionToken = issueSessionToken({ uid: String(user._id) });
+/** Gives the browser a new session and ends the one it had. */
+const startSession = async ({ req, res, user, claims }) => {
+  const sessionToken = issueSessionToken({ uid: String(user._id), ...claims });
 
   // Always a new session: an ID the browser already held is never carried over.
   const previousToken = req.cookies?.[AUTH_COOKIE_NAME];
@@ -384,8 +388,18 @@ const openSession = async ({ req, res, googlePayload }) => {
 
   res.set("Cache-Control", "no-store");
   res.cookie(AUTH_COOKIE_NAME, sessionToken, getSessionCookieOptions());
+};
+
+/** Everything after Google has vouched for the visitor, shared by both sign-in flows. */
+const openSession = async ({ req, res, googlePayload }) => {
+  const { user, isNewUser } = await authDependencies.reconcileGoogleAccount(googlePayload);
+  await startSession({ req, res, user, claims: { googleAuthAt: Date.now() / 1000 } });
   return { user, isNewUser };
 };
+
+// passkeyController.js signs people in the same way.
+exports.startSession = startSession;
+exports.schedulePostLoginTasks = schedulePostLoginTasks;
 
 const logSignIn = ({ req, reqLogger, user, isNewUser }) =>
   reqLogger.info(
@@ -515,6 +529,50 @@ exports.googleSignIn = async (req, res) => {
   }
 };
 
+/**
+ * Google vouches again for the person already signed in, before they change their
+ * passkeys (D-256). It is not a sign-in: no account is created or switched, and no
+ * email is sent. The session is replaced by one that says when this happened.
+ */
+exports.confirmWithGoogle = async (req, res) => {
+  const reqLogger = req.log || logger;
+  const refuse = (status, code, message) => {
+    reqLogger.info({ userId: req.authUser.id, category: code }, "Google confirmation refused");
+    return res.status(status).json({ success: false, code, message });
+  };
+  res.set("Cache-Control", "no-store");
+
+  let googlePayload;
+  try {
+    googlePayload = await authDependencies.verifyGoogleCredential(req.body.credential, requireGoogleClientId());
+  } catch (error) {
+    if (error?.code === "GOOGLE_AUTH_CONFIG_MISSING") {
+      return refuse(503, error.code, "Google Sign-In is not configured on server");
+    }
+    return refuse(400, "GOOGLE_CONFIRM_FAILED", "Google could not confirm it is you. Please try again");
+  }
+
+  try {
+    await authDependencies.consumeNonce(req, googlePayload?.nonce);
+    const user = await User.findById(req.authUser.id).select("googleId");
+    if (!user || user.googleId !== googlePayload.sub) {
+      return refuse(403, "GOOGLE_ACCOUNT_MISMATCH", "That is a different Google account. Choose the one you signed in with");
+    }
+    await startSession({ req, res, user, claims: { googleAuthAt: Date.now() / 1000 } });
+  } catch (error) {
+    if (error instanceof AuthNonceError) return refuse(400, error.code, error.message);
+    reqLogger.error({ err: error, userId: req.authUser.id }, "Google confirmation failed");
+    return refuse(503, "GOOGLE_CONFIRM_UNAVAILABLE", "We can't confirm this right now. Please try again shortly");
+  }
+
+  clearBindingCookie(res);
+  return res.status(200).json({
+    success: true,
+    message: "Confirmed with Google",
+    data: { confirmedForSeconds: RECENT_GOOGLE_SECONDS },
+  });
+};
+
 exports.getCurrentSession = async (req, res) => {
   res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
   res.set("Pragma", "no-cache");
@@ -600,7 +658,11 @@ exports.logout = async (req, res) => {
     data: { revoked: !pending },
   });
 
-  scheduleLogoutActivity({ user: authenticatedUser, reqLogger });
+  scheduleLogoutActivity({
+    user: authenticatedUser,
+    provider: req.authSession?.passkeyId ? "passkey" : "google",
+    reqLogger,
+  });
   return response;
 };
 

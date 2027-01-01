@@ -95,6 +95,15 @@ Both verification paths call one finalizer. It marks the payment paid, upserts o
 
 After reconciliation, the backend issues its own short-lived JWT in the `portfolio_session` HttpOnly cookie. The JWT has a fixed algorithm, issuer, audience, expiration, and unique `jti`; browser JavaScript never receives it. Logout, and a new sign-in over an existing session, record the old `jti` in `SpentAuthToken`, and every session check refuses a recorded one. State-changing auth routes require an exact trusted `Origin` and, except avatar uploads, a JSON body, protected application routes resolve `req.authUser` only from the cookie, and payment/activity records retain their existing MongoDB `userId` relationships.
 
+**Passkeys (D-256).** A second way in to an account that Google created; a passkey never creates one. Off unless `PASSKEYS_ENABLED=true`. SimpleWebAuthn does the cryptography; the code is in `services/auth/passkeyService.js`, `passkeyChallengeService.js` and, in the browser, `src/lib/passkeyFlow.js`.
+
+- **Who it belongs to:** the rpID and the expected origin come from `FRONTEND_URL` only, never from the request. User verification and a discoverable passkey are required, so no email is typed. An unknown passkey, a bad signature and a deleted account get the same answer.
+- **Challenge:** `<random>.<expiry>.<hmac>`, 5 minutes, bound to its purpose, to the user when saving, and to a secret in an HttpOnly cookie (`__Host-portfolio_passkey`). Using one inserts its hash in `SpentAuthToken`, so of two racing requests one wins.
+- **Session:** the same `portfolio_session` cookie. Its JWT carries either `gat` (when Google last vouched) or `pid` (the passkey that opened it). Every session check looks the `pid` up, so removing the passkey, or switching passkeys off, ends those sessions.
+- **Changes:** adding, renaming and removing need a `gat` from the last ten minutes (`middleware/recentGoogle.js`). `POST /api/auth/google/confirm` renews it while signed in, for the same Google account only. Google may not ask for a password at that point.
+- **Limits:** ten per user, held by a unique index on user and `slot`; credential IDs are unique. Every query names the owner.
+- **Late answers:** the request is fetched before the tap, because Safari refuses a prompt that opens long after one. After a 504 the page reads the real state before it reports a failure.
+
 **Sign-out (D-192).** `endSession` refuses the session in this process at once, tries to record it for 2.5 s, then retries in the background. The response says `revoked: false` while it isn't recorded.
 
 ### Access and abuse controls (D-191 to D-193)

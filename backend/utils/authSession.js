@@ -30,13 +30,21 @@ const getSessionTtlSeconds = () => {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_SESSION_TTL_SECONDS;
 };
 
-const issueSessionToken = ({ uid }) => {
+/**
+ * `googleAuthAt` (seconds) is when Google last vouched for this person; `passkeyId`
+ * is the saved passkey that opened the session. A session has one or the other (D-256).
+ */
+const issueSessionToken = ({ uid, googleAuthAt, passkeyId }) => {
   const normalizedUserId = String(uid || "").trim();
   if (!normalizedUserId) {
     throw new TypeError("Session user ID is required");
   }
 
-  return jwt.sign({ uid: normalizedUserId }, getAuthSecret(), {
+  const claims = { uid: normalizedUserId };
+  if (passkeyId) claims.pid = String(passkeyId);
+  else if (Number.isFinite(googleAuthAt)) claims.gat = Math.floor(googleAuthAt);
+
+  return jwt.sign(claims, getAuthSecret(), {
     algorithm: AUTH_SESSION_ALGORITHM,
     audience: AUTH_SESSION_AUDIENCE,
     expiresIn: getSessionTtlSeconds(),

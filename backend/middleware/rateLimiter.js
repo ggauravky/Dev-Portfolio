@@ -112,6 +112,10 @@ const authNonceLimiter = new RateLimiter(60 * 1000, 20);
 const authCallbackLimiter = new RateLimiter(60 * 1000, 15, {
   onLimit: (req, res) => redirectToLogin(res, "error"),
 });
+// Passkeys have their own counts, so they never use up Google sign-in attempts.
+const passkeyOptionsLimiter = new RateLimiter(60 * 1000, 20);
+const passkeyLoginLimiter = new RateLimiter(60 * 1000, 15);
+const passkeyManageLimiter = new RateLimiter(60 * 1000, 30);
 const blogSupportLimiter = new RateLimiter(60 * 1000, 20);
 const paymentOrderLimiter = new RateLimiter(60 * 1000, 8);
 const paymentVerificationLimiter = new RateLimiter(60 * 1000, 20);
@@ -130,6 +134,9 @@ module.exports = {
   authRateLimiter: authLimiter.middleware(),
   authNonceRateLimiter: authNonceLimiter.middleware(),
   authCallbackRateLimiter: authCallbackLimiter.middleware(),
+  passkeyOptionsRateLimiter: passkeyOptionsLimiter.middleware(),
+  passkeyLoginRateLimiter: passkeyLoginLimiter.middleware(),
+  passkeyManageRateLimiter: passkeyManageLimiter.middleware(),
   blogSupportRateLimiter: blogSupportLimiter.middleware(),
   paymentOrderRateLimiter: paymentOrderLimiter.middleware(),
   paymentVerificationRateLimiter: paymentVerificationLimiter.middleware(),

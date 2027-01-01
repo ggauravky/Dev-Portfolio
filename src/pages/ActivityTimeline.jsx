@@ -11,6 +11,7 @@ import { fetchPaymentReceipt } from '../services/payment'
 import { trackEvent } from '../utils/analytics'
 import { useReloadWhenOnline, useSlow } from '../hooks/useConnection'
 import ProfileEditorDialog from '../components/account/ProfileEditorDialog'
+import PasskeySection from '../components/account/PasskeySection'
 import PaymentDetailsDialog from '../components/account/PaymentDetailsDialog'
 import ReadingPage from '../components/layout/ReadingPage'
 import BackRow from '../components/layout/BackRow'
@@ -117,10 +118,15 @@ const buildSignIns = (events) => events
         ...event,
         id: `login:${event.id}`,
         cardType: 'login',
-        title: event.metadata?.isNewUser ? 'First Google sign-in' : 'Google sign-in',
+        title: event.metadata?.provider === 'passkey' ? 'Passkey sign-in' : event.metadata?.isNewUser ? 'First Google sign-in' : 'Google sign-in',
         status: 'success',
     }))
     .sort((left, right) => timestamp(right) - timestamp(left))
+
+// Added and removed passkeys, so one you didn't add stands out (D-256).
+const buildPasskeyChanges = (events) => events
+    .filter((event) => ['passkey_added', 'passkey_removed'].includes(String(event?.actionType || '').toLowerCase()))
+    .map((event) => ({ ...event, id: `passkey:${event.id}`, cardType: 'passkey', status: 'success' }))
 
 const buildBlogActivity = (supports) => (Array.isArray(supports) ? supports : [])
     .map((support, index) => {
@@ -269,7 +275,7 @@ function ActivityTimeline() {
         const payments = buildPaymentCards(timeline)
         const signIns = buildSignIns(timeline)
         const blogs = buildBlogActivity(blogSupports)
-        const all = [...payments, ...signIns, ...blogs].sort((left, right) => timestamp(right) - timestamp(left))
+        const all = [...payments, ...signIns, ...buildPasskeyChanges(timeline), ...blogs].sort((left, right) => timestamp(right) - timestamp(left))
         return { payments, signIns, blogs, all }
     }, [blogSupports, timeline])
 
@@ -367,7 +373,8 @@ function ActivityTimeline() {
 
     const kindFor = (item) => {
         if (item.cardType === 'payment') return flowLabel(item.flow)
-        if (item.cardType === 'login') return 'Google sign-in'
+        if (item.cardType === 'login') return item.metadata?.provider === 'passkey' ? 'Passkey sign-in' : 'Google sign-in'
+        if (item.cardType === 'passkey') return 'Account security'
         return 'Blog support'
     }
 
@@ -404,6 +411,8 @@ function ActivityTimeline() {
                     <div className="rd-row"><dt className="rd-label">Last sign-in</dt><dd className="ac-value">{formatDateTime(user.lastLoginAt)}</dd></div>
                 </dl>
             </Section>
+
+            <PasskeySection onChange={() => void loadData({ refresh: true })} />
 
             <Section id="summary" label="Summary">
                 <dl className="ac-stats ds-inset">

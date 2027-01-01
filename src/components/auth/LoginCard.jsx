@@ -7,7 +7,7 @@
 
 import PropTypes from 'prop-types'
 import { LOGIN_VIEWS, STEPS } from '../../lib/loginFlow'
-import { LoaderCircle } from 'lucide-react'
+import { KeyRound, LoaderCircle } from 'lucide-react'
 import TextLink from '../controls/TextLink'
 import '../controls/field.css'
 
@@ -22,20 +22,28 @@ function GoogleMark() {
     )
 }
 
-function LoginCard({ view, offers, onOffersChange, onSignIn, onCancel }) {
-    const { look, done, bad, title, text, button } = LOGIN_VIEWS[view]
+function LoginCard({ view, offers, showPasskey, onOffersChange, onSignIn, onPasskey, onCancel }) {
+    const { look, done, bad, title, text, button, passkey = 'Sign in with passkey', via, cancel } = LOGIN_VIEWS[view]
     const locked = look === 'busy' || look === 'done'
 
     return (
-        <section className="login-card" data-look={look || undefined} aria-label="Sign in with Google" aria-busy={look === 'busy' || undefined}>
+        <section className="login-card" data-look={look || undefined} aria-label="Sign in" aria-busy={look === 'busy' || undefined}>
             <h2>{title}</h2>
-            <p className="login-text" role="status">{text}</p>
+            <p className="login-text" role="status">
+                {showPasskey && view === 'idle' ? 'Continue with Google, or use a passkey you saved in My Activity.' : text}
+            </p>
 
             {/* aria-disabled, not disabled: the button keeps keyboard focus. */}
             <button type="button" className="login-google" aria-disabled={locked || undefined} onClick={locked ? undefined : onSignIn}>
-                {look === 'busy' ? <LoaderCircle className="ds-spinner" aria-hidden="true" /> : <GoogleMark />}
+                {look === 'busy' && !via ? <LoaderCircle className="ds-spinner" aria-hidden="true" /> : <GoogleMark />}
                 {button}
             </button>
+            {showPasskey ? (
+                <button type="button" className="login-passkey" aria-disabled={locked || undefined} onClick={locked ? undefined : onPasskey}>
+                    {via ? <LoaderCircle className="ds-spinner" aria-hidden="true" /> : <KeyRound aria-hidden="true" />}
+                    {passkey}
+                </button>
+            ) : null}
 
             <ol className="login-steps" aria-hidden="true">
                 {STEPS.map((step, i) => (
@@ -48,8 +56,8 @@ function LoginCard({ view, offers, onOffersChange, onSignIn, onCancel }) {
                 <span>Email me offers. You can stop them any time in My{'\u00a0'}Activity.</span>
             </label>
             {/* A long wait swaps this line for a way out, in the same space. */}
-            <p className="login-fine" data-waiting={view === 'waking' || undefined}>
-                {view === 'waking' ? <button type="button" className="ds-text-link" onClick={onCancel}>Cancel and go back</button> : null}
+            <p className="login-fine" data-waiting={cancel || undefined}>
+                {cancel ? <button type="button" className="ds-text-link" onClick={onCancel}>{via ? 'Cancel' : 'Cancel and go back'}</button> : null}
                 <span>I only use your name, email and photo. Read the <TextLink href="/privacy">privacy policy</TextLink>.</span>
             </p>
         </section>
@@ -59,8 +67,10 @@ function LoginCard({ view, offers, onOffersChange, onSignIn, onCancel }) {
 LoginCard.propTypes = {
     view: PropTypes.oneOf(Object.keys(LOGIN_VIEWS)).isRequired,
     offers: PropTypes.bool.isRequired,
+    showPasskey: PropTypes.bool.isRequired,
     onOffersChange: PropTypes.func.isRequired,
     onSignIn: PropTypes.func.isRequired,
+    onPasskey: PropTypes.func.isRequired,
     onCancel: PropTypes.func.isRequired,
 }
 

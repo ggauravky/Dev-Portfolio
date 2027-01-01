@@ -95,6 +95,12 @@ const validateEnvironment = ({ strict = true, environment = process.env.NODE_ENV
     warnings.push("AUTH_COOKIE_SAME_SITE is no longer used and can be removed; cookies are always SameSite=Lax");
   }
 
+  // Required here because passkeys.js needs toBoolean from this file.
+  const { arePasskeysEnabled, passkeysWanted } = require("./passkeys");
+  if (passkeysWanted() && !arePasskeysEnabled()) {
+    warnings.push("PASSKEYS_ENABLED is on, but FRONTEND_URL must be an https address (or http://localhost) for passkeys; they stay off");
+  }
+
   const sortedMissingKeys = [...missingKeys].sort((left, right) => left.localeCompare(right));
   const sortedInvalidKeys = [...invalidKeys].sort((left, right) => left.localeCompare(right));
   const emailConfigured = emailEnabled && emailMissingKeys.length === 0 && smtpPortValid;
@@ -121,6 +127,7 @@ const validateEnvironment = ({ strict = true, environment = process.env.NODE_ENV
       cloudinaryConfigured: isCloudinaryConfigured(),
       authConfigured,
       adminConfigured,
+      passkeysEnabled: arePasskeysEnabled(),
     },
   };
 

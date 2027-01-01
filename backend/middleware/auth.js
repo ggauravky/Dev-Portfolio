@@ -4,6 +4,8 @@
 // consent of the author. See LICENSE for details.
 // Source: https://github.com/ggauravky/Dev-Portfolio
 
+const { arePasskeysEnabled } = require("../config/passkeys");
+const Passkey = require("../models/Passkey");
 const User = require("../models/User");
 const { logger } = require("../utils/logger");
 const sessionRevocation = require("../services/auth/sessionRevocationService");
@@ -22,6 +24,7 @@ const clearSessionCookie = (res) => {
 
 const setAnonymousUser = (req) => {
   req.authUser = null;
+  req.authSession = null;
   return null;
 };
 
@@ -99,6 +102,12 @@ const handleStoreError = (req, res, required, error) => {
   return setAnonymousUser(req);
 };
 
+// A session that a passkey opened lives only as long as that passkey (D-256).
+const isPasskeyGone = async ({ pid, uid }) => {
+  if (!pid) return false;
+  return !arePasskeysEnabled() || !(await Passkey.exists({ _id: pid, userId: uid }));
+};
+
 const attachUserFromToken = async (req, res, options = {}) => {
   const { required = false } = options;
   const token = readSessionToken(req);
@@ -115,16 +124,18 @@ const attachUserFromToken = async (req, res, options = {}) => {
   }
 
   try {
-    const [user, revoked] = await Promise.all([
+    const [user, revoked, passkeyGone] = await Promise.all([
       User.findById(payload.uid).select(PROFILE_SELECT),
       sessionRevocation.isSessionRevoked(payload.jti),
+      isPasskeyGone(payload),
     ]);
 
-    if (!user || revoked) {
+    if (!user || revoked || passkeyGone) {
       return handleMissingUser(req, res, required);
     }
 
     req.authUser = serializeUser(user);
+    req.authSession = { googleAuthAt: payload.gat, passkeyId: payload.pid || "" };
 
     return null;
   } catch (error) {

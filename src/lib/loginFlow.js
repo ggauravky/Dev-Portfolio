@@ -70,6 +70,29 @@ export const LOGIN_VIEWS = {
     },
 }
 
+// Passkey steps (D-256). `via` puts the spinner on the passkey button, and
+// `cancel` offers a way out in the card.
+const PASSKEY = 'Sign in with passkey'
+const passkeyView = (title, text, more) => ({ look: '', done: 0, bad: -1, button: 'Continue with Google', passkey: PASSKEY, title, text, ...more })
+const passkeyBusy = (text, more) => passkeyView('One moment', text, { look: 'busy', via: 'passkey', ...more })
+const passkeyFailed = (title, text, done = 0) => passkeyView(title, text, { look: 'fail', done, bad: done })
+
+Object.assign(LOGIN_VIEWS, {
+    passkeyOpening: passkeyBusy('Getting your passkey ready…', { passkey: 'Connecting…' }),
+    passkeyWaking: passkeyBusy('The server is slow to answer. If it was asleep, waking takes up to a minute.', { passkey: 'Connecting…', cancel: true }),
+    passkeyReady: passkeyView('Ready now', 'That took a while. Press the passkey button once more to open it.'),
+    passkeyPrompt: passkeyBusy('Follow the steps your device shows to use your passkey.', { passkey: 'Waiting for your passkey…', cancel: true }),
+    passkeyVerifying: passkeyBusy('Verifying it is really you…', { done: 1, passkey: 'Signing you in…' }),
+    passkeySlow: passkeyBusy('The server is slow to answer. Please keep this page open.', { done: 1, passkey: 'Signing you in…' }),
+    passkeyCancelled: passkeyView('No passkey used', 'The request was closed or ran out of time. Try again, or continue with Google.'),
+    passkeyAgain: passkeyView('Once more, please', 'That request ran out. Press the passkey button again.'),
+    passkeyRejected: passkeyFailed('Passkey not accepted', 'It may have been removed. Continue with Google instead.', 1),
+    passkeyUnusable: passkeyFailed("Passkey didn't work", 'It could not be used in this browser. Continue with Google instead.'),
+    passkeyUnanswered: passkeyFailed('No answer yet', 'The server did not reply, and you are not signed in. Please try again in a minute.', 1),
+    passkeyLimit: passkeyFailed('Too many tries', 'Wait a minute, then try again.'),
+})
+LOGIN_VIEWS.waking.cancel = true
+
 /** The first view for the `status` the server put in the URL. Anything else is a plain visit. */
 export function viewFromSearch(search) {
     const status = new URLSearchParams(search).get('status')
